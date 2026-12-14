@@ -411,6 +411,9 @@ body[data-v=lp] #owl{width:130px!important;height:121px!important;bottom:14px!im
 #owl .ow-say{font-size:12.5px}
 .ph1{line-height:1.45;padding-block:1px}
 [hidden]{display:none!important}
+.col{overflow:hidden}
+.dp:not(.open){visibility:hidden;transition:transform .42s cubic-bezier(.2,.8,.2,1),visibility 0s .42s}
+.dp.open{visibility:visible}
 
 /* ---------- market tiles ---------- */
 .viz>.snap{width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:8px}
