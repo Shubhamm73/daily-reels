@@ -1,0 +1,303 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>owl lab</title><style>
+:root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+body{margin:0;background:#141821;color:#ccc;font:12px sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,180px);gap:8px;padding:8px}
+.cell{position:relative;height:190px;background:linear-gradient(#2a3550,#1a2030);border-radius:8px;overflow:hidden}
+.cell span{position:absolute;left:6px;top:4px}
+#owl{position:absolute;z-index:9;right:0;bottom:calc(6px + env(safe-area-inset-bottom,0px));width:104px;height:97px;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translateZ(0);transition:opacity .35s var(--ease),transform .5s var(--spring);
+ --wl:0deg;--wr:0deg;--hr:0deg;--hy:0px;--lid:.2;--low:0;--bll:0deg;--blr:0deg;--byl:0px;--byr:0px;--pp:1;--px:0px;--py:0px;--tl:0deg;--tr:0deg;--jaw:0px;--sq:1}
+#owl.hide{opacity:0;transform:translateX(60px);pointer-events:none}
+#owl .ow-svg{width:100%;height:100%;overflow:visible}
+#owl *{transform-box:view-box}
+#owl .cos{display:none}#owl[data-c=news] .cos[data-c=news],#owl[data-c=world] .cos[data-c=world],#owl[data-c=markets] .cos[data-c=markets],#owl[data-c=micro] .cos[data-c=micro],#owl[data-c=game] .cos[data-c=game],#owl[data-c=psych] .cos[data-c=psych],#owl[data-c=pers] .cos[data-c=pers],#owl[data-c=ethics] .cos[data-c=ethics],#owl[data-c=math] .cos[data-c=math],#owl[data-c=cs] .cos[data-c=cs],#owl[data-c=ai] .cos[data-c=ai],#owl[data-c=ml] .cos[data-c=ml],#owl[data-c=philo] .cos[data-c=philo],#owl[data-c=poem] .cos[data-c=poem],#owl[data-c=map] .cos[data-c=map],#owl[data-c=end] .cos[data-c=end],#owl[data-c=lib] .cos[data-c=lib]{display:inline}
+/* where each part pivots, in the drawing's own units */
+#owl .ow-tree{transform-origin:152px 116px}
+#owl .ow-branch{transform-origin:152px 116px}
+#owl .ow-all,#owl .ow-moodA,#owl .ow-breath{transform-origin:66px 120px}
+#owl .ow-head,#owl .ow-headA,#owl .ow-look{transform-origin:66px 74px}
+#owl .ow-wl,#owl .ow-wlA{transform-origin:45px 63px}#owl .ow-wr,#owl .ow-wrA{transform-origin:87px 63px}
+#owl .ow-tl{transform-origin:44px 20px}#owl .ow-tr{transform-origin:88px 20px}
+#owl .ow-fl,#owl .ow-flA{transform-origin:56px 117px}#owl .ow-fr,#owl .ow-frA{transform-origin:76px 117px}
+#owl .ow-el .ow-lid{transform-origin:50px 31.4px}#owl .ow-er .ow-lid{transform-origin:82px 31.4px}
+#owl .ow-el .ow-low{transform-origin:50px 56.6px}#owl .ow-er .ow-low{transform-origin:82px 56.6px}
+#owl .ow-el .ow-pupM{transform-origin:51px 45px}#owl .ow-er .ow-pupM{transform-origin:81px 45px}
+#owl .ow-brl{transform-origin:50px 27px}#owl .ow-brr{transform-origin:82px 27px}
+#owl .ow-jaw{transform-origin:66px 59px}
+#owl .ow-sign{transform-origin:13px 72px}
+/* the pose: every mood sets these, and the owl eases from one pose into the next */
+#owl .ow-wl{transform:rotate(var(--wl));transition:transform .7s cubic-bezier(.34,1.35,.5,1)}
+#owl .ow-wr{transform:rotate(var(--wr));transition:transform .7s cubic-bezier(.34,1.35,.5,1)}
+#owl .ow-head{transform:translateY(var(--hy)) rotate(var(--hr));transition:transform .8s cubic-bezier(.34,1.3,.5,1)}
+#owl .ow-look{transform:translateX(var(--tx,0)) rotate(var(--rot,0));transition:transform .9s cubic-bezier(.3,1.25,.45,1)}
+#owl .ow-tl{transform:rotate(var(--tl));transition:transform .55s var(--spring)}#owl .ow-tr{transform:rotate(var(--tr));transition:transform .55s var(--spring)}
+#owl .ow-lid{transform:scaleY(var(--lid));transition:transform .35s cubic-bezier(.4,0,.2,1)}
+#owl .ow-low{transform:scaleY(var(--low));transition:transform .4s cubic-bezier(.4,0,.2,1)}
+#owl.blink .ow-lid{transform:scaleY(1);transition-duration:.06s}
+#owl .ow-pup{transition:transform .4s cubic-bezier(.25,.8,.3,1)}
+#owl .ow-pupM{transform:translate(var(--px),var(--py)) scale(var(--pp));transition:transform .5s var(--spring)}
+#owl .ow-brl{transform:translateY(var(--byl)) rotate(var(--bll));transition:transform .45s var(--spring)}
+#owl .ow-brr{transform:translateY(var(--byr)) rotate(var(--blr));transition:transform .45s var(--spring)}
+#owl .ow-jaw{transform:translateY(var(--jaw));transition:transform .25s var(--spring)}
+#owl .ow-blush{transition:opacity .5s}
+#owl .ow-moodA{transform:scale(var(--sq),calc(2 - var(--sq)));transition:transform .6s var(--spring)}
+/* always alive: breathing, a soft head bob and leaves moving in the air */
+#owl .ow-breath{animation:owbreathe 4.2s cubic-bezier(.45,0,.55,1) infinite}
+#owl .ow-headA{animation:owhbob 4.2s cubic-bezier(.45,0,.55,1) infinite}
+#owl .ow-leaf{animation:owleaf 3.6s ease-in-out infinite alternate}#owl .ow-leaf.l2,#owl .ow-leaf.l4{animation-duration:4.4s;animation-delay:-1.2s}#owl .ow-leaf.l5{animation-duration:5s;animation-delay:-2s}
+#owl .ow-fx>*{opacity:0;transition:opacity .35s}
+#owl .ow-sign{opacity:0;transform:scale(.4);transition:opacity .3s,transform .45s var(--spring)}
+#owl[data-dir=up] .ow-sign,#owl[data-dir=down] .ow-sign{opacity:1;transform:none}
+#owl .ow-sg{fill:#1fb877;stroke:#3a2213;stroke-width:1.6}#owl[data-dir=down] .ow-sg{fill:#e5484d}#owl[data-dir=down] .ow-ar{transform:rotate(180deg);transform-origin:13px 72px}
+#owl[data-dir=flat] .ow-sign{opacity:0}
+#owl .ow-glow{animation:owglow 1.6s ease-in-out infinite alternate}
+#owl .ow-wave{animation:owglow .9s ease-in-out infinite alternate}
+#owl .ow-spark{transform-origin:114px 27px}#owl .ow-spark.s2{transform-origin:20px 19px}#owl .ow-q{transform-origin:113px 14px}#owl .ow-heart{transform-origin:112px 26px}
+/* moods */
+#owl[data-m=calm]{--lid:.26}#owl[data-m=calm] .ow-breath{animation-duration:5.4s}
+#owl[data-m=happy]{--lid:0;--low:.55;--wl:16deg;--wr:-16deg;--hr:-4deg;--byl:-2.4px;--byr:-2.4px;--tl:-8deg;--tr:8deg;--jaw:1.6px;--pp:1.06}
+#owl[data-m=happy] .ow-moodA{animation:owhop 1.9s cubic-bezier(.4,0,.3,1) infinite}
+#owl[data-m=happy] .ow-wlA{animation:owflapl 1.9s cubic-bezier(.4,0,.3,1) infinite}#owl[data-m=happy] .ow-wrA{animation:owflapr 1.9s cubic-bezier(.4,0,.3,1) infinite}
+#owl[data-m=happy] .ow-headA{animation:owbop 1.9s ease-in-out infinite}
+#owl[data-m=happy] .ow-spark,#owl[data-m=proud] .ow-spark{opacity:1;animation:owtw 1.8s ease-in-out infinite}#owl .ow-spark.s2{animation-delay:.9s!important}
+#owl[data-m=happy] .ow-blush,#owl[data-m=tender] .ow-blush,#owl[data-m=wave] .ow-blush{opacity:.55}
+#owl[data-m=sad]{--lid:.46;--wl:-6deg;--wr:6deg;--hr:-7deg;--hy:3px;--bll:-17deg;--blr:17deg;--byl:1.4px;--byr:1.4px;--tl:-30deg;--tr:30deg;--pp:.94;--py:1.4px;--sq:1.02}
+#owl[data-m=sad] .ow-moodA{animation:owsway 5.6s ease-in-out infinite}#owl[data-m=sad] .ow-tear{opacity:1;animation:owtear 3.2s ease-in infinite}
+#owl[data-m=sad] .ow-wlA{animation:owsigh 5.6s ease-in-out infinite}#owl[data-m=sad] .ow-wrA{animation:owsighr 5.6s ease-in-out infinite}
+#owl[data-m=worried]{--lid:0;--wl:-9deg;--wr:9deg;--hy:1.6px;--bll:-14deg;--blr:14deg;--byl:-3px;--byr:-3px;--pp:.76;--tl:-14deg;--tr:14deg}
+#owl[data-m=worried] .ow-moodA{animation:owshiver 3.4s ease-in-out infinite}#owl[data-m=worried] .ow-drop{opacity:1;animation:owdrop 2.8s ease-in infinite}
+#owl[data-m=worried] .ow-flA{animation:owshufl 3.4s ease-in-out infinite}#owl[data-m=worried] .ow-frA{animation:owshufr 3.4s ease-in-out infinite}
+#owl[data-m=worried] .ow-headA{animation:owlook 3.4s ease-in-out infinite}
+#owl[data-m=curious]{--hr:13deg;--byl:-3.6px;--bll:-6deg;--pp:1.16;--tl:10deg;--tr:-12deg;--wr:-12deg}
+#owl[data-m=curious] .ow-headA{animation:owtilt 4.6s cubic-bezier(.4,0,.3,1) infinite}#owl[data-m=curious] .ow-q{opacity:1;animation:owtw 2.2s ease-in-out infinite}
+#owl[data-m=curious] .ow-wrA{animation:owpoint 4.6s ease-in-out infinite}
+#owl[data-m=thinking]{--hr:-8deg;--lid:.36;--byr:-3.4px;--blr:-8deg;--px:-2px;--py:-2.4px;--wr:72deg}
+#owl[data-m=thinking] .ow-wr{transform:rotate(var(--wr)) scale(.62)}
+#owl[data-m=thinking] .ow-wrA{animation:owtap 1.6s ease-in-out infinite}#owl[data-m=thinking] .ow-headA{animation:owponder 6s ease-in-out infinite}
+#owl[data-m=proud]{--hr:-5deg;--hy:-2px;--lid:.36;--low:.24;--wl:24deg;--wr:-24deg;--bll:7deg;--blr:-7deg;--sq:1.03;--tl:-6deg;--tr:6deg}
+#owl[data-m=proud] .ow-moodA{animation:owproud 3.2s ease-in-out infinite}
+#owl[data-m=tender]{--lid:.5;--low:.22;--hr:8deg;--hy:1px;--wl:-10deg;--wr:10deg;--bll:-6deg;--blr:6deg}
+#owl[data-m=tender] .ow-heart{opacity:1;animation:owfloat 3.2s ease-in-out infinite}#owl[data-m=tender] .ow-moodA{animation:owsway 6s ease-in-out infinite}
+#owl[data-m=wave]{--low:.5;--lid:0;--hr:6deg;--wr:-128deg;--wl:8deg;--jaw:1.8px;--byl:-2px;--byr:-2px}
+#owl[data-m=wave] .ow-wrA{animation:owwave 1.1s ease-in-out infinite}#owl[data-m=wave] .ow-headA{animation:owbop 2.2s ease-in-out infinite}
+/* little moments: ruffle, ear twitch, a big stretch, a foot shuffle, a hop when the card changes, taps, talking and quiz answers */
+#owl.ruffle .ow-breath{animation:owruffle .9s ease-out}#owl.ruffle .ow-wlA{animation:owflapl .45s ease-in-out 2}#owl.ruffle .ow-wrA{animation:owflapr .45s ease-in-out 2}
+#owl.twitch .ow-tl{transform:rotate(calc(var(--tl) - 18deg))}#owl.twitch .ow-tr{transform:rotate(calc(var(--tr) + 12deg))}
+#owl.stretch{--wl:68deg;--wr:-68deg;--hy:-3px;--lid:.62;--jaw:3.4px}
+#owl.shuf .ow-flA{animation:owstepl .9s ease-in-out}#owl.shuf .ow-frA{animation:owstepr .9s ease-in-out}#owl.shuf .ow-moodA{animation:owshift .9s ease-in-out}
+#owl.pop .ow-all{animation:owjump .9s cubic-bezier(.3,1.2,.5,1)}#owl.pop .ow-wlA{animation:owjwl .9s ease-out}#owl.pop .ow-wrA{animation:owjwr .9s ease-out}
+#owl.pop .ow-branch{animation:owdip .9s ease-out}#owl.pop .ow-flA,#owl.pop .ow-frA{animation:owgrip .9s ease-out}
+#owl.tap .ow-all{animation:owtapb .55s cubic-bezier(.34,1.4,.5,1)}#owl.tap{--jaw:2.6px}#owl.tap .ow-wrA{animation:owflapr .5s ease-in-out}
+#owl.talk .ow-jaw{animation:owtalk .26s ease-in-out infinite alternate}
+#owl.cheer{--wl:62deg;--wr:-62deg;--low:.7;--jaw:3px;--lid:0}
+#owl.cheer .ow-all{animation:owcheer 1.3s cubic-bezier(.3,1.3,.5,1)}#owl.cheer .ow-wlA{animation:owflapl .26s ease-in-out 5}#owl.cheer .ow-wrA{animation:owflapr .26s ease-in-out 5}#owl.cheer .ow-spark{opacity:1}
+#owl.nope{--wl:-14deg;--wr:14deg;--bll:-12deg;--blr:12deg}#owl.nope .ow-look{animation:ownope .9s ease-in-out}
+#owl.still *{animation-play-state:paused!important}
+@keyframes owbreathe{0%,100%{transform:none}45%{transform:scale(1.024,1.014)}}
+@keyframes owhbob{0%,100%{transform:none}50%{transform:translateY(-1px) rotate(-.8deg)}}
+@keyframes owleaf{from{transform:rotate(-7deg)}to{transform:rotate(6deg)}}
+@keyframes owhop{0%,100%{transform:none}14%{transform:translateY(1.5px) scale(1.05,.95)}30%{transform:translateY(-9px) scale(.96,1.05)}46%{transform:translateY(0) scale(1.06,.94)}58%{transform:none}}
+@keyframes owflapl{0%,100%{transform:none}40%{transform:rotate(38deg)}}@keyframes owflapr{0%,100%{transform:none}40%{transform:rotate(-38deg)}}
+@keyframes owbop{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes owsway{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg) translateY(.6px)}}
+@keyframes owsigh{0%,100%{transform:none}50%{transform:rotate(-5deg)}}@keyframes owsighr{0%,100%{transform:none}50%{transform:rotate(5deg)}}
+@keyframes owtear{0%{opacity:0;transform:translateY(-2px)}15%{opacity:1}75%{opacity:1;transform:translateY(12px)}100%{opacity:0;transform:translateY(16px)}}
+@keyframes owshiver{0%,80%,100%{transform:none}83%{transform:translateX(-1.4px)}86%{transform:translateX(1.4px)}89%{transform:translateX(-1px)}92%{transform:translateX(.8px)}}
+@keyframes owshufl{0%,30%,100%{transform:none}10%{transform:translateY(-3px) rotate(-10deg)}}@keyframes owshufr{0%,40%,70%,100%{transform:none}55%{transform:translateY(-3px) rotate(10deg)}}
+@keyframes owlook{0%,100%{transform:rotate(0)}30%{transform:rotate(-9deg)}60%{transform:rotate(7deg)}}
+@keyframes owtilt{0%,100%{transform:rotate(0)}40%{transform:rotate(-24deg)}60%{transform:rotate(-24deg)}}
+@keyframes owpoint{0%,30%,100%{transform:none}45%,70%{transform:rotate(-40deg)}}
+@keyframes owtap{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+@keyframes owponder{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg) translateY(-.6px)}}
+@keyframes owproud{0%,100%{transform:none}50%{transform:translateY(-1.6px) scale(1.03)}}
+@keyframes owwave{0%,100%{transform:rotate(0)}50%{transform:rotate(-30deg)}}
+@keyframes owruffle{0%,100%{transform:none}18%{transform:scale(1.05,.97)}36%{transform:scale(.985,1.03) rotate(-1.4deg)}54%{transform:scale(1.02,.99) rotate(1.2deg)}72%{transform:rotate(-.4deg)}}
+@keyframes owstepl{0%,100%{transform:none}25%{transform:translateY(-3.6px) rotate(-12deg)}45%{transform:none}}@keyframes owstepr{0%,45%,100%{transform:none}70%{transform:translateY(-3.6px) rotate(12deg)}}
+@keyframes owshift{0%,100%{transform:none}25%{transform:translateX(1px) rotate(1.4deg)}70%{transform:translateX(-1px) rotate(-1.4deg)}}
+@keyframes owjump{0%{transform:none}16%{transform:translateY(2px) scale(1.08,.9)}40%{transform:translateY(-16px) scale(.93,1.08)}64%{transform:translateY(0) scale(1.1,.9)}80%{transform:scale(.98,1.03)}100%{transform:none}}
+@keyframes owjwl{0%,16%,100%{transform:none}38%{transform:rotate(70deg)}52%{transform:rotate(30deg)}64%{transform:rotate(50deg)}}
+@keyframes owjwr{0%,16%,100%{transform:none}38%{transform:rotate(-70deg)}52%{transform:rotate(-30deg)}64%{transform:rotate(-50deg)}}
+@keyframes owdip{0%,58%,100%{transform:none}68%{transform:rotate(-1.8deg)}82%{transform:rotate(.7deg)}92%{transform:rotate(-.2deg)}}
+@keyframes owgrip{0%,60%,100%{transform:none}30%{transform:translateY(-2px)}72%{transform:scale(1.12,.84)}}
+@keyframes owtapb{40%{transform:scale(1.09,.92) translateY(2px)}70%{transform:scale(.97,1.05) translateY(-5px)}}
+@keyframes owtalk{from{transform:translateY(0)}to{transform:translateY(2.6px)}}
+@keyframes owcheer{0%,100%{transform:none}14%{transform:translateY(2px) scale(1.06,.92)}30%{transform:translateY(-18px) scale(.95,1.07)}46%{transform:translateY(0) scale(1.08,.92)}60%{transform:translateY(-8px)}76%{transform:translateY(0) scale(1.04,.96)}88%{transform:none}}
+@keyframes ownope{0%,100%{transform:none}20%{transform:translateX(-1.6px) rotate(-9deg)}45%{transform:translateX(1.6px) rotate(9deg)}70%{transform:translateX(-.8px) rotate(-4deg)}}
+@keyframes owtw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes owdrop{0%{opacity:0;transform:translateY(-4px)}20%{opacity:1}80%{opacity:1;transform:translateY(8px)}100%{opacity:0;transform:translateY(12px)}}
+@keyframes owfloat{0%{opacity:0;transform:translateY(4px)}30%,70%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+@keyframes owglow{to{opacity:.45}}
+/* what the owl says */
+#owl .ow-say{position:absolute;right:8px;bottom:calc(100% + 6px);width:max-content;max-width:min(64vw,250px);padding:9px 13px;border-radius:16px 16px 4px 16px;background:rgba(14,16,24,.92);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:13px;line-height:1.38;font-weight:500;box-shadow:0 10px 26px rgba(0,0,0,.4);opacity:0;transform:translateY(6px) scale(.95);transform-origin:100% 100%;transition:opacity .25s,transform .35s var(--spring);pointer-events:none}
+#owl.talk .ow-say{opacity:1;transform:none}
+
+.cell #owl{width:180px!important;height:168px!important;right:0!important;bottom:6px!important}
+</style></head><body><div class="grid" id="g"></div><script>
+var state={posts:[]},ls={get(k,d){return d},set(){}},hash=()=>0;
+/* ---------- Ollie the owl: sits in the corner, dresses for each topic and reacts to what the card says ---------- */
+var OWL=(()=>{
+ const host=document.createElement('div');host.id='owl';host.setAttribute('role','button');host.setAttribute('tabindex','0');host.setAttribute('aria-label','Owl guide');
+ const L=(c,s)=>s?`<g class="cos" data-c="${c}">${s}</g>`:'';
+ const COSH=
+  L('news','<path d="M33 30c4-13 50-13 54 0l2 5H31z" fill="url(#owCap)"/><path d="M28 35h64c2 0 2 4 0 4H28c-2 0-2-4 0-4z" fill="#14213a"/><circle cx="60" cy="19" r="3" fill="#2a3b5e"/>')
+ +L('world','<path d="M30 33c8-9 52-9 60 0" fill="none" stroke="#5b3a1e" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="30" r="7.5" fill="url(#owGl)" stroke="#a8762f" stroke-width="2.2"/><circle cx="74" cy="30" r="7.5" fill="url(#owGl)" stroke="#a8762f" stroke-width="2.2"/>')
+ +L('markets','<circle cx="47" cy="58" r="12.6" fill="none" stroke="#1d1d1f" stroke-width="2.4"/><circle cx="73" cy="58" r="12.6" fill="none" stroke="#1d1d1f" stroke-width="2.4"/><path d="M59.6 57h.8" stroke="#1d1d1f" stroke-width="2.4"/>')
+ +L('micro','')
+ +L('game','')
+ +L('psych','<circle cx="47" cy="58" r="12.4" fill="rgba(180,220,255,.1)" stroke="#c9a14a" stroke-width="2"/><circle cx="73" cy="58" r="12.4" fill="rgba(180,220,255,.1)" stroke="#c9a14a" stroke-width="2"/><path d="M59.4 57h1.2" stroke="#c9a14a" stroke-width="2"/>')
+ +L('pers','')
+ +L('ethics','<path d="M32 30c10-8 46-8 56 0" fill="none" stroke="#efe6d2" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/>')
+ +L('math','<path d="M30 27l30-12 30 12-30 12z" fill="#1c2233"/><path d="M42 31v8c10 6 26 6 36 0v-8" fill="#2a3148"/><path d="M90 27v14" stroke="#ffd23f" stroke-width="1.8"/><circle cx="90" cy="43" r="2.6" fill="#ffd23f"/>')
+ +L('cs','<path d="M27 58c0-27 66-27 66 0" fill="none" stroke="#2b2f36" stroke-width="5"/><rect x="20" y="52" width="12" height="20" rx="6" fill="#2b2f36"/><rect x="88" y="52" width="12" height="20" rx="6" fill="#2b2f36"/><rect x="23" y="56" width="6" height="12" rx="3" fill="#5ec8f2"/><rect x="91" y="56" width="6" height="12" rx="3" fill="#5ec8f2"/>')
+ +L('ai','<path d="M60 22V8" stroke="#c8ccd6" stroke-width="2.4"/><circle cx="60" cy="7" r="4.5" fill="#ff8fb1" class="ow-glow"/><path d="M35 50c8-5 42-5 50 0v6c-8 5-42 5-50 0z" fill="rgba(255,143,177,.16)" stroke="#ff8fb1" stroke-width="1.6"/>')
+ +L('ml','<path d="M60 22V9" stroke="#c8ccd6" stroke-width="2.2"/><circle cx="60" cy="8" r="4" fill="#ffd166" class="ow-glow"/>')
+ +L('philo','<path d="M34 34c-3-6 0-13 6-15M86 34c3-6 0-13-6-15" fill="none" stroke="#6f8f3a" stroke-width="2"/>'+[0,1,2,3,4].map(k=>`<ellipse cx="${38+k*3}" cy="${31-k*3.4}" rx="4" ry="2" transform="rotate(${-50+k*8} ${38+k*3} ${31-k*3.4})" fill="#8fb04a"/><ellipse cx="${82-k*3}" cy="${31-k*3.4}" rx="4" ry="2" transform="rotate(${50-k*8} ${82-k*3} ${31-k*3.4})" fill="#8fb04a"/>`).join(''))
+ +L('poem','<path d="M30 30c2-12 22-18 38-14 14 4 22 10 20 16-18 4-40 4-58-2z" fill="url(#owBer)"/><circle cx="62" cy="13" r="2.6" fill="#3a1a2e"/>')
+ +L('map','')
+ +L('end','')
+ +L('lib','');
+ const COSB=
+  L('news','<g transform="translate(86 78) rotate(14)"><rect width="20" height="15" rx="1.5" fill="#f3efe6"/><path d="M3 4h14M3 7.5h9M3 11h12" stroke="#7d7466" stroke-width="1.3"/></g>')
+ +L('world','<path d="M38 92c14 9 30 9 44 0l3 7c-16 9-34 9-50 0z" fill="#d94a3a"/><path d="M76 96l6 14 6-3-5-12z" fill="#b83a2c"/>')
+ +L('markets','<path d="M55 90l5 4 5-4-2 22-3 4-3-4z" fill="url(#owTie)"/><path d="M55 90l5 4 5-4-5-3z" fill="#7a1d2c"/>')
+ +L('micro','<g transform="translate(84 84)"><circle r="10" fill="url(#owCoin)" stroke="#9a6a10" stroke-width="1.5"/><path d="M0-5v10M-3-2.5c0-1.4 6-1.4 6 0s-6 1.6-6 3 6 1.4 6 0" fill="none" stroke="#7a5208" stroke-width="1.4"/></g><path d="M40 95h40v14c-12 5-28 5-40 0z" fill="#f2e2c4" opacity=".92"/><path d="M48 95v-6M72 95v-6" stroke="#c9b28a" stroke-width="2"/>')
+ +L('game','<g transform="translate(82 82) rotate(-12)"><rect width="16" height="16" rx="3.5" fill="#fbfbf8" stroke="#c8c3b8"/><circle cx="4.5" cy="4.5" r="1.6"/><circle cx="11.5" cy="11.5" r="1.6"/><circle cx="8" cy="8" r="1.6"/></g><g transform="translate(22 88) rotate(10)"><rect width="13" height="13" rx="3" fill="#e9463d"/><circle cx="4" cy="4" r="1.4" fill="#fff"/><circle cx="9" cy="9" r="1.4" fill="#fff"/></g>')
+ +L('psych','<path d="M50 89l10 5 10-5v10l-10-5-10 5z" fill="#6a3fa0"/><g transform="translate(84 84) rotate(8)"><rect width="16" height="20" rx="2" fill="#fff8e7"/><path d="M3 5h10M3 9h10M3 13h7" stroke="#c6b48f" stroke-width="1.2"/></g>')
+ +L('pers','<g transform="translate(80 78) rotate(-18)"><path d="M0 6l18-8v22L0 12z" fill="url(#owMeg)"/><rect x="-5" y="5" width="6" height="8" rx="2" fill="#d8402f"/><path d="M22 2c3 3 3 11 0 14M26-1c5 5 5 15 0 20" fill="none" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round" class="ow-wave"/></g>')
+ +L('ethics','<g transform="translate(86 76)"><path d="M0 0v22M-7 22h14M-11 4h22" stroke="#d6b35a" stroke-width="2" stroke-linecap="round"/><path d="M-11 4l-5 9h10zM11 4l-5 9h10z" fill="#e8c96a"/></g>')
+ +L('math','<text x="86" y="100" font-family="Georgia,serif" font-size="18" font-style="italic" fill="#ffd23f">π</text>')
+ +L('cs','')
+ +L('ai','')
+ +L('ml','<g transform="translate(82 80)"><rect width="22" height="18" rx="3" fill="#0f2f2b" stroke="#6fd3c1" stroke-width="1.2"/><path d="M4 14v-3M9 14V8M14 14V5M19 14v-6" stroke="#ffd166" stroke-width="2.2" stroke-linecap="round"/></g>')
+ +L('philo','<g transform="translate(84 84) rotate(10)"><rect width="10" height="22" rx="4" fill="#efe2c2"/><rect x="-2" y="-2" width="14" height="4" rx="2" fill="#c9b07a"/><rect x="-2" y="20" width="14" height="4" rx="2" fill="#c9b07a"/></g>')
+ +L('poem','<path d="M88 74c8-14 16-20 20-22-2 8-8 18-18 26z" fill="#f6efe2" stroke="#cdbfa6" stroke-width="1"/><path d="M88 76l-4 10" stroke="#3a2a1a" stroke-width="1.6" stroke-linecap="round"/>')
+ +L('map','<g transform="translate(86 80) rotate(-20)"><circle r="9" fill="rgba(200,235,255,.25)" stroke="#d9b45a" stroke-width="3"/><path d="M6 7l9 9" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round"/></g>')
+ +L('end','<path d="M52 88l8 14 8-14" fill="none" stroke="#d94a3a" stroke-width="4"/><circle cx="60" cy="106" r="7.5" fill="url(#owCoin)" stroke="#9a6a10" stroke-width="1.4"/><path d="M60 102.5l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="#fff6c8"/>')
+ +L('lib','<g transform="translate(80 82) rotate(-8)"><rect width="22" height="16" rx="2" fill="#7a3b2a"/><rect x="2" y="2" width="18" height="12" fill="#f3e9d6"/><path d="M11 2v12" stroke="#7a3b2a" stroke-width="1.2"/></g>');
+ const OL='#3a2213';
+ const toe=(x,y,r)=>`<g transform="rotate(${r} ${x} ${y})"><path d="M${x-2.3} ${y+1}q0-4.4 2.3-4.4t2.3 4.4v2.6q0 2.8-2.3 3.6-2.3-.8-2.3-3.6z" fill="url(#owFt)" stroke="${OL}" stroke-width="1.5"/><path d="M${x-1} ${y+6.6}l1 2.2 1-2.2" fill="#4a2a12"/></g>`;
+ const foot=(fx,cls)=>`<g class="${cls}"><g class="${cls}A">${toe(fx-4.8,116.5,12)}${toe(fx+4.8,116.5,-12)}${toe(fx,117.2,0)}</g></g>`;
+ const chev=[[82,[60,72]],[91,[54,66,78]],[100,[54,66,78]],[109,[60,72]]].map(([y,xs])=>xs.map(x=>`<path d="M${x-3.2} ${y}l3.2 3 3.2-3"/>`).join('')).join('');
+ const leaf=(x,y,r,s,cls)=>`<g class="ow-leaf ${cls}" style="transform-origin:${x}px ${y}px"><path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 0C5-6 15-7 22-2 15 4 5 5 0 0z" fill="url(#owLf)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/><path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M2 0Q11-2 19-2" fill="none" stroke="#2f5a19" stroke-width="1" stroke-linecap="round"/></g>`;
+ const eye=(cx,cy,id,cls)=>`<g class="ow-eye ${cls}"><circle cx="${cx}" cy="${cy}" r="12.2" fill="#fffaf0"/><g clip-path="url(#${id})"><g class="ow-pup"><g class="ow-pupM"><circle cx="${cx+(cls==='ow-el'?1:-1)}" cy="${cy+1}" r="9.2" fill="url(#owI)"/><circle cx="${cx+(cls==='ow-el'?1:-1)}" cy="${cy+1}" r="5.3" fill="#1a0d05"/><circle cx="${cx+(cls==='ow-el'?-2.6:-4.6)}" cy="${cy-2.8}" r="2.7" fill="#fff"/><circle cx="${cx+(cls==='ow-el'?4:2)}" cy="${cy+4.6}" r="1.2" fill="#fff"/></g></g><rect class="ow-lid" x="${cx-14}" y="${cy-12.6}" width="28" height="25.2" fill="url(#owLid)" stroke="${OL}" stroke-width="1.8" vector-effect="non-scaling-stroke"/><rect class="ow-low" x="${cx-14}" y="${cy-12.6}" width="28" height="25.2" fill="#f7e6c6" stroke="#c99a62" stroke-width="1.4" vector-effect="non-scaling-stroke"/></g><circle cx="${cx}" cy="${cy}" r="12.2" fill="none" stroke="${OL}" stroke-width="2.2"/></g>`;
+ host.innerHTML=`<div class="ow-say" aria-live="polite"></div><svg class="ow-svg" viewBox="0 0 150 140" aria-hidden="true">
+ <defs>
+  <linearGradient id="owB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a86f40"/><stop offset="1" stop-color="#7a4826"/></linearGradient>
+  <radialGradient id="owHd" cx="42%" cy="30%" r="75%"><stop offset="0" stop-color="#b27a49"/><stop offset=".7" stop-color="#8f5a31"/><stop offset="1" stop-color="#744322"/></radialGradient>
+  <linearGradient id="owW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#83512c"/><stop offset="1" stop-color="#55301a"/></linearGradient>
+  <linearGradient id="owCr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcf1da"/><stop offset="1" stop-color="#efd6ab"/></linearGradient>
+  <radialGradient id="owFc" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#fff8e8"/><stop offset=".75" stop-color="#f6e3bd"/><stop offset="1" stop-color="#e8c792"/></radialGradient>
+  <radialGradient id="owI" cx="45%" cy="40%" r="62%"><stop offset="0" stop-color="#ffe07a"/><stop offset=".55" stop-color="#f7a521"/><stop offset="1" stop-color="#c4620a"/></radialGradient>
+  <linearGradient id="owLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a06a3c"/><stop offset="1" stop-color="#8a5630"/></linearGradient>
+  <linearGradient id="owK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc25a"/><stop offset="1" stop-color="#e8851c"/></linearGradient>
+  <linearGradient id="owFt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb84a"/><stop offset="1" stop-color="#e0821c"/></linearGradient>
+  <linearGradient id="owBr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a33"/><stop offset=".55" stop-color="#6a4122"/><stop offset="1" stop-color="#4a2b14"/></linearGradient>
+  <linearGradient id="owLf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd062"/><stop offset="1" stop-color="#4c8a2a"/></linearGradient>
+  <linearGradient id="owCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5683"/><stop offset="1" stop-color="#1c2c4a"/></linearGradient>
+  <radialGradient id="owGl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d9f2ff"/><stop offset="1" stop-color="#4f8fb8"/></radialGradient>
+  <linearGradient id="owTie" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d43a52"/><stop offset="1" stop-color="#8e1c30"/></linearGradient>
+  <radialGradient id="owCoin" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff0a8"/><stop offset=".6" stop-color="#f2c230"/><stop offset="1" stop-color="#b8860b"/></radialGradient>
+  <linearGradient id="owMeg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f4f6"/><stop offset="1" stop-color="#b9bcc6"/></linearGradient>
+  <linearGradient id="owBer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e2a55"/><stop offset="1" stop-color="#4a1230"/></linearGradient>
+  <clipPath id="owCL"><circle cx="50" cy="44" r="12.1"/></clipPath><clipPath id="owCR"><circle cx="82" cy="44" r="12.1"/></clipPath>
+ </defs>
+ <g class="ow-tree">
+ <g class="ow-branch">
+  <path d="M120 114C124 104 130 97 140 92" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/><path d="M120 114C124 104 130 97 140 92" fill="none" stroke="#7a4b27" stroke-width="3" stroke-linecap="round"/>
+  ${leaf(140,92,-60,.95,'l1')}${leaf(131,100,-150,.8,'l2')}
+  <path d="M24 117C18 110 12 106 5 105" fill="none" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><path d="M24 117C18 110 12 106 5 105" fill="none" stroke="#7a4b27" stroke-width="2.4" stroke-linecap="round"/>
+  ${leaf(5,105,-170,.85,'l3')}${leaf(14,108,-110,.7,'l4')}
+  <path d="M10 116C26 112 44 116 62 116C84 116 108 115 130 112C150 109 160 107 170 106V128C160 128 150 128 132 129C108 130 84 129 62 128C44 127 26 124 14 122C8 121 6 117 10 116z" fill="url(#owBr)" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M18 119C36 121 52 122 70 122M84 123C104 124 124 123 152 120M104 126C120 127 140 126 160 124" fill="none" stroke="#3a2010" stroke-opacity=".45" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M30 116.6C50 118 70 118 96 117.6" fill="none" stroke="#c8935e" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>
+  <ellipse cx="114" cy="121.5" rx="3.6" ry="1.8" fill="#3a2010" opacity=".55"/>
+  ${leaf(44,125,75,.75,'l5')}
+ </g>
+ <g class="ow-all"><g class="ow-moodA"><g class="ow-breath">
+  <g class="ow-wl"><g class="ow-wlA"><path d="M46 60C32 62 26 80 28 98C29 108 33 114 38 115C40 110 42 112 44 108C47 96 49 78 46 60z" fill="url(#owW)" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/><path d="M31 95q4 3 8.6 1M31.6 103.4q4 3 8 0M41 72c-4 6-6 14-6 22" fill="none" stroke="${OL}" stroke-opacity=".45" stroke-width="1.3" stroke-linecap="round"/></g></g>
+  <g class="ow-wr"><g class="ow-wrA"><path d="M86 60C100 62 106 80 104 98C103 108 99 114 94 115C92 110 90 112 88 108C85 96 83 78 86 60z" fill="url(#owW)" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/><path d="M101 95q-4 3-8.6 1M100.4 103.4q-4 3-8 0M91 72c4 6 6 14 6 22" fill="none" stroke="${OL}" stroke-opacity=".45" stroke-width="1.3" stroke-linecap="round"/></g></g>
+  <path class="ow-body" d="M66 48C90 48 100 70 99 90C98 108 86 121 66 121C46 121 34 108 33 90C32 70 42 48 66 48z" fill="url(#owB)" stroke="${OL}" stroke-width="2.6"/>
+  <path class="ow-belly" d="M66 68C80 68 88 82 88 96C88 110 78 119 66 119C54 119 44 110 44 96C44 82 52 68 66 68z" fill="url(#owCr)"/>
+  <g class="ow-feath" fill="none" stroke="#b07f4f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${chev}</g>
+ </g></g>
+  ${foot(56,'ow-fl')}${foot(76,'ow-fr')}
+  <g class="ow-bcos" transform="translate(66 94) scale(.9) translate(-60 -95)">${COSB}</g>
+  <g class="ow-head"><g class="ow-headA"><g class="ow-look">
+   <g class="ow-tuft"><g class="ow-tl"><path d="M40 23C32 15 28 7 28 0C37 3 46 9 50 16z" fill="url(#owW)" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/></g><g class="ow-tr"><path d="M92 23C100 15 104 7 104 0C95 3 86 9 82 16z" fill="url(#owW)" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/></g></g>
+   <path class="ow-skull" d="M66 9C94 9 108 26 108 45C108 64 92 77 66 77C40 77 24 64 24 45C24 26 38 9 66 9z" fill="url(#owHd)" stroke="${OL}" stroke-width="2.6"/>
+   <g fill="#f6dfb6" opacity=".75"><circle cx="56" cy="17" r="1.5"/><circle cx="66" cy="14.5" r="1.6"/><circle cx="76" cy="17" r="1.5"/><circle cx="61" cy="21" r="1.1"/><circle cx="71" cy="21" r="1.1"/></g>
+   <path class="ow-disc" d="M66 30C60 21 40 20 33 32C26 45 33 62 48 65C56 66 62 66 66 71C70 66 76 66 84 65C99 62 106 45 99 32C92 20 72 21 66 30z" fill="url(#owFc)" stroke="#c99a62" stroke-width="1.4"/>
+   <g class="ow-feat">
+    ${eye(50,44,'owCL','ow-el')}${eye(82,44,'owCR','ow-er')}
+    <path class="ow-brl" d="M40.5 29.5Q50 23 59.5 28.5" stroke="${OL}" stroke-width="3" fill="none" stroke-linecap="round"/><path class="ow-brr" d="M72.5 28.5Q82 23 91.5 29.5" stroke="${OL}" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path class="ow-jaw" d="M62 58.6Q66 61.6 70 58.6Q69 65 66 67.4Q63 65 62 58.6z" fill="#d9731a" stroke="${OL}" stroke-width="1.4" stroke-linejoin="round"/>
+    <path class="ow-beak" d="M59.6 53.6Q66 50.6 72.4 53.6Q70.4 60.6 66 65.4Q61.6 60.6 59.6 53.6z" fill="url(#owK)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/><path d="M62.6 54.4q3.4-1.4 6.8 0" stroke="#fff" stroke-opacity=".7" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <ellipse class="ow-blush" cx="38" cy="58" rx="5" ry="2.6" fill="#ff8f7a" opacity="0"/><ellipse class="ow-blush" cx="94" cy="58" rx="5" ry="2.6" fill="#ff8f7a" opacity="0"/>
+   </g>
+   <g class="ow-hcos" transform="translate(66 44) scale(1.23) translate(-60 -58)">${COSH}</g>
+  </g></g></g>
+ </g>
+  <g class="ow-sign" transform="translate(2 62)"><rect width="22" height="20" rx="6" class="ow-sg"/><path class="ow-ar" d="M11 15V6M6.5 10L11 5.5 15.5 10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g class="ow-fx"><path class="ow-spark" d="M114 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffe27a"/><path class="ow-spark s2" d="M20 14l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z" fill="#ffe27a"/><path class="ow-drop" d="M106 26c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z" fill="#8fd3ff" stroke="#2a5a80" stroke-width="1"/><path class="ow-tear" d="M44 56c2 3 3 4.6 3 6a3 3 0 0 1-6 0c0-1.4 1-3 3-6z" fill="#8fd3ff" stroke="#2a5a80" stroke-width=".8"/><text class="ow-q" x="108" y="22" font-size="20" font-weight="800" fill="#ffe27a" stroke="${OL}" stroke-width="1" font-family="Inter,sans-serif">?</text><g class="ow-heart"><path d="M112 22c-3-3-8 0-5 4l5 4 5-4c3-4-2-7-5-4z" fill="#ff7a9a" stroke="${OL}" stroke-width="1"/></g></g>
+ </g></svg>`;
+ document.body.appendChild(host);
+ const say=host.querySelector('.ow-say');
+ /* how the card feels, from the routine's mood tag or, failing that, from the words themselves */
+ const BAD=/\b(fall|falls|fell|drop|drops|dropped|slump|slumps|plunge|plunges|crash|loss|losses|war|attack|attacks|strike|strikes|killed|dead|deaths|crisis|sanction|sanctions|cut|cuts|fear|fears|risk|risks|warn|warns|warning|tension|tensions|protest|protests|fire|flood|quake|shortage|recession|default|layoff|layoffs|ban|bans|decline|declines|weak|weaker|slows|slowdown|tariff|tariffs)\b/i;
+ const GOOD=/\b(rise|rises|rose|gain|gains|jump|jumps|surge|surges|rally|rallies|record|high|deal|deals|agree|agrees|agreement|peace|ceasefire|win|wins|won|growth|grows|recover|recovers|recovery|boost|boosts|ease|eases|eased|breakthrough|launch|launches|approve|approves|strong|stronger|beat|beats|up)\b/i;
+ const TP={philo:'thinking',ethics:'thinking',psych:'curious',pers:'proud',game:'curious',math:'curious',cs:'happy',ai:'curious',ml:'thinking',micro:'calm',poem:'tender'};
+ function moodOf(p,sec){const id=sec&&sec.dataset.id||'';
+  if(id==='cover')return {c:'news',m:'wave'};if(id.startsWith('map'))return {c:'map',m:'curious'};if(sec&&sec.classList.contains('lib'))return {c:'lib',m:'calm'};
+  if(!p)return {c:'end',m:'proud'};
+  const tp=p.tp,c=tp==='poem'?'poem':tp,txt=(p.t||'')+' '+(p.sh||'')+' '+(p.b||'').slice(0,160),mt=String(p.mood||'').toLowerCase();
+  if(tp==='markets'){const tt=p.t||'',bi=tt.search(BAD),gi=tt.search(GOOD),d=mt==='up'||mt==='down'||mt==='flat'?mt:bi<0&&gi<0?'flat':gi<0||(bi>=0&&bi<gi)?'down':'up';return {c,m:d==='up'?'happy':d==='down'?'worried':'calm',dir:d}}
+  if(tp==='news'||tp==='world'){const m=mt==='good'?'happy':mt==='bad'?'sad':mt==='tense'?'worried':mt==='neutral'?'calm':(()=>{if(/\b(kill|kills|killed|dead|deaths|die|dies|died|blast|blasts|explosion|explosions|bomb|bombing|quake|earthquake|flood|floods|wildfire|mourning|massacre|injured|casualties)\b/i.test(txt))return 'sad';const b=BAD.test(txt)||/\b(mines?|hit|rift|left out|falls|collapse|collapses|truce|threat|threats|clash|clashes)\b/i.test(txt),g=GOOD.test(txt.replace(/high-\w+|not agree\w*|n’t agree\w*/gi,''));return b&&!g?(/\b(war|attack|crisis)\b/i.test(txt)?'sad':'worried'):g&&!b?'happy':b&&g?'thinking':'calm'})();return {c,m}}
+  const MAP={curious:'curious',thinking:'thinking',playful:'happy',happy:'happy',tender:'tender',proud:'proud',calm:'calm',sad:'sad'};return {c,m:MAP[mt]||TP[tp]||'calm'}}
+ const LINES={happy:['Good news on this one.','This one lifts the mood.'],sad:['A heavy one. Take it slowly.','Hard news. Swipe across for the full story.'],worried:['Worth watching closely.','Some risk here. See why it matters.'],calm:['Steady story. Here is the shape of it.','Calm one. The details are worth a look.'],
+  curious:['Here is a puzzle worth a minute.','Curious one. Swipe across to see it.'],thinking:['Big idea. Sit with it.','Think this one through with me.'],proud:['This one is a power move.','Use this one today.'],tender:['Read this one slowly.','A quiet one.'],wave:['Morning! Here is your world today.','Hi! Swipe up to begin.']};
+ const MK={up:'Markets are up. See what moved them.',down:'Markets slipped. Swipe across for why.',flat:'Markets were flat. The story is in the details.'};
+ let cur=null,sayT=0,shown=+ls.get('dr_owlN',0)||0,lastC='';
+ function talk(t,ms){if(!t)return;say.textContent=t;host.classList.add('talk');clearTimeout(sayT);sayT=setTimeout(()=>host.classList.remove('talk'),ms||3600)}
+ function set(sec){const p=sec&&state.posts.find(x=>x.id===sec.dataset.id),o=moodOf(p,sec);cur={p,o,sec};
+  host.dataset.c=o.c;host.dataset.m=o.m;host.dataset.dir=o.dir||'';host.classList.toggle('hide',!!sec&&innerWidth<700&&(sec.classList.contains('mapcard')||sec.classList.contains('lib')));
+  if(sec!==lastC){lastC=sec;flash('pop',800);turn(-1.2,-3);aim(-2,-1.6);clearTimeout(T.back);T.back=setTimeout(()=>{turn(0,0);aim(0,0)},1500);setTimeout(blink,520)}
+  const line=p&&p.ow?String(p.ow):o.dir?MK[o.dir]:(LINES[o.m]||LINES.calm)[(p?hash(p.id):0)%2];
+  host.setAttribute('aria-label','Owl guide: '+line);
+  if((p&&p.ow)||shown<4){shown++;ls.set('dr_owlN',shown);setTimeout(()=>{if(cur&&cur.sec===sec)talk(line)},900)}}
+ host.addEventListener('click',()=>{if(!cur)return;const p=cur.p,o=cur.o;const line=p&&p.ow?String(p.ow):o.dir?MK[o.dir]:(LINES[o.m]||LINES.calm)[(p?hash(p.id):0)%2];
+  flash('tap',600);aim(0,-.8);talk(host.classList.contains('talk')&&say.textContent===line?(p&&p.why?'Why it matters: '+String(p.why).slice(0,110)+(String(p.why).length>110?'…':''):line):line,5200)});
+ host.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();host.click()}});
+ /* life: breathing runs in CSS; blinks, glances, head turns, ruffles and reactions run on their own loose timers */
+ const pups=host.querySelectorAll('.ow-pup'),rnd=(a,b)=>a+Math.random()*(b-a),T={};
+ const busy=()=>document.hidden||host.classList.contains('still')||host.classList.contains('hide');
+ let pt=0,aimX=0,aimY=0;
+ function aim(x,y){if(Math.abs(x-aimX)<.05&&Math.abs(y-aimY)<.05)return;aimX=x;aimY=y;const t=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`;pups.forEach(u=>u.style.transform=t)}
+ function turn(tx,rot){host.style.setProperty('--tx',tx.toFixed(2)+'px');host.style.setProperty('--rot',rot.toFixed(1)+'deg')}
+ function flash(c,ms){host.classList.remove(c);requestAnimationFrame(()=>requestAnimationFrame(()=>{host.classList.add(c);clearTimeout(T['c'+c]);T['c'+c]=setTimeout(()=>host.classList.remove(c),ms)}))}
+ function every(k,fn,a,b){clearTimeout(T[k]);T[k]=setTimeout(()=>{if(!busy())fn();every(k,fn,a,b)},rnd(a,b))}
+ function blink(){flash('blink',130);if(Math.random()<.24)setTimeout(()=>flash('blink',120),300)}
+ function glance(){if(performance.now()-pt<2600)return;const r=Math.random();
+  if(r<.5){const d=Math.random()<.5?-1:1,tx=d*rnd(1.6,3.2);turn(tx,tx*1.8);aim(tx*.75,rnd(-1.4,1.4));if(Math.random()<.5)setTimeout(blink,rnd(150,420));
+   clearTimeout(T.back);T.back=setTimeout(()=>{if(performance.now()-pt<2600)return;turn(0,0);aim(0,0)},rnd(1400,2800))}
+  else if(r<.78){aim(rnd(-2.6,2.6),rnd(-2.2,1.6));clearTimeout(T.back);T.back=setTimeout(()=>aim(0,0),rnd(800,1700))}
+  else{turn(0,(Math.random()<.5?-1:1)*rnd(9,15));aim(0,-.6);clearTimeout(T.back);T.back=setTimeout(()=>{turn(0,0);aim(0,0)},rnd(1000,1800))}}
+ every('b',blink,2400,5600);every('g',glance,2200,5200);every('r',()=>flash('ruffle',950),9000,18000);every('t',()=>flash('twitch',700),6000,13000);every('s',()=>flash('stretch',1300),22000,38000);every('f',()=>flash('shuf',950),7000,15000);
+ /* eyes follow your finger, and the way you swipe */
+ let pr=0,px=0,py=0;
+ addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(pr)return;pr=requestAnimationFrame(()=>{pr=0;pt=performance.now();const r=host.getBoundingClientRect(),dx=px-(r.left+r.width/2),dy=py-(r.top+r.height*.4),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/220)*2.8;
+  aim(dx/d*k,dy/d*k);const tx=Math.max(-2.4,Math.min(2.4,dx/d*k*.8));turn(tx,tx*1.4)})},{passive:true});
+ const feed=document.getElementById('feed');let lastTop=-1,sr=0,dirS=0;
+ feed&&feed.addEventListener('scroll',()=>{const t=feed.scrollTop;if(lastTop<0){lastTop=t;return}const d=t-lastTop;lastTop=t;if(Math.abs(d)<2)return;const nd=d>0?1:-1;pt=performance.now();if(nd!==dirS){dirS=nd;aim(0,nd>0?-2.6:2.6);turn(0,0)}
+   clearTimeout(T.sc);T.sc=setTimeout(()=>{dirS=0;aim(0,0)},700)},{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){turn(0,0);aim(0,0)}});
+ return {set,still(on){host.classList.toggle('still',on)},
+  quiz(ok){host.dataset.m=ok?'happy':'sad';flash(ok?'cheer':'nope',ok?1300:1000);aim(0,ok?-1:1.6);talk(ok?'Yes! You got it.':'Close. The answer is worth a second look.',3200)},
+  up(){}};
+})();
+
+const H=document.getElementById('owl');const g=document.getElementById('g');
+const q=new URLSearchParams(location.search);
+const moods=(q.get('m')||'calm,happy,sad,worried,curious,thinking,proud,tender,wave').split(',');
+const cs=(q.get('c')||'news').split(',');const ev=q.get('e')||'';
+for(const c of cs)for(const m of moods){const d=document.createElement('div');d.className='cell';d.innerHTML='<span>'+c+' / '+m+'</span>';const h=H.cloneNode(true);h.removeAttribute('id');h.id='owl';h.dataset.c=c;h.dataset.m=m;if(ev)h.classList.add(ev);d.appendChild(h);g.appendChild(d)}
+H.remove();
+</script></body></html>
