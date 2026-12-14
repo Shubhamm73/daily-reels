@@ -1,6 +1,6 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>Daily reels size check</title><meta name="robots" content="noindex">
 <style>html,body{margin:0;height:100%;background:#222;display:grid;place-items:center}iframe{border:0;transform-origin:center;box-shadow:0 0 0 1px #555}</style></head>
-<body><iframe id="f" src="./"></iframe><script>
+<body><iframe id="f"></iframe><script>document.getElementById("f").src="./?t="+Date.now();
 const q=new URLSearchParams(location.search),w=+q.get('w')||390,h=+q.get('h')||844,f=document.getElementById('f');
 f.width=w;f.height=h;const fit=()=>{const s=Math.min(1,(innerWidth-8)/w,(innerHeight-8)/h);f.style.transform='scale('+s+')'};fit();addEventListener('resize',fit);
 </script></body></html>
