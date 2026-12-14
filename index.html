@@ -1543,8 +1543,8 @@ function mapCard(posts){const M=mapData(posts);if(M.E.length<2||M.N.length<3)ret
  const HB=new Set([M.hub]);M.E.forEach(e=>{if(e.a===M.hub||e.b===M.hub){HB.add(e.a);HB.add(e.b)}});
  const n=M.N.length,wide=matchMedia('(min-width:1000px) and (min-aspect-ratio:5/4)').matches,W=wide?(n>12?600:480):n>12?440:360,H=wide?540:300,cx=W/2,cy=H/2,rx=wide?(n>12?205:150):n>12?156:104,ry=wide?(n>12?210:180):n>12?116:110,pos={};let nodes='',edges='';
  M.N.forEach((p,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,c=Math.cos(a),s=Math.sin(a),x=cx+rx*c,y=cy+ry*s;pos[p.key]=[x,y];
-  const r=5+Math.min(M.deg[p.key],5)*1.1,L=twoLines(p.sh||p.t),side=c>(n>12?.16:.35)?'start':c<-(n>12?.16:.35)?'end':'middle',
-   lx=cx+(rx+r+7)*c,ly=side==='middle'?(s<0?y-r-7-(L.length-1)*13:y+r+15):y+4-(L.length-1)*6.5;
+  const r=5+Math.min(M.deg[p.key],5)*1.1,L=twoLines(p.sh||p.t),zn=s>.75?1:s<-.75?-1:0,kk=i<n/2?i:i-n,up=zn<0?Math.abs(kk)%2===0:zn>0&&i%2===1,side=zn?'middle':c>0?'start':'end',
+   lx=zn?x:cx+(rx+r+7)*c,ly=zn?(up?y-r-7-(L.length-1)*13:y+r+15):y+4-(L.length-1)*6.5;
   nodes+=`<g class="nd pop${HB.has(p.key)?' hi':''}${p.key===M.hub?' me':''}" ${D(.12+i*.035)} data-sel="${esc(p.key)}" role="button" tabindex="0" aria-label="${esc(MG[p.tp].n+': '+p.t)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18" fill="transparent"/><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${MG[p.tp].c}" stroke="var(--bg3)" stroke-width="2.5"/><text class="ml" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${side}">${L.map((t,j)=>`<tspan x="${lx.toFixed(1)}" dy="${j?13:0}">${esc(t)}</tspan>`).join('')}</text></g>`});
  M.E.forEach((e,i)=>{const A=pos[e.a],B=pos[e.b];if(!A||!B)return;const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,qx=cx+(mx-cx)*.18,qy=cy+(my-cy)*.18;
   edges+=`<path class="edge2${e.an?' an':''}${e.a===M.hub||e.b===M.hub?' hi':''}" data-a="${esc(e.a)}" data-b="${esc(e.b)}" style="--d:${(.45+i*.03).toFixed(2)}s" d="M${A[0].toFixed(1)} ${A[1].toFixed(1)} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${B[0].toFixed(1)} ${B[1].toFixed(1)}" fill="none" stroke="${MG[M.by[e.a].tp].c}"/>`});
