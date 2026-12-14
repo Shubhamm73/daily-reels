@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Daily reels speed check</title>
+<style>body{margin:0;background:#111;color:#eee;font:13px/1.4 monospace;display:flex;gap:12px}iframe{border:0;flex:none}pre{white-space:pre-wrap;padding:8px;margin:0;flex:1}</style></head>
+<body><iframe id="f"></iframe><pre id="o">loading…</pre>
+<script>
+const q=new URLSearchParams(location.search),W=+q.get('w')||390,H=+q.get('h')||844,N=+q.get('n')||8,f=document.getElementById('f'),o=document.getElementById('o');
+f.style.width=W+'px';f.style.height=H+'px';f.src='./?t='+Date.now();
+const log=s=>{o.textContent+=s+'\n'};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+f.onload=async()=>{o.textContent='';await sleep(2500);const w=f.contentWindow,d=w.document;
+ // time every animation-frame callback, by its source
+ const cost={};let busy=0;const raf=w.requestAnimationFrame.bind(w);
+ w.requestAnimationFrame=cb=>raf(t=>{const s=performance.now();try{cb(t)}finally{const e=performance.now()-s;busy+=e;const k=(cb.name||String(cb).slice(0,50)).replace(/\s+/g,' ');cost[k]=(cost[k]||0)+e}});
+ const lt=[];try{new w.PerformanceObserver(l=>l.getEntries().forEach(e=>lt.push(e))).observe({type:'longtask',buffered:false})}catch(e){log('no longtask api')}
+ let gaps=[],last=0,on=true;const tick=t=>{if(last)gaps.push(t-last);last=t;if(on)raf(tick)};raf(tick);
+ const stat=(label,g,lts,b,ms)=>{g=g.slice().sort((a,b)=>a-b);const n=g.length,p=x=>g[Math.min(n-1,Math.floor(n*x))]||0,j=g.filter(x=>x>34).length;
+  log(label.padEnd(16)+' fps '+(n/(ms/1000)).toFixed(0).padStart(3)+' | p95 '+p(.95).toFixed(0).padStart(3)+'ms max '+p(1).toFixed(0).padStart(4)+'ms | janky frames '+String(j).padStart(3)+' | long tasks '+lts.length+' ('+lts.reduce((a,e)=>a+e.duration,0).toFixed(0)+'ms, max '+(lts.length?Math.max(...lts.map(e=>e.duration)).toFixed(0):0)+') | rAF script '+b.toFixed(0)+'ms')};
+ const measure=async(label,fn,ms)=>{gaps=[];last=0;lt.length=0;busy=0;const t0=performance.now();fn&&fn();await sleep(ms);stat(label,gaps,lt.slice(),busy,performance.now()-t0)};
+ log('size '+W+'x'+H+'  DOM nodes '+d.getElementsByTagName('*').length+'  cards '+d.querySelectorAll('#feed>.post').length+'  canvases '+d.querySelectorAll('canvas').length);
+ const anims=()=>{const a=d.getAnimations?d.getAnimations():[];const cur=d.querySelector('#feed>.post.cur');let off=0;a.forEach(x=>{const t=x.effect&&x.effect.target;if(t&&cur&&!cur.contains(t)&&x.playState==='running')off++});return a.filter(x=>x.playState==='running').length+' running ('+off+' outside the current card)'};
+ await measure('idle cover',null,2000);log('  animations '+anims());
+ const key=k=>w.dispatchEvent(new w.KeyboardEvent('keydown',{key:k,bubbles:true}));
+ for(let i=0;i<N;i++){const c=d.querySelector('#feed>.post.cur');await measure('swipe '+(i+1),()=>key('ArrowDown'),1600);const cc=d.querySelector('#feed>.post.cur');log('  now on '+(cc?(cc.dataset.id||'').slice(0,28):'?')+' | animations '+anims())}
+ await measure('idle card',null,2000);
+ for(let i=0;i<3;i++)await measure('frame '+(i+2),()=>key('ArrowRight'),1400);
+ on=false;log('\nrAF time by source (ms):');Object.entries(cost).sort((a,b)=>b[1]-a[1]).slice(0,8).forEach(([k,v])=>log('  '+v.toFixed(0).padStart(6)+'  '+k));
+ log('\nDONE');
+};
+</script></body></html>
