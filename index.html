@@ -2244,6 +2244,22 @@ if(window.__drBoot){window.__drBoot.then(j=>{const d=j&&clean(j);if(newer(d))ado
  else if(!state.det&&(state.f=='archive'||feed.scrollTop<10))render(true);
  if(profReady)sync()}catch(e){}})();
 
+/* scroll check, only with ?perf=1 in the address: scrolls the feed and shows frame times */
+if(/[?&]perf=1/.test(location.search))setTimeout(()=>{
+ const out=document.createElement('pre');out.style.cssText='position:fixed;z-index:99;left:8px;top:8px;margin:0;padding:8px 10px;background:#000e;color:#7CFC00;font:12px/1.4 monospace;border:1px solid #333;border-radius:8px;white-space:pre-wrap;max-width:94vw';document.body.appendChild(out);
+ const lt=[];try{new PerformanceObserver(l=>{for(const e of l.getEntries())lt.push(e.duration)}).observe({type:'longtask',buffered:false})}catch(e){}
+ const runs=[];let pass=0;
+ function run(dir){return new Promise(res=>{const fr=[];let last=performance.now(),y0=feed.scrollTop,t0=last;lt.length=0;
+  const v=2200*dir,dur=3200;
+  function step(t){fr.push(t-last);last=t;const el=t-t0;feed.scrollTop=Math.max(0,y0+v*el/1000);if(el<dur)requestAnimationFrame(step);else res({fr:fr.slice(2),lt:lt.slice()})}
+  requestAnimationFrame(t=>{last=t;t0=t;requestAnimationFrame(step)})})}
+ const stat=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length,avg=s.reduce((x,y)=>x+y,0)/n;return {n,avg:avg.toFixed(1),p95:s[Math.floor(n*.95)].toFixed(1),max:s[n-1].toFixed(0),slow:(100*s.filter(x=>x>25).length/n).toFixed(1)}};
+ (async()=>{out.textContent='scroll check running…';
+  for(const d of [1,-1,1,-1]){runs.push(await run(d));await new Promise(r=>setTimeout(r,400))}
+  const fr=runs.flatMap(r=>r.fr),l=runs.flatMap(r=>r.lt),s=stat(fr);
+  const txt=`SCROLL ${innerWidth}px  frames ${s.n}  avg ${s.avg}ms  p95 ${s.p95}ms  max ${s.max}ms  over25ms ${s.slow}%  longtasks ${l.length} (${l.reduce((x,y)=>x+y,0).toFixed(0)}ms)`;
+  out.textContent=txt;document.title=txt})()},3500);
+
 try{
 /* ---------- Ollie the owl: sits in the corner, dresses for each topic and reacts to what the card says ---------- */
 var OWL=(()=>{
