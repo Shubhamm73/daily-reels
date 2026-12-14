@@ -1546,20 +1546,26 @@ function twoLines(s){s=String(s).trim();if(s.length<=11)return [s];const w=s.spl
  for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),b=w.slice(i).join(' '),d=Math.max(a.length,b.length);if(d<bd){bd=d;best=[a,b]}}return best.map(x=>x.length>13?x.slice(0,12)+'…':x)}
 function mapCard(posts){const M=mapData(posts);if(M.E.length<2||M.N.length<3)return '';state.map=M;
  const HB=new Set([M.hub]);M.E.forEach(e=>{if(e.a===M.hub||e.b===M.hub){HB.add(e.a);HB.add(e.b)}});
- const n=M.N.length,wide=matchMedia('(min-width:1000px) and (min-aspect-ratio:5/4)').matches,W=wide?(n>12?600:480):n>12?440:360,H=wide?540:300,cx=W/2,cy=H/2,rx=wide?(n>12?205:150):n>12?156:104,ry=wide?(n>12?210:180):n>12?116:110,pos={},LB=[];let nodes='',edges='';
+ const n=M.N.length,wide=matchMedia('(min-width:1000px) and (min-aspect-ratio:5/4)').matches,W=wide?(n>12?600:480):n>12?440:360,H=wide?540:340,cx=W/2,cy=H/2,rx=wide?(n>12?205:150):n>12?156:104,ry=wide?(n>12?210:180):n>12?136:120,pos={},LB=[];let nodes='',edges='';
  M.N.forEach((p,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,c=Math.cos(a),s=Math.sin(a),x=cx+rx*c,y=cy+ry*s;pos[p.key]=[x,y];
   const r=5+Math.min(M.deg[p.key],5)*1.1,L=twoLines(p.sh||p.t),zn=s>.75?1:s<-.75?-1:0,kk=i<n/2?i:i-n,up=zn<0?Math.abs(kk)%2===0:zn>0&&i%2===1,side=zn?'middle':c>0?'start':'end',
    lx=zn?x:cx+(rx+r+7)*c,ly=zn?(up?y-r-7-(L.length-1)*13:y+r+15):y+4-(L.length-1)*6.5;
-  /* a side label that would run past the edge of the map sits under its dot instead */
-  const tw=Math.max(...L.map(t=>t.length))*6.8,ov=!zn&&(c<0?lx-tw<4:lx+tw>W-4),sd=ov?'middle':side,sx=ov?Math.min(W-tw/2-4,Math.max(tw/2+4,x)):lx,sy=ov?y+r+15:ly;
+  /* a side label that would run past the edge of the map turns inward, to the other side of its dot */
+  const tw=Math.max(...L.map(t=>t.length))*6.8,ov=!zn&&(c<0?lx-tw<4:lx+tw>W-4),sd=ov?(c<0?'start':'end'):side,sx=ov?(c<0?x+r+6:x-r-6):lx,sy=ly;
   LB.push({p,i,x,y,r,L,sx,sy,sd,tw})});
- /* labels that would sit on top of each other are pushed apart vertically, staying inside the map */
- const bx=b=>{const w=b.tw,x0=b.sd=='start'?b.sx:b.sd=='end'?b.sx-w:b.sx-w/2;return [x0-2,b.sy-12,x0+w+2,b.sy-10+13*b.L.length+1]};
- for(let it=0;it<40;it++){let mv=0;for(let a=0;a<LB.length;a++)for(let b=a+1;b<LB.length;b++){const A=bx(LB[a]),B=bx(LB[b]);if(A[0]>=B[2]||B[0]>=A[2]||A[1]>=B[3]||B[1]>=A[3])continue;
-  const top=A[1]<=B[1]?LB[a]:LB[b],bot=top===LB[a]?LB[b]:LB[a],ov=Math.min(A[3],B[3])-Math.max(A[1],B[1]),d=ov/2+.5;top.sy-=d;bot.sy+=d;mv=1}
-  /* and no label sits on a dot */
-  LB.forEach(b=>LB.forEach(o=>{const A=bx(b),R=o.r+3;if(A[0]>=o.x+R||o.x-R>=A[2]||A[1]>=o.y+R||o.y-R>=A[3])return;const up=(A[1]+A[3])/2<o.y;b.sy+=up?(o.y-R)-A[3]-.5:(o.y+R)-A[1]+.5;mv=1}));
-  LB.forEach(b=>{b.sy=Math.max(12,Math.min(H-13*b.L.length+9,b.sy))});if(!mv)break}
+ /* each label takes the spot around its dot that covers the fewest other labels and dots and stays inside the map;
+    the main story and its neighbours choose first */
+ const box=(sd,sx,sy,b)=>{const x0=sd=='start'?sx:sd=='end'?sx-b.tw:sx-b.tw/2;return [x0-2,sy-12,x0+b.tw+2,sy-10+13*b.L.length+1]},
+  ar=(A,B)=>Math.max(0,Math.min(A[2],B[2])-Math.max(A[0],B[0]))*Math.max(0,Math.min(A[3],B[3])-Math.max(A[1],B[1])),
+  DT=LB.map(o=>[o.x-o.r-2,o.y-o.r-2,o.x+o.r+2,o.y+o.r+2]),placed=[];
+ [...LB].sort((u,v)=>(v.p.key===M.hub)-(u.p.key===M.hub)||HB.has(v.p.key)-HB.has(u.p.key)||u.i-v.i).forEach(b=>{
+  const {x,y,r,L}=b,h=13*(L.length-1),C=[[b.sd,b.sx,b.sy,0]];
+  [0,-7,7,-14,14].forEach((d,k)=>{C.push(['start',x+r+6,y+4-h/2+d,1+k*.3],['end',x-r-6,y+4-h/2+d,1+k*.3])});
+  [0,-14,14,-28,28].forEach((d,k)=>{C.push(['middle',x+d,y-r-5-h,1.2+k*.3],['middle',x+d,y+r+14,1.2+k*.3])});
+  let best=null,bc=1e9;C.forEach(([sd,sx,sy,pen])=>{const A=box(sd,sx,sy,b);let c=pen*40;
+   placed.forEach(P=>c+=ar(A,P)*3);DT.forEach((D,j)=>{if(LB[j]!==b)c+=ar(A,D)*2});
+   c+=(Math.max(0,-A[0])+Math.max(0,A[2]-W)+Math.max(0,-A[1])+Math.max(0,A[3]-H))*60;if(c<bc){bc=c;best=[sd,sx,sy]}});
+  [b.sd,b.sx,b.sy]=best;placed.push(box(b.sd,b.sx,b.sy,b))});
  LB.forEach(({p,i,x,y,r,L,sx,sy,sd})=>{
   nodes+=`<g class="nd pop${HB.has(p.key)?' hi':''}${p.key===M.hub?' me':''}" ${D(.12+i*.035)} data-sel="${esc(p.key)}" role="button" tabindex="0" aria-label="${esc(MG[p.tp].n+': '+p.t)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18" fill="transparent"/><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${MG[p.tp].c}" stroke="var(--bg3)" stroke-width="2.5"/><text class="ml" x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" text-anchor="${sd}">${L.map((t,j)=>`<tspan x="${sx.toFixed(1)}" dy="${j?13:0}">${esc(t)}</tspan>`).join('')}</text></g>`});
  M.E.forEach((e,i)=>{const A=pos[e.a],B=pos[e.b];if(!A||!B)return;const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,qx=cx+(mx-cx)*.18,qy=cy+(my-cy)*.18;
