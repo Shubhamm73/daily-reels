@@ -433,7 +433,7 @@ body.imm .meta{padding-right:46px}
 body.imm #fsx{display:grid}
 #fsx:hover,#fsx:focus-visible{opacity:1}#fsx:active{transform:scale(.9)}
 /* scroll-linked depth effects run only on cards within reach, not on every card in the feed */
-.post:not(.near)>.in,.post:not(.near)>.fx,.post:not(.near) .framed>.frames{animation:none!important}
+.post:not(.near)>.in,.post:not(.near)>.fx,.post.framed:not(.near)>.frames{animation:none!important}
 /* v6: the moving background is one canvas on the settled card; the old CSS layers stay as a still base */
 #feed .fx .orb,#feed .fx .bgx{animation:none!important;will-change:auto!important}
 .fx .live{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease);pointer-events:none}
