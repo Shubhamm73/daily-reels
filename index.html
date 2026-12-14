@@ -1541,7 +1541,7 @@ function twoLines(s){s=String(s).trim();if(s.length<=11)return [s];const w=s.spl
  for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),b=w.slice(i).join(' '),d=Math.max(a.length,b.length);if(d<bd){bd=d;best=[a,b]}}return best.map(x=>x.length>13?x.slice(0,12)+'…':x)}
 function mapCard(posts){const M=mapData(posts);if(M.E.length<2||M.N.length<3)return '';state.map=M;
  const HB=new Set([M.hub]);M.E.forEach(e=>{if(e.a===M.hub||e.b===M.hub){HB.add(e.a);HB.add(e.b)}});
- const n=M.N.length,W=n>12?440:360,cx=W/2,cy=150,rx=n>12?156:104,ry=n>12?116:110,pos={};let nodes='',edges='';
+ const n=M.N.length,wide=matchMedia('(min-width:1000px) and (min-aspect-ratio:5/4)').matches,W=wide?(n>12?600:480):n>12?440:360,H=wide?540:300,cx=W/2,cy=H/2,rx=wide?(n>12?205:150):n>12?156:104,ry=wide?(n>12?210:180):n>12?116:110,pos={};let nodes='',edges='';
  M.N.forEach((p,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,c=Math.cos(a),s=Math.sin(a),x=cx+rx*c,y=cy+ry*s;pos[p.key]=[x,y];
   const r=5+Math.min(M.deg[p.key],5)*1.1,L=twoLines(p.sh||p.t),side=c>(n>12?.16:.35)?'start':c<-(n>12?.16:.35)?'end':'middle',
    lx=cx+(rx+r+7)*c,ly=side==='middle'?(s<0?y-r-7-(L.length-1)*13:y+r+15):y+4-(L.length-1)*6.5;
@@ -1551,7 +1551,7 @@ function mapCard(posts){const M=mapData(posts);if(M.E.length<2||M.N.length<3)ret
  const an=M.E.filter(e=>e.an).length;
  return `<section class="post mapcard" data-id="map:${esc(state.data.date)}" data-en="zoom" data-bg="dots" data-hd="rise" style="${vars('world')}">${FX}<div class="in">
  <header class="meta rv" style="--d:0s"><span class="pill"><i></i>How today connects</span><span class="when">${M.E.length} links</span></header>
- <div class="stage"><div class="panel"><div class="viz"><svg class="mapsvg sel" viewBox="0 0 ${W} 300" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Map of how today’s stories connect">${edges}${nodes}</svg></div></div></div>
+ <div class="stage"><div class="panel"><div class="viz"><svg class="mapsvg sel" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Map of how today’s stories connect">${edges}${nodes}</svg></div></div></div>
  <div class="txt"><div class="mleg rv" style="--d:.25s">${['news','world','markets'].map(g=>`<span><i style="background:${MG[g].c}"></i>${MG[g].n}</span>`).join('')}<span><b class="ls"></b>Reported</span><span><b class="ls la"></b>Our analysis</span></div>
  <div class="mdet rv" style="--d:.35s" aria-live="polite">${mapDetail(M.hub)}</div></div></div></section>`}
 function linkRow(e,from){const o=e.a===from?e.b:e.a,q=state.map.by[o],out=e.a===from;if(!q)return '';
