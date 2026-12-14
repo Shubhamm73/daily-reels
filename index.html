@@ -553,7 +553,6 @@ body.imm .flab{padding-right:46px}
 /* ---------- the owl: fixed above the app in the lower right ---------- */
 #owl{position:fixed;z-index:9;right:calc(6px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:66px;height:72px;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translateZ(0);transition:opacity .35s var(--ease),transform .45s var(--spring)}
 #owl.hide{opacity:0;transform:translateY(40px) scale(.8);pointer-events:none}
-#owl.up{bottom:auto;top:calc(74px + env(safe-area-inset-top,0px))}
 #owl .ow-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 7px 9px rgba(0,0,0,.38))}
 #owl *{transform-box:fill-box}
 #owl .cos{display:none}#owl[data-c=news] .cos[data-c=news],#owl[data-c=world] .cos[data-c=world],#owl[data-c=markets] .cos[data-c=markets],#owl[data-c=micro] .cos[data-c=micro],#owl[data-c=game] .cos[data-c=game],#owl[data-c=psych] .cos[data-c=psych],#owl[data-c=pers] .cos[data-c=pers],#owl[data-c=ethics] .cos[data-c=ethics],#owl[data-c=math] .cos[data-c=math],#owl[data-c=cs] .cos[data-c=cs],#owl[data-c=ai] .cos[data-c=ai],#owl[data-c=ml] .cos[data-c=ml],#owl[data-c=philo] .cos[data-c=philo],#owl[data-c=poem] .cos[data-c=poem],#owl[data-c=map] .cos[data-c=map],#owl[data-c=end] .cos[data-c=end],#owl[data-c=lib] .cos[data-c=lib]{display:inline}
@@ -621,7 +620,6 @@ body.imm .flab{padding-right:46px}
 /* what the owl says */
 #owl .ow-say{position:absolute;right:8px;bottom:calc(100% + 6px);width:max-content;max-width:min(64vw,250px);padding:9px 13px;border-radius:16px 16px 4px 16px;background:rgba(14,16,24,.92);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:13px;line-height:1.38;font-weight:500;box-shadow:0 10px 26px rgba(0,0,0,.4);opacity:0;transform:translateY(6px) scale(.95);transform-origin:100% 100%;transition:opacity .25s,transform .35s var(--spring);pointer-events:none}
 #owl.talk .ow-say{opacity:1;transform:none}
-#owl.up .ow-say{bottom:auto;top:calc(100% + 6px);border-radius:16px 4px 16px 16px}
 /* keep card controls clear of the owl */
 .framed .nx,.framed .upn{margin-right:70px}
 .framed .fr:last-child .foot{padding-right:70px}
@@ -759,6 +757,9 @@ button:active{transform:scale(.96)}
  .sheet{max-width:640px;border-radius:28px;bottom:24px}
 }
 @media (min-width:1600px) and (min-aspect-ratio:5/4){.in{max-width:1440px}}
+
+/* quiz: the owl stays in the lower right, so on narrow screens the sheet leaves room under its last answer */
+@media (max-width:759px){.quizzing .sheet{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
@@ -1602,7 +1603,7 @@ function libCard(m){const days=[...new Set([state.data.date,...state.index.map(x
  const nS=all.filter(p=>saved[p.id]).length,nW=all.filter(p=>seen[p.id]).length,b=(k,t,s)=>`<button class="lb" data-lib="${esc(k)}" aria-pressed="${state.lib===k}"><b>${t}</b><span>${s}</span></button>`;
  return `<section class="post lib" data-id="lib" data-en="curtain" data-bg="grid" data-hd="slide" style="${vars('world')}">${FX}<div class="in">
  <header class="meta rv" style="--d:0s"><span class="pill"><i></i>Archive</span><span class="when">Nothing is ever lost</span></header>
- <div class="txt"><h2>${kin('Every reel you’ve had, kept by day')}</h2><div class="lgrid rv" style="--d:.25s">${b('saved',nS,'Saved')}${b('watched',nW,'Watched')}${b('starter',BASE.length,'Starter lessons and poems')}${b('fresh',all.filter(p=>!seen[p.id]).length,'Not watched yet')}</div></div>
+ <div class="txt"><h2>${kin('All your reels, kept by day')}</h2><div class="lgrid rv" style="--d:.25s">${b('saved',nS,'Saved')}${b('watched',nW,'Watched')}${b('starter',BASE.length,'Starter lessons and poems')}${b('fresh',all.filter(p=>!seen[p.id]).length,'Not watched yet')}</div></div>
  <div class="days rv" style="--d:.35s">${days.map(dt=>b(dt,esc(dayName(dt)),esc(cnt(dt)||'Tap to open'))).join('')}</div></div></section>`}
 
 /* ---------- building the feed ---------- */
@@ -1917,7 +1918,7 @@ var LBG=(()=>{
   g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,W,H);sc(T,level>=1?dt*2:dt);
   for(let i=taps.length-1;i>=0;i--){const q=taps[i],k=(n-q.t)/900;if(k>1){taps.splice(i,1);continue}g.globalAlpha=A((1-k)*.5);g.strokeStyle=q.c;g.lineWidth=1.5;g.beginPath();g.arc(q.x,q.y,10+k*70,0,TAU);g.stroke()}g.globalAlpha=1;
   raf=requestAnimationFrame(frame)}
- function build(el){const p=state.posts.find(x=>x.id===el.dataset.id),id=el.dataset.id||'',tp=p?(p.tp==='poem'?'poem':p.tp):(id.startsWith('map')?'world':'aurora');
+ function build(el){const p=state.posts.find(x=>x.id===el.dataset.id),id=el.dataset.id||'',tp=p?(p.tp==='poem'?'poem':p.tp):'aurora';
   const cs=getComputedStyle(el),v=BGV[el.dataset.bg]||BGV.orbs,lv=Math.max(1,Math.min(4,+(p&&p.lv)||1)),rich=p?Math.min(3,(p.facts||[]).length+(p.links||[]).length*.5):1;
   seed=hash(id+'|'+(state.data&&state.data.date))||1;
   const calm=level>=2,o={ac:cs.getPropertyValue('--ac').trim()||'#ffffff',fg:cs.getPropertyValue('--fg').trim()||'#ffffff',v:v[0]*rr(.85,1.15)*(calm?.6:1),dir:v[2],k:v[1]*(1+.18*(lv-1)+.06*rich)*(level?.7:1),lay:2+Math.min(2,lv-1+(rich>2?1:0))};
