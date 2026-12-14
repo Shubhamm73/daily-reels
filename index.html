@@ -403,11 +403,17 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .toast{position:absolute;z-index:20;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);opacity:0;padding:10px 16px;border-radius:999px;background:#1d9bf0;color:#fff;font-size:14px;font-weight:700;pointer-events:none;transition:opacity .25s,transform .25s var(--spring);white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .vtb .toast,.vlp .toast{bottom:28px}
-/* the owl: small, out of the way of the words */
-#owl{width:84px!important;height:78px!important;bottom:calc(64px + env(safe-area-inset-bottom,0px))!important;right:2px!important}
+/* the owl: never over the words. Phone: it sits in the bottom bar and goes away with it.
+   Tablet and laptop: the layout keeps a lane free for it at the right edge. */
+#owl{width:62px!important;height:58px!important;bottom:env(safe-area-inset-bottom,0px)!important;right:0!important;transition:opacity .3s,transform .5s var(--spring),translate .32s cubic-bezier(.2,.8,.2,1)}
+.vph .bnav{padding-right:64px}
+body[data-v=ph].bh #owl{translate:0 110%;opacity:0;pointer-events:none}
 body[data-v=ph].pg #owl{opacity:0!important;pointer-events:none!important;transition:opacity .3s}
-body[data-v=tb] #owl{width:110px!important;height:102px!important;bottom:14px!important}
+body[data-v=tb] #owl{width:88px!important;height:82px!important;bottom:14px!important;right:2px!important}
+.vtb .app{padding-right:92px}
 body[data-v=lp] #owl{width:130px!important;height:121px!important;bottom:14px!important}
+.vlp .app{padding-right:136px}
+.vlp .rail{flex:0 1 360px;min-width:300px}
 #owl .ow-say{font-size:12.5px}
 .ph1{line-height:1.45;padding-block:1px}
 [hidden]{display:none!important}
@@ -2104,7 +2110,7 @@ const $=s=>dev.querySelector(s);
 const feed=$('.feed'),fin=$('.feedin'),dp=$('.dp'),colEl=$('.col'),bgl=$('.bgl'),hdr=$('.hdr'),side=$('.side'),newp=$('.newp');
 const touch=matchMedia('(hover:none)').matches;
 /* phone, tablet or laptop, from the screen's width */
-function lay(){const w=innerWidth,k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;if(k=='lp')rail()}
+function lay(){const w=innerWidth,k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;if(k!='ph'){document.body.classList.remove('bh');colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
  const hh=hdr.offsetHeight;if(hh)dev.style.setProperty('--hh',hh+'px')}
 addEventListener('resize',()=>{lay()},{passive:true});
 let toastT;function toast(s){const t=$('.toast');t.textContent=s;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
@@ -2125,7 +2131,7 @@ const visIO=new IntersectionObserver(es=>{for(const e of es){const el=e.target;i
 function pickCur(){let best=null,r=-1;for(const [el,v] of vis){const b=el.getBoundingClientRect(),fr=feed.getBoundingClientRect(),mid=fr.top+fr.height*.42,d=Math.abs((b.top+b.bottom)/2-mid),s=v*2-d/fr.height;if(s>r){r=s;best=el}}if(best)focusOn(best)}
 let scrolling=false,scT=0,lastY=0,hidT=0;
 feed.addEventListener('scroll',()=>{if(!scrolling){scrolling=true;window.OWL&&OWL.still(true)}clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;window.OWL&&OWL.still(false);pickCur()},140);
- const y=feed.scrollTop,d=y-lastY;lastY=y;if(dev.dataset.v=='ph'){if(d>6&&y>120)colEl.classList.add('hid');else if(d<-6||y<60)colEl.classList.remove('hid')}
+ const y=feed.scrollTop,d=y-lastY;lastY=y;if(dev.dataset.v=='ph'){if(d>6&&y>120){colEl.classList.add('hid');document.body.classList.add('bh')}else if(d<-6||y<60){colEl.classList.remove('hid');document.body.classList.remove('bh')}}
  if(y<40&&pending)newp.classList.add('top')},{passive:true});
 
 let LIST=[];
@@ -2141,7 +2147,7 @@ function render(keep){visIO.disconnect();nearIO.disconnect();vis.clear();const y
 function hdrStats(){$('.dte').textContent=dayName(state.data.date);const s=streak();$('.stk').textContent=s+(s==1?' day':' days')+' streak'}
 function setF(f,lib){if(f==state.f&&!lib&&f!='archive'){feed.scrollTo({top:0,behavior:'smooth'});return}state.f=f;if(lib)state.lib=lib;$('.hdr h2').textContent=TITLE[f]||'For you';
  dev.style.cssText=vars(TOP[f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';dev.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==f&&!b.classList.contains('mark')&&!b.classList.contains('hb')));
- colEl.classList.remove('hid');closeP(true);fin.classList.add('sw');setTimeout(()=>{render();fin.classList.remove('sw')},170);side.classList.remove('open')}
+ colEl.classList.remove('hid');document.body.classList.remove('bh');closeP(true);fin.classList.add('sw');setTimeout(()=>{render();fin.classList.remove('sw')},170);side.classList.remove('open')}
 
 /* ---------- full page ---------- */
 let pushed=false,secIO=null;
