@@ -882,8 +882,8 @@ h2{line-height:1.13;padding:.04em .06em .06em 0}
 .fnav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:color-mix(in srgb,var(--bg3) 86%,transparent)!important}
 .frames>.fr[data-lz]{visibility:hidden}
 /* ---------- illustrated art in the detail frames ---------- */
-.dart{margin:0;position:relative;border-radius:20px;overflow:hidden;width:100%;height:clamp(104px,21vh,200px);flex:none;box-shadow:0 10px 30px -14px rgba(0,0,0,.55),inset 0 0 0 1px color-mix(in srgb,var(--fg) 12%,transparent);background:var(--bg3);contain:paint}
-.dart.sm{height:clamp(84px,14vh,150px)}
+.dart{margin:0;position:relative;border-radius:20px;overflow:hidden;--ah:clamp(110px,20vh,210px);--ar:2.1;width:min(100%,calc(var(--ah)*var(--ar)));height:auto;aspect-ratio:var(--ar);margin-inline:auto;flex:none;box-shadow:0 10px 30px -14px rgba(0,0,0,.55),inset 0 0 0 1px color-mix(in srgb,var(--fg) 12%,transparent);background:var(--bg3);contain:paint}
+.dart.sm{--ah:clamp(100px,16vh,160px);--ar:2.4}
 .dart>svg.art{display:block;width:100%;height:100%}
 .dart::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 60%,color-mix(in srgb,var(--bg3) 55%,transparent));border-radius:inherit}
 .dart figcaption{position:absolute;left:12px;bottom:9px;z-index:1;font:600 11px/1.2 Inter,sans-serif;color:var(--fg);opacity:.82;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -994,10 +994,10 @@ h2{line-height:1.13;padding:.04em .06em .06em 0}
 .fon .snap .tile .mv i,.framed.on .fon .snap .tile .mv i{transform:none}
 
 @media (min-width:1000px) and (min-aspect-ratio:5/4){
- .det>.dart{height:clamp(130px,24vh,230px)}
- .det>.dart.sm{height:clamp(100px,17vh,170px)}
+ .det>.dart{--ah:clamp(130px,24vh,230px)}
+ .det>.dart.sm{--ah:clamp(110px,18vh,180px)}
 }
-@media (max-height:740px){.dart{height:clamp(84px,16vh,140px)}.dart.sm{height:clamp(70px,11vh,110px)}}
+@media (max-height:740px){.dart{--ah:clamp(90px,16vh,140px)}.dart.sm{--ah:clamp(80px,13vh,120px)}}
 </style>
 </head>
 <body>
@@ -1675,7 +1675,7 @@ function aPer(x,y,o){o=o||{};const s=o.s||1,sk=AK.skin[o.sk??1],su=o.su||AK.suit
 /* ---- shared bits ---- */
 const aT=(x,y,t,o)=>{o=o||{};return `<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.fs||11}" font-weight="${o.fw||700}" fill="${o.f||'var(--fg)'}" fill-opacity="${o.op||1}" font-family="${o.ff||'Inter,sans-serif'}"${o.ls?` letter-spacing="${o.ls}"`:''}>${ae(t)}</text>`};
 const aPill=(x,y,t,o)=>{o=o||{};const w=String(t).length*(o.fs||10.5)*.6+18;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10" fill="${o.bg||'var(--ac)'}" fill-opacity="${o.bo??1}"/>${aT(0,3.8,t,{fs:o.fs||10.5,f:o.f||'var(--bg3)',fw:800})}</g>`};
-const aTag=(t)=>t?aPill(180,26,t,{bg:'var(--bg3)',bo:.78,f:'var(--fg)'}):'';
+const aTag=(t)=>t?aPill(180,34,t,{bg:'var(--bg3)',bo:.78,f:'var(--fg)'}):'';
 const aSky=(o)=>{o=o||{};return `<rect width="360" height="200" fill="url(#aBg)"/><circle cx="${o.gx??280}" cy="${o.gy??46}" r="${o.gr??90}" fill="url(#aGl)" class="ag"/>${o.stars?Array.from({length:22},(_,i)=>`<circle cx="${(i*67+13)%360}" cy="${(i*37+9)%120}" r="${i%4?0.9:1.5}" fill="#fff" opacity="${.35+(i%3)*.2}" class="${i%5?'':'atw'}"/>`).join(''):''}`};
 const aFloor=(y,c)=>`<path d="M0 ${y}H360V200H0z" fill="${c||'color-mix(in srgb,var(--bg3) 70%,#000)'}"/><path d="M0 ${y}H360" stroke="var(--fg)" stroke-opacity=".12"/>`;
 const aSpark=(x,y,s)=>`<path class="atw" d="M${x} ${y-6*s}l${1.6*s} ${4.4*s} ${4.4*s} ${1.6*s}-${4.4*s} ${1.6*s}-${1.6*s} ${4.4*s}-${1.6*s}-${4.4*s}-${4.4*s}-${1.6*s} ${4.4*s}-${1.6*s}z" fill="var(--ac)"/>`;
@@ -2128,7 +2128,7 @@ function card(p,i,n){
  const sv=saved[p.id],pill=`<span class="pill"><i></i>${esc(c.n)}</span>`;
  const ilv=p.ill||(typeof ILLD!=='undefined'&&ILLD[p.t]),ill=ilv&&typeof ILL!=='undefined'?ILL(ilv,c):'';
  const S=sents(p.b),lead=isL?'':S[0]||'',rest=isL?p.b:S.slice(1).join(' ');
- const asp=typeof artFor=='function'?artFor(p):null,A=(crop,cls,d)=>{if(!asp)return '';const g=ART(asp,c,crop,asp.cap||p.t);return g?`<figure class="dart${cls?' '+cls:''} rv" style="--d:${d||.08}s">${g}</figure>`:''};
+ const asp=typeof artFor=='function'?artFor(p):null,A=(crop,cls,d)=>{if(!asp)return '';const g=ART(asp,c,'',asp.cap||p.t);return g?`<figure class="dart${cls?' '+cls:''} rv" style="--d:${d||.08}s">${g}</figure>`:''};
  /* the frames this card has, in reading order */
  const F=[],dt=p.dt||(typeof DTL!=='undefined'&&DTL[p.t])||null;
  const dpts=(a,d,cls)=>a&&a.length?`<ol class="dpts${cls?' '+cls:''}">${a.map((x,k)=>{const [ch,tx]=dchip(x);const lead=ch||(cls&&cls.includes('watch')?ICN(pico(x)):`<i>${k+1}</i>`);return `<li class="rv" style="--d:${(d+k*.1).toFixed(2)}s">${lead}<span>${hl(tx)}</span></li>`}).join('')}</ol>`:'';
