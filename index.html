@@ -1619,11 +1619,14 @@ function armSeen(el){clearTimeout(seenT);const p=state.posts.find(x=>x.id===el.d
 let nio,settleT,scrolling=false;
 /* the card you land on becomes .cur once the swipe settles: only then do its looping effects, count-ups and the theme colour run */
 function settle(){scrolling=false;const el=cur;document.querySelectorAll('#feed>.post.cur').forEach(x=>x!==el&&x.classList.remove('cur'));if(!el||!el.isConnected)return;
- if(!el.classList.contains('cur'))el.classList.add('cur');if(!el.dataset.st){el.dataset.st=1;t0=performance.now()}armSeen(el);if(back&&el.dataset.id===back.id&&performance.now()-back.at>900)hideBack();if(el.classList.contains('on')&&!el.dataset.cd){el.dataset.cd=1;el.classList.contains('framed')?frameShow(el,+el.dataset.fi||0):count(el)}
+ if(!el.classList.contains('cur'))el.classList.add('cur');gov();govSoon();if(!el.dataset.st){el.dataset.st=1;t0=performance.now()}armSeen(el);if(back&&el.dataset.id===back.id&&performance.now()-back.at>900)hideBack();if(el.classList.contains('on')&&!el.dataset.cd){el.dataset.cd=1;el.classList.contains('framed')?frameShow(el,+el.dataset.fi||0):count(el)}
  setTimeout(()=>{if(el.isConnected&&el.classList.contains('on'))fin(el)},1200);
  const c=getComputedStyle(el).getPropertyValue('--bg3').trim();if(meta&&c&&meta.getAttribute('content')!==c)meta.setAttribute('content',c);unitStart();window.LBG&&LBG.land(el);window.OWL&&OWL.set(el);window.OWL&&OWL.still(false);window.OWL&&OWL.up(el.classList.contains('quizzing'));
  idle(()=>{if(scrolling||cur!==el)return;const kids=[...el.parentNode.children],i=kids.indexOf(el);kids.forEach((k,j)=>{const d=Math.abs(j-i);if(d<=2)k.classList.add('near');else if(d>4)k.classList.remove('near')})})}
 const later=()=>{clearTimeout(settleT);settleT=setTimeout(settle,150)};
+/* looping CSS effects run only on the card you are on; the rest wait, paused, so the phone only animates what you can see */
+function gov(){if(!document.getAnimations)return;const c=cur;for(const a of document.getAnimations()){const e=a.effect,t=e&&e.target;if(!t||!e.getTiming||e.getTiming().iterations!==Infinity)continue;const p=t.closest&&t.closest('#feed>.post'),keep=!scrolling&&(!p||p===c);if(keep){if(a.playState==='paused')a.play()}else if(a.playState!=='paused')a.pause()}}
+const govSoon=()=>{setTimeout(gov,80);setTimeout(gov,700);setTimeout(gov,1800)};
 function observe(){io&&io.disconnect();nio&&nio.disconnect();const feed=document.getElementById('feed'),kids=[...feed.children];
  kids.slice(0,3).forEach(p=>p.classList.add('near'));
  nio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)e.target.classList.add('near')},{root:feed,rootMargin:'200% 0px'});
@@ -1633,7 +1636,7 @@ function observe(){io&&io.disconnect();nio&&nio.disconnect();const feed=document
   const idx=kids.indexOf(el);document.getElementById('bar').style.transform='scaleX('+((idx+1)/kids.length).toFixed(4)+')';later()}
  else if(!e.isIntersecting){if(el===cur)leave();el.classList.remove('on','cur','quizzing','deep');delete el.dataset.cd;delete el.dataset.st}}},{root:feed,threshold:[0,.45]});
  kids.forEach(p=>{if(p.classList.contains('post')){io.observe(p);nio.observe(p)}});upNext()}
-(()=>{const feed=document.getElementById('feed');feed.addEventListener('scroll',()=>{if(!scrolling){scrolling=true;window.LBG&&LBG.pause();window.OWL&&OWL.still(true);clearTimeout(seenT);const c=feed.querySelector('.post.cur');c&&c.classList.remove('cur')}later()},{passive:true});
+(()=>{const feed=document.getElementById('feed');feed.addEventListener('scroll',()=>{if(!scrolling){scrolling=true;window.LBG&&LBG.pause();window.OWL&&OWL.still(true);clearTimeout(seenT);gov();const c=feed.querySelector('.post.cur');c&&c.classList.remove('cur')}later()},{passive:true});
  feed.addEventListener('scrollend',()=>{clearTimeout(settleT);settle()},{passive:true})})();
 function zero(el){el.querySelectorAll('.fr').forEach(f=>delete f.dataset.cd);if(RM.matches)return;el.querySelectorAll('[data-c]').forEach(t=>{t.textContent=t.dataset.pre+num(0,+t.dataset.dec)+t.dataset.suf})}
 function fin(el){el.querySelectorAll('[data-c]').forEach(t=>{const v=+t.dataset.c;if(!v)return;const z=t.dataset.pre+num(0,+t.dataset.dec)+t.dataset.suf;if(t.textContent===z)t.textContent=t.dataset.pre+(v<0?'−':'')+num(Math.abs(v),+t.dataset.dec)+t.dataset.suf})}
@@ -1656,7 +1659,7 @@ const go=dir=>{const h=feed.clientHeight;feed.scrollTo({top:Math.round(feed.scro
 const close=sec=>{sec.classList.remove('quizzing');window.OWL&&OWL.up(false);sec.querySelector('.qb')?.focus()};
 function setTab(f){state.f=f;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.f===f));const b=document.querySelector(`#tabs [data-f="${f}"]`);b&&b.scrollIntoView({inline:'nearest',block:'nearest'});build()}
 /* ---------- sideways frames inside a card ---------- */
-function frameShow(sec,k){const fr=sec.querySelectorAll('.frames>.fr'),f=fr[k];if(!f)return;f.classList.add('fon');
+function frameShow(sec,k){const fr=sec.querySelectorAll('.frames>.fr'),f=fr[k];if(!f)return;f.classList.add('fon');govSoon();
  sec.querySelectorAll('.segs i').forEach((x,j)=>x.classList.toggle('lit',j<=k));
  const pv=sec.querySelector('.fnav.prev'),nv=sec.querySelector('.fnav.next');if(pv)pv.disabled=k<=0;if(nv)nv.disabled=k>=fr.length-1;
  if(sec.classList.contains('cur')&&!f.dataset.cd){f.dataset.cd=1;count(f)}
