@@ -693,7 +693,7 @@ button{transition:transform .18s var(--spring),background-color .2s,box-shadow .
 button:active{transform:scale(.96)}
 /* ---------- frame arrows for mouse and trackpad ---------- */
 .fnav{display:none}
-@media (hover:hover) and (pointer:fine){
+@media (hover:hover) and (pointer:fine) and (min-width:1000px) and (min-aspect-ratio:5/4){
  .fnav{display:flex;position:absolute;z-index:4;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--fg) 22%,transparent);background:color-mix(in srgb,var(--bg3) 55%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);cursor:pointer;opacity:0;transition:opacity .25s,transform .2s var(--spring)}
  .fnav svg{width:20px;height:20px}
  .fnav.prev{left:18px}.fnav.prev svg{transform:rotate(180deg)}
