@@ -405,11 +405,12 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .vtb .toast,.vlp .toast{bottom:28px}
 /* the owl: small, out of the way of the words */
 #owl{width:84px!important;height:78px!important;bottom:calc(64px + env(safe-area-inset-bottom,0px))!important;right:2px!important}
-body[data-v=ph].pg #owl{bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
+body[data-v=ph].pg #owl{opacity:0!important;pointer-events:none!important;transition:opacity .3s}
 body[data-v=tb] #owl{width:110px!important;height:102px!important;bottom:14px!important}
 body[data-v=lp] #owl{width:130px!important;height:121px!important;bottom:14px!important}
 #owl .ow-say{font-size:12.5px}
 .ph1{line-height:1.45;padding-block:1px}
+[hidden]{display:none!important}
 
 /* ---------- market tiles ---------- */
 .viz>.snap{width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:8px}
@@ -1940,7 +1941,7 @@ function post(p,i){const t=TOP[p._k]||TOP.news,nL=LINKS(p).length;
  return `<article class="post${nL?' thr':''}" data-id="${esc(p.id)}" style="${vars(t)}" tabindex="0"><div class="av">${ic(t.ic)}</div><div class="pb">
  <div class="ph1"><b>${esc(t.n)}</b><span class="hd">@${t.h}</span><span>·</span><span class="wh">${esc(whenOf(p))}</span>${tag?`<span>·</span><span class="tg">${esc(tag)}</span>`:''}${sn}</div>
  ${body}${fig}${fts}${conn}
- <div class="acts"><button class="act dd" aria-label="Open the full story">${ic('book')}<span>${partsOf(p)} parts</span></button>${p.q?`<button class="act qz" aria-label="Take the quiz">${ic('target')}<span>Quiz</span></button>`:`<button class="act nb" aria-label="See the numbers">${ic('chart')}<span>Numbers</span></button>`}<button class="act sv${saved[p.id]?' on':''}" aria-label="Save" aria-pressed="${!!saved[p.id]}">${ic('heartf')}</button><button class="act sh" aria-label="Share">${ic('share')}</button></div></div></article>`}
+ <div class="acts"><button class="act dd" aria-label="Open the full story">${ic('book')}<span>${partsOf(p)} parts</span></button>${p.tp=='poem'?'':p.q?`<button class="act qz" aria-label="Take the quiz">${ic('target')}<span>Quiz</span></button>`:`<button class="act nb" aria-label="See the numbers">${ic('chart')}<span>Numbers</span></button>`}<button class="act sv${saved[p.id]?' on':''}" aria-label="Save" aria-pressed="${!!saved[p.id]}">${ic('heartf')}</button><button class="act sh" aria-label="Share">${ic('share')}</button></div></div></article>`}
 function briefCard(N){const g=doneToday(),st=streak();
  return `<section class="brief" data-id="cover" style="${vars(TOP.news)}"><small>${esc(new Date(state.data.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}))}</small><h3>${N.length?'Here’s your world today.':'You’re all caught up.'}</h3>${N.length?`<ol>${N.slice(0,3).map((p,i)=>`<li data-id="${esc(p.id)}"><b>0${i+1}</b><span>${esc(p.t)}</span></li>`).join('')}</ol>`:''}
  <div class="bst"><span><b>${st}</b> day streak</span><span><b>${Math.min(g,GOAL)}/${GOAL}</b> quiz answers right today</span><span><b>${Object.keys(seen).length}</b> watched</span></div></section>`}
