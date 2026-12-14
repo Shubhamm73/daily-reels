@@ -20,8 +20,8 @@
 .post.cur .fon .art .asig{animation:a-sig 1.8s linear infinite}
 .post.cur .fon .art .adash{animation:a-dash 1.4s linear infinite}
 .post.cur .fon .art .adash.r{animation-direction:reverse}
-.post.cur .fon .art .atk{animation:a-tk 14s linear infinite}
-.post.cur .fon .art .abeat{animation:a-beat 1.3s ease-in-out infinite}
+.post.cur .fon .art .atk{transform-box:fill-box;animation:a-tk 14s linear infinite}
+.post.cur .fon .art .abeat{transform-box:fill-box;transform-origin:50% 50%;animation:a-beat 1.3s ease-in-out infinite}
 .post.cur .fon .art .asway{transform-box:fill-box;transform-origin:50% 100%;animation:a-sway 3s ease-in-out infinite alternate}
 .post.cur .fon .art .adrip{animation:a-drip 2.6s ease-in infinite}
 .post.cur .fon .art .agrow{transform-box:fill-box;transform-origin:50% 100%;animation:a-grow 2.4s ease-out both}
@@ -38,29 +38,29 @@
 .art .adr{stroke-dasharray:none}
 @keyframes a-glow{from{opacity:.65}to{opacity:1}}
 @keyframes a-tw{from{opacity:.35}to{opacity:1}}
-@keyframes a-fl{from{transform:translateY(0)}to{transform:translateY(-5px)}}
-@keyframes a-bob{from{transform:translateY(0) rotate(0)}to{transform:translateY(2.5px) rotate(.8deg)}}
-@keyframes a-wv{from{transform:translateX(0)}to{transform:translateX(-80px)}}
+@keyframes a-fl{from{translate:0 0}to{translate:0 -5px}}
+@keyframes a-bob{from{translate:0 0;rotate:0deg}to{translate:0 2.5px;rotate:.8deg}}
+@keyframes a-wv{from{translate:0 0}to{translate:-80px 0}}
 @keyframes a-dr{to{stroke-dashoffset:0}}
-@keyframes a-sm{from{transform:translateY(0);opacity:.85}to{transform:translateY(-8px);opacity:1}}
-@keyframes a-pump{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-@keyframes a-rot{to{transform:rotate(360deg)}}
+@keyframes a-sm{from{translate:0 0;opacity:.85}to{translate:0 -8px;opacity:1}}
+@keyframes a-pump{from{rotate:-7deg}to{rotate:7deg}}
+@keyframes a-rot{from{rotate:0deg}to{rotate:360deg}}
 @keyframes a-sig{from{stroke-dashoffset:0}to{stroke-dashoffset:-24}}
 @keyframes a-dash{to{stroke-dashoffset:-28}}
-@keyframes a-tk{to{transform:translateX(-50%)}}
-@keyframes a-beat{0%,100%{transform:scale(1)}20%{transform:scale(1.08)}40%{transform:scale(.98)}}
-@keyframes a-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
-@keyframes a-drip{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(40px);opacity:0}}
-@keyframes a-grow{from{transform:scaleY(.2)}to{transform:none}}
-@keyframes a-growy{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes a-pop{from{transform:scale(0)}to{transform:none}}
-@keyframes a-wave{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
-@keyframes a-blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
-@keyframes a-br{from{transform:translateY(0)}to{transform:translateY(-1.2px)}}
-@keyframes a-wg{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
-@keyframes a-roll{from{transform:translate(-8px,-14px)}to{transform:translate(14px,10px)}}
-@keyframes a-drR{from{transform:translateX(0)}to{transform:translateX(26px)}}
-@keyframes a-drL{from{transform:translateX(0)}to{transform:translateX(-26px)}}
+@keyframes a-tk{from{translate:0 0}to{translate:-50% 0}}
+@keyframes a-beat{0%,100%{scale:1}20%{scale:1.08}40%{scale:.98}}
+@keyframes a-sway{from{rotate:-4deg}to{rotate:4deg}}
+@keyframes a-drip{0%{translate:0 -6px;opacity:0}30%{opacity:1}100%{translate:0 40px;opacity:0}}
+@keyframes a-grow{from{scale:1 .2}to{scale:1 1}}
+@keyframes a-growy{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes a-pop{from{scale:0}to{scale:1}}
+@keyframes a-wave{from{rotate:-8deg}to{rotate:10deg}}
+@keyframes a-blink{0%,94%,100%{scale:1 1}96%{scale:1 .1}}
+@keyframes a-br{from{translate:0 0}to{translate:0 -1.2px}}
+@keyframes a-wg{from{rotate:-12deg}to{rotate:14deg}}
+@keyframes a-roll{from{translate:-8px -14px}to{translate:14px 10px}}
+@keyframes a-drR{from{translate:0 0}to{translate:26px 0}}
+@keyframes a-drL{from{translate:0 0}to{translate:-26px 0}}
 .art .ab,.art .abr,.art .asway,.art .agrow,.art .apop,.art .aw,.art .aw2,.art .awg{transform-box:fill-box}
 @media (prefers-reduced-motion:reduce){.post.cur .fon .art *{animation:none!important}}
 
