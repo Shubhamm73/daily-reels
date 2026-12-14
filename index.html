@@ -822,7 +822,7 @@ button:active{transform:scale(.96)}
 
 /* ---------- nothing is cut off: text wraps, and long panels scroll from their top ---------- */
 .when,.hlb span,.fact span,.fact b,.tile .tl,.upn b,.chtx b,#back .bk span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
-.meta{flex-wrap:wrap;row-gap:6px}.when{min-width:0}
+.meta{flex-wrap:nowrap}.when{min-width:0;flex:0 1 auto;line-height:1.25}.meta .idx{flex:none}
 .hlb span{display:block;line-height:1.32;text-wrap:pretty}
 .fact b{line-height:1.15;hyphens:auto}
 .body,.note,.cap,.cxl span{-webkit-line-clamp:unset!important;display:block;overflow:visible}
@@ -1565,8 +1565,8 @@ function chain(p,d){const L=(p.links||[]).filter(l=>l&&l.to).slice(0,4);if(!L.le
   const tc=t&&T[t.tp]?T[t.tp]:null,tn=t?(t.tp==='poem'?'Poetry':tc?tc.n:''):'';
   return `<div class="chl" style="--k:${k}${tc?`;--lc:${tc.ac};--lb:${tc.bg2}`:''}"><span class="chr">${esc(l.r||'')}${l.an?'<em>Analysis</em>':''}</span><button class="chb" data-go="${esc(l.to)}" aria-label="Open linked card: ${esc(t?t.t:'earlier card')}"><i class="chdot">${svgI('link')}</i><span class="chtx"><small>${esc(tn||'Linked card')}</small><b>${esc(t?(t.sh||t.t):'Earlier card')}</b></span>${svgI('chev')}</button></div>`}).join('')}</div>`}
 /* figures stand out inside sentences: money, percentages, years, counts and their units */
-const NUMRE=/(?:[$€£₹¥]\s?)?\d(?:[\d,]*\d)?(?:\.\d+)?(?:[–-]\d(?:[\d,]*\d)?(?:\.\d+)?)?(?:\s?(?:%|percent|per cent|bn|billion|million|trillion|lakh|crore|km|kg|GW|MW|bps|pts|points|x|×|°C|years?|months?|weeks?|days?|hours?))?(?![\w])/gi;
-const hl=t=>{const s=String(t??'');let o='',i=0;for(const m of s.matchAll(NUMRE)){const pv=s[m.index-1]||'';if(/[\w.-]/.test(pv)&&!/[$€£₹¥]/.test(m[0][0]))continue;o+=esc(s.slice(i,m.index))+'<b class="nm">'+esc(m[0])+'</b>';i=m.index+m[0].length}return o+esc(s.slice(i))};
+const NUMRE=/(?:(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.? )?(?:[$€£₹¥]\s?)?\d(?:[\d,]*\d)?(?:\.\d+)?(?:[–-]\d(?:[\d,]*\d)?(?:\.\d+)?)?(?:\s?(?:%|percent|per cent|bn|billion|million|trillion|lakh|crore|km|kg|GW|MW|bps|pts|points|x|×|°C|years?|months?|weeks?|days?|hours?))?(?![\w])/gi;
+const hl=t=>{const s=String(t??'');let o='',i=0;for(const m of s.matchAll(NUMRE)){const pv=s[m.index-1]||'';if(/[\w.-]/.test(pv)&&/\d/.test(m[0][0]))continue;o+=esc(s.slice(i,m.index))+'<b class="nm">'+esc(m[0])+'</b>';i=m.index+m[0].length}return o+esc(s.slice(i))};
 /* a block of prose becomes one lead line, then short steps on a rail that draws as they arrive */
 const beats=(t,d,big,cls)=>{const S=sents(t);if(!S.length)return '';const lead=`<p class="blead${big?' big':''} rv" style="--d:${d}s">${hl(S[0])}</p>`;
  return `<div class="beatw${cls?' '+cls:''}">${lead}${S.length>1?`<ol class="beats">${S.slice(1).map((q,k)=>`<li class="rv" style="--d:${(d+.16+k*.13).toFixed(2)}s">${hl(q)}</li>`).join('')}</ol>`:''}</div>`};
