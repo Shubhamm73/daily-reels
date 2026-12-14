@@ -2099,8 +2099,8 @@ var OWL=(()=>{
  addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(pr)return;pr=requestAnimationFrame(()=>{pr=0;pt=performance.now();const r=host.getBoundingClientRect(),dx=px-(r.left+r.width/2),dy=py-(r.top+r.height*.4),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/220)*2.8;
   aim(dx/d*k,dy/d*k);const tx=Math.max(-2.4,Math.min(2.4,dx/d*k*.8));turn(tx,tx*1.4)})},{passive:true});
  const feed=document.getElementById('feed');let lastTop=-1,sr=0,dirS=0;
- feed&&feed.addEventListener('scroll',()=>{if(sr)return;sr=requestAnimationFrame(()=>{sr=0;const t=feed.scrollTop;if(lastTop<0){lastTop=t;return}const d=t-lastTop;lastTop=t;if(Math.abs(d)<2)return;const nd=d>0?1:-1;pt=performance.now();if(nd!==dirS){dirS=nd;aim(0,nd>0?-2.6:2.6);turn(0,0)}
-   clearTimeout(T.sc);T.sc=setTimeout(()=>{dirS=0;aim(0,0)},700)})},{passive:true});
+ feed&&feed.addEventListener('scroll',()=>{const t=feed.scrollTop;if(lastTop<0){lastTop=t;return}const d=t-lastTop;lastTop=t;if(Math.abs(d)<2)return;const nd=d>0?1:-1;pt=performance.now();if(nd!==dirS){dirS=nd;aim(0,nd>0?-2.6:2.6);turn(0,0)}
+   clearTimeout(T.sc);T.sc=setTimeout(()=>{dirS=0;aim(0,0)},700)},{passive:true});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){turn(0,0);aim(0,0)}});
  return {set,still(on){host.classList.toggle('still',on)},
   quiz(ok){host.dataset.m=ok?'happy':'sad';flash(ok?'cheer':'nope',ok?1300:1000);aim(0,ok?-1:1.6);talk(ok?'Yes! You got it.':'Close. The answer is worth a second look.',3200)},
