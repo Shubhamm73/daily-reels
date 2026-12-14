@@ -1278,7 +1278,7 @@ function aPer(x,y,o){o=o||{};const sad=ATONE=='grim',tight=ATONE=='tense';if((sa
 /* ---- shared bits ---- */
 const aT=(x,y,t,o)=>{o=o||{};return `<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.fs||11}" font-weight="${o.fw||700}" fill="${o.f||'var(--fg)'}" fill-opacity="${o.op||1}" font-family="${o.ff||'Inter,sans-serif'}"${o.ls?` letter-spacing="${o.ls}"`:''}>${ae(t)}</text>`};
 const aPill=(x,y,t,o)=>{o=o||{};const w=String(t).length*(o.fs||10.5)*.6+18;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10" fill="${o.bg||'var(--ac)'}" fill-opacity="${o.bo??1}"/>${aT(0,3.8,t,{fs:o.fs||10.5,f:o.f||'var(--bg3)',fw:800})}</g>`};
-const aTag=(t)=>t?aPill(180,34,t,{bg:'var(--bg3)',bo:.78,f:'var(--fg)'}):'';
+let NOTAG=false;const aTag=(t)=>t&&!NOTAG?aPill(180,34,t,{bg:'var(--bg3)',bo:.78,f:'var(--fg)'}):'';
 const aSky=(o)=>{o=o||{};return `<rect width="360" height="200" fill="url(#aBg)"/><circle cx="${o.gx??280}" cy="${o.gy??46}" r="${o.gr??90}" fill="url(#aGl)" class="ag"/>${o.stars?Array.from({length:22},(_,i)=>`<circle cx="${(i*67+13)%360}" cy="${(i*37+9)%120}" r="${i%4?0.9:1.5}" fill="#fff" opacity="${.35+(i%3)*.2}" class="${i%5?'':'atw'}"/>`).join(''):''}`};
 const aFloor=(y,c)=>`<path d="M0 ${y}H360V200H0z" fill="${c||'color-mix(in srgb,var(--bg3) 70%,#000)'}"/><path d="M0 ${y}H360" stroke="var(--fg)" stroke-opacity=".12"/>`;
 const aSpark=(x,y,s)=>`<path class="atw" d="M${x} ${y-6*s}l${1.6*s} ${4.4*s} ${4.4*s} ${1.6*s}-${4.4*s} ${1.6*s}-${1.6*s} ${4.4*s}-${1.6*s}-${4.4*s}-${4.4*s}-${1.6*s} ${4.4*s}-${1.6*s}z" fill="var(--ac)"/>`;
@@ -1930,7 +1930,7 @@ function sbArt(p,kind,cap){const base=artFor(p);if(!base)return '';const L=lookO
  else if(kind=='use')ov=useOv(box,h%2,pico(p.try||p.t));
  else if(kind=='links'){const ls=LINKS(p).slice(0,3).map(l=>{const t=byKey[l.to];return t.sh||t.t});ov=linkOv(box,p.sh||p.t,ls,h%3)}
  else if(kind=='bg'&&p._k=='poems'){const by=String(p.by||''),nm=by.split('(')[0].split(',')[0].trim();ov=facts(p,[[/^original/i.test(nm)?'An original poem':'Poet',/^original/i.test(nm)?'Daily reels':nm]],box,h%2?2:1)}
- return artT({...base,vb:box=='0 0 360 200'?'':box,ov:OV.grad()+ov},cap,p)}
+ NOTAG=!!ov;try{return artT({...base,vb:box=='0 0 360 200'?'':box,ov:OV.grad()+ov},cap,p)}finally{NOTAG=false}}
 
 /* ===== Daily reels: a timeline of posts, one full page per post ===== */
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
