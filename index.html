@@ -435,7 +435,7 @@ body.imm #fsx{display:grid}
 /* v6: the moving background is one canvas on the settled card; the old CSS layers stay as a still base */
 #feed .fx .orb,#feed .fx .bgx{animation:none!important;will-change:auto!important}
 .fx .live{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease);pointer-events:none}
-.fx .live.in{opacity:1}
+.fx .live.lvon{opacity:1}
 /* decorations in charts play a few times then rest, so a card is still once you are reading it */
 #feed .post .pulse,#feed .post .ping{animation-iteration-count:3}
 #feed .post .flow{animation-iteration-count:8}
@@ -447,7 +447,7 @@ body.imm #fsx{display:grid}
 /* lighter effects: no animated chart decorations, no panel texture */
 .fx-light #feed .post :is(.pulse,.ping,.flow,.float,.scan,.sway,.blink,.spin){animation:none!important}
 .fx-light .panel::before{display:none}
-.fx-light .fx .live.in{opacity:.8}
+.fx-light .fx .live.lvon{opacity:.8}
 /* calm effects: no moving background, headlines appear at once */
 .fx-calm #feed .post.on :is(.w,.rv){animation-duration:.01s!important;animation-delay:0s!important}
 .perf{display:inline-flex;gap:6px;align-items:center;margin-top:10px;border:1px solid color-mix(in srgb,var(--fg) 22%,transparent);background:transparent;color:var(--fg);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;opacity:.85}
@@ -1896,13 +1896,13 @@ var LBG=(()=>{
   seed=hash(id+'|'+(state.data&&state.data.date))||1;
   const calm=level>=2,o={ac:cs.getPropertyValue('--ac').trim()||'#ffffff',fg:cs.getPropertyValue('--fg').trim()||'#ffffff',v:v[0]*rr(.85,1.15)*(calm?.6:1),dir:v[2],k:v[1]*(1+.18*(lv-1)+.06*rich)*(level?.7:1),lay:2+Math.min(2,lv-1+(rich>2?1:0))};
   sc=(SC[PICK[tp]]||SC.aurora)(o);T=rr(0,20000)}
- function stop(clear){cancelAnimationFrame(raf);raf=0;clearTimeout(timer);if(clear){sc=null;cv.classList.remove('in');cv.remove();host=null;card=null}}
+ function stop(clear){cancelAnimationFrame(raf);raf=0;clearTimeout(timer);if(clear){sc=null;cv.classList.remove('lvon');cv.remove();host=null;card=null}}
   /* the card has settled: move the canvas into it and fade the scene in once the card's own entrance is done */
  function land(el){if(!el||!g){stop(true);return}const fx=el.querySelector(':scope>.fx');if(!fx){stop(true);return}
   if(card===el&&sc){if(!raf){lastT=0;raf=requestAnimationFrame(frame)}return}
-  stop(false);cv.classList.remove('in');card=el;
+  stop(false);cv.classList.remove('lvon');card=el;
   timer=setTimeout(()=>{const go=()=>{if(card!==el||!el.classList.contains('cur'))return;size();host=fx;if(cv.parentNode!==fx)fx.appendChild(cv);build(el);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
-    samples=[];startT=performance.now();lastT=0;raf=requestAnimationFrame(n=>{frame(n);cv.classList.add('in')})};
+    samples=[];startT=performance.now();lastT=0;raf=requestAnimationFrame(n=>{frame(n);cv.classList.add('lvon')})};
    'requestIdleCallback' in window?requestIdleCallback(go,{timeout:500}):go()},el.dataset.landed?100:380);el.dataset.landed=1}
  function pause(){cancelAnimationFrame(raf);raf=0;clearTimeout(timer)}
  /* finger and tilt */
