@@ -210,8 +210,8 @@ h2{font:800 clamp(24px,6.5vw,33px)/1.07 "Inter Tight",Inter,sans-serif;letter-sp
 }
 @media (max-width:400px){#fs{display:none}}
 @media (display-mode:standalone){#fs{display:none}}
-@media (max-height:760px){h2{font-size:clamp(22px,5.9vw,28px)}.body{font-size:14.5px;-webkit-line-clamp:4;margin-bottom:9px}.note{-webkit-line-clamp:3;font-size:14px;margin-bottom:10px}.fact{padding:7px 10px}.fact b{font-size:14.5px}.facts{margin-bottom:9px}.in{gap:10px}.hlb{min-height:42px}.tbig{font-size:84px}}
-@media (max-height:660px){.post:not(.deep) .note{display:none}.body{-webkit-line-clamp:3}.hls li:nth-child(3){display:none}}
+@media (max-height:760px){h2{font-size:clamp(22px,5.9vw,28px)}.body{font-size:14.5px;margin-bottom:9px}.note{font-size:14px;margin-bottom:10px}.fact{padding:7px 10px}.fact b{font-size:14.5px}.facts{margin-bottom:9px}.in{gap:10px}.hlb{min-height:42px}.tbig{font-size:84px}}
+
 /* ===== pass 3: motion library, coaching layer, poetry, links, library ===== */
 :root{--spring:cubic-bezier(.34,1.4,.5,1)}
 @supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 19.4%,1.067,1.099 24.3%,1.108 26%,1.1,1.077 30.6%,1.006 35.7%,.984 38.7%,.977 41.9%,.982 46.6%,.998 57.2%,1.003 63.3%,1)}}
@@ -355,8 +355,8 @@ h2{font:800 clamp(24px,6.5vw,33px)/1.07 "Inter Tight",Inter,sans-serif;letter-sp
 .goal .gb i{display:block;height:100%;width:var(--g);background:linear-gradient(90deg,var(--ac),var(--up));border-radius:4px;transform:scaleX(0);transform-origin:0 50%}
 .on .goal .gb i{animation:flowfill 1.2s var(--spring) .5s forwards}
 .goal b{font-size:13px;white-space:nowrap}
-@media (max-height:760px){.cxl span{-webkit-line-clamp:1}.cap{-webkit-line-clamp:1}.hk{font-size:14px;margin-bottom:6px}.pl{font-size:clamp(19px,5.4vw,25px)}}
-@media (max-height:660px){.post:not(.deep) .try{display:none}.cx{margin-bottom:8px}}
+@media (max-height:760px){.hk{font-size:14px;margin-bottom:6px}.pl{font-size:clamp(19px,5.4vw,25px)}}
+@media (max-height:660px){.cx{margin-bottom:8px}}
 @media (min-width:99999px){.pl,.cap{opacity:1;transform:none;filter:none}.edge{stroke-dashoffset:0}.edge.an2{opacity:1}.flow i::after,.goal .gb i{transform:none}.arc{stroke-dashoffset:0}.glowline{transform:translate(-50%,0)}}
 
 .tabs button{padding:0 11px;font-size:13px}
@@ -819,6 +819,45 @@ button:active{transform:scale(.96)}
 
 /* quiz: the owl stays in the lower right, so on narrow screens the sheet leaves room under its last answer */
 @media (max-width:759px){.quizzing .sheet{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}}
+
+/* ---------- nothing is cut off: text wraps, and long panels scroll from their top ---------- */
+.when,.hlb span,.fact span,.fact b,.tile .tl,.upn b,.chtx b,#back .bk span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.meta{flex-wrap:wrap;row-gap:6px}.when{min-width:0}
+.hlb span{display:block;line-height:1.32;text-wrap:pretty}
+.fact b{line-height:1.15;hyphens:auto}
+.body,.note,.cap,.cxl span{-webkit-line-clamp:unset!important;display:block;overflow:visible}
+.det,.story{justify-content:flex-start}
+.det>:first-child,.story>:first-child{margin-top:auto}.det>:last-child,.story>:last-child{margin-bottom:auto}
+.in>.txt{min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior-y:auto}
+.in>.txt::-webkit-scrollbar{display:none}
+.framed .fr.f1>.in{grid-template-rows:auto minmax(112px,1fr) minmax(0,auto) auto}
+.cover>.in{grid-template-rows:auto minmax(96px,1fr) minmax(0,auto)}
+@media (min-width:1000px) and (min-aspect-ratio:5/4){
+ .framed .fr.f1>.in>.txt,.post:not(.framed):not(.cover):not(.end):not(.lib)>.in>.txt{align-self:center;max-height:100%;overflow-y:auto}
+}
+
+/* ---------- reading flow: one lead line, then steps on a rail, figures lit ---------- */
+b.nm{font-weight:750;color:color-mix(in srgb,var(--ac) 78%,var(--fg));font-variant-numeric:tabular-nums;white-space:nowrap}
+.beatw{display:flex;flex-direction:column;gap:12px;max-width:62ch}
+.blead{margin:0;font-size:clamp(16.5px,4.5vw,19px);line-height:1.45;font-weight:560;text-wrap:pretty;letter-spacing:-.005em}
+.blead.big{font-size:clamp(18px,5vw,23px);line-height:1.4}
+.beats{list-style:none;margin:0;padding:0 0 0 20px;position:relative;display:flex;flex-direction:column;gap:11px}
+.beats::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:2px;border-radius:2px;background:linear-gradient(var(--ac),color-mix(in srgb,var(--ac) 8%,transparent));transform-origin:top;transform:scaleY(0)}
+.fon .beats::before,.framed.on .f1 .beats::before{transition:transform 1.1s var(--ease) .35s;transform:none}
+.beats li{position:relative;font-size:15.5px;line-height:1.5;opacity:.86;text-wrap:pretty}
+.beats li::before{content:"";position:absolute;left:-20px;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--bg3,#111);border:2px solid var(--ac);box-sizing:border-box}
+.dbt{display:flex;flex-direction:column}
+.dbt::first-letter{all:unset}
+.dbt .blead{font-size:clamp(17px,4.7vw,21px)}
+.txt .beatw{margin:0 0 12px}
+@media (max-height:740px){.blead{font-size:15.5px}.blead.big{font-size:17px}.beats li{font-size:14.5px}.beats{gap:8px}.beatw{gap:9px}}
+@media (min-width:700px){.blead{font-size:19px}.blead.big{font-size:24px}.beats li{font-size:16.5px}.dbt .blead{font-size:22px}}
+@media (min-width:1000px) and (min-aspect-ratio:5/4){.blead{font-size:20px}.beats li{font-size:17.5px}.beatw{gap:15px}.beats{gap:14px}}
+
+/* first open: a calm loader while today's file arrives, so an older day never flashes */
+body.booting #feed{visibility:hidden}
+body.booting::after{content:"";position:fixed;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid color-mix(in srgb,var(--fg,#fff) 14%,transparent);border-top-color:var(--ac,#7cf);animation:bootspin .8s linear infinite;z-index:50}
+@keyframes bootspin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -849,7 +888,13 @@ if(!window.claude||!window.claude.use){(function(){const LS='dailyreels-profile'
   if(!/^[a-z0-9-]+$/.test(id))return no;
   try{const r=await fetch('data/'+id+'.json',{cache:'no-cache'});if(!r.ok)return no;const j=await r.json();return{exists:true,data:()=>j}}catch(e){return no}};
  const db={doc:p=>({get:()=>get(p),set:async v=>{if(p==='feed/profile')try{localStorage.setItem(LS,JSON.stringify(v))}catch(e){}}})};
- window.claude={use:async k=>k==='db'?db:null}})()}
+ window.claude={use:async k=>k==='db'?db:null};
+ /* today's file first, never a cached copy; the last good copy is kept on this device for offline opens */
+ const LK='dailyreels-latest';
+ window.__drBoot=Promise.race([
+  fetch('data/latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j)try{localStorage.setItem(LK,JSON.stringify(j))}catch(e){}return j}),
+  new Promise(r=>setTimeout(()=>r(undefined),4500))
+ ]).catch(()=>undefined).then(j=>{if(j)return j;try{return JSON.parse(localStorage.getItem(LK)||'null')}catch(e){return null}})})()}
 
 /* ---------- topics and palettes ---------- */
 const T={
@@ -1513,12 +1558,18 @@ function cxStrip(p){const L=(p.links||[]).filter(l=>l&&l.to).slice(0,4);if(!L.le
 const sents=t=>{const x=String(t||'').trim();if(!x)return [];const out=x.match(/[^.!?]+(?:[.!?]+["”’)]?|$)/g)||[x];
  const m=[];for(const q of out.map(z=>z.trim()).filter(Boolean)){if(m.length&&(q.length<28||/^[a-z]/.test(q)))m[m.length-1]+=' '+q;else m.push(q)}return m};
 const spine=(t,d)=>{const S=sents(t);if(S.length<2)return `<p class="body rv" style="--d:${d}s">${esc(t)}</p>`;
- return `<ol class="spine">${S.map((q,k)=>`<li class="rv" style="--d:${(d+k*.12).toFixed(2)}s"><i>${k+1}</i><span>${esc(q)}</span></li>`).join('')}</ol>`};
+ return `<ol class="spine">${S.map((q,k)=>`<li class="rv" style="--d:${(d+k*.12).toFixed(2)}s"><i>${k+1}</i><span>${hl(q)}</span></li>`).join('')}</ol>`};
 const bigFacts=(f,d)=>f&&f.length?`<div class="bfacts rv" style="--d:${d}s;--n:${Math.min(f.length,3)}">${f.map((x,k)=>`<div class="bf" style="--k:${k}"><b>${esc(x[1])}</b><span>${esc(x[0])}</span></div>`).join('')}</div>`:'';
 function chain(p,d){const L=(p.links||[]).filter(l=>l&&l.to).slice(0,4);if(!L.length)return '';
  return `<div class="chain rv" style="--d:${d}s"><p class="chh">How this connects</p><div class="chme"><i></i><b>${esc(p.sh||p.t)}</b></div>${L.map((l,k)=>{const t=byKey[l.to];
   const tc=t&&T[t.tp]?T[t.tp]:null,tn=t?(t.tp==='poem'?'Poetry':tc?tc.n:''):'';
   return `<div class="chl" style="--k:${k}${tc?`;--lc:${tc.ac};--lb:${tc.bg2}`:''}"><span class="chr">${esc(l.r||'')}${l.an?'<em>Analysis</em>':''}</span><button class="chb" data-go="${esc(l.to)}" aria-label="Open linked card: ${esc(t?t.t:'earlier card')}"><i class="chdot">${svgI('link')}</i><span class="chtx"><small>${esc(tn||'Linked card')}</small><b>${esc(t?(t.sh||t.t):'Earlier card')}</b></span>${svgI('chev')}</button></div>`}).join('')}</div>`}
+/* figures stand out inside sentences: money, percentages, years, counts and their units */
+const NUMRE=/(?:[$€£₹¥]\s?)?\d(?:[\d,]*\d)?(?:\.\d+)?(?:[–-]\d(?:[\d,]*\d)?(?:\.\d+)?)?(?:\s?(?:%|percent|per cent|bn|billion|million|trillion|lakh|crore|km|kg|GW|MW|bps|pts|points|x|×|°C|years?|months?|weeks?|days?|hours?))?(?![\w])/gi;
+const hl=t=>{const s=String(t??'');let o='',i=0;for(const m of s.matchAll(NUMRE)){const pv=s[m.index-1]||'';if(/[\w.-]/.test(pv)&&!/[$€£₹¥]/.test(m[0][0]))continue;o+=esc(s.slice(i,m.index))+'<b class="nm">'+esc(m[0])+'</b>';i=m.index+m[0].length}return o+esc(s.slice(i))};
+/* a block of prose becomes one lead line, then short steps on a rail that draws as they arrive */
+const beats=(t,d,big,cls)=>{const S=sents(t);if(!S.length)return '';const lead=`<p class="blead${big?' big':''} rv" style="--d:${d}s">${hl(S[0])}</p>`;
+ return `<div class="beatw${cls?' '+cls:''}">${lead}${S.length>1?`<ol class="beats">${S.slice(1).map((q,k)=>`<li class="rv" style="--d:${(d+.16+k*.13).toFixed(2)}s">${hl(q)}</li>`).join('')}</ol>`:''}</div>`};
 function card(p,i,n){
  const c=T[p.tp]||T.news,isL=!!p.q,isP=p.tp=='poem',fx=pickFx(p),w=seen[p.id];p._fx=fx.en+'/'+fx.bg+'/'+fx.hd;
  const dsx=(p.dt||(typeof DTL!=='undefined'&&DTL[p.t])||{}).s||[],sseen={},src=[...(p.s||[]),...dsx].filter(s=>s&&ok(s[1])&&!sseen[s[1]]&&(sseen[s[1]]=1)).slice(0,6).map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}${svgI('out')}</a>`).join('');
@@ -1530,38 +1581,38 @@ function card(p,i,n){
  const S=sents(p.b),lead=isL?'':S[0]||'',rest=isL?p.b:S.slice(1).join(' ');
  /* the frames this card has, in reading order */
  const F=[],dt=p.dt||(typeof DTL!=='undefined'&&DTL[p.t])||null;
- const dpts=(a,d,cls)=>a&&a.length?`<ol class="dpts${cls?' '+cls:''}">${a.map((x,k)=>`<li class="rv" style="--d:${(d+k*.1).toFixed(2)}s"><i>${k+1}</i><span>${esc(x)}</span></li>`).join('')}</ol>`:'';
+ const dpts=(a,d,cls)=>a&&a.length?`<ol class="dpts${cls?' '+cls:''}">${a.map((x,k)=>`<li class="rv" style="--d:${(d+k*.1).toFixed(2)}s"><i>${k+1}</i><span>${hl(x)}</span></li>`).join('')}</ol>`:'';
  const dhead=(h,sub,d)=>`<div class="dhd rv" style="--d:${d||.05}s"><h3>${esc(h)}</h3>${sub?`<p>${esc(sub)}</p>`:''}</div>`;
  if(dt){
   const T1=isP?'The poem':isL?'The idea':'The headline';
-  if(isP)F.push({l:T1,h:`<div class="stage"><div class="panel">${poemPanel(p)}</div></div><div class="txt"><h2>${kin(p.t)}</h2>${p.b?`<p class="body rv" style="--d:.4s">${esc(p.b)}</p>`:''}</div>`});
-  else if(isL)F.push({l:T1,h:`<div class="stage"><div class="panel"><div class="viz">${viz(p.v)}</div></div></div><div class="txt">${ref}${p.hook?`<p class="hk rv" style="--d:.05s">${esc(p.hook)}</p>`:''}<h2>${kin(p.t)}</h2><p class="body rv" style="--d:.3s">${esc(p.b)}</p>${p.take?`<p class="note rv" style="--d:.42s"><b>Remember</b>${esc(p.take)}</p>`:''}</div>`});
-  else F.push({l:T1,h:`<div class="stage"><div class="panel"><div class="viz">${viz(p.v)}</div></div></div><div class="txt">${ref}<h2>${kin(p.t)}</h2><p class="body rv" style="--d:.3s">${esc(p.b)}</p>${(p.facts||[]).length?`<div class="facts rv" style="--d:.42s;--n:${p.facts.length}">${p.facts.map(f=>`<div class="fact"><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('')}</div>`:''}</div>`});
-  if(dt.d)F.push({l:dt.d.h||(isP?'Behind the poem':isL?'Go deeper':'The background'),h:`<div class="det dd">${dhead(dt.d.h||(isP?'Behind the poem':isL?'Go deeper':'The background'),'',.05)}<div class="dcols"><p class="dpa rv" style="--d:.15s">${esc(dt.d.p)}</p>${dpts(dt.d.pts,.3)}</div></div>`});
+  if(isP)F.push({l:T1,h:`<div class="stage"><div class="panel">${poemPanel(p)}</div></div><div class="txt"><h2>${kin(p.t)}</h2>${p.b?beats(p.b,.4):''}</div>`});
+  else if(isL)F.push({l:T1,h:`<div class="stage"><div class="panel"><div class="viz">${viz(p.v)}</div></div></div><div class="txt">${ref}${p.hook?`<p class="hk rv" style="--d:.05s">${esc(p.hook)}</p>`:''}<h2>${kin(p.t)}</h2>${beats(p.b,.3)}${p.take?`<p class="note rv" style="--d:.5s"><b>Remember</b>${hl(p.take)}</p>`:''}</div>`});
+  else F.push({l:T1,h:`<div class="stage"><div class="panel"><div class="viz">${viz(p.v)}</div></div></div><div class="txt">${ref}<h2>${kin(p.t)}</h2>${beats(p.b,.3)}${(p.facts||[]).length?`<div class="facts rv" style="--d:.42s;--n:${p.facts.length}">${p.facts.map(f=>`<div class="fact"><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('')}</div>`:''}</div>`});
+  if(dt.d)F.push({l:dt.d.h||(isP?'Behind the poem':isL?'Go deeper':'The background'),h:`<div class="det dd">${dhead(dt.d.h||(isP?'Behind the poem':isL?'Go deeper':'The background'),'',.05)}<div class="dcols">${beats(dt.d.p,.15,1,'dpa dbt')}${dpts(dt.d.pts,.3)}</div></div>`});
   if(dt.n||ill){const n=dt.n||{h:'See it',f:[],p:''};
-   F.push({l:n.h||(isP?'Words to know':isL?'Worked example':'By the numbers'),h:`<div class="det dn${ill?' hasill':''}">${dhead(n.h||(isP?'Words to know':isL?'Worked example':'By the numbers'),'',.05)}<div class="dcols">${n.f.length?`<div class="dtiles${isP?' words':''}" style="--n:${n.f.length}">${n.f.map((x,k)=>`<div class="dtile rv" style="--d:${(.12+k*.1).toFixed(2)}s;--k:${k}"><b>${esc(x[1])}</b><span>${esc(x[0])}</span></div>`).join('')}</div>`:''}${n.p?`<p class="dpa rv" style="--d:.5s">${esc(n.p)}</p>`:''}${ill?`<div class="dill rv" style="--d:.3s">${ill}</div>`:''}</div></div>`})}
+   F.push({l:n.h||(isP?'Words to know':isL?'Worked example':'By the numbers'),h:`<div class="det dn${ill?' hasill':''}">${dhead(n.h||(isP?'Words to know':isL?'Worked example':'By the numbers'),'',.05)}<div class="dcols">${n.f.length?`<div class="dtiles${isP?' words':''}" style="--n:${n.f.length}">${n.f.map((x,k)=>`<div class="dtile rv" style="--d:${(.12+k*.1).toFixed(2)}s;--k:${k}"><b>${esc(x[1])}</b><span>${esc(x[0])}</span></div>`).join('')}</div>`:''}${n.p?beats(n.p,.5,0,'dpa dbt'):''}${ill?`<div class="dill rv" style="--d:.3s">${ill}</div>`:''}</div></div>`})}
   const wh=dt.w&&dt.w.h||(isP?'Sit with it':isL?'Where you’ll see it':'What to watch');
-  const why=!isL&&!isP&&p.why?`<p class="note big rv" style="--d:.1s"><b>Why it matters</b>${esc(p.why)}</p>`:'';
-  const tk=isP&&p.take?`<p class="note big rv" style="--d:.1s"><b>Take with you</b>${esc(p.take)}</p>`:'';
+  const why=!isL&&!isP&&p.why?`<p class="note big rv" style="--d:.1s"><b>Why it matters</b>${hl(p.why)}</p>`:'';
+  const tk=isP&&p.take?`<p class="note big rv" style="--d:.1s"><b>Take with you</b>${hl(p.take)}</p>`:'';
   const hasL=(p.links||[]).some(l=>l&&l.to);
   if(dt.w||why||tk)F.push({l:wh,h:`<div class="det dw">${dhead(wh,'',.05)}<div class="dcols">${why||tk?`<div>${why}${tk}</div>`:''}${dt.w?dpts(dt.w.pts,.25,'watch'):''}</div></div>`,end:!isL&&!hasL});
-  if(isL)F.push({l:'Use it',h:`<div class="det du">${dhead('Use it','',.05)}<div class="dcols"><div>${p.try?`<p class="note try big rv" style="--d:.1s"><span><b>Try it today</b>${esc(p.try)}</span></p>`:''}<button class="qb qbig rv" style="--d:.22s">${svgI('spark')}Test yourself</button></div>${chain(p,.32)}</div></div>`,end:1});
+  if(isL)F.push({l:'Use it',h:`<div class="det du">${dhead('Use it','',.05)}<div class="dcols"><div>${p.try?`<p class="note try big rv" style="--d:.1s"><span><b>Try it today</b>${hl(p.try)}</span></p>`:''}<button class="qb qbig rv" style="--d:.22s">${svgI('spark')}Test yourself</button></div>${chain(p,.32)}</div></div>`,end:1});
   else if(hasL)F.push({l:'Where it leads',h:`<div class="det dc">${dhead('Where it leads','Tap a card to jump there. Back brings you here.',.05)}${chain(p,.15)}</div>`,end:1});
   if(!F[F.length-1].end)F[F.length-1].end=1;
  }else{
  if(isP){
   F.push({l:'The poem',h:`<div class="stage"><div class="panel">${poemPanel(p)}</div></div><div class="txt"><h2>${kin(p.t)}</h2></div>`});
-  F.push({l:'Sit with it',h:`<div class="story">${p.take?`<p class="note big rv" style="--d:.1s"><b>Sit with it</b>${esc(p.take)}</p>`:''}${p.b?spine(p.b,.25):''}${cxStrip(p)}</div>`,end:1});
+  F.push({l:'Sit with it',h:`<div class="story">${p.take?`<p class="note big rv" style="--d:.1s"><b>Sit with it</b>${hl(p.take)}</p>`:''}${p.b?spine(p.b,.25):''}${cxStrip(p)}</div>`,end:1});
  }else if(isL){
   F.push({l:'The hook',h:`<div class="stage"><div class="panel"><div class="viz">${viz(p.v)}</div></div></div><div class="txt">${ref}${p.hook?`<p class="hk rv" style="--d:.05s">${esc(p.hook)}</p>`:''}<h2>${kin(p.t)}</h2></div>`});
-  F.push({l:'The idea',h:`<div class="story">${spine(p.b,.1)}${bigFacts(p.facts,.3)}${p.take?`<p class="note big rv" style="--d:.45s"><b>Remember</b>${esc(p.take)}</p>`:''}</div>`});
+  F.push({l:'The idea',h:`<div class="story">${spine(p.b,.1)}${bigFacts(p.facts,.3)}${p.take?`<p class="note big rv" style="--d:.45s"><b>Remember</b>${hl(p.take)}</p>`:''}</div>`});
   if(ill)F.push({l:'See it',h:`<div class="story ills">${ill}</div>`});
-  F.push({l:'Use it',h:`<div class="story">${p.try?`<p class="note try big rv" style="--d:.1s"><span><b>Try it today</b>${esc(p.try)}</span></p>`:''}<button class="qb qbig rv" style="--d:.22s">${svgI('spark')}Test yourself</button>${p.why?`<p class="note rv" style="--d:.3s"><b>Why it matters</b>${esc(p.why)}</p>`:''}${chain(p,.38)}</div>`,end:1});
+  F.push({l:'Use it',h:`<div class="story">${p.try?`<p class="note try big rv" style="--d:.1s"><span><b>Try it today</b>${hl(p.try)}</span></p>`:''}<button class="qb qbig rv" style="--d:.22s">${svgI('spark')}Test yourself</button>${p.why?`<p class="note rv" style="--d:.3s"><b>Why it matters</b>${hl(p.why)}</p>`:''}${chain(p,.38)}</div>`,end:1});
  }else{
-  F.push({l:'Headline',h:`<div class="stage"><div class="panel"><div class="viz">${viz(p.v)}</div></div></div><div class="txt">${ref}<h2>${kin(p.t)}</h2>${lead?`<p class="lead rv" style="--d:.32s">${esc(lead)}</p>`:''}</div>`});
+  F.push({l:'Headline',h:`<div class="stage"><div class="panel"><div class="viz">${viz(p.v)}</div></div></div><div class="txt">${ref}<h2>${kin(p.t)}</h2>${lead?`<p class="lead rv" style="--d:.32s">${hl(lead)}</p>`:''}</div>`});
   if(rest||(p.facts||[]).length)F.push({l:'The story',h:`<div class="story">${rest?spine(rest,.1):''}${bigFacts(p.facts,.32)}</div>`});
   if(ill)F.push({l:'See it',h:`<div class="story ills">${ill}</div>`});
-  F.push({l:'Why it matters',h:`<div class="story">${p.why?`<p class="note big rv" style="--d:.1s"><b>Why it matters</b>${esc(p.why)}</p>`:''}${chain(p,.25)}</div>`,end:1});
+  F.push({l:'Why it matters',h:`<div class="story">${p.why?`<p class="note big rv" style="--d:.1s"><b>Why it matters</b>${hl(p.why)}</p>`:''}${chain(p,.25)}</div>`,end:1});
  }
  }
  const N=F.length,foot=`<footer class="foot rv" style="--d:.5s">${src?`<div class="src">${src}</div>`:''}<div class="acts"><button class="ib2 sv${sv?' saved':''}" aria-label="Save" aria-pressed="${!!sv}">${svgI('heart')}</button><button class="ib2 cp" aria-label="Copy">${svgI('copy')}</button></div></footer>`;
@@ -1829,7 +1880,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.cont
 {const m=known(),d=state.data;for(const [id,v] of Object.entries(saved)){if(v&&typeof v=='object')continue;const r=/^([nm])(\d{4}-\d\d-\d\d)(\d+)$/.exec(id);let nid=id;
  if(r&&r[2]===d.date){const a=(r[1]=='n'?d.news:d.markets)[+r[3]];if(a)nid=(r[1]=='n'?'n:':'m:')+d.date+':'+(a.key||r[3])}
  delete saved[id];const q=m.get(nid);if(q){const {_fx,_rev,...keep}=q;saved[nid]=keep}}ls.set('dr_saved',saved)}
-build();
+/* open straight on the newest day: the web app waits briefly for today's file before the first paint */
+if(window.__drBoot){document.body.classList.add('booting');
+ window.__drBoot.then(j=>{const d=j&&clean(j);if(d&&(d.updated||d.date)>(state.data.updated||state.data.date)){if(state.data.date!==d.date)state.days[state.data.date]=state.data;state.data=d}})
+  .catch(()=>{}).finally(()=>{document.body.classList.remove('booting');build()})}
+else build();
 
 /* ---------- daily update, archive and profile from the shared store ---------- */
 const str=(s,n)=>typeof s=='string'?s.slice(0,n):'';
