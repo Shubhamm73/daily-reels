@@ -1555,7 +1555,7 @@ function poemPanel(p){const L=(p.lines||[]).slice(0,6);return `<div class="poem"
 function cxStrip(p){const L=(p.links||[]).filter(l=>l&&l.to).slice(0,4);if(!L.length)return '';
  return `<div class="cx rv" style="--d:.56s"><span class="cxh">Linked</span>${L.map(l=>{const t=byKey[l.to];return `<button class="cxl" data-go="${esc(l.to)}"><b>${svgI('link')}${esc(t?(t.sh||t.t):'Earlier card')}${l.an?'<span class="an">Analysis</span>':''}</b><span>${esc(l.r||'')}</span></button>`}).join('')}</div>`}
 /* ---------- cards as sideways frames: the picture first, then the story, then why it matters and where it leads ---------- */
-const sents=t=>{const x=String(t||'').trim();if(!x)return [];const out=x.match(/[^.!?]+(?:[.!?]+["”’)]?|$)/g)||[x];
+const sents=t=>{const x=String(t||'').trim().replace(/(\d)\.(\d)/g,'$1\u2024$2').replace(/\b(U\.S|U\.K|U\.N|e\.g|i\.e|vs|Mr|Mrs|Ms|Dr|St|No|Inc|Ltd|Co)\./g,m=>m.replace(/\./g,'\u2024'));if(!x)return [];const out=(x.match(/[^.!?]+(?:[.!?]+["”’)]?|$)/g)||[x]).map(z=>z.replace(/\u2024/g,'.'));
  const m=[];for(const q of out.map(z=>z.trim()).filter(Boolean)){if(m.length&&(q.length<28||/^[a-z]/.test(q)))m[m.length-1]+=' '+q;else m.push(q)}return m};
 const spine=(t,d)=>{const S=sents(t);if(S.length<2)return `<p class="body rv" style="--d:${d}s">${esc(t)}</p>`;
  return `<ol class="spine">${S.map((q,k)=>`<li class="rv" style="--d:${(d+k*.12).toFixed(2)}s"><i>${k+1}</i><span>${hl(q)}</span></li>`).join('')}</ol>`};
