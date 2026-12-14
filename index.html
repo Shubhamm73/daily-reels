@@ -2119,7 +2119,7 @@ $('.edge').addEventListener('mouseenter',()=>{if(!touch)side.classList.add('open
 
 /* ---------- laptop: the right column ---------- */
 function rail(){if(dev.dataset.v!=='lp')return;const {mk,news,learn}=lists(),Ls=learn.find(p=>p.tp!='poem'&&fresh(p))||learn.find(p=>p.tp!='poem'),Nw=news.find(p=>p.dt&&p.dt.w&&p.dt.w.pts);
- $('.rbox').innerHTML=`${mk.length?`<div class="box" style="${vars(TOP.markets)}"><h5>Markets now</h5>${mk.slice(0,6).map(p=>{const f=(p.facts||[])[0]||['',''],q=pnum(f[1]);return `<div class="mk" data-id="${esc(p.id)}"><span>${esc(p.sh||p.t)}</span><b class="${q&&q.s?(q.s>0?'up':'dn'):''}">${esc(f[1])}</b></div>`}).join('')}</div>`:''}
+ $('.rbox').innerHTML=`${mk.length?`<div class="box" style="${vars(TOP.markets)}"><h5>Markets now</h5>${mk.filter(p=>(p.facts||[]).some(f=>f&&f[1])).slice(0,6).map(p=>{const f=(p.facts||[]).find(f=>f&&f[1]),q=pnum(f[1]);return `<div class="mk" data-id="${esc(p.id)}"><span>${esc(p.sh||p.t)}</span><b class="${q&&q.s?(q.s>0?'up':'dn'):''}">${esc(f[1])}</b></div>`}).join('')}</div>`:''}
  ${Ls?`<div class="box" style="${vars(TOP.lessons)}"><h5>Today’s lesson</h5><div class="mk blk" data-id="${esc(Ls.id)}">${mainArt(prep(Ls))}<p>${esc(Ls.t)}</p></div></div>`:''}
  ${Nw?`<div class="box" style="${vars(TOP.news)}"><h5>On the radar</h5>${Nw.dt.w.pts.slice(0,3).map(x=>`<div class="mk rd" data-id="${esc(Nw.id)}"><b>${ic(pico(x))}</b><span>${esc(x)}</span></div>`).join('')}</div>`:''}`;
  $('.rbox').querySelectorAll('.md').forEach(m=>m.parentNode.classList.add('on'))}
