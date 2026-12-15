@@ -39,6 +39,21 @@ Testing limits: cloud Chrome only, 60 Hz. Real Samsung S23 Ultra, real Safari an
 - [x] 22. Tap a picture, chart or table: it zooms in from where it sits; the cross, Back, Escape or a swipe up or down closes only the picture and leaves you at the same place in the feed or the story. The screen check (render_check) now tests this at phone and laptop sizes.
 - [x] 23. Key words, key points and quotes look the same everywhere: key words marked with *stars* show bold with a soft underline in the card's colour; Why it matters, Remember and Try it today show as key-point lines with a coloured bar; quotations are set apart (poems' lines and pull quotes share one look). Formatting only, no new fonts. 13 to 15 Dec and the built-in lessons and poems are marked; DATA-SPEC 5.1 and QUALITY-RULES 6a describe it and check_day requires it, so each morning's refresh carries it.
 
+## Round 5 (15 Dec, typed: the same facts repeat across a card, its picture and its story)
+
+Root cause, from the Gansu quake story: every part (headline, hook, text, number strip, chart, Why it matters, each story part) is written to stand on its own, so each restates the main facts; the app builds every picture from the number strip and the chart, so pictures draw numbers the card already shows; nothing checks for repeats, and check_day even requires a key number on every news card; the 6:40 AM refresh follows those rules. Mockup first, at mockup/ on the site (not part of the app). Nothing below is built until Shubham approves the mockup.
+
+- [x] Mockup: one fact, one place, with a formatting kit and a style per mood (disaster, markets, world affairs, good news, lesson, poem), built from real 15 Dec stories.
+- [ ] 24. Rulebook: the one-job rule (each fact in one place) and the formatting kit in DATA-SPEC and QUALITY-RULES, with the mood styles.
+- [ ] 25. Day checker: fail a card when a number, name or phrase repeats across its parts; stop requiring a key number on every news card.
+- [ ] 26. Pictures: stop drawing the number strip into the picture; each picture shows what the text can't (a split, a change, a comparison, a timeline).
+- [ ] 27. New pieces in the app: status tag, two sources side by side, who-said-what lines, term and meaning, scoreboard, Remember line, glossary.
+- [ ] 28. A mood style for each kind of card, as approved in the mockup.
+- [ ] 29. Rewrite 13, 14 and 15 Dec and the built-in lessons and poems to the new rule (only if Shubham says yes).
+- [ ] 30. The 6:40 AM refresh writes each new day this way, and the checker blocks a repeat before it goes live.
+- [ ] 31. Check every card at phone, tablet and laptop sizes; the screen check counts repeats.
+- [ ] 32. Small fix found on the way: the offline helper (sw.js) saves any page you open (like the mockup) as the app's offline copy; it should save only the app's own page.
+
 ## Standing rules
 - All art original: no photos, no copied artwork, no X or Twitter branding.
 - No owl mascot.

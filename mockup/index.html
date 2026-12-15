@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>Daily reels mockup: one fact, one place</title>
+<style>
+:root{--xf:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--xg:#71767b;--xl:#2f3336;--xt:#e7e9ea;--xb:#1d9bf0;--bg:#000;--s1:#16181c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--xt);font-family:var(--xf);font-size:15px;line-height:20px;-webkit-text-size-adjust:100%}
+a{color:var(--xb);text-decoration:none}
+.wrap{max-width:600px;margin:0 auto;border-left:1px solid var(--xl);border-right:1px solid var(--xl);min-height:100vh}
+@media (max-width:600px){.wrap{border:0}section{padding:14px 12px}.post{padding:12px 10px 6px;gap:10px}}
+header.top{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--xl);padding:10px 16px 0}
+.top h1{font-size:20px;line-height:24px;font-weight:800;margin:0 0 2px}
+.top .sub{color:var(--xg);font-size:13px;margin-bottom:8px}
+.pill{display:inline-block;font-size:12px;font-weight:700;border:1px solid #f4212e;color:#f4212e;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+nav.tabs{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;color:var(--xg);font-weight:600;font-size:14px;padding:10px 0 12px;white-space:nowrap}
+nav.tabs a:hover{color:var(--xt)}
+section{border-bottom:1px solid var(--xl);padding:16px}
+section>h2{font-size:20px;line-height:24px;font-weight:800;margin:4px 0 6px}
+section>.lead{color:var(--xg);margin:0 0 12px}
+.n{font-variant-numeric:tabular-nums}
+p{margin:0 0 10px}
+.muted{color:var(--xg)}
+/* ---------- the problem ---------- */
+.dupgrid{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;margin:8px 0 14px}
+.dupgrid .f{font-weight:800;font-size:17px;white-space:nowrap}
+.dupgrid .w{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:12px;line-height:18px;border:1px solid var(--xl);border-radius:999px;padding:0 8px;color:var(--xg);white-space:nowrap}
+.chip.hot{border-color:#f4212e88;color:#ff6b6b}
+.cause{margin:0;padding:0;list-style:none;counter-reset:c}
+.cause li{counter-increment:c;position:relative;padding:0 0 10px 30px}
+.cause li::before{content:counter(c);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;border:1px solid var(--xl);color:var(--xg);font-size:12px;line-height:18px;text-align:center;font-weight:700}
+.dup{outline:1.5px solid #f4212e;outline-offset:1px;border-radius:3px;color:#fff}
+.oldcard{border:1px solid var(--xl);border-radius:16px;padding:12px 14px;margin:6px 0 12px;font-size:14px;line-height:19px}
+.oldcard .h{font-weight:700;margin-bottom:6px;font-size:15px}
+.oldcard .row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.oldcard .row span{border:1px solid var(--xl);border-radius:10px;padding:4px 8px;font-size:12px}
+.oldcard .pic{border:1px dashed var(--xl);border-radius:12px;padding:8px 10px;color:var(--xg);font-size:12px}
+/* ---------- the one-job table ---------- */
+.jobs{display:grid;grid-template-columns:118px 1fr;border:1px solid var(--xl);border-radius:16px;overflow:hidden}
+.jobs div{padding:9px 12px;border-top:1px solid var(--xl);font-size:14px;line-height:19px}
+.jobs div:nth-child(-n+2){border-top:0}
+.jobs .k{font-weight:700;background:var(--s1)}
+/* ---------- the kit ---------- */
+.kit{display:grid;gap:10px}
+.kit .it{border:1px solid var(--xl);border-radius:16px;padding:12px 14px}
+.kit .nm{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--xg);margin-bottom:6px}
+.kit .use{color:var(--xg);font-size:13px;line-height:18px;margin-top:8px}
+/* key phrase, exactly as the app draws it today */
+mark.ky{color:#fff;font-weight:700;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--ac,var(--xb)) 38%,transparent) 62%);padding:0 1px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* the one key number of a card */
+.kn{display:flex;align-items:baseline;gap:8px}
+.kn b{font-size:34px;line-height:38px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kn span{color:var(--xg);font-size:13px;line-height:17px}
+/* a real quote: only words the source printed in quote marks */
+.pq{position:relative;margin:4px 0;padding:6px 0 6px 18px;border-left:3px solid var(--ac,var(--xb));font-size:17px;line-height:24px;font-weight:600}
+.pq::before{content:'\201C';position:absolute;left:12px;top:-14px;font-size:44px;line-height:1;font-weight:800;color:var(--ac,var(--xb));opacity:.55}
+.pq cite{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--xg);font-style:normal}
+/* a paraphrase: who said it, in our words, no quote marks */
+.said{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px;line-height:19px}
+.said b{font-weight:700;white-space:nowrap}
+.said span{color:var(--xt)}
+.said i{grid-column:2;font-style:normal;color:var(--xg);font-size:12px;margin-top:-3px}
+/* remember: the one line to keep */
+.rem{display:flex;gap:10px;align-items:flex-start;border:1px solid color-mix(in srgb,var(--ac,var(--xb)) 45%,transparent);border-radius:14px;padding:10px 12px}
+.rem svg{flex:none;margin-top:1px}
+.rem .t{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ac,var(--xb));margin-bottom:2px}
+/* key point bar (Why it matters), as in the app */
+.why{border-left:3px solid var(--ac,var(--xb));border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--ac,var(--xb)) 9%,transparent);padding:10px 14px}
+.why .wh{color:var(--ac,var(--xb));font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+/* status tags: early count, not confirmed, no date yet */
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;line-height:18px;border-radius:999px;padding:0 8px;border:1px solid #ffad1f88;color:#ffad1f;white-space:nowrap}
+.tag::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+/* versus: two sources give two numbers */
+.vs{display:flex;align-items:stretch;border:1px solid var(--xl);border-radius:14px;overflow:hidden}
+.vs div{flex:1;padding:8px 12px}
+.vs div+div{border-left:1px solid var(--xl)}
+.vs b{display:block;font-size:22px;line-height:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.vs span{color:var(--xg);font-size:12px}
+/* term and meaning */
+.term{display:inline-block;font-weight:800;border-bottom:2px dotted var(--ac,var(--xb))}
+/* scoreboard: a figure against what was expected */
+.score{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--xl);border-radius:14px;overflow:hidden}
+.score div{padding:8px 12px}
+.score div+div{border-left:1px solid var(--xl)}
+.score .l{color:var(--xg);font-size:12px}
+.score .v{font-size:20px;line-height:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.score .e{font-size:12px;color:var(--xg)}
+.beat{color:#00ba7c;font-weight:700}.miss{color:#f4212e;font-weight:700}
+/* ---------- a mood block ---------- */
+.mood{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.mood .sw{width:10px;height:10px;border-radius:50%;background:var(--ac)}
+.mood b{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ac)}
+.rules{margin:0 0 12px;padding:0;list-style:none}
+.rules li{position:relative;padding:0 0 4px 16px;color:var(--xg);font-size:14px;line-height:19px}
+.rules li::before{content:'';position:absolute;left:2px;top:8px;width:6px;height:2px;background:var(--ac)}
+/* the card itself, X-like */
+.post{display:flex;gap:12px;border:1px solid var(--xl);border-radius:16px;padding:12px 14px 6px}
+.av{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--xl);display:grid;place-items:center;color:var(--ac)}
+.body{flex:1;min-width:0}
+.meta{color:var(--xg);font-size:15px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;gap:4px;align-items:center}
+.meta b{color:var(--xt);font-weight:700}
+.meta .tick{color:#00ba7c;font-weight:700}
+.meta .tick.dn{color:#f4212e}
+.post h3{font-size:17px;line-height:22px;font-weight:700;margin:2px 0 6px}
+.post .hook{color:var(--xt);margin:0 0 10px}
+.post figure{margin:0 0 10px;border:1px solid var(--xl);border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--ac) 5%,#000)}
+.post figure svg{display:block;width:100%;height:auto}
+.post figure figcaption{font-size:12px;color:var(--xg);padding:0 12px 8px}
+.strip{display:flex;border:1px solid var(--xl);border-radius:14px;overflow:hidden;margin:0 0 10px}
+.strip div{flex:1;padding:7px 10px;min-width:0}
+.strip div+div{border-left:1px solid var(--xl)}
+.strip .l{color:var(--xg);font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip .v{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.post .why,.post .rem,.post .said,.post .pq,.post .score{margin:0 0 10px}
+.acts{display:flex;justify-content:space-between;color:var(--xg);font-size:13px;padding:4px 0 6px;max-width:360px}
+.parts{margin:10px 0 0;border:1px solid var(--xl);border-radius:16px;overflow:hidden}
+.parts .ph{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:0 14px;border-bottom:1px solid var(--xl)}
+.parts .ph span{flex:none;font-size:13px;font-weight:600;color:var(--xg);padding:9px 0}
+.parts .ph span.on{color:var(--xt);box-shadow:inset 0 -3px 0 var(--ac)}
+.part{padding:12px 14px;border-top:1px solid var(--xl)}
+.part:first-of-type{border-top:0}
+.part h4{margin:0 0 6px;font-size:15px;font-weight:800;display:flex;gap:8px;align-items:center}
+.part h4 i{font-style:normal;width:20px;height:20px;border-radius:50%;border:1px solid var(--xl);font-size:11px;line-height:18px;text-align:center;color:var(--xg)}
+.part ul{margin:0;padding-left:18px}
+.part li{margin-bottom:4px}
+.part .vs,.part .rem{margin:8px 0}
+details.map{margin-top:10px;border:1px solid var(--xl);border-radius:14px}
+details.map summary{cursor:pointer;padding:9px 12px;font-size:14px;font-weight:700;list-style:none}
+details.map summary::-webkit-details-marker{display:none}
+details.map summary::after{content:'Show';float:right;color:var(--xb);font-weight:600}
+details.map[open] summary::after{content:'Hide'}
+.maptab{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:0 12px 10px;font-size:13px;line-height:18px}
+.maptab b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.maptab span{color:var(--xg)}
+.poem{font-size:19px;line-height:28px;font-weight:600;margin:4px 0 10px;padding-left:16px;border-left:3px solid var(--ac)}
+.poem .by{display:block;font-size:13px;font-weight:700;color:var(--xg);margin-top:6px}
+.gloss{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.gloss span{border:1px solid var(--xl);border-radius:10px;padding:3px 8px;font-size:13px}
+.gloss b{font-weight:700}
+.gloss i{font-style:normal;color:var(--xg)}
+.q{border:1px solid var(--xl);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.q b{display:block;margin-bottom:6px}
+.q .opt{display:block;color:var(--xg);font-size:14px;line-height:19px;padding-left:14px;position:relative}
+.q .opt::before{content:'';position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--xg)}
+.q .opt.pick{color:var(--xt)}
+.q .opt.pick::after{content:'my pick';margin-left:6px;font-size:11px;font-weight:700;color:var(--xb);border:1px solid #1d9bf088;border-radius:999px;padding:0 6px}
+.items{margin:0;padding:0;list-style:none}
+.items li{border:1px solid var(--xl);border-radius:14px;padding:9px 12px;margin-bottom:8px;font-size:14px;line-height:19px}
+.items li b{margin-right:4px}
+footer{padding:20px 16px 60px;color:var(--xg);font-size:13px}
+/* ---------- svg text and lines ---------- */
+svg text{font-family:var(--xf);fill:var(--xt)}
+svg .g{fill:var(--xg)}
+svg .sm{font-size:14px}
+svg .md{font-size:16px;font-weight:700}
+svg .lg{font-size:26px;font-weight:800}
+svg .stroke{fill:none;stroke:var(--xl);stroke-width:1}
+svg .ac{fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+/* ---------- motion: plays once on the way down, finished and still on the way up ---------- */
+.anim .ln{stroke-dasharray:1;stroke-dashoffset:1}
+.anim .gr{transform:scaleX(0);transform-box:fill-box;transform-origin:left center}
+.anim .gu{transform:scaleY(0);transform-box:fill-box;transform-origin:center bottom}
+.anim .fd{opacity:0}
+.anim.play .ln{animation:draw 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+.anim.play .gr,.anim.play .gu{animation:grow .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+.anim.play .fd{animation:fade .5s ease-out forwards;animation-delay:var(--d,.6s)}
+.anim.done .ln{stroke-dashoffset:0}
+.anim.done .gr,.anim.done .gu{transform:none}
+.anim.done .fd{opacity:1}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes grow{to{transform:none}}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.anim .ln{stroke-dashoffset:0!important;animation:none!important}.anim .gr,.anim .gu{transform:none!important;animation:none!important}.anim .fd{opacity:1!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>One fact, one place <span class="pill">Mockup, not live</span></h1>
+  <div class="sub">How cards could read by mood, so nothing is said twice. Built from real 15 Dec stories.</div>
+  <nav class="tabs">
+    <a href="#problem">The problem</a><a href="#rule">The rule</a><a href="#kit">Formatting kit</a><a href="#grim">Disaster</a><a href="#markets">Markets</a><a href="#world">World affairs</a><a href="#hope">Good news</a><a href="#lesson">Lesson</a><a href="#poem">Poem</a><a href="#check">Checklist</a><a href="#questions">Questions</a>
+  </nav>
+</header>
+
+<!-- ===================== THE PROBLEM ===================== -->
+<section id="problem">
+  <h2>The problem, on the Gansu story</h2>
+  <p class="lead">Today's card and its full story say the same few facts again and again. Each chip is one place the fact appears.</p>
+  <div class="dupgrid">
+    <span class="f n">5.8</span><span class="w"><span class="chip hot">headline</span><span class="chip hot">why it matters</span><span class="chip hot">what happened</span><span class="chip hot">by the numbers</span></span>
+    <span class="f n">61</span><span class="w"><span class="chip hot">headline</span><span class="chip hot">number strip</span><span class="chip hot">picture</span><span class="chip hot">by the numbers</span></span>
+    <span class="f n">59 / 2</span><span class="w"><span class="chip hot">text</span><span class="chip hot">picture</span><span class="chip hot">story picture</span><span class="chip hot">by the numbers</span></span>
+    <span class="f n">5:13</span><span class="w"><span class="chip hot">hook</span><span class="chip hot">what happened</span><span class="chip hot">number strip</span></span>
+    <span class="f n">5.4</span><span class="w"><span class="chip hot">why it matters</span><span class="chip hot">what happened</span><span class="chip hot">number strip</span></span>
+    <span class="f">Snow</span><span class="w"><span class="chip hot">hook</span><span class="chip hot">text</span><span class="chip hot">what happened</span><span class="chip hot">what to watch</span></span>
+    <span class="f">Xi at G20</span><span class="w"><span class="chip hot">why it matters</span><span class="chip hot">what happened</span><span class="chip hot">connects to</span></span>
+  </div>
+  <div class="oldcard" aria-label="Today's card, repeats outlined in red">
+    <div class="h">A <span class="dup">5.8</span> earthquake in China’s Gansu province kills at least <span class="dup">61</span> people in freezing cold</div>
+    <div>The quake hit Huining county in Baiyin city at a depth of about <span class="dup">10 km</span>, killing at least <span class="dup">59</span> in Gansu and <span class="dup">2</span> in neighbouring Ningxia, with more than <span class="dup">121</span> injured.</div>
+    <div class="row"><span>Dead <b class="dup">61+</b></span><span>Injured <b class="dup">121+</b></span><span>Depth <b class="dup">~10 km</b></span></div>
+    <div class="pic">Picture: “Where the dead were” <span class="dup">59</span> vs <span class="dup">2</span>, and DEAD <span class="dup">61+</span></div>
+  </div>
+  <p><b>Why it happens, at the root</b></p>
+  <ol class="cause">
+    <li>The rules ask every part to stand on its own. Headline, hook, text, number strip, chart, Why it matters and each story part are written separately, so each one restates the main facts to make sense alone.</li>
+    <li>The app builds every picture from the number strip and the chart, so the picture draws numbers the card already shows. The story's “By the numbers” part draws its own strip a second time.</li>
+    <li>Nothing checks for repeats. The day checker even fails a news card that has no key number, which pushes the same number into more places.</li>
+    <li>The 6:40 AM refresh follows those rules, so every new day repeats in the same way.</li>
+  </ol>
+</section>
+
+<!-- ===================== THE RULE ===================== -->
+<section id="rule">
+  <h2>The rule: every part has one job</h2>
+  <p class="lead">A fact lives in one place. The next part adds something new or stays out.</p>
+  <div class="jobs">
+    <div class="k">Headline</div><div>What happened, with the one number that matters most.</div>
+    <div class="k">Hook</div><div>The scene or the surprise. No number from the headline.</div>
+    <div class="k">Picture</div><div>What words can't show: a split, a change over time, a comparison, a gap. Never the headline number on its own.</div>
+    <div class="k">Text</div><div>Who, how and what next. Only facts not said above.</div>
+    <div class="k">Number strip</div><div>Only numbers said nowhere else. If there are none, no strip.</div>
+    <div class="k">Why it matters</div><div>The consequence, never a recap.</div>
+    <div class="k">Story parts</div><div>Each one goes deeper: detail, context, what to watch. None repeats the card.</div>
+    <div class="k">Remember</div><div>One line worth keeping after you scroll on.</div>
+  </div>
+</section>
+
+<!-- ===================== THE KIT ===================== -->
+<section id="kit">
+  <h2>The formatting kit</h2>
+  <p class="lead">Eight pieces, one look across the app. Each mood below uses only the ones it needs.</p>
+  <div class="kit">
+    <div class="it"><div class="nm">Key number</div>
+      <div class="kn"><b>84%</b><span>chose web and print<br>once the decoy was there</span></div>
+      <div class="use">Large, at most one per card, and only where the number is the story. Not on grim cards.</div></div>
+    <div class="it"><div class="nm">Key phrase</div>
+      <div>Talks on an interim deal are <mark class="ky">substantially concluded</mark>.</div>
+      <div class="use">The words to remember in a sentence. One or two per card, as in the app today.</div></div>
+    <div class="it"><div class="nm">Quote, real words only</div>
+      <blockquote class="pq">Dhai akhar prem ka, padhe so pandit hoy.<cite>Kabir, 15th century</cite></blockquote>
+      <div class="use">Only words a source printed in quote marks.</div></div>
+    <div class="it"><div class="nm">Who said what, in our words</div>
+      <div class="said"><b>Rachel Ziemba</b><span>The deal so far lacks substance.</span><i>Analyst, to Al Jazeera</i></div>
+      <div class="use">For paraphrases. No quote marks, so nothing reads as a quote that isn't one.</div></div>
+    <div class="it"><div class="nm">Remember</div>
+      <div class="rem"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 2h8v14l-4-3-4 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" style="color:var(--xb)"/></svg><div><div class="t">Remember</div>Decide what you need before you look at the options.</div></div>
+      <div class="use">One line at the end of a story. Lessons and poems always; news when there is a real takeaway.</div></div>
+    <div class="it"><div class="nm">Status tag</div>
+      <span class="tag">Early count</span> <span class="tag">No flight date yet</span>
+      <div class="use">Says a number may change or a step hasn't happened. Sits in the card's top line.</div></div>
+    <div class="it"><div class="nm">Two sources, two numbers</div>
+      <div class="vs"><div><span>China's agency</span><b>5.8</b></div><div><span>US Geological Survey</span><b>5.4</b></div></div>
+      <div class="use">When sources disagree, show both once, side by side, instead of repeating each in the text.</div></div>
+    <div class="it"><div class="nm">Term and meaning</div>
+      <div><span class="term">Backlog (RPO)</span>: contracts signed but not yet delivered.</div>
+      <div class="use">A word a reader may not know, explained once where it first appears.</div></div>
+  </div>
+</section>
+
+<!-- ===================== GRIM: DISASTER ===================== -->
+<section id="grim" style="--ac:#8b98a5">
+  <div class="mood"><span class="sw"></span><b>Grim · disaster</b></div>
+  <h2>Gansu earthquake, redone</h2>
+  <ul class="rules">
+    <li>Quiet: grey lines, one muted red, no big numbers, nothing playful.</li>
+    <li>The toll is said once, in the headline. An <span class="tag" style="font-size:11px">Early count</span> tag says it may rise.</li>
+    <li>The picture shows where the dead were, not the total again.</li>
+  </ul>
+  <article class="post">
+    <div class="av"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M2 12h4l2-6 3 11 3-8 2 3h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="body">
+      <div class="meta"><b>World news</b>· Mon · Gansu quake <span class="tag" style="margin-left:4px">Early count</span></div>
+      <h3>Quake in China’s Gansu province kills at least 61 people in freezing cold</h3>
+      <p class="hook">It struck at 5:13 in the morning, while most people were asleep, in hill villages under snow.</p>
+      <figure class="anim">
+        <svg viewBox="0 0 480 196" role="img" aria-label="Where the dead were: 59 in Gansu, 2 in Ningxia">
+          <polyline class="soft ln" pathLength="1" points="16,40 120,40 140,40 150,22 160,60 170,14 182,66 194,30 204,48 214,40 464,40"/>
+          <text x="16" y="94" class="md">Where the dead were</text>
+          <rect x="16" y="108" width="448" height="26" rx="6" fill="none" stroke="#2f3336"/>
+          <rect class="gr" x="16" y="108" width="439" height="26" rx="6" fill="#8b98a5" fill-opacity=".55"/>
+          <rect class="gr" style="--d:.5s" x="455" y="108" width="9" height="26" rx="3" fill="#c4534a"/>
+          <text x="16" y="156" class="sm fd">Gansu</text><text x="16" y="174" class="md fd n">59</text>
+          <text x="464" y="156" class="sm fd" text-anchor="end">Ningxia, next door</text><text x="464" y="174" class="md fd" text-anchor="end">2</text>
+        </svg>
+      </figure>
+      <p>About 900 rescuers are working on frozen mountain roads in Huining county. More than 121 people are hurt.</p>
+      <div class="strip">
+        <div><div class="l">Depth</div><div class="v">~10 km</div></div>
+        <div><div class="l">Felt in Lanzhou</div><div class="v">143 km off</div></div>
+        <div><div class="l">Snowing since</div><div class="v">Dec 12</div></div>
+      </div>
+      <div class="why"><div class="wh">Why it matters</div>Xi Jinping ordered an all-out rescue from the G20 in Miami.</div>
+      <div class="acts"><span>5 parts</span><span>Numbers</span><span>Save</span><span>Share</span></div>
+    </div>
+  </article>
+  <div class="parts">
+    <div class="ph"><span class="on">What happened</span><span>By the numbers</span><span>What to watch</span><span>Remember</span></div>
+    <div class="part"><h4><i>1</i>What happened</h4>
+      <p>Walls cracked, houses fell, and roads gave way to collapses and landslides. Relief teams are sending tents, heaters and warm clothing.</p></div>
+    <div class="part"><h4><i>2</i>By the numbers</h4>
+      <div class="vs"><div><span>China's quake agency</span><b>5.8</b></div><div><span>US Geological Survey</span><b>5.4</b></div></div>
+      <p class="muted" style="margin:0">Early reports put the toll at 39. It rose through Monday.</p></div>
+    <div class="part"><h4><i>3</i>What to watch</h4>
+      <ul><li>Villages still cut off by landslides and snow.</li><li>Shelter for families, with nights below freezing.</li><li>Aftershocks, common after quakes this size here.</li></ul></div>
+    <div class="part"><h4><i>4</i>Remember</h4>
+      <div class="rem" style="--ac:#8b98a5"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 2h8v14l-4-3-4 3z" fill="none" stroke="#8b98a5" stroke-width="1.6" stroke-linejoin="round"/></svg><div>Rural homes here are often built of mud brick, which collapses easily in a quake.</div></div></div>
+  </div>
+  <details class="map"><summary>Where each fact lives now</summary>
+    <div class="maptab">
+      <b>61</b><span>headline only</span><b>5:13</b><span>hook only</span><b>59 / 2</b><span>picture only</span><b>900, 121</b><span>text only</span>
+      <b>10 km, 143 km, Dec 12</b><span>number strip only</span><b>Xi at G20</b><span>Why it matters only</span><b>5.8 vs 5.4</b><span>By the numbers only</span><b>39</b><span>By the numbers only</span><b>Mud brick</b><span>Remember only</span>
+    </div></details>
+</section>
+
+<!-- ===================== MARKETS ===================== -->
+<section id="markets" style="--ac:#00ba7c">
+  <div class="mood"><span class="sw"></span><b>Markets · mixed news</b></div>
+  <h2>Oracle results</h2>
+  <ul class="rules">
+    <li>Numbers are the story, so they get room: a scoreboard of actual against expected, green for a beat, red for a miss.</li>
+    <li>The share move sits in the top line, like a ticker. Forecasts are dashed in charts.</li>
+    <li>The text explains what the numbers mean, and never reads them out again.</li>
+  </ul>
+  <article class="post">
+    <div class="av"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 17l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="body">
+      <div class="meta"><b>Markets</b>· Mon close · ORCL <span class="tick">▲ 1.46%</span> $98.60</div>
+      <h3>Oracle’s cloud sales jump 80% and beat forecasts, but its order backlog shrinks</h3>
+      <div class="score">
+        <div><div class="l">Revenue</div><div class="v">$22.1B</div><div class="e"><span class="beat">Beat</span> $21.3B expected · up 38%</div></div>
+        <div><div class="l">Earnings a share</div><div class="v">$2.04</div><div class="e"><span class="beat">Beat</span> $1.89 expected</div></div>
+      </div>
+      <figure class="anim" style="margin-top:10px">
+        <svg viewBox="0 0 480 170" role="img" aria-label="Backlog, $ billion: 664 last quarter, 692 expected, 638 this quarter">
+          <text x="16" y="28" class="md">Signed future business, $ billion</text>
+          <line class="stroke" x1="40" y1="96" x2="440" y2="96"/>
+          <text x="40" y="122" class="sm g n" text-anchor="middle">620</text><text x="240" y="122" class="sm g n" text-anchor="middle">660</text><text x="440" y="122" class="sm g n" text-anchor="middle">700</text>
+          <line class="stroke" x1="240" y1="90" x2="240" y2="102"/>
+          <circle class="fd" style="--d:.1s" cx="260" cy="96" r="7" fill="#71767b"/>
+          <text class="sm fd" style="--d:.1s" x="260" y="74" text-anchor="middle">Last quarter 664</text>
+          <circle class="fd" style="--d:.3s" cx="400" cy="96" r="7" fill="none" stroke="#e7e9ea" stroke-dasharray="3 3" stroke-width="1.5"/>
+          <text class="sm fd g" style="--d:.3s" x="400" y="74" text-anchor="middle">Expected 692</text>
+          <path class="ln" style="--d:.5s;stroke:#f4212e" pathLength="1" d="M252 96 L 140 96" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+          <circle class="fd" style="--d:1.2s" cx="130" cy="96" r="8" fill="#f4212e"/>
+          <text class="md fd" style="--d:1.2s;fill:#f4212e" x="130" y="150" text-anchor="middle">638 now</text>
+        </svg>
+      </figure>
+      <p>Cloud infrastructure grew 146%, yet free cash flow was −$24.4B as Oracle pours money into <mark class="ky">AI data centres</mark>.</p>
+      <div class="why"><div class="wh">Why it matters</div>Oracle builds for the AI boom, so its orders are read as a gauge of the whole boom.</div>
+      <div class="rem"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 2h8v14l-4-3-4 3z" fill="none" stroke="#00ba7c" stroke-width="1.6" stroke-linejoin="round"/></svg><div><span class="term">Backlog (RPO)</span>: contracts signed but not yet delivered.</div></div>
+      <div class="acts"><span>5 parts</span><span>Numbers</span><span>Save</span><span>Share</span></div>
+    </div>
+  </article>
+  <details class="map"><summary>Where each fact lives now</summary>
+    <div class="maptab"><b>80%</b><span>headline only</span><b>+1.46%, $98.60</b><span>top line only</span><b>$22.1B, 38%, $2.04</b><span>scoreboard only</span><b>664, 692, 638</b><span>picture only</span><b>146%, −$24.4B</b><span>text only</span></div></details>
+</section>
+
+<!-- ===================== WORLD AFFAIRS ===================== -->
+<section id="world" style="--ac:#1d9bf0">
+  <div class="mood"><span class="sw"></span><b>World affairs · analysis</b></div>
+  <h2>India and US trade deal</h2>
+  <ul class="rules">
+    <li>The picture tells how we got here as a timeline, so the text doesn't have to.</li>
+    <li>Leaders' words are paraphrased with a name and a source. Quote marks only for exact words.</li>
+    <li>One key phrase, and a clear line on what hasn't happened yet.</li>
+  </ul>
+  <article class="post">
+    <div class="av"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 11h16M11 3c3 3 3 13 0 16M11 3c-3 3-3 13 0 16" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div>
+    <div class="body">
+      <div class="meta"><b>World news</b>· Mon · India–US deal <span class="tag" style="margin-left:4px">Not signed yet</span></div>
+      <h3>India and the US wrap up talks on a first trade deal, with a 17% tariff on Indian goods</h3>
+      <p class="hook">Dairy and grain stay off the table.</p>
+      <figure class="anim">
+        <svg viewBox="0 0 480 200" role="img" aria-label="US tariff on Indian goods: 50% in 2025, 18% from February 2026, 17% in this deal">
+          <text x="16" y="26" class="md">US tariff on Indian goods</text>
+          <line class="stroke" x1="40" y1="160" x2="456" y2="160"/>
+          <text x="40" y="54" class="sm g">50%</text>
+          <path class="ac ln" pathLength="1" d="M130 60 L300 60 L300 124 L420 124 L420 126 L444 126"/>
+          <circle class="fd" style="--d:.1s" cx="60" cy="160" r="4" fill="#1d9bf0"/>
+          <text class="sm fd" style="--d:.1s" x="60" y="182" text-anchor="middle">Talks begin</text>
+          <text class="sm g fd" style="--d:.1s" x="60" y="196" text-anchor="middle">Feb 2025</text>
+          <text class="md fd" style="--d:.4s" x="215" y="52" text-anchor="middle">50%</text>
+          <text class="sm g fd" style="--d:.4s" x="215" y="78" text-anchor="middle">over Russian oil, 2025</text>
+          <text class="md fd" style="--d:.7s" x="360" y="114" text-anchor="middle">18%</text>
+          <text class="sm g fd" style="--d:.7s" x="300" y="182" text-anchor="middle">Feb 2026</text>
+          <circle class="fd" style="--d:1s" cx="444" cy="126" r="6" fill="#1d9bf0"/>
+          <text class="sm g fd" style="--d:1s" x="456" y="182" text-anchor="end">This deal</text>
+        </svg>
+      </figure>
+      <p>Goyal and Greer signed a joint statement in Doral saying talks are <mark class="ky">substantially concluded</mark>. About $16 billion of exports in 1,850+ product lines would be exempt, and generic medicines stay duty-free.</p>
+      <div class="said">
+        <b>Trump</b><span>One of the biggest trade deals ever made.</span>
+        <b>Modi</b><span>A very strong deal.</span>
+        <b>Rachel Ziemba</b><span>So far it lacks substance.</span><i>Analyst, to Al Jazeera</i>
+      </div>
+      <div class="why" style="margin-top:10px"><div class="wh">What's next</div>Both sides start the steps to sign. No date is set, and the list of eligible goods comes with the final text.</div>
+      <div class="acts"><span>5 parts</span><span>Numbers</span><span>Save</span><span>Share</span></div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== GOOD NEWS ===================== -->
+<section id="hope" style="--ac:#ffd400">
+  <div class="mood"><span class="sw"></span><b>Good news · hopeful</b></div>
+  <h2>Somali Airlines is back</h2>
+  <ul class="rules">
+    <li>Warm accent, open layout, the picture carries the long gap in time.</li>
+    <li>Hope stays honest: a tag says what is still missing.</li>
+  </ul>
+  <article class="post">
+    <div class="av"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M2 13l8-2 6-7c1-1 3 0 2 2l-4 7 1 6-2 1-3-5-6 1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+    <div class="body">
+      <div class="meta"><b>World news</b>· Mon · Somali Airlines <span class="tag" style="margin-left:4px">No flight date yet</span></div>
+      <h3>Somalia’s national airline is back after 35 years on the ground</h3>
+      <figure class="anim">
+        <svg viewBox="0 0 480 150" role="img" aria-label="Somali Airlines flew from 1964 to 1991, was grounded until 2026, and is now back">
+          <line class="ac ln" pathLength="1" x1="24" y1="70" x2="170" y2="70" style="stroke-width:6"/>
+          <line x1="176" y1="70" x2="440" y2="70" stroke="#71767b" stroke-width="2" stroke-dasharray="4 6" class="fd" style="--d:1.2s"/>
+          <circle class="fd" style="--d:1.4s" cx="452" cy="70" r="9" fill="#ffd400"/>
+          <text x="24" y="48" class="md">Flying</text><text x="300" y="48" class="sm g" text-anchor="middle">Grounded</text><text x="456" y="48" class="md" text-anchor="end">Back</text>
+          <text x="24" y="100" class="sm g">1964</text><text x="176" y="100" class="sm g" text-anchor="middle">1991</text><text x="456" y="100" class="sm g" text-anchor="end">2026</text>
+          <text x="456" y="128" class="sm fd" style="--d:1.4s" text-anchor="end">with 2 planes</text>
+        </svg>
+      </figure>
+      <p>A Dash 8-400 in its colours <mark class="ky">landed in Mogadishu</mark>. A Boeing 737-400 joins it to start.</p>
+      <div class="why"><div class="wh">Why it matters</div>A national airline is a sign of a state rebuilding. About 10,000 tourists came in 2024, up 50%.</div>
+      <div class="acts"><span>5 parts</span><span>Numbers</span><span>Save</span><span>Share</span></div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== LESSON ===================== -->
+<section id="lesson" style="--ac:#7856ff">
+  <div class="mood"><span class="sw"></span><b>Lesson · playful</b></div>
+  <h2>The decoy effect</h2>
+  <ul class="rules">
+    <li>Opens with a question. The idea is named once, as a term with its meaning.</li>
+    <li>The picture is the experiment: the offer, then what people picked. The text tells the story without its numbers.</li>
+    <li>Ends with a Remember line and a Try it.</li>
+  </ul>
+  <article class="post">
+    <div class="av"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="5" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 9h8M7 13h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+    <div class="body">
+      <div class="meta"><b>Lessons</b>· Today · Persuasion</div>
+      <h3>Why does the large popcorn suddenly look smart?</h3>
+      <p><span class="term">Decoy effect</span>: adding a clearly worse option makes another option look like a bargain. Nobody is meant to pick the decoy.</p>
+      <figure class="anim">
+        <svg viewBox="0 0 480 250" role="img" aria-label="The offer: web only $59, print only $125, web and print $125. What students picked: 16%, 0%, 84%">
+          <text x="16" y="26" class="md">The offer</text>
+          <rect x="16" y="38" width="140" height="56" rx="10" fill="none" stroke="#2f3336"/>
+          <text x="86" y="60" class="sm g" text-anchor="middle">Web only</text><text x="86" y="82" class="md" text-anchor="middle">$59</text>
+          <rect x="170" y="38" width="140" height="56" rx="10" fill="none" stroke="#71767b" stroke-dasharray="4 4"/>
+          <text x="240" y="60" class="sm g" text-anchor="middle">Print only · decoy</text><text x="240" y="82" class="md" text-anchor="middle">$125</text>
+          <rect x="324" y="38" width="140" height="56" rx="10" fill="none" stroke="#7856ff" stroke-width="2"/>
+          <text x="394" y="60" class="sm g" text-anchor="middle">Web + print</text><text x="394" y="82" class="md" text-anchor="middle">$125</text>
+          <text x="16" y="132" class="md">What students picked</text>
+          <rect class="gr" x="16" y="146" width="69" height="18" rx="4" fill="#71767b"/><text x="16" y="180" class="sm g">Web only</text><text x="94" y="160" class="sm fd n">16%</text>
+          <text x="170" y="160" class="sm g">Print only: nobody</text>
+          <rect class="gr" style="--d:.3s" x="16" y="196" width="360" height="22" rx="4" fill="#7856ff"/><text x="384" y="212" class="md fd n" style="--d:.9s">84%</text><text x="16" y="236" class="sm g">Web + print</text>
+        </svg>
+        <figcaption>Dan Ariely's students, choosing a magazine deal</figcaption>
+      </figure>
+      <p>Print-only cost the same as both, so it made the bundle look like a steal. Take the decoy away and most people went back to web-only.</p>
+      <div class="rem"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 2h8v14l-4-3-4 3z" fill="none" stroke="#7856ff" stroke-width="1.6" stroke-linejoin="round"/></svg><div><div class="t">Remember</div>When a third option appears, ask whether it helps you choose or steers you.</div></div>
+      <div class="why"><div class="wh">Try it</div>On a menu or a plan page, find the option almost nobody would pick. What is it pushing you toward?</div>
+      <div class="acts"><span>5 parts</span><span>Quiz</span><span>Save</span><span>Share</span></div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== POEM ===================== -->
+<section id="poem" style="--ac:#e8a0b4">
+  <div class="mood"><span class="sw"></span><b>Poem · tender</b></div>
+  <h2>Two and a half letters of love</h2>
+  <ul class="rules">
+    <li>No numbers, no charts, nothing loud. The lines lead, in Roman script.</li>
+    <li>The heart of the poem gets the key phrase mark; its meaning sits once, under it.</li>
+    <li>Hard words are a small glossary, and it ends on one line to keep.</li>
+  </ul>
+  <article class="post">
+    <div class="av"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 18s-7-4.3-7-9a3.8 3.8 0 0 1 7-2 3.8 3.8 0 0 1 7 2c0 4.7-7 9-7 9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+    <div class="body">
+      <div class="meta"><b>Poetry &amp; shayari</b>· Sit with this</div>
+      <div class="poem">Pothi padhi padhi jag mua, pandit bhaya na koy,<br><mark class="ky">Dhai akhar prem ka</mark>, padhe so pandit hoy.<span class="by">Kabir, 15th century</span></div>
+      <figure class="anim">
+        <svg viewBox="0 0 480 130" role="img" aria-label="An open book, and a small heart rising from it">
+          <path class="soft ln" pathLength="1" d="M240 108 C200 92 150 92 112 104 L112 46 C150 34 200 34 240 50 C280 34 330 34 368 46 L368 104 C330 92 280 92 240 108 Z M240 50 L240 108"/>
+          <path class="ac ln" style="--d:.8s" pathLength="1" d="M240 34 C232 26 220 30 224 40 C228 48 240 52 240 52 C240 52 252 48 256 40 C260 30 248 26 240 34 Z"/>
+        </svg>
+      </figure>
+      <p class="muted">The world died reading book after book, and no one became wise. Whoever reads the two and a half letters of love, prem, becomes truly wise.</p>
+      <div class="gloss"><span><b>pothi</b> <i>book</i></span><span><b>pandit</b> <i>scholar</i></span><span><b>dhai akhar</b> <i>2½ letters</i></span></div>
+      <div class="rem"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 2h8v14l-4-3-4 3z" fill="none" stroke="#e8a0b4" stroke-width="1.6" stroke-linejoin="round"/></svg><div><div class="t">Line to keep</div>Knowledge without kindness is only half learned.</div></div>
+      <div class="acts"><span>4 parts</span><span>Save</span><span>Share</span></div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== CHECKLIST ===================== -->
+<section id="check">
+  <h2>What goes on the checklist</h2>
+  <p class="lead">Added to CHECKLIST.md as items 24 to 31. Nothing is built until you say go.</p>
+  <ul class="items">
+    <li><b>24.</b>Write the one-job rule and the formatting kit into the rulebook (DATA-SPEC and QUALITY-RULES), with the moods above.</li>
+    <li><b>25.</b>Day checker: fail a card when a number, name or phrase is repeated across parts, and stop requiring a key number on every news card.</li>
+    <li><b>26.</b>Pictures: stop drawing the number strip into the picture. Each picture shows what the text can't (split, change, comparison, timeline).</li>
+    <li><b>27.</b>New pieces in the app: status tag, two-sources pair, who-said-what lines, term and meaning, scoreboard, Remember line, glossary.</li>
+    <li><b>28.</b>A mood style for each kind of card, as in this mockup.</li>
+    <li><b>29.</b>Rewrite 13, 14 and 15 Dec and the built-in lessons and poems to the new rule.</li>
+    <li><b>30.</b>Update the 6:40 AM refresh so each new day is written this way, and the checker blocks a repeat before it goes live.</li>
+    <li><b>31.</b>Check every card at phone, tablet and laptop sizes, and add a repeat count to the screen check.</li>
+  </ul>
+</section>
+
+<!-- ===================== QUESTIONS ===================== -->
+<section id="questions">
+  <h2>Questions before I build</h2>
+  <div class="q"><b>1. Should the headline keep its one number?</b>
+    <span class="opt pick">Yes, the one number that matters most, said nowhere else</span><span class="opt">No numbers in headlines</span></div>
+  <div class="q"><b>2. The row of three numbers on the feed card</b>
+    <span class="opt pick">Keep it only when it has numbers said nowhere else</span><span class="opt">Drop it from the feed, keep it in the full story</span></div>
+  <div class="q"><b>3. The mood styles above</b>
+    <span class="opt pick">Use them as shown</span><span class="opt">Change some: tell me which</span></div>
+  <div class="q"><b>4. Past days</b>
+    <span class="opt pick">Rewrite 13 to 15 Dec too</span><span class="opt">Only from the next day onwards</span></div>
+</section>
+
+<footer>This page is a mockup on its own address. The live app is unchanged. All numbers come from the 15 Dec stories and their sources.</footer>
+</div>
+<script>
+(function(){
+  var lastY=window.scrollY,down=true;
+  addEventListener('scroll',function(){var y=window.scrollY;if(y!==lastY){down=y>lastY;lastY=y}},{passive:true});
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.anim');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('done')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+    var above=e.boundingClientRect.top<0;
+    e.target.classList.add(!still&&down&&!above?'play':'done')})},{threshold:.4});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
