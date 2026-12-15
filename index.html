@@ -739,6 +739,8 @@ body{min-height:100dvh}
 @keyframes ln-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes ln-fade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.art .lnd,.art .lnf{animation:none!important}}
+/* a lesson's own chart, scaled into the card: text a little larger so it stays readable */
+.lemb .t{font-size:17px}.lemb .ts{font-size:15.5px}.lemb .tb{font-size:52px}
 /* ---------- side-by-side tables in a full story ---------- */
 .cmp{max-width:560px;margin:10px auto 14px}
 .cmp h5{margin:0 0 6px;font:800 12px/1 var(--ff,Inter,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--ac,#ffc857)}
@@ -2777,7 +2779,7 @@ const lFmt=(n,v,sg)=>{v=v||{};if(n==null||isNaN(n))return '';const d=v.dec!=null
  const s=Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});return (n<0?'−':sg&&n>0?'+':'')+(v.pre||'')+s+(v.unit??v.suf??'')};
 const lWrap=(t,fs,w,max)=>{const cpl=Math.max(6,Math.floor(w/(fs*.56))),W=String(t||'').split(/\s+/).filter(Boolean),L=[];let c='';
  for(const x of W){if((c+' '+x).trim().length>cpl&&c){L.push(c);c=x}else c=(c+' '+x).trim()}if(c)L.push(c);
- if(L.length>max){const k=L.slice(0,max);k[max-1]=k[max-1].replace(/\s*\S*$/,'')+'…';return k}return L};
+ if(L.length>max){const k=L.slice(0,max);k[max-1]=(/\s/.test(k[max-1])?k[max-1].replace(/\s*\S*$/,''):k[max-1])+'…';return k}return L};
 
 /* ---- line icons, drawn on a 24 grid ---- */
 const LIC={
@@ -2855,10 +2857,10 @@ const lBack=(o,t,h)=>{const s=hsh(o.id||o.cap||'x'),L=LBGS[o.k]||LBGS.news,b=L[s
 function lFacts(F,x,y,w){if(!F||!F.length)return '';const [l,v]=F[0],vs=String(v??''),n=lNumOf(vs),sg=/^[+−-]/.test(vs.trim()),c=sg&&n?n<0?DNC:UPC:'var(--fg)';
  let fs=aFs(vs,34,w,LFF,16),uw=Math.min(w,aW(vs,fs)+4),vt;
  const two=n==null&&/\s/.test(vs.trim())&&aW(vs,34,LFF)>w*1.25;
- if(two){const L=lWrap(vs,20,w,2);fs=Math.min(...L.map(t=>aFs(t,20,w,LFF,12)));uw=Math.min(w,Math.max(...L.map(t=>aW(t,fs,LFF)))+4);vt=L.map((t,i)=>lT(x,y+(L.length>1?24+i*23:36),t,{fs,fw:800,f:c,a:'start'})).join('')}
+ let uy=47;if(two){let L=lWrap(vs,20,w,2);if(/\u2026|\.\.\.$/.test(L[L.length-1]||'')||L.join(' ').length<vs.trim().length-1)L=lWrap(vs,16,w,3);const f0=L.length>2?16:20;fs=Math.min(...L.map(t=>aFs(t,f0,w,LFF,12)));const lh=Math.round(fs*1.15);uw=Math.min(w,Math.max(...L.map(t=>aW(t,fs,LFF)))+4);vt=L.map((t,i)=>lT(x,y+20+fs*.2+i*lh,t,{fs,fw:800,f:c,a:'start'})).join('');uy=Math.round(y+20+fs*.2+(L.length-1)*lh+12)}
  else vt=lT(x,y+36,vs,{fs,fw:800,f:c,a:'start'});
- let s=lF(lT(x,y,String(l).toUpperCase(),{fs:9.5,fw:700,op:.6,a:'start',mw:w,ls:'.06em'}),.1)+lF(vt,.25)+lP(`M${x} ${y+(two?55:47)}H${l1(x+uw)}`,{c:'var(--ac)',w:2,d:.35,cap:'butt'});
- if(F[1])s+=lF(lT(x,y+72,String(F[1][0]),{fs:9.5,fw:600,op:.55,a:'start',mw:w})+lT(x,y+90,String(F[1][1]),{fs:aFs(String(F[1][1]),16,w,LFF,10),fw:700,a:'start'}),.6);
+ let s=lF(lT(x,y,String(l).toUpperCase(),{fs:9.5,fw:700,op:.6,a:'start',mw:w,ls:'.06em'}),.1)+lF(vt,.25)+lP(`M${x} ${two?uy:y+47}H${l1(x+uw)}`,{c:'var(--ac)',w:2,d:.35,cap:'butt'});
+ const y2=two?Math.max(y+72,uy+20):y+72;if(F[1])s+=lF(lT(x,y2,String(F[1][0]),{fs:9.5,fw:600,op:.55,a:'start',mw:w})+lT(x,y2+18,String(F[1][1]),{fs:aFs(String(F[1][1]),16,w,LFF,10),fw:700,a:'start'}),.6);
  return s}
 /* a kicker: small icon and a few words, top left */
 const lKick=(ic,t,x,y,w)=>lIcon(ic,x,y-11,.62,{d:.05,w:1.5})+lF(lT(x+21,y+1,String(t).toUpperCase(),{fs:9.5,fw:700,f:'var(--ac)',a:'start',mw:w-21,ls:'.06em'}),.05);
@@ -2947,6 +2949,18 @@ LCH.bubbles=(v,R)=>{const I=(v.items||[]).filter(i=>lNumOf(i.v)>0).slice(0,5);if
 /* a story whose chart is a single picture word (chip, oil, capitol...) shows its icon large with its number */
 LCH.icon=(v,R,ic)=>{const sz=Math.min(R.w,R.h)*.5,cx=R.x+R.w/2;let s=lIcon(ic,cx-sz/2,R.y+4,sz/24,{w:1.6,d:.1});const n=lNumOf(v&&v.v);
  if(n!=null)s+=lF(lT(cx,R.y+sz+30,lFmt(n,v,/^\+/.test(v.pre||'')?0:0),{fs:20,fw:800,f:'var(--ac)',mw:R.w}),.5);if(v&&v.l)s+=lF(lT(cx,R.y+sz+(n!=null?46:28),v.l,{fs:9,fw:600,op:.6,mw:R.w}),.6);return s};
+/* lessons that have a drawn chart of their own (no figures): shown as is, scaled into the card */
+LCH.trolley=(v,R)=>{const x0=R.x,y=R.y+R.h*.66,fx=R.x+R.w*.34,ex=R.x+R.w-4,y1=R.y+R.h*.2;
+ let s=lP(`M${x0} ${l1(y)}H${l1(ex)}`,{w:1.8,d:.1,cap:'butt'})+lP(`M${l1(fx)} ${l1(y)}L${l1(ex)} ${l1(y1)}`,{w:1.8,c:'var(--ac)',d:.5,cap:'butt'});
+ s+=lP(`M${l1(fx-6)} ${l1(y+24)}L${l1(fx+8)} ${l1(y+4)}`,{w:2,c:'var(--ac)',d:.9})+lP(lCirc(fx-6,y+26,3),{w:1.4,c:'var(--ac)',d:.9});
+ s+=lF(lT(ex,y-8,'5',{fs:20,fw:800,a:'end'})+lT(ex,y+16,'on this track',{fs:8.5,fw:600,op:.6,a:'end'}),.7)+lF(lT(ex,y1-8,'1',{fs:20,fw:800,f:'var(--ac)',a:'end'})+lT(ex-16,y1-10,'if you pull',{fs:8.5,fw:600,op:.6,a:'end'}),1);
+ return s+lF(lT(fx,y+44,'The lever',{fs:8.5,fw:600,op:.6}),1.1)};
+LCH.crowd=(v,R)=>{const c=7,r=5,g=Math.min((R.w-8)/c,(R.h-30)/5);let P=[];for(let i=0;i<5;i++)for(let j=0;j<c;j++)P.push([R.x+4+g*(j+.5),R.y+g*(i+.5)]);
+ let s=lF(`<path d="${lDots(P,r*.55)}" fill="var(--fg)" opacity=".4"/>`,.1);const q=P[17];s+=lP(lCirc(q[0],q[1],r+4),{c:'var(--ac)',w:1.8,d:.6});
+ return s+lF(lT(R.x+R.w/2,R.y+g*5+18,'Which one is you? You don’t know',{fs:8.5,fw:600,op:.65,mw:R.w}),.9)};
+const LNOEMB=new Set(['crowd','trolley']);
+const lEmbed=(v,R)=>{const k=v&&v.k;if(!k||LNOEMB.has(k)||typeof V=='undefined'||!V[k])return '';let s='';try{s=V[k](v)}catch(e){return ''}
+ if(!/^<svg[^>]*>/.test(s))return '';return s.replace(/^<svg[^>]*>/,`<svg class="lemb" x="${R.x}" y="${R.y}" width="${R.w}" height="${R.h}" viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet" overflow="hidden">`)};
 const lChart=(v,R,ic)=>{v=v||{};const f=LCH[v.k];let s='';try{if(f)s=f(v,R)}catch(e){s=''}if(!s&&Array.isArray(v.items)&&v.items.length&&lNumOf(v.items[0].v)!=null)s=LCH.bars(v,R);return s||LCH.icon(v,R,ic)};
 
 /* ---- poems: one quiet drawing in a single line ---- */
@@ -2970,6 +2984,8 @@ SC.line=o=>{const hero=o.vb==HERO_VB,top=hero?-40:0,H=hero?240:200,dy=hero?-20:0
   if(o.by)body+=lF(lT(tx,152,o.by,{fs:9.5,fw:600,op:.55,a:'start',mw:150}),.6)}
  else if(o.k=='lesson'){const v=o.v||{},k=v.k,kick=lKick(ic,o.subj||'Lesson',22,32,200);
   if(k=='steps'||k=='quad')body=kick+lChart(v,{x:22,y:56,w:316,h:124},ic);
+  else if(!LCH[k]&&(o.emb=lEmbed(v,{x:136,y:hero?-14:10,w:216,h:hero?208:182}))){const L=lWrap(v.cap||o.take||'',12,104,6);
+   body=kick+L.map((t,i)=>lF(lT(22,72+i*16,t,{fs:11.5,fw:600,op:.85,a:'start',mw:108}),.15+i*.06)).join('')+lP(`M22 ${l1(72+L.length*16)}H70`,{c:'var(--ac)',w:2,d:.4,cap:'butt'})+lF(o.emb,.2)}
   else{let left='';const n=lNumOf(v.v);
    if(k=='stat'&&n!=null)left=lFacts([[v.l||'',lFmt(n,v)]],22,70,150);
    else if(k=='donut'&&v.c)left=lFacts([[v.cl||v.cap||'',v.c]],22,70,150);
