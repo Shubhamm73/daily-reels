@@ -137,6 +137,8 @@ Poems use soft parts only. No part equal to the card before it; no topic reuses 
 `{ "k": <kind>, ... }`. Kinds: `bars hbars dbars split line donut gauge stat steps quad snapshot council
 hemi pyramid oil capitol chip link`. Every number in a chart comes from the card's sources; illustrative
 numbers are not allowed (use `steps` or `quad` for ideas without numbers).
+`gauge`: `v` value, `max`, `l` label, optional `sub`, `dec`, `suf` (shown after the value, such as `%`)
+and `t` (a number that draws a threshold mark; anything else is ignored).
 Per day: `stat` ≤ 8, `steps` ≤ 10, `bars` + `hbars` ≤ 10. Item 4 adds the per-kind parameter table and any
 new kinds.
 
