@@ -171,8 +171,40 @@ hemi pyramid oil capitol chip link`. Every number in a chart comes from the card
 numbers are not allowed (use `steps` or `quad` for ideas without numbers).
 `gauge`: `v` value, `max`, `l` label, optional `sub`, `dec`, `suf` (shown after the value, such as `%`)
 and `t` (a number that draws a threshold mark; anything else is ignored).
-Per day: `stat` ≤ 8, `steps` ≤ 10, `bars` + `hbars` ≤ 10. Item 4 adds the per-kind parameter table and any
-new kinds.
+Per day: `stat` ≤ 8, `steps` ≤ 10, `bars` + `hbars` ≤ 10. New kind from item 4: `spans`.
+
+### 8.1 Parameters by kind
+
+Common: `cap` (caption under the chart, ≤ 60 chars; it is also the heading of the "Show the exact
+figures" table), `dec` (decimals), `pre` (before a value, such as `$`), `suf` or `unit` (after a value).
+
+| kind | fields | items (`items[]`) |
+|---|---|---|
+| `bars` | `items` (2–6), `max`, `dec`, `unit`, `lg` [solid label, dashed label] | `l` ≤ 12, `v`, `hi`, `f` (estimate or forecast, drawn dashed) |
+| `hbars` | `items` (2–6), `max`, `suf` | `l` ≤ 22, `v`, `hi` |
+| `dbars` | `items` (2–6), `dec`, `unit`, `lim` (fixed scale either way, so a tiny move looks tiny) | `l`, `v` (signed) |
+| `split` | `rows`, `mode` | `l`, `a`, `b`, `la`, `lb` |
+| `line` | `pts` (3–12), `dec`, `pre`, `unit` | `l`, `v` |
+| `donut` | `items` (parts of one whole, 2–5), `dec`, `unit` | `l`, `v` |
+| `gauge` | `v`, `max`, `t`, `dec`, `suf`, `l`, `sub` | |
+| `stat` | `v`, `l`, `dec`, `pre`, `suf`, `of` (the whole it is part of) | |
+| `steps` | `items` (2–5 strings; "Date: text" for dated steps), `cycle` (true only if the steps loop) | |
+| `spans` | `from`, `to` (YYYY-MM-DD or year), `marks[]`, `note` | `l`, `a`, `b`, `hi`, `f` (ended or planned, drawn grey), `s` (right label) |
+| `quad` | `items` (4) | `l`, `go` (a card key) |
+| `snapshot` | `tiles` (8) | `l`, `v`, `c` (% change), `dec`, `pre`, `suf` |
+
+### 8.2 How the chart shape is chosen
+
+The app sorts each chart into a family by meaning (`stat`: one number; `steps`: an order of events;
+amounts: `bars` or `hbars`) and picks a shape from that family that is honest for these numbers. Fields that
+open honest shapes: `of` (a part of a known whole), `cycle`, `whole` (amounts that really add up to one
+total), `time` (amounts at points in time). A forecast or estimate always gets plain bars with dashed
+outlines. To force one shape, set `chart` to a name from the family:
+`stat`: `ring odo stamp dots meter thermo blocks years`;
+`steps`: `rail chev cards flow pills cal circle`;
+amounts: `bars hbars lolli versus stack slope`.
+A forced shape that breaks a rule above is ignored. Never stack amounts that don't add up, and never draw
+plain amounts as areas or in 3D.
 
 ## 9. Uniqueness
 
