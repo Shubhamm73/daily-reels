@@ -20,9 +20,9 @@ Testing limits: cloud Chrome only, 60 Hz. Real Samsung S23 Ultra, real Safari an
 - [x] 6. Future days: a Claude Duet routine (6:40 AM IST, from 16 Dec) writes each day to the shared Drive folder "Daily reels inbox"; the Import workflow fetches it at 7:05 AM IST (retries 7:35 and 8:35), runs check_day, and publishes it. Scheduled imports are on (pause with the repository variable DAILY_FEED_PAUSED = yes).
 - [x] 10. Daily refresh prompt: Shubham's Part 2, adapted so the routine reads the repo, writes and checks the day, and saves it to the Drive inbox; the Action publishes it. Set up 15 Dec.
 
-## To do (in this order)
+## To do
 
-## After items 1 to 8 are done (Shubham's refresh handover, 15 Dec, 7:33 AM IST)
+Nothing left: all ten items are done.
 
 ## Standing rules
 - All art original: no photos, no copied artwork, no X or Twitter branding.
