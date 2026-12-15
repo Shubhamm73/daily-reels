@@ -71,6 +71,19 @@ V.hbars=function(p){const it=(p.items||[]).slice(0,6),n=it.length||1,max=p.max||
    p.ill = {k:'flow'|'cycle'|'versus'|'stack', n:[{i:'icon',l:'label',s:'small line'}], c:'caption'}
    versus uses a:{i,l,s}, b:{i,l,s}, w:-1..1 (which side outweighs), m:'what is at stake' */
 const IIC={
+ dtree:'<circle cx="12" cy="4.5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 6.7V11M5 16.8V13h14v3.8M12 11v5.8"/>',
+ hourglass:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/><path d="M9.5 18.5h5"/>',
+ pen:'<path d="M5 15L15 5l3 3L8 18H5z"/><path d="M13 7l3 3"/><path d="M3 21c2-1.6 3.5-.2 5-1s3-1.4 4.5-.4 3 .2 4.5-.6"/>',
+ layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5"/>',
+ anchor:'<circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M8 11h8M4 14c0 4 3.6 7 8 7s8-3 8-7"/>',
+ flagp:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ pin:'<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+ bell:'<path d="M2 20h20"/><path d="M2 19.5C7 19.5 8.4 6 12 6S17 19.5 22 19.5"/><path d="M12 6.5V20" stroke-dasharray="1.6 2"/><circle cx="4" cy="15" r="1"/><circle cx="20" cy="15" r="1"/>',
+ three:'<rect x="3" y="9" width="5" height="11" rx="1"/><rect x="9.5" y="5" width="5" height="15" rx="1"/><rect x="16" y="12" width="5" height="8" rx="1"/><path d="M11 3h2"/>',
+ quest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M10 8.6a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.6M12 13.6v.2"/>',
+ gap:'<path d="M2 17h7V9M22 17h-7V9"/><path d="M9 9h-3M15 9h3"/><path d="M10.5 13h3" stroke-dasharray="1.2 1.6"/>',
+ gate:'<path d="M3 21V7M21 21V7M3 7h18"/><path d="M7 21v-8h10v8"/><path d="M10 4l2-2 2 2"/><path d="M12 13v8"/>',
+ split:'<path d="M12 21v-7M12 14L5 6M12 14l7-8"/><path d="M5 6v4M5 6h4M19 6v4M19 6h-4"/>',
  person:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/>',
  people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/>',
  factory:'<path d="M3 21V11l5 3V11l5 3V8l8 4v9z"/><path d="M7 18h2M12 18h2M17 18h2"/>',
@@ -406,7 +419,7 @@ function ART(spec,c,crop,cap){if(!spec||!SC[spec.s])return '';const id='a'+(++AU
  const defs=`<defs><linearGradient id="aBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg2)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient><radialGradient id="aGl"><stop offset="0" stop-color="var(--ac)" stop-opacity=".42"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></radialGradient><linearGradient id="aSh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient><linearGradient id="aAc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--ac)"/><stop offset="1" stop-color="var(--fg)" stop-opacity=".6"/></linearGradient><linearGradient id="aWarm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d6fa5" stop-opacity="0"/><stop offset=".6" stop-color="#ff9f43"/><stop offset="1" stop-color="#e74c3c"/></linearGradient></defs>`;
  let body='';try{body=aSplit(SC[spec.s](spec))}catch(e){return ''}
  /* each picture keeps its own gradient names, so many can share one page */
- const out=(defs+body).replace(/id="(a(?:Bg|Gl|Sh|Ac|Warm))"/g,`id="$1${id}"`).replace(/url\(#(a(?:Bg|Gl|Sh|Ac|Warm))\)/g,`url(#$1${id})`);
+ const out=(defs+body).replace(/id="(a(?:Bg|Gl|Sh|Ac|Warm|K\w+))"/g,`id="$1${id}"`).replace(/url\(#(a(?:Bg|Gl|Sh|Ac|Warm|K\w+))\)/g,`url(#$1${id})`);
  return `<svg class="art${crop&&crop.length<2?' crop':''}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${ae(cap||spec.cap||'')}">${out}</svg>`}
 /* ---- more scenes ---- */
 const aCal=(x,y,m,d,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><rect x="-26" y="-28" width="52" height="54" rx="8" fill="#fff"/><path d="M-26 -20a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8v6h-52z" fill="#d9434b"/>${aT(0,-17,m,{fs:9,f:'#fff',fw:800})}${aT(0,15,d,{fs:d.length>3?12:20,f:'#1f2633',fw:900})}</g>`;
@@ -589,7 +602,7 @@ function artFor(p){if(!p)return null;let a=p.art&&SC[p.art.s]?p.art:ARTD[p.t];
   let W=22,l2;do{l2=wrap(hasH?t.slice(ci+2):t,W);W+=2}while(l2.length>(hasH?2:3)&&W<60);
   const head=hasH?t.slice(0,ci):l2.shift();
   const IC={micro:'coin',game:'target',psych:'brain',pers:'chat',ethics:'scale',math:'target',cs:'server',ai:'chip',ml:'gear',philo:'book'};
-  return {s:'chalk',i:typeof pico=='function'?(PICO.find(([re])=>re.test(t))||[0,IC[tp]])[1]:IC[tp],lines:[head,...l2.slice(0,2)],cap:t}}
+  return {s:'chalk',i:p.ic&&IIC[p.ic]?p.ic:typeof pico=='function'?(PICO.find(([re])=>re.test(t))||[0,IC[tp]])[1]:IC[tp],lines:[head,...l2.slice(0,2)],cap:t}}
  const tag=F.length?'':'';
  if(/strait|tanker|hormuz|shipping|red sea/.test(L))return {s:'strait',mines:/mine/.test(L)?1:0};
  if(/oil|crude|brent|opec/.test(L))return {s:'oil',flag:F[0],dir:/fall|drop|slide|plunge|lower|down/.test(L)?'down':/rise|jump|climb|higher|up/.test(L)?'up':''};

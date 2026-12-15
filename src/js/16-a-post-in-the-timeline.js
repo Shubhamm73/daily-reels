@@ -12,7 +12,7 @@ function post(p,i){const t=TOP[p._k]||TOP.news,nL=LINKS(p).length;
  if(p._k=='poems')body=`<div class="pq">${(p.lines||[]).map(esc).join('<br>')}<cite>${esc(String(p.by||'').split(',')[0])}</cite></div>`;
  else if(p._k=='lessons')body=`${p.hook?`<p class="hook">${esc(p.hook)}</p>`:''}<h3 class="pt">${kin(p,p.t)}</h3>`;
  else body=`<h3 class="pt">${kin(p,p.t)}</h3><p class="pl">${hl(sents(p.b)[0]||'')}</p>`;
- const fig=`<div class="mdh" data-a="1"></div>`,fts=p._k=='news'||p._k=='markets'||p._k=='world'?tiles(p.facts):'';
+ const fig=`<div class="mdh${p.hero?' hero':''}" data-a="1"></div>`,fts=p._k=='news'||p._k=='markets'||p._k=='world'?tiles(p.facts):'';
  const ln=nL?LINKS(p)[0]:null,conn=nL?`<div class="conn">${ic('link')}<span>Connects to <b>${esc(byKey[ln.to].sh||byKey[ln.to].t)}</b>${nL>1?` and ${nL-1} more`:''}</span></div>`:'';
  const sn=state.f=='archive'&&seen[p.id]?`<span class="sn">${ic('chk')}Watched</span>`:'';
  return `<article class="post${nL?' thr':''}" data-id="${esc(p.id)}" style="${vars(t)};${fontVars(p)}" tabindex="0"><div class="av">${ic(t.ic)}</div><div class="pb">

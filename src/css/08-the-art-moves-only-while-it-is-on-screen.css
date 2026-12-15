@@ -150,6 +150,8 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .post{content-visibility:auto;contain-intrinsic-size:auto 460px;outline:none}
 .post:focus-visible{box-shadow:inset 0 0 0 2px var(--ac)}
 .mdh{margin-top:10px;border-radius:16px;border:1px solid #2f3336;aspect-ratio:360/200;background:#050505}
+/* the day's top stories get a taller picture */
+.mdh.hero,.md.hero{aspect-ratio:360/240}
 .ph1 .sn{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:2px 7px;border-radius:999px;background:#16181c;color:#8b98a5;font-size:12px;font-weight:600;white-space:nowrap;flex:none}
 .ph1 .sn svg{width:12px;height:12px}
 .ph1 .wh{flex:none}

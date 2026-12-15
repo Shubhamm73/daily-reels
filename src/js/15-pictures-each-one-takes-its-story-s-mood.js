@@ -20,7 +20,7 @@ const aBoxes=svg=>{const out=[],st=[[0,0,1,0]],re=/<(\/?)(g|text)\b([^>]*)>/g;le
 /* keep the crop the day picked if every label fits inside it, else the first other framing that fits, else the whole scene */
 const fitCrop=(svg,want,list)=>{if(!want)return '';const B=aBoxes(svg),ok=vb=>{const [x,y,w,h]=vb.split(' ').map(Number);return B.every(b=>b[0]>=x+2&&b[2]<=x+w-2&&b[1]>=y+2&&b[3]<=y+h-2)};
  if(ok(want))return want;const L=list||CROPS,o=Math.max(0,L.indexOf(want));for(let i=1;i<L.length;i++){const c=L[(o+i)%L.length];if(c&&ok(c))return c}return ''};
-const mainArt=p=>{try{const a=artFor(p),L=lookOf(p);let h=artT(a,p.t,p);
+const mainArt=p=>{try{const a=artFor(p),L=lookOf(p);if(p.hero&&a&&a.s=='kit')return artT({...a,vb:HERO_VB},p.t,p).replace('<figure class="md ','<figure class="md hero ').replace('viewBox="0 0 360 200"',`viewBox="${HERO_VB}"`);let h=artT(a,p.t,p);
  if(a&&!a.vb&&L.vb){const vb=fitCrop(h,L.vb);if(vb)h=h.replace('viewBox="0 0 360 200"',`viewBox="${vb}"`)}return h}catch(e){return ''}};
 const pnum=v=>{const m=String(v).replace(/,/g,'').match(/([-−+]?)\s*[$€£₹]?\s*(\d+(?:\.\d+)?)\s*(.*)/);if(!m)return null;return {n:+m[2]*(m[1]=='-'||m[1]=='−'?-1:1),u:m[3].trim().toLowerCase(),s:m[1]=='+'?1:m[1]?-1:0}};
 const tiles=(f,poem)=>f&&f.length?`<div class="fts" style="--n:${Math.min(f.length,poem?2:3)}">${f.slice(0,poem?4:3).map(x=>{const q=poem?null:pnum(x[1]),c=q&&q.s?(q.s>0?' up':' dn'):'';const v=(q&&q.s?(q.s>0?'▲ ':'▼ '):'')+x[1],n=q&&String(v).length<=12?` class="fn" style="--l:${String(v).length}"`:'';return `<div class="ft${c}"><span>${esc(x[0])}</span><b${n}>${esc(v)}</b></div>`}).join('')}</div>`:'';

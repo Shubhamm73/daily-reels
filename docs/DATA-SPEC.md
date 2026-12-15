@@ -56,8 +56,8 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 - `dt.n` — `f` 3–4 pairs (label ≤18, value ≤14), `p` 120–260, optional `v` chart.
 - `dt.w` — `pts` exactly 3 items of 60–130.
 - `dt.s` — extra https sources.
-- `hero` — `1` on the top 3 to 5 news cards of the day *(planned: item 3)*. A hero card gets a bespoke
-  composed picture (section 6.2) and a taller frame. At most 5 per day.
+- `hero` — `1` on the top 3 to 5 news cards of the day. A hero card gets a bespoke composed picture
+  (section 6.2) and a taller frame. At most 5 per day.
 
 **Markets**: the first card is the day's `snapshot` (chart with 8 tiles).
 
@@ -108,19 +108,51 @@ strait factory flows council levers board duo ship lock meet poem chalk`. Each h
 `poem`: `m` = `moon stars heart garden sunlight seasons mirror phone weight`). The full parameter table is
 added in item 9. The scene `scene` (raw drawing) is never written by the daily run.
 
-### 6.2 Composed pictures *(planned: item 3)*
+### 6.2 Composed pictures (`kit`)
 For stories no preset fits, and for every hero card, the picture is composed from a kit of drawn parts:
 
 ```
-"art": { "s": "kit", "set": <backdrop>, "sky": <sky>, "parts": [ {"p": <part>, "x": 0-360, "y": 0-200, "z": 0.5-2, "l": <label?>} ], "tag": "...", "cap": "..." }
+"art": { "s": "kit", "set": <place>, "sky": <sky>, "parts": [ {"p": <part>, "x": 0-360, "y": 0-200, "z": 0.3-2.4, "l": <label?>, ...options} ], "tag": "...", "cap": "..." }
 ```
 
-- `set` — the place type (for example mountains, city, coast, desert, farmland, sea, chamber, office).
-- `sky` — time and weather, matched to `tone` (a grim card never gets a bright sunny sky).
-- `parts` — up to 8 drawn objects, people poses, landmarks or simple original map outlines, placed on a
-  360 x 200 grid. The part list is fixed by item 3 and published here.
+- `set` — the place: `plain mountains village dry desert airport city coast sea farmland chamber office space`.
+  Parts stand on the ground at or below the place's horizon (about y 145–160; `sea` 120; `space` has no ground).
+- `sky` — `day dawn dusk night overcast snow haze storm space indoor`. The app enforces tone: a grim card
+  never gets `day` or `dawn` (it becomes `overcast`), a tense card never gets `day`, and a hopeful or
+  upbeat card never gets `storm`. Use `indoor` with `chamber` and `office`, `space` with `space`.
+- `parts` — up to 8. Each part stands on its base point (`x`,`y`) on the 360 x 200 grid; `z` scales it
+  (1 is the drawn size). Parts lower on the picture are drawn in front. `l` puts a small dark label above the
+  part (keep it under about 22 characters). Options: `r: 1` mirrors a part; `c` is a colour (`#rrggbb`);
+  `f` is a two-letter flag code (section 6.3).
 - Rule: the parts come from the story's own facts (what happened, where, to whom). No two cards in the last
-  7 days may share the same `set` + parts list.
+  7 days may share the same `set` + parts list. `cap` describes the picture in plain words (alt text).
+- A composed picture is never cropped: lay it out for the whole 360 x 200 frame.
+
+Parts (drawn height at `z: 1`, options):
+
+| Group | Parts |
+|---|---|
+| Places and buildings | `house` (44, `c` wall colour; snow on its roof under a `snow` sky), `ruin` (34, a collapsed home), `tent` (34, `c`), `tower` (86, airport control tower), `terminal` (40), `datacenter` (50), `rack` (60, server rack), `bank` (90), `parl` (90, parliament), `factory` (70), `hall` (60, columned hall) |
+| People | `person` (108, `pose` stand/point/think/hold/wave/cheer, `sk` skin 0–4, `hs` hair short/swept/side/bald/long/bun/cap, `c` clothes), `rescuer` (108, helmet and orange vest), `child` (70), `crowd` (70, four people), `queue` (70, five people waiting), `leader` (108, in a suit; `f` lapel flag; `pose` also shakeR/shakeL for a handshake pair) |
+| Transport | `prop` (40, turboprop airliner), `jet` (34, `climb: 1`), `truck` (40, relief truck), `car` (34), `ship` (40, `oil: 1` tanker, `war: 1` warship) |
+| Land and weather | `tree` (56), `pine` (60), `acacia` (56), `dryplant` (24, withered plants), `crop` (30), `crack` (6, a crack across the ground, about 120 wide), `rubble` (14), `rock` (22), `smoke` (60), `fire` (30), `cloud` (40, `rain: 1`), `bird` (20, flying), `perch` (22, a bird sitting), `dove` (30, with an olive branch), `branch` (30) |
+| Things | `bowl` (16, empty bowl), `sack` (30, food sack), `crate` (24), `chair` (44), `table` (30, about 140 wide), `flag` (66, flag on a pole, `f`), `sign` (44, with `l`), `pin` (40, map pin), `screen` (60, video screen, `f` shows a flag on it), `heater` (24), `well` (34), `cloudup` (44, cloud with an up arrow), `pill` (40, medicine bottle), `laptop` (50, laptop with a falling line), `seesaw` (30, `w` width, `tilt` degrees) |
+| Space | `sun` (24, a far, small sun), `planet` (40, `rr` radius, `ring: 1`, `q: 1` draws a question mark), `icy` (10, a small icy body), `orbit` (an orbit ellipse centred on x,y; `w` half-width; `dash: 1`), `telescope` (50) |
+
+Hero cards (`hero: 1`, section 4) must use `kit` and are shown in a taller frame: the picture gains 40 units of
+sky above y 0, so keep the tag and labels within the normal frame.
+
+### 6.3 Flags
+Two-letter codes the app can draw (an unknown code draws nothing): us in cn jp il ir ru ua rs de fr it be ca gb eu
+za br eg kr un sa so ss ye sy iq ae qa tr pk bd np lk af mx ar au nz id pl nl at hu bg ee lt lv th ie ro ng ml td
+ci pe es pt ch se no dk fi gr vn ph my sg tw kp cl co ve cu ke et sd ly ma dz gh ps jo lb kw om bh az am ge by kz
+mm ht.
+
+### 6.4 Lesson pictures
+A lesson draws a board with its title and an icon for its idea. The app picks the icon from words in the
+title and never repeats one on the same day. To choose it yourself, set `ic` on the lesson to one of:
+`dtree hourglass pen layers anchor flagp pin bell three quest gap gate split scale target brain bulb book eye
+clock globe person people gear shield chat heart bolt coin chip gov deal leaf factory up down`.
 
 ## 7. Motion: `fx`
 
