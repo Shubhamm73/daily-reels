@@ -1,0 +1,19 @@
+
+/* ---------- standalone web app: daily data from JSON files beside the page, your progress kept on this device ---------- */
+if(!window.claude||!window.claude.use){(function(){const LS='dailyreels-profile',no={exists:false,data:()=>null};
+ const get=async p=>{const id=String(p).replace(/^feed\//,'');
+  if(id==='profile'){let v=null;try{v=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}return v?{exists:true,data:()=>v}:no}
+  if(!/^[a-z0-9-]+$/.test(id))return no;
+  try{const r=await fetch('data/'+id+'.json',{cache:'no-cache'});if(!r.ok)return no;const j=await r.json();return{exists:true,data:()=>j}}catch(e){return no}};
+ const db={doc:p=>({get:()=>get(p),set:async v=>{if(p==='feed/profile')try{localStorage.setItem(LS,JSON.stringify(v))}catch(e){}}})};
+ window.claude={use:async k=>k==='db'?db:null};
+ /* today's file first, never a cached copy; the last good copy is kept on this device for offline opens */
+ const LK='dailyreels-latest';
+ window.__drBoot=Promise.race([
+  fetch('data/latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
+   /* no latest.json: fall back to the newest day listed in the index */
+   .then(j=>j||fetch('data/index.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(ix=>{const ds=((ix&&ix.days)||[]).map(x=>x&&x.date).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x||'')).sort();
+     return ds.length?fetch('data/day-'+ds[ds.length-1]+'.json',{cache:'no-store'}).then(r=>r.ok?r.json():null):null}).catch(()=>null))
+   .then(j=>{if(j)try{localStorage.setItem(LK,JSON.stringify(j))}catch(e){}return j}),
+  new Promise(r=>setTimeout(()=>r(undefined),4500))
+ ]).catch(()=>undefined).then(j=>{if(j)return j;try{return JSON.parse(localStorage.getItem(LK)||'null')}catch(e){return null}})})()}

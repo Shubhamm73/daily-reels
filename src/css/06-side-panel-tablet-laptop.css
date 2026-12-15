@@ -1,0 +1,16 @@
+/* ---------- side panel (tablet, laptop) ---------- */
+.side{position:absolute;left:0;top:0;bottom:0;z-index:9;width:72px;padding:18px 12px;display:flex;flex-direction:column;gap:4px;background:#000;border-right:1px solid #2f3336;transition:width .34s cubic-bezier(.2,.8,.2,1),box-shadow .34s;overflow:hidden}
+.vlp .side{width:96px;padding:18px 18px}
+.side.open{width:268px;box-shadow:20px 0 60px #000a}
+.side .mark{margin:0 0 18px 7px}
+.side .it{display:flex;align-items:center;gap:16px;padding:11px 12px;border-radius:999px;font-size:16px;font-weight:700;color:#8b9096;white-space:nowrap;transition:background .2s,color .2s}
+.side .it:hover{background:#ffffff0c;color:#e7e9ea}
+.side .it.on{color:#e7e9ea;font-weight:800}
+.side .it.on svg{color:var(--c)}
+.side .it svg{width:24px;height:24px;flex:none}
+.side .it span{opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.side.open .it span{opacity:1;transform:none;transition-delay:.08s}
+.side .sep{height:1px;background:#ffffff10;margin:10px 6px}
+.side .hint{margin-top:auto;font-size:11px;color:#5b6066;white-space:nowrap;padding:0 8px;opacity:0;transition:opacity .25s}
+.side.open .hint{opacity:1}
+.edge{position:absolute;left:0;top:0;bottom:0;width:14px;z-index:10}

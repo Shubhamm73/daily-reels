@@ -55,6 +55,8 @@ svg.i{width:20px;height:20px;display:block;flex:none}
 .brief li{display:flex;gap:10px;align-items:baseline;font-size:14px;font-weight:600;line-height:1.35;cursor:pointer}
 .brief li b{font-size:12px;color:#71767b;font-variant-numeric:tabular-nums}
 .brief li:hover span{text-decoration:underline;text-underline-offset:3px}
+.brief p.bold{margin:-4px 0 12px;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.4;font-weight:500;color:#e7e9ea;background:color-mix(in srgb,#ffb020 12%,transparent);border:1px solid color-mix(in srgb,#ffb020 35%,transparent)}
+.chip.dte.old{color:#ffcf6b;border-color:color-mix(in srgb,#ffb020 40%,transparent)}
 /* ---------- a post ---------- */
 .post{display:flex;gap:12px;padding:14px 18px 6px;border-bottom:1px solid #2f3336;cursor:pointer;transition:background .2s;position:relative;opacity:0;transform:translateY(14px)}
 .post.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1),background .2s}
@@ -633,7 +635,11 @@ if(!window.claude||!window.claude.use){(function(){const LS='dailyreels-profile'
  /* today's file first, never a cached copy; the last good copy is kept on this device for offline opens */
  const LK='dailyreels-latest';
  window.__drBoot=Promise.race([
-  fetch('data/latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j)try{localStorage.setItem(LK,JSON.stringify(j))}catch(e){}return j}),
+  fetch('data/latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
+   /* no latest.json: fall back to the newest day listed in the index */
+   .then(j=>j||fetch('data/index.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(ix=>{const ds=((ix&&ix.days)||[]).map(x=>x&&x.date).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x||'')).sort();
+     return ds.length?fetch('data/day-'+ds[ds.length-1]+'.json',{cache:'no-store'}).then(r=>r.ok?r.json():null):null}).catch(()=>null))
+   .then(j=>{if(j)try{localStorage.setItem(LK,JSON.stringify(j))}catch(e){}return j}),
   new Promise(r=>setTimeout(()=>r(undefined),4500))
  ]).catch(()=>undefined).then(j=>{if(j)return j;try{return JSON.parse(localStorage.getItem(LK)||'null')}catch(e){return null}})})()}
 
@@ -2076,7 +2082,11 @@ const SCAP={bg:'The scene of this story',num:'This story’s own figures over it
 const sectionArt=(kind,p)=>{try{return sbArt(p,kind,SCAP[kind]+': '+(p.sh||p.t))}catch(e){return kind=='bg'?mainArt(p):''}};
 
 /* ---------- a post in the timeline ---------- */
-const whenOf=p=>p._k=='poems'?'Sit with this':p.d&&p.d!==state.data.date?dayName(p.d):p.when?String(p.when).split(',')[0]:'Today';
+/* the newest day on hand can be older than today (the morning file is late or missing): then say which day it is */
+const stale=()=>!!state.data.date&&state.data.date<today();
+const longDay=s=>{const d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})};
+const shortWk=s=>{const d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('en-GB',{weekday:'long'})};
+const whenOf=p=>p._k=='poems'?'Sit with this':p.d&&p.d!==state.data.date?dayName(p.d):p.when?String(p.when).split(',')[0]:stale()?dayName(state.data.date):'Today';
 function partsOf(p){const dt=p.dt||{};return 1+(dt.d?1:0)+(dt.n||(p.v&&p.v.k&&p._k!='poems')?1:0)+(dt.w||p.why||p.take?1:0)+(p._k=='lessons'||LINKS(p).length?1:0)}
 function post(p,i){const t=TOP[p._k]||TOP.news,nL=LINKS(p).length;
  const tag=p._rev?'Review':p._k=='lessons'?(SUBJ[p.tp]||'Lesson'):(p.sh||'');
@@ -2092,7 +2102,7 @@ function post(p,i){const t=TOP[p._k]||TOP.news,nL=LINKS(p).length;
  ${body}${fig}${fts}${conn}
  <div class="acts"><button class="act dd" aria-label="Open the full story">${ic('book')}<span>${partsOf(p)} parts</span></button>${p.tp=='poem'?'':p.q?`<button class="act qz" aria-label="Take the quiz">${ic('target')}<span>Quiz</span></button>`:`<button class="act nb" aria-label="See the numbers">${ic('chart')}<span>Numbers</span></button>`}<button class="act sv${saved[p.id]?' on':''}" aria-label="Save" aria-pressed="${!!saved[p.id]}">${ic('heartf')}</button><button class="act sh" aria-label="Share">${ic('share')}</button></div></div></article>`}
 function briefCard(N){const g=doneToday(),st=streak();
- return `<section class="brief" data-id="cover" style="${vars(TOP.news)}"><small>${esc(new Date(state.data.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}))}</small><h3>${N.length?'Here’s your world today.':'You’re all caught up.'}</h3>${N.length?`<ol>${N.slice(0,3).map((p,i)=>`<li data-id="${esc(p.id)}"><b>0${i+1}</b><span>${esc(p.t)}</span></li>`).join('')}</ol>`:''}
+ return `<section class="brief" data-id="cover" style="${vars(TOP.news)}">${stale()?`<small>Latest edition · ${esc(longDay(state.data.date))}</small><h3>${N.length?`Here’s ${esc(shortWk(state.data.date))}’s world.`:'You’re all caught up.'}</h3><p class="bold">Today’s edition (${esc(longDay(today()))}) isn’t out yet, so you’re reading ${esc(shortWk(state.data.date))}’s stories.</p>`:`<small>${esc(longDay(state.data.date))}</small><h3>${N.length?'Here’s your world today.':'You’re all caught up.'}</h3>`}${N.length?`<ol>${N.slice(0,3).map((p,i)=>`<li data-id="${esc(p.id)}"><b>0${i+1}</b><span>${esc(p.t)}</span></li>`).join('')}</ol>`:''}
  <div class="bst"><span><b>${st}</b> day streak</span><span><b>${Math.min(g,GOAL)}/${GOAL}</b> quiz answers right today</span><span><b>${Object.keys(seen).length}</b> watched</span></div></section>`}
 const divider=(h,s)=>`<div class="divd"><b>${esc(h)}</b>${s?`<span>${esc(s)}</span>`:''}</div>`;
 const empty=(h,s)=>`<div class="empty"><b>${esc(h)}</b><span>${esc(s)}</span></div>`;
@@ -2249,12 +2259,12 @@ function render(keep){visIO.disconnect();nearIO.disconnect();vis.clear();const y
  const {head,list,seenL}=compose();LIST=list;state.posts=[...list,...seenL];
  let h=head;
  if(list.length)h+=list.map(post).join('');
- if(state.f=='all'){h+=divider(list.length?'You’re all caught up':'Nothing new right now',seenL.length?'Today’s posts you’ve already seen':'New posts arrive every morning')+seenL.map(post).join('')}
+ if(state.f=='all'){h+=divider(list.length?'You’re all caught up':'Nothing new right now',seenL.length?(stale()?'Posts you’ve already seen':'Today’s posts you’ve already seen'):'New posts arrive every morning')+seenL.map(post).join('')}
  else if(!list.length)h+=state.f=='saved'||state.lib=='saved'?empty('Nothing saved yet','Tap the heart on any post to keep it here.'):state.lib=='watched'?empty('Nothing watched yet','Posts you read stay here with their day.'):state.f=='archive'&&state.lib&&state.lib!=='starter'&&!state.days[state.lib]&&state.lib!==state.data.date?empty('Loading this day…',''):empty('All caught up here','New posts arrive every morning.');
  fin.innerHTML=h;
  fin.querySelectorAll('.post,.brief').forEach(el=>{visIO.observe(el);if(el.classList.contains('post'))nearIO.observe(el)});
  feed.scrollTop=keep?y:0;hdrStats();if(!keep)curP=null}
-function hdrStats(){$('.dte').textContent=dayName(state.data.date);const s=streak();$('.stk').textContent=s+(s==1?' day':' days')+' streak'}
+function hdrStats(){const dt=$('.dte'),o=stale();dt.textContent=(o?'Latest: ':'')+dayName(state.data.date);dt.classList.toggle('old',o);dt.title=o?'Today’s edition isn’t out yet':'';const s=streak();$('.stk').textContent=s+(s==1?' day':' days')+' streak'}
 function setF(f,lib){if(f==state.f&&!lib&&f!='archive'){feed.scrollTo({top:0,behavior:'smooth'});return}state.f=f;if(lib)state.lib=lib;$('.hdr h2').textContent=TITLE[f]||'For you';
  dev.style.cssText=vars(TOP[f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';dev.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==f&&!b.classList.contains('mark')&&!b.classList.contains('hb')));
  colEl.classList.remove('hid');document.body.classList.remove('bh');closeP(true);fin.classList.add('sw');setTimeout(()=>{render();rail();fin.classList.remove('sw')},170)}
@@ -2350,7 +2360,7 @@ function miniMap(M){const n=M.N.length,W=300,H=170,cx=150,cy=85,pos={};M.N.forEa
  return `<svg class="mm" viewBox="0 0 ${W} ${H}" role="img" aria-label="Small map of ${n} linked stories, ${M.E.length} links">${e}${nd}</svg>`}
 function rail(){if(dev.dataset.v!=='lp')return;const {mk,news,learn}=lists(),Ls=learn.find(p=>p.tp!='poem'&&fresh(p))||learn.find(p=>p.tp!='poem'),Nw=news.find(p=>p.dt&&p.dt.w&&p.dt.w.pts);
  $('.rbox').innerHTML=`${mk.length?`<div class="box" style="${vars(TOP.markets)}"><h5>Markets now</h5>${mk.filter(p=>(p.facts||[]).some(f=>f&&f[1])).slice(0,6).map(p=>{const f=(p.facts||[]).find(f=>f&&f[1]),q=pnum(f[1]);return `<div class="mk" data-id="${esc(p.id)}"><span>${esc(p.sh||p.t)}</span><b class="${q&&q.s?(q.s>0?'up':'dn'):''}">${esc(f[1])}</b></div>`}).join('')}</div>`:''}
- ${Ls?`<div class="box" style="${vars(TOP.lessons)}"><h5>Today’s lesson</h5><div class="lsn" data-id="${esc(Ls.id)}"><span class="lb">${ic(pico(Ls.t))}</span><div><small>${esc(SUBJ[Ls.tp]||'Lesson')}</small><b style="${fontVars(Ls)}">${esc(Ls.t)}</b>${Ls.hook?`<p>${esc(Ls.hook)}</p>`:''}</div></div>${Ls.q?`<button class="qgo act qz" data-id="${esc(Ls.id)}">${ic('target')}Take the quiz</button>`:''}</div>`:''}
+ ${Ls?`<div class="box" style="${vars(TOP.lessons)}"><h5>${stale()?'Latest lesson':'Today’s lesson'}</h5><div class="lsn" data-id="${esc(Ls.id)}"><span class="lb">${ic(pico(Ls.t))}</span><div><small>${esc(SUBJ[Ls.tp]||'Lesson')}</small><b style="${fontVars(Ls)}">${esc(Ls.t)}</b>${Ls.hook?`<p>${esc(Ls.hook)}</p>`:''}</div></div>${Ls.q?`<button class="qgo act qz" data-id="${esc(Ls.id)}">${ic('target')}Take the quiz</button>`:''}</div>`:''}
  ${state.f=='news'&&SMAP?`<div class="box" style="${vars(TOP.news)}"><h5>Story map</h5>${miniMap(SMAP)}<span class="mmgo">See how they connect</span></div>`:''}
  ${Nw?`<div class="box" style="${vars(TOP.news)}"><h5>On the radar</h5>${Nw.dt.w.pts.slice(0,3).map(x=>`<div class="mk rd" data-id="${esc(Nw.id)}"><b>${ic(pico(x))}</b><span>${esc(x)}</span></div>`).join('')}</div>`:''}`;
  }
@@ -2365,6 +2375,11 @@ function adopt(d){if(state.data.date!==d.date)state.days[state.data.date]=state.
 function takePending(){if(!pending)return;adopt(pending);pending=null;newp.hidden=true;newp.classList.remove('top');setF('all');render();rail()}
 function first(){lay();render();rail();lay();const m=location.hash.match(/^#p=(.+)$/);if(m){const p=byId(decodeURIComponent(m[1]));if(p){history.replaceState(null,'',location.pathname+location.search);open(p)}}
  if(document.fullscreenEnabled)$('.fs').hidden=false;document.fonts&&document.fonts.ready.then(lay)}
+/* back on the app after a while: if the day changed or a newer file is out, catch up */
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;hdrStats();
+ if(stale())fetch('data/latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const d=j&&clean(j);if(!newer(d))return;
+  if(feed.scrollTop<10&&!state.det){adopt(d);render();rail()}else{pending=d;newp.hidden=false}}).catch(()=>{});
+ else if(feed.scrollTop<10&&!state.det&&$('.brief .bold'))render(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(curP){logView(curP,performance.now()-t0);t0=performance.now()}ls.set('dr_prof',prof);ls.set('dr_seen',seen);flush()}});
 lay();
 if(window.__drBoot){window.__drBoot.then(j=>{const d=j&&clean(j);if(newer(d))adopt(d)}).catch(()=>{}).finally(first)}else first();

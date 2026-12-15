@@ -1,0 +1,63 @@
+
+/* ---------- the app ---------- */
+const dev=document.createElement('div');dev.className='device vph';dev.id='app';dev.style.cssText=vars(TOP.news);
+const sideH=`<div class="edge" aria-hidden="true"></div><nav class="side" aria-label="Menu"><button class="mark" data-f="all" aria-label="For you">${ic('logo')}</button>${MENU.map(([k,l,i])=>`<button class="it${k=='all'?' on':''}" data-f="${k}">${ic(i)}<span>${l}</span></button>`).join('')}<div class="sep"></div><button class="it" data-f="saved">${ic('mark')}<span>Saved</span></button><button class="it" data-f="archive">${ic('arch')}<span>Archive</span></button><button class="it inst" hidden>${ic('dl')}<span>Install app</span></button><p class="hint">Hover or tap the left edge to open</p></nav>`;
+dev.innerHTML=`<div class="bgl" aria-hidden="true"><i></i><i></i><i></i></div><div class="app">${sideH}
+ <div class="col"><header class="hdr"><button class="mark" data-f="all" aria-label="For you">${ic('logo')}</button><h2>For you</h2><div class="sub"><span class="chip dte"></span><span class="chip stk"></span><button class="hb fs" aria-label="Full screen" hidden>${ic('full')}</button><button class="hb inst" aria-label="Install app" hidden>${ic('dl')}</button><button class="hb ar" data-f="archive" aria-label="Archive">${ic('arch')}</button></div></header>
+ <button class="newp" hidden>${ic('upa')}New posts</button>
+ <main class="feed" id="feed" aria-live="polite"><div class="feedin"><div class="load"><i></i><i></i><i></i><span>Getting today’s posts…</span></div></div></main>
+ <div class="dp" role="dialog" aria-modal="true" aria-label="Full story"></div>
+ <nav class="bnav" aria-label="Menu">${MENU.map(([k,l,i])=>`<button data-f="${k}" class="${k=='all'?'on':''}">${ic(i)}<span>${l.replace('World now','World')}</span></button>`).join('')}</nav></div>
+ <aside class="rail"><label class="srch">${ic('search')}<input type="search" placeholder="Search posts" aria-label="Search posts" autocomplete="off"></label><div class="sres" hidden></div><div class="rbox"></div></aside></div>
+ <div class="toast" role="status"></div><div class="isheet" hidden role="dialog" aria-modal="true" aria-labelledby="ish"><div class="isc"><div class="isi">${ic('logo')}</div><h3 id="ish">Install Daily reels</h3><p class="ist"></p><ol class="iss"></ol><div class="isb"><button class="isl">Not now</button><button class="isd">I’ve added it</button></div></div></div>`;
+document.body.appendChild(dev);
+const $=s=>dev.querySelector(s);
+const feed=$('.feed'),fin=$('.feedin'),dp=$('.dp'),colEl=$('.col'),bgl=$('.bgl'),hdr=$('.hdr'),side=$('.side'),newp=$('.newp');
+const touch=matchMedia('(hover:none)').matches;
+/* phone, tablet or laptop, from the screen's width */
+function lay(){const w=innerWidth,k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;if(k!='ph'){document.body.classList.remove('bh');colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
+ const hh=hdr.offsetHeight;if(hh)dev.style.setProperty('--hh',hh+'px')}
+addEventListener('resize',()=>{lay()},{passive:true});
+let toastT;function toast(s){const t=$('.toast');t.textContent=s;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* the moving background follows the post on screen */
+let curP=null,t0=0,seenT=0;
+function mood(p){const t=TOP[p&&p._k]||TOP.news,tn=p?toneOf(p):'steady',pal=TPAL[tn]||t;
+ bgl.style.setProperty('--b1',pal.ac||t.ac);bgl.style.setProperty('--b2',pal.bg2||t.bg2);bgl.style.setProperty('--b3',t.ac);bgl.dataset.t=tn}
+function focusOn(el){const p=el&&el.dataset.id&&el.dataset.id!=='cover'?byId(el.dataset.id):null;
+ if(curP&&curP!==p){logView(curP,performance.now()-t0)}clearTimeout(seenT);
+ if(p!==curP){curP=p;t0=performance.now();if(p){mood(p);seenT=setTimeout(()=>{if(curP===p){markSeen(p);hdrStats()}},1500)}else mood(null)}}
+
+/* pictures fill in just before a post scrolls into view; motion runs only while it is on screen */
+const vis=new Map();
+/* pictures are drawn in quiet moments, a few at a time, so building one never lands inside a scroll frame */
+const artQ=[];let artBusy=false;
+const idleRun=window.requestIdleCallback?(f=>requestIdleCallback(f,{timeout:400})):(f=>setTimeout(()=>f({timeRemaining:()=>6}),60));
+function fillArt(el){const h=el.querySelector('.mdh[data-a]');if(!h)return;const p=byId(el.dataset.id);h.removeAttribute('data-a');if(p)h.outerHTML=mainArt(p)}
+function flushArt(){if(artBusy||!artQ.length)return;artBusy=true;idleRun(dl=>{artBusy=false;let n=0;
+ while(artQ.length&&(n<1||(!scrolling&&dl.timeRemaining()>5))){const el=artQ.shift();if(el.isConnected)fillArt(el);n++}
+ if(artQ.length)flushArt()})}
+const nearIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const el=e.target;nearIO.unobserve(el);
+ const b=e.boundingClientRect,r=e.rootBounds;if(r&&b.bottom>r.top-40&&b.top<r.bottom+40)fillArt(el);else artQ.push(el)}flushArt()},{root:feed,rootMargin:'1400px 0px'});
+const visIO=new IntersectionObserver(es=>{for(const e of es){const el=e.target;if(e.isIntersecting){el.classList.add('in','on');vis.set(el,e.intersectionRatio)}else{el.classList.remove('on');vis.delete(el)}}
+ if(!scrolling)pickCur()},{root:feed,threshold:[0,.2,.4,.6,.8,1]});
+function pickCur(){let best=null,r=-1;for(const [el,v] of vis){const b=el.getBoundingClientRect(),fr=feed.getBoundingClientRect(),mid=fr.top+fr.height*.42,d=Math.abs((b.top+b.bottom)/2-mid),s=v*2-d/fr.height;if(s>r){r=s;best=el}}if(best)focusOn(best)}
+let scrolling=false,scT=0,lastY=0,hidT=0;
+feed.addEventListener('scroll',()=>{if(!scrolling){scrolling=true;feed.classList.add('scr')}clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;feed.classList.remove('scr');pickCur();flushArt()},140);
+ const y=feed.scrollTop,d=y-lastY;lastY=y;if(dev.dataset.v=='ph'){if(d>6&&y>120){colEl.classList.add('hid');document.body.classList.add('bh')}else if(d<-6||y<60){colEl.classList.remove('hid');document.body.classList.remove('bh')}}
+ if(y<40&&pending)newp.classList.add('top')},{passive:true});
+
+let LIST=[];
+function render(keep){visIO.disconnect();nearIO.disconnect();vis.clear();const y=feed.scrollTop;
+ const {head,list,seenL}=compose();LIST=list;state.posts=[...list,...seenL];
+ let h=head;
+ if(list.length)h+=list.map(post).join('');
+ if(state.f=='all'){h+=divider(list.length?'You’re all caught up':'Nothing new right now',seenL.length?(stale()?'Posts you’ve already seen':'Today’s posts you’ve already seen'):'New posts arrive every morning')+seenL.map(post).join('')}
+ else if(!list.length)h+=state.f=='saved'||state.lib=='saved'?empty('Nothing saved yet','Tap the heart on any post to keep it here.'):state.lib=='watched'?empty('Nothing watched yet','Posts you read stay here with their day.'):state.f=='archive'&&state.lib&&state.lib!=='starter'&&!state.days[state.lib]&&state.lib!==state.data.date?empty('Loading this day…',''):empty('All caught up here','New posts arrive every morning.');
+ fin.innerHTML=h;
+ fin.querySelectorAll('.post,.brief').forEach(el=>{visIO.observe(el);if(el.classList.contains('post'))nearIO.observe(el)});
+ feed.scrollTop=keep?y:0;hdrStats();if(!keep)curP=null}
+function hdrStats(){const dt=$('.dte'),o=stale();dt.textContent=(o?'Latest: ':'')+dayName(state.data.date);dt.classList.toggle('old',o);dt.title=o?'Today’s edition isn’t out yet':'';const s=streak();$('.stk').textContent=s+(s==1?' day':' days')+' streak'}
+function setF(f,lib){if(f==state.f&&!lib&&f!='archive'){feed.scrollTo({top:0,behavior:'smooth'});return}state.f=f;if(lib)state.lib=lib;$('.hdr h2').textContent=TITLE[f]||'For you';
+ dev.style.cssText=vars(TOP[f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';dev.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==f&&!b.classList.contains('mark')&&!b.classList.contains('hb')));
+ colEl.classList.remove('hid');document.body.classList.remove('bh');closeP(true);fin.classList.add('sw');setTimeout(()=>{render();rail();fin.classList.remove('sw')},170)}

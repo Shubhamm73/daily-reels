@@ -1,0 +1,26 @@
+# Daily reels checklist
+
+Agreed with Shubham on 15 Dec 2026 (all defaults). Worked one item at a time, in this order.
+Each item is checked on screen at phone, tablet and laptop sizes before it is ticked.
+Testing limits: cloud Chrome only, 60 Hz. Real Samsung S23 Ultra, real Safari and 120 Hz are checked by Shubham.
+
+## Done
+- [x] 0. Split index.html into `src/` with a build step (`node tools/build.mjs`); output stays one index.html.
+- [x] 8. Missing day: when today's file isn't out, show the newest day and say clearly which day it is.
+
+## To do (in this order)
+- [ ] 15 Dec feed: write a real feed for 15 Dec (data files only).
+- [ ] 6a. New day-data format: every card carries its own art, type, chart and motion plan, so new days look as good as hand-made ones (the 13 and 14 Dec art plans now live inside the app code).
+- [ ] 1. Fonts: bold, expressive headline lettering for each topic, tone and situation (width, weight, kinetic type); body stays easy to read; free fonts, stored in the repo.
+- [ ] 2. Art quality: find and fix every weak picture and chart, today's and in how future cards are drawn.
+- [ ] 3. Unique art: each story drawn from its own subject, place and event. Larger kit of well-drawn parts (places, landmarks, objects, maps, poses) composed from each card's facts, plus a bespoke drawing for the top 3 to 5 stories.
+- [ ] 4. Data visuals: a purpose-built, honest chart for each story's numbers, readable at a glance, with tap extras.
+- [ ] 5. Motion and interaction across the app and in each topic; heavy motion only on the card on screen; follow reduce-motion; no sound, vibration or endless loops.
+- [ ] 6. Future days: daily refresh writes the new fields; refresh runs as a Claude Duet routine writing to Drive, and a GitHub Action copies the day into the repo; updated refresh prompt.
+- [ ] 7. No regressions: 60 fps scroll (120 where supported), no cut-off text, tone-matched art, black X-style layout, install button, opens on the newest day; first load under about 1.5 MB with art loaded as you scroll.
+- [ ] Redraw 13 and 14 Dec with the new art so the Archive matches.
+
+## Standing rules
+- All art original: no photos, no copied artwork, no X or Twitter branding.
+- No owl mascot.
+- Poems keep Roman script.

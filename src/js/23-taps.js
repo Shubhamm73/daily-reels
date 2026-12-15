@@ -1,0 +1,28 @@
+
+/* ---------- taps ---------- */
+dev.addEventListener('click',e=>{const T=e.target;
+ const f=T.closest('[data-f]');if(f){setF(f.dataset.f);return}
+ if(T.closest('.mmgo,.mm')){const m=fin.querySelector('.smap');if(m)feed.scrollTo({top:m.offsetTop-(hdr.offsetHeight||56)-8,behavior:'smooth'});return}
+ if(T.closest('.inst')){install();return}
+ if(T.closest('.newp')){takePending();return}
+ if(T.closest('.fs')){const d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else d.requestFullscreen&&d.requestFullscreen().catch(()=>{});return}
+ const lb=T.closest('[data-lib]');if(lb){const k=lb.dataset.lib;state.lib=k;if(/^\d{4}-/.test(k)&&k!==state.data.date&&!state.days[k]){render(true);loadDay(k).then(()=>{if(state.f=='archive'&&state.lib===k)render(true)})}else render(true);return}
+ if(T.closest('.back')){closeP();return}
+ const host=T.closest('[data-id]'),p=host&&host.dataset.id!=='cover'?byId(host.dataset.id):null;
+ const sv=T.closest('.act.sv');if(sv){const q=T.closest('.dp')?state.det:p;if(q)toggleSave(q,sv);return}
+ const sh=T.closest('.act.sh');if(sh){const q=T.closest('.dp')?state.det:p;if(q)share(q);return}
+ const qb=T.closest('.quiz button');if(qb){answer(qb);return}
+ if(T.closest('.dp .act.qz')){jumpTo(dp.querySelector('#qz'));return}
+ const ch=T.closest('.prog button');if(ch){jumpTo(dp.querySelector(`.dsec[data-s="${ch.dataset.s}"]`));return}
+ const ms=T.closest('[data-msel]');if(ms){mapSelect(ms.dataset.msel);return}
+ if(T.closest('[data-mall]')){mapSelect(null);return}
+ const mg=T.closest('[data-mgo]');if(mg){const q=byKey[mg.dataset.mgo];if(q)open(KN.get(q.id)||q);return}
+ const go=T.closest('[data-go]');if(go){const q=byId(go.dataset.go);if(q){dp.classList.add('swap');setTimeout(()=>{dp.classList.remove('swap');open(q)},200)}return}
+ if(T.closest('a'))return;
+ if(T.closest('.sres [data-id],.rail [data-id]')&&p){open(p);$('.sres').hidden=true;return}
+ if(p&&!T.closest('.dp'))open(p,T.closest('.qz')?'quiz':T.closest('.nb')?'num':'')});
+dev.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.dataset&&e.target.dataset.msel){e.preventDefault();mapSelect(e.target.dataset.msel);return}if(e.key=='Enter'&&e.target.classList&&e.target.classList.contains('post')){const p=byId(e.target.dataset.id);if(p)open(p)}});
+addEventListener('keydown',e=>{if(e.key=='Escape'){if(state.det)closeP()}});
+/* swipe right from the left edge of a full page to go back, as in other apps */
+(()=>{let x0=0,y0=0,on=false;dp.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;on=x0<40},{passive:true});
+ dp.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0];if(t.clientX-x0>80&&Math.abs(t.clientY-y0)<60)closeP()},{passive:true})})();

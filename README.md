@@ -6,3 +6,9 @@ A full-screen, swipeable daily feed of world news, markets, world affairs, lesso
 - Swipe or scroll up and down to move between cards; swipe sideways, use the arrow buttons or the left and right keys for the detail frames.
 - Each day's feed lives in `data/day-YYYY-MM-DD.json`. `data/latest.json` is today's, and `data/index.json` lists every day for the archive.
 - A daily schedule adds the new day's file each morning at 6:40 AM IST.
+
+## Editing the app
+
+The app's code lives in `src/` (`head.html`, `css/`, `js/`, `body.html`, `tail.html`, joined in file-name order).
+After any change run `node tools/build.mjs` to rebuild `index.html`, and commit both. `node tools/build.mjs --check` fails if `index.html` is out of date.
+The open work is in `CHECKLIST.md`.
