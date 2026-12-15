@@ -75,7 +75,7 @@ function render(keep){visIO.disconnect();nearIO.disconnect();farIO.disconnect();
  smil(fin,0);curEl=null;PG.scrollTop=keep?y:0;hdrStats();if(!keep)curP=null;r6after()}
 function hdrStats(){const dt=$('.dte'),o=stale();dt.textContent=(o?'Latest: ':'')+dayName(state.data.date);dt.classList.toggle('old',o);dt.title=o?'Today’s edition isn’t out yet':'';const s=readDays().size,k=$('.stk');k.textContent=s+(s==1?' day':' days')+' read';k.hidden=!s||state.f=='all';const nu=hasNewUpdate();dev.querySelectorAll('.hb.you,.side .it[data-f="you"]').forEach(b=>b.classList.toggle('dot',nu))}
 function setF(f,lib){if(f==state.f&&!lib&&f!='archive'){scrollTo({top:0,behavior:beh()});return}PLACE[placeKey()]=PG.scrollTop;state.f=f;if(lib)state.lib=lib;$('.hdr h2').textContent=TITLE[f]||'For you';
- dev.style.cssText=vars(TOP[f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';dev.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==f&&!b.classList.contains('mark')&&(!b.classList.contains('hb')||b.classList.contains('you'))));
+ dev.style.cssText=vars(TOP[f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';cbL=cbW=-1;colBox();dev.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==f&&!b.classList.contains('mark')&&(!b.classList.contains('hb')||b.classList.contains('you'))));
  colEl.classList.remove('hid');closeP(true);fin.classList.add('sw');setTimeout(()=>{render();rail();fin.classList.remove('sw');const y=PLACE[placeKey()];if(y)PG.scrollTop=y},170)}
 /* Back keeps your place: each list remembers where you were, and the page remembers its spot when you leave and come back */
 const PLACE={};const placeKey=()=>state.f+'|'+(state.f=='archive'?state.lib||'':'');
