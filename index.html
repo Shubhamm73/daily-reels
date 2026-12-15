@@ -952,6 +952,23 @@ body{background:#000;color:var(--xt)}
 :is(.md,.dsec,.box,.lbx,.vwr) svg *{animation-iteration-count:1!important}
 @keyframes x-in{from{opacity:0}}
 
+/* ---------- one look for what matters: key words, key-point lines and quotes, the same on every card ---------- */
+/* a key word or phrase the story marks with *stars*: bold, bright, with a soft marker underline in the card's colour */
+mark.ky{color:#fff;font-weight:700;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--ac,var(--xb)) 38%,transparent) 62%);padding:0 1px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.ky b.nm{color:inherit}
+/* a short quotation inside the text, between curly quotes: set apart in italics, quote marks in the card's colour */
+.iq{font-style:italic;color:var(--xt)}
+.iq::first-letter{color:var(--ac,var(--xb));font-style:normal}
+/* the key-point line (Why it matters, Remember, Try it today, Take with you): a coloured bar on the left and its label in the card's colour */
+.why{border:0!important;border-left:3px solid var(--ac,var(--xb))!important;border-radius:0 12px 12px 0!important;background:color-mix(in srgb,var(--ac,var(--xb)) 9%,transparent)!important;padding:10px 14px!important;color:var(--xt)}
+.why .wh{color:var(--ac,var(--xb))!important;font-weight:800!important;font-size:12px!important;letter-spacing:.06em!important;text-transform:uppercase!important;margin-bottom:4px}
+/* a pull quote, and a poem's lines: set apart with a bar, a large quote mark and the speaker underneath */
+.pq{position:relative;margin:12px 0 4px!important;padding:6px 0 6px 18px!important;border-left:3px solid var(--ac,var(--xb))!important;font-size:17px!important;line-height:24px!important;font-weight:600!important;color:var(--xt)}
+.pq::before{content:'\201C';position:absolute;left:12px;top:-14px;font-size:44px;line-height:1;font-weight:800;color:var(--ac,var(--xb));opacity:.55}
+.pq cite{display:block;margin-top:6px!important;font-size:13px!important;font-weight:700!important;color:var(--xg)!important;font-style:normal!important}
+.pq cite::before{content:'\2014\00a0'}
+.post .pq{font-size:16px!important;line-height:22px!important}
+blockquote.pq{margin-inline:0}
 /* measuring aid for the scroll check (?perf=...): each class switches one part off; readers never get these classes */
 .pf-nocv .post{content-visibility:visible!important}
 .pf-nobg .bgl{display:none!important}
@@ -1016,7 +1033,8 @@ const T={
  ai:{n:'Artificial intelligence',bg:'#4e0c27',bg2:'#962054',bg3:'#2e0616',fg:'#fff0f5',ac:'#ff8fb1',mu:'#d07a9a'},
  ml:{n:'Machine learning',bg:'#073d37',bg2:'#0f6e63',bg3:'#032420',fg:'#effbf8',ac:'#ffd166',mu:'#6fb8ad'}
 };
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MKRE=/\*([^*\n]{1,60})\*/g,unmk=s=>String(s??'').replace(MKRE,'$1');
+const esc=s=>unmk(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const F=(f,n=48)=>Array.from({length:n+1},(_,i)=>[i/n,f(i/n)]);
 
@@ -1109,85 +1127,85 @@ const DATA={
 
 const sd=F(x=>.92-.8*x), ss=F(x=>.1+.8*x), ss2=F(x=>.3+.8*x).filter(a=>a[1]<=1);
 const LESSONS=[
- {tp:'micro',t:'A price is where two lines cross',b:'Buyers want more when the price falls; sellers offer more when it rises. Where the demand and supply lines meet, the amount wanted equals the amount offered.',key:'A shortage pushes the price up and a surplus pushes it down until the market clears.',
+ {tp:'micro',t:'A price is where two lines cross',b:'Buyers want more when the price falls; sellers offer more when it rises. Where the demand and supply lines meet, *the amount wanted equals the amount* offered.',key:'A shortage pushes the price up and a surplus pushes it down until the market clears.',
   v:{k:'curves',xl:'Quantity',yl:'Price',lines:[{p:sd,l:'Demand',c:'f'},{p:ss,l:'Supply',c:'a'},{p:ss2,l:'Supply after a bad harvest',c:'m',dash:1}],dots:[[.511,.511],[.3875,.61]]},
   q:{q:'A frost destroys half the coffee crop. What happens next?',o:['Price rises and fewer cups are sold','Price falls','Nothing changes'],a:0,w:'Supply shifts left, so the lines meet at a higher price and a lower quantity.'}},
- {tp:'micro',t:'Elasticity: who can say no to a price rise',b:'If people can easily skip or swap a product, demand is elastic and a price rise loses many sales. Medicines and fuel are inelastic: people keep buying.',key:'Taxes raise the most money, and hurt buyers most, on goods with inelastic demand.',
+ {tp:'micro',t:'Elasticity: who can say no to a price rise',b:'If people can easily skip or swap a product, *demand is elastic* and a price rise loses many sales. Medicines and fuel are inelastic: people keep buying.',key:'Taxes raise the most money, and hurt buyers most, on goods with inelastic demand.',
   v:{k:'curves',xl:'Quantity',yl:'Price',lines:[{p:F(x=>.95-1.6*x).filter(a=>a[1]>=0),l:'Inelastic',c:'a'},{p:F(x=>.7-.45*x),l:'Elastic',c:'f'}]},
   q:{q:'Which has the most inelastic demand?',o:['A brand of chips','Insulin','Cinema tickets'],a:1,w:'People who need insulin buy it whatever the price, so demand barely moves.'}},
- {tp:'micro',t:'Everything costs what you give up',b:'Opportunity cost is the value of the best option you did not choose. An hour of scrolling costs an hour of study, sleep or paid work.',key:'Compare choices by what each one gives up, not only by its price.',
+ {tp:'micro',t:'Everything costs what you give up',b:'Opportunity cost is the value of *the best option you did not choose*. An hour of scrolling costs an hour of study, sleep or paid work.',key:'Compare choices by what each one gives up, not only by its price.',
   v:{k:'curves',xl:'Study hours',yl:'Leisure hours',lines:[{p:F(x=>Math.sqrt(Math.max(0,1-x*x))*.9),l:'What a day allows',c:'a'}],dots:[[.42,.82],[.8,.54]],arrow:[[.42,.82],[.8,.54]]},
   q:{q:'You skip a ₹500 shift to watch a free match. What did the match cost?',o:['Nothing','₹500 of lost pay','The ticket price'],a:1,w:'The free match cost the ₹500 you could have earned instead.'}},
- {tp:'game',t:'The prisoner’s dilemma',b:'Two suspects are questioned apart. Each does better by betraying the other, whatever the other does, so both confess and serve 5 years, though staying silent would have cost each only 1.',key:'Choices that are smart for each person can be bad for both together.',
+ {tp:'game',t:'The prisoner’s dilemma',b:'Two suspects are questioned apart. Each does better by betraying the other, whatever the other does, so *both confess* and serve 5 years, though staying silent would have cost each only 1.',key:'Choices that are smart for each person can be bad for both together.',
   v:{k:'matrix',a:'You',b:'Partner',rl:['Silent','Confess'],cl:['Silent','Confess'],c:[['1, 1','10, 0'],['0, 10','5, 5']],hi:[1,1],cap:'Years in prison (you, partner)'},
   q:{q:'Why do both prisoners confess?',o:['They trust each other','Confessing is better for each, whatever the other does','The police force them'],a:1,w:'Confessing is a dominant strategy: it gives a shorter sentence in every case.'}},
- {tp:'game',t:'Nash equilibrium: nobody wants to move alone',b:'An equilibrium is a set of choices where no player gains by changing only their own move. Driving on the left is one: if everyone else does, you should too.',key:'A game can have several equilibria, and history or rules pick which one people land on.',
+ {tp:'game',t:'Nash equilibrium: nobody wants to move alone',b:'An equilibrium is a set of choices where *no player gains by changing only their own move*. Driving on the left is one: if everyone else does, you should too.',key:'A game can have several equilibria, and history or rules pick which one people land on.',
   v:{k:'matrix',a:'You',b:'Others',rl:['Left','Right'],cl:['Left','Right'],c:[['ok, ok','crash'],['crash','ok, ok']],hi:[0,0],hi2:[1,1],cap:'Two equilibria: both left or both right'},
   q:{q:'Everyone in a country drives on the left. Is switching alone a good idea?',o:['Yes, it is faster','No, that is the equilibrium','Only at night'],a:1,w:'No single driver gains by deviating, which is what makes it an equilibrium.'}},
- {tp:'game',t:'Tit for tat wins repeated games',b:'In Robert Axelrod’s 1980 tournaments, the simplest strategy won: cooperate first, then copy whatever the other player did last round.',key:'Be nice, punish betrayal once, then forgive. It works when you will meet again.',
+ {tp:'game',t:'Tit for tat wins repeated games',b:'In Robert Axelrod’s 1980 tournaments, the simplest strategy won: *cooperate first*, then copy whatever the other player did last round.',key:'Be nice, punish betrayal once, then forgive. It works when you will meet again.',
   v:{k:'rounds',rows:[{l:'Them',s:'CCDCCCDC'},{l:'You',s:'CCCDCCCD'}],cap:'C cooperate · D defect'},
   q:{q:'What does tit for tat do in round one?',o:['Defect','Cooperate','Pick at random'],a:1,w:'It always opens nicely, then mirrors the other player.'}},
- {tp:'psych',t:'Losses hurt about twice as much as gains',b:'Kahneman and Tversky found that losing ₹100 feels roughly twice as bad as winning ₹100 feels good. That is why people hold losing stocks too long.',key:'Ask: would I buy this today at this price? If not, the past loss is not a reason to keep it.',
+ {tp:'psych',t:'Losses hurt about twice as much as gains',b:'Kahneman and Tversky found that losing ₹100 feels *roughly twice as bad* as winning ₹100 feels good. That is why people hold losing stocks too long.',key:'Ask: would I buy this today at this price? If not, the past loss is not a reason to keep it.',
   v:{k:'scale',a:'Lose 100',b:'Win 100'},
   q:{q:'A coin flip: lose ₹100 or win ₹150. Most people…',o:['Take it gladly','Refuse it','Ask for ₹110'],a:1,w:'Most refuse until the win is about twice the loss, even though this bet pays on average.'}},
- {tp:'psych',t:'Anchoring: the first number sticks',b:'In a 1974 study, people spun a wheel before guessing what share of UN members were African. Those who saw 10 guessed 25%; those who saw 65 guessed 45%.',key:'In a negotiation, the first number on the table pulls the deal towards it.',
+ {tp:'psych',t:'Anchoring: the first number sticks',b:'In a 1974 study, people *spun a wheel* before guessing what share of UN members were African. Those who saw 10 guessed 25%; those who saw 65 guessed 45%.',key:'In a negotiation, the first number on the table pulls the deal towards it.',
   v:{k:'anchor',rows:[{a:10,e:25},{a:65,e:45}]},
   q:{q:'A shirt marked “₹4,000, now ₹1,999” feels cheap because…',o:['It is cheap','₹4,000 is the anchor','Shirts are cheap'],a:1,w:'The crossed-out price sets the anchor your mind compares against.'}},
- {tp:'psych',t:'Spaced reviews beat cramming',b:'Ebbinghaus showed that memories fade fast in the first days. Each review at a growing gap resets the curve and makes it fall more slowly.',key:'Review after 1 day, 3 days, a week, then a month.',
+ {tp:'psych',t:'Spaced reviews beat cramming',b:'Ebbinghaus showed that memories fade fast in the first days. Each review at a growing gap *resets the curve* and makes it fall more slowly.',key:'Review after 1 day, 3 days, a week, then a month.',
   v:{k:'curves',xl:'Days',yl:'Recall',lines:[{p:F(x=>.95*Math.exp(-x*6)),l:'No review',c:'m'},{p:F(x=>{const r=[0,.12,.32,.62];let s=0;for(const v of r)if(x>=v)s=v;const k=[6,3,1.5,.7][r.indexOf(s)];return .95*Math.exp(-(x-s)*k)},96),l:'With reviews',c:'a'}]},
   q:{q:'Which plan remembers more after a month?',o:['Five hours the night before','One hour on five spaced days','Reading it once'],a:1,w:'Spacing the same time out beats cramming it together.'}},
- {tp:'pers',t:'Six levers of persuasion',b:'Robert Cialdini found six principles behind most “yes” answers: reciprocity, commitment, social proof, authority, liking and scarcity.',key:'Spot them in ads and pitches, and use them honestly in your own asks.',
+ {tp:'pers',t:'Six levers of persuasion',b:'Robert Cialdini found *six principles* behind most “yes” answers: reciprocity, commitment, social proof, authority, liking and scarcity.',key:'Spot them in ads and pitches, and use them honestly in your own asks.',
   v:{k:'orbit',c:'Yes',items:['Reciprocity','Commitment','Social proof','Authority','Liking','Scarcity']},
   q:{q:'“Only 2 rooms left at this price” uses which lever?',o:['Authority','Scarcity','Liking'],a:1,w:'Things feel more valuable when they seem about to run out.'}},
  {tp:'pers',t:'The same facts, framed two ways',b:'Told a plan would save 200 of 600 people, 72% chose it. Told that 400 would die, only 22% chose the same plan.',key:'Gains make people careful; losses make them take risks. Choose your frame on purpose.',
   v:{k:'bars',unit:'%',items:[{l:'“200 saved”',v:72,hi:1},{l:'“400 will die”',v:22}],cap:'Tversky and Kahneman, 1981'},
   q:{q:'Which pitch sounds better for a surgery?',o:['90% survive','10% die','Both feel the same'],a:0,w:'They are the same fact, but the gain frame feels safer to most people.'}},
- {tp:'pers',t:'Foot in the door',b:'In 1966, homeowners who first agreed to a tiny window sticker were far more likely to later allow a big “Drive carefully” sign on their lawn.',key:'A small first yes makes a bigger yes feel consistent with who people think they are.',
+ {tp:'pers',t:'Foot in the door',b:'In 1966, homeowners who first agreed to a *tiny window sticker* were far more likely to later allow a big “Drive carefully” sign on their lawn.',key:'A small first yes makes a bigger yes feel consistent with who people think they are.',
   v:{k:'bars',unit:'%',items:[{l:'Asked cold',v:17},{l:'After a small yes',v:76,hi:1}],cap:'Freedman and Fraser, 1966'},
   q:{q:'Why does the small first ask work?',o:['People want to stay consistent','People forget','It is a trick of law'],a:0,w:'After saying yes once, people see themselves as the kind of person who helps.'}},
- {tp:'ethics',t:'The trolley problem',b:'A runaway trolley will hit five people. You can pull a lever to send it onto a track where it hits one. A utilitarian pulls; many rule-based thinkers say you must not cause a death.',key:'It splits outcomes (what happens) from duties (what you do).',
+ {tp:'ethics',t:'The trolley problem',b:'A runaway trolley will hit five people. You can *pull a lever* to send it onto a track where it hits one. A utilitarian pulls; many rule-based thinkers say you must not cause a death.',key:'It splits outcomes (what happens) from duties (what you do).',
   v:{k:'trolley'},
   q:{q:'A utilitarian judges an act mainly by…',o:['Its results','The rules followed','The person’s intentions'],a:0,w:'Utilitarianism picks the act with the best overall outcome.'}},
- {tp:'ethics',t:'The veil of ignorance',b:'John Rawls asked: what rules would you choose for society if you did not know who you would be: rich or poor, healthy or sick?',key:'A rule is fair if you would accept it from any seat at the table.',
+ {tp:'ethics',t:'The veil of ignorance',b:'John Rawls asked: what rules would you choose for society if you *did not know who you would be*: rich or poor, healthy or sick?',key:'A rule is fair if you would accept it from any seat at the table.',
   v:{k:'crowd'},
   q:{q:'Behind the veil, most people protect…',o:['The best off','The worst off','Only themselves today'],a:1,w:'Since you might end up worst off, you make sure that position is livable.'}},
- {tp:'ethics',t:'Virtue is the middle path',b:'Aristotle saw each virtue as a balance between two faults. Courage sits between cowardice and recklessness; generosity between stinginess and waste.',key:'Ask what a person of good character would do here, not only what the rule says.',
+ {tp:'ethics',t:'Virtue is the middle path',b:'Aristotle saw each virtue as *a balance between two faults*. Courage sits between cowardice and recklessness; generosity between stinginess and waste.',key:'Ask what a person of good character would do here, not only what the rule says.',
   v:{k:'mean',items:['Cowardice','Courage','Recklessness']},
   q:{q:'Between stinginess and wastefulness lies…',o:['Thrift','Generosity','Wealth'],a:1,w:'Aristotle named generosity as the mean between the two faults.'}},
- {tp:'math',t:'Why a positive test may still be good news',b:'A disease hits 1 in 1,000 people, and a test catches it but wrongly flags 1% of healthy people. Of 1,000 people, about 11 test positive and only 1 is sick.',key:'Always weigh how common something is before trusting an alarm. That is Bayes’ rule.',
+ {tp:'math',t:'Why a positive test may still be good news',b:'A disease hits 1 in 1,000 people, and a test catches it but wrongly flags 1% of healthy people. Of 1,000 people, about 11 test positive and *only 1 is* sick.',key:'Always weigh how common something is before trusting an alarm. That is Bayes’ rule.',
   v:{k:'bayes'},
   q:{q:'You test positive. Roughly what is the chance you are sick?',o:['99%','About 9%','50%'],a:1,w:'1 true positive among about 11 positives is about 9%.'}},
- {tp:'math',t:'Doubling beats adding, fast',b:'Add 1 a day for 30 days and you have 30. Double each day and you pass a billion: 2³⁰ is 1,073,741,824.',key:'Interest, viruses and AI compute grow by multiplying, so early numbers mislead.',
+ {tp:'math',t:'Doubling beats adding, fast',b:'Add 1 a day for 30 days and you have 30. Double each day and you *pass a billion*: 2³⁰ is 1,073,741,824.',key:'Interest, viruses and AI compute grow by multiplying, so early numbers mislead.',
   v:{k:'curves',xl:'Days',yl:'Size',lines:[{p:F(x=>.03+.2*x),l:'Adding',c:'f'},{p:F(x=>Math.pow(2,x*10)/1024),l:'Doubling',c:'a'}]},
   q:{q:'A lily pad doubles daily and covers a pond on day 30. When was it half covered?',o:['Day 15','Day 29','Day 25'],a:1,w:'One doubling before full: day 29.'}},
- {tp:'math',t:'Sine is a point going round a circle',b:'Walk around a circle of radius 1 and track your height. That height, plotted over time, is the sine wave behind sound, light and alternating current.',key:'sin θ is the height of the point at angle θ; cos θ is its sideways distance.',
+ {tp:'math',t:'Sine is a point going round a circle',b:'Walk around a circle of radius 1 and *track your height*. That height, plotted over time, is the sine wave behind sound, light and alternating current.',key:'sin θ is the height of the point at angle θ; cos θ is its sideways distance.',
   v:{k:'unit'},
   q:{q:'What is sin 90°?',o:['0','1','−1'],a:1,w:'At 90° the point is at the top of the circle, height 1.'}},
- {tp:'cs',t:'Binary: counting with two digits',b:'Computers store everything as bits, 0 or 1. Each place is worth double the one to its right: 128, 64, 32, 16, 8, 4, 2, 1.',key:'01001011 is 64 + 8 + 2 + 1 = 75. Eight bits make a byte, enough for 256 values.',
+ {tp:'cs',t:'Binary: counting with two digits',b:'Computers store everything as bits, 0 or 1. Each place is worth *double the one to its right*: 128, 64, 32, 16, 8, 4, 2, 1.',key:'01001011 is 64 + 8 + 2 + 1 = 75. Eight bits make a byte, enough for 256 values.',
   v:{k:'bits',bits:'01001011'},
   q:{q:'What is binary 101 in decimal?',o:['5','3','101'],a:0,w:'4 + 0 + 1 = 5.'}},
- {tp:'cs',t:'Big-O: how work grows with data',b:'Algorithms are compared by how their steps grow as the input grows. Binary search finds an item among a million sorted ones in about 20 steps.',key:'O(log n) barely grows, O(n) grows in step, O(n²) explodes.',
+ {tp:'cs',t:'Big-O: how work grows with data',b:'Algorithms are compared by how their steps grow as the input grows. Binary search finds an item among a million sorted ones in *about 20 steps*.',key:'O(log n) barely grows, O(n) grows in step, O(n²) explodes.',
   v:{k:'curves',xl:'Input size',yl:'Steps',lines:[{p:F(()=>.06),l:'O(1)',c:'m'},{p:F(x=>.08+.18*Math.log2(1+7*x)/3),l:'O(log n)',c:'f'},{p:F(x=>.05+.6*x),l:'O(n)',c:'f'},{p:F(x=>.05+.95*x*x),l:'O(n²)',c:'a'}]},
   q:{q:'Checking every pair in a list is…',o:['O(1)','O(n)','O(n²)'],a:2,w:'n items make about n×n pairs.'}},
- {tp:'cs',t:'Hash tables find things in one jump',b:'A hash function turns a key, like a name, into a bucket number. To look it up later, you hash again and go straight to that bucket.',key:'That is why dictionary lookups take about the same time for 10 items or 10 million.',
+ {tp:'cs',t:'Hash tables find things in one jump',b:'A hash function turns a key, like a name, into a *bucket number*. To look it up later, you hash again and go straight to that bucket.',key:'That is why dictionary lookups take about the same time for 10 items or 10 million.',
   v:{k:'hash',keys:['"cat"','"sun"','"dog"'],to:[3,0,1]},
   q:{q:'What makes lookups fast in a hash table?',o:['Sorting','Jumping straight to a bucket','Checking every item'],a:1,w:'The hash points to the bucket, so no search is needed.'}},
- {tp:'ai',t:'A neural network is layers of weighted sums',b:'Each neuron multiplies its inputs by weights, adds them, and passes the result through a simple bend. Stack layers and the network can model images, speech and language.',key:'Learning means adjusting millions of weights until the outputs come out right.',
+ {tp:'ai',t:'A neural network is layers of weighted sums',b:'Each neuron multiplies its inputs by weights, adds them, and passes the result through *a simple bend*. Stack layers and the network can model images, speech and language.',key:'Learning means adjusting millions of weights until the outputs come out right.',
   v:{k:'net',layers:[3,5,5,2]},
   q:{q:'What changes when a network learns?',o:['The number of layers','The weights','The input data'],a:1,w:'Training nudges the weights to reduce mistakes.'}},
- {tp:'ai',t:'Attention: every word looks at every other',b:'Transformers, the design behind modern chatbots, let each word weigh how much every other word matters to it. In this sentence, “it” attends most to “animal”.',key:'Attention lets models connect ideas across a whole page at once.',
+ {tp:'ai',t:'Attention: every word looks at every other',b:'Transformers, the design behind modern chatbots, let each word weigh *how much every other word matters* to it. In this sentence, “it” attends most to “animal”.',key:'Attention lets models connect ideas across a whole page at once.',
   v:{k:'attn',w:['The','animal','didn’t','cross','the','street','because','it','was','tired'],from:7,wt:[.05,.62,.03,.06,.02,.12,.03,0,.03,.04]},
   q:{q:'What does attention help a model decide?',o:['Which words relate to which','How fast to type','Which font to use'],a:0,w:'It scores how relevant each word is to each other word.'}},
- {tp:'ai',t:'Chatbots predict the next word',b:'A language model reads your text as tokens and scores every possible next token. It picks one, adds it, and repeats, one token at a time.',key:'Fluent is not the same as true, so check facts that matter.',
+ {tp:'ai',t:'Chatbots predict the next word',b:'A language model reads your text as tokens and *scores every possible next token*. It picks one, adds it, and repeats, one token at a time.',key:'Fluent is not the same as true, so check facts that matter.',
   v:{k:'hbars',items:[{l:'Paris',v:91,hi:1},{l:'a',v:4},{l:'the',v:3},{l:'Lyon',v:1}],max:100,suf:'%',cap:'“The capital of France is …” (illustration)'},
   q:{q:'How does a chatbot write a paragraph?',o:['All at once','One token at a time','By copying a web page'],a:1,w:'It repeats next-token prediction until it stops.'}},
- {tp:'ml',t:'Gradient descent: walking downhill',b:'Training measures the error, finds which way is downhill, and takes a small step. Repeat thousands of times and the error sinks to a low point.',key:'The step size is the learning rate: too big overshoots, too small crawls.',
+ {tp:'ml',t:'Gradient descent: walking downhill',b:'Training measures the error, finds *which way is downhill*, and takes a small step. Repeat thousands of times and the error sinks to a low point.',key:'The step size is the learning rate: too big overshoots, too small crawls.',
   v:{k:'descent'},
   q:{q:'What happens if the learning rate is far too high?',o:['It learns faster','It overshoots and bounces','Nothing'],a:1,w:'Huge steps jump past the low point.'}},
- {tp:'ml',t:'Overfitting: memorising instead of learning',b:'A model that bends through every training point scores perfectly on old data and badly on new data. A simpler curve that captures the trend generalises better.',key:'Judge a model on data it has never seen.',
+ {tp:'ml',t:'Overfitting: memorising instead of learning',b:'A model that bends through every training point scores perfectly on old data and *badly on new data*. A simpler curve that captures the trend generalises better.',key:'Judge a model on data it has never seen.',
   v:{k:'overfit'},
   q:{q:'A model is 100% right on training data and 60% on new data. It is…',o:['Underfitting','Overfitting','Perfect'],a:1,w:'The gap means it memorised noise.'}},
- {tp:'ml',t:'Train, validate, test',b:'Data is split three ways: one part to learn from, one to tune settings, and one locked away for a final honest score.',key:'Never tune on the test set, or the score stops meaning anything.',
+ {tp:'ml',t:'Train, validate, test',b:'Data is split three ways: one part to learn from, one to tune settings, and one locked away for *a final honest score*.',key:'Never tune on the test set, or the score stops meaning anything.',
   v:{k:'bars',unit:'%',items:[{l:'Train',v:70,hi:1},{l:'Validate',v:15},{l:'Test',v:15}],cap:'A common split'},
   q:{q:'Why keep a test set aside?',o:['To save memory','For an honest final score','To train faster'],a:1,w:'Data the model never touched shows real-world performance.'}}
 ];
@@ -1422,17 +1440,17 @@ LESSONS.push(
 );
 const POEMS=[
  {t:'A thousand desires',by:'Mirza Ghalib (1797–1869)',lines:['Hazaaron khwahishein aisi','ki har khwahish pe dam nikle','Bahut nikle mere armaan','lekin phir bhi kam nikle'],
-  b:'Thousands of desires, each one worth dying for. Many of my hopes came true, and still they felt too few.',key:'Wanting more is human. Notice one wish that already came true, and let it count.'},
+  b:'Thousands of desires, *each one worth dying for*. Many of my hopes came true, and still they felt too few.',key:'Wanting more is human. Notice one wish that already came true, and let it count.'},
  {t:'The unspoken weight',by:'Original for Daily reels',lines:['Jo dard kabhi kaha nahin,','woh chehre pe likha raha','Hum muskura ke chal diye,','aur dil akela raha'],
-  b:'The pain I never spoke stayed written on my face. I smiled and walked on, and my heart stayed alone.',key:'Strength isn’t silence. Tell one friend how you really are this week.'},
+  b:'The pain I never spoke *stayed written on my face*. I smiled and walked on, and my heart stayed alone.',key:'Strength isn’t silence. Tell one friend how you really are this week.'},
  {t:'Foolish heart',by:'Mirza Ghalib (1797–1869)',lines:['Dil-e-naadaan tujhe hua kya hai','Aakhir is dard ki dawa kya hai'],
-  b:'Foolish heart, what has happened to you? What, after all, is the cure for this pain?',key:'Naming a feeling is the first step to easing it. Say it plainly, to yourself or someone you trust.'},
+  b:'Foolish heart, *what has happened to you*? What, after all, is the cure for this pain?',key:'Naming a feeling is the first step to easing it. Say it plainly, to yourself or someone you trust.'},
  {t:'The whole garden knows',by:'Mir Taqi Mir (1723–1810)',lines:['Patta patta boota boota','haal hamaara jaane hai','Jaane na jaane gul hi na jaane','baagh to saara jaane hai'],
-  b:'Every leaf and every bud knows the state I’m in. Only the flower may not know; the whole garden does.',key:'The one we most want to notice us is sometimes the last to. Your worth doesn’t wait on them.'},
+  b:'Every leaf and every bud knows the state I’m in. Only the flower may not know; *the whole garden does*.',key:'The one we most want to notice us is sometimes the last to. Your worth doesn’t wait on them.'},
  {t:'Looking for the bad',by:'Kabir (15th century)',lines:['Bura jo dekhan main chala,','bura na milya koye','Jo dil khoja aapna,','mujhse bura na koye'],
-  b:'I went looking for the bad and found no one. When I searched my own heart, I found no one worse than me.',key:'Before you judge someone today, look honestly at your own part.'},
+  b:'I went looking for the bad and found no one. When I searched my own heart, I found *no one worse than me*.',key:'Before you judge someone today, look honestly at your own part.'},
  {t:'Slowly, O mind',by:'Kabir (15th century)',lines:['Dheere dheere re mana,','dheere sab kuch hoye','Maali seenche sau ghada,','ritu aaye phal hoye'],
-  b:'Slowly, O mind, everything happens slowly. The gardener pours a hundred pots, but fruit comes only in its season.',key:'Growth in life and in relationships takes seasons. Keep watering.'}
+  b:'Slowly, O mind, everything happens slowly. The gardener pours a hundred pots, but *fruit comes only in its season*.',key:'Growth in life and in relationships takes seasons. Keep watering.'}
 ].map(p=>({...p,tp:'poem'}));
 Object.assign(V,{
  rings(p){return S(`<circle class="pop" ${D(.1)} cx="180" cy="140" r="122" fill="var(--fg)" fill-opacity=".06" stroke="var(--fg)" stroke-opacity=".35" stroke-dasharray="4 6"/><g class="spin" style="animation-duration:50s"><circle cx="180" cy="140" r="122" fill="none" stroke="var(--mu)" stroke-opacity=".5" stroke-dasharray="2 14" stroke-width="3"/></g>
@@ -1739,7 +1757,7 @@ function aPer(x,y,o){o=o||{};const sad=ATONE=='grim',tight=ATONE=='tense';if((sa
 /* rough width of a line of text, so labels can shrink to fit their space instead of running off it */
 const aEm=ff=>/Caveat/.test(ff||'')?.47:.6;const aW=(t,fs,ff)=>String(t).replace(/&[#a-z0-9]+;/gi,'x').length*fs*aEm(ff);
 const aFs=(t,fs,mw,ff,min)=>mw?Math.max(min||7,Math.min(fs,+(mw/(aW(t,1,ff))).toFixed(2))):fs;
-const aT=(x,y,t,o)=>{o=o||{};const fs=aFs(t,o.fs||11,o.mw,o.ff);return `<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${fs}" font-weight="${o.fw||700}" fill="${o.f||'var(--fg)'}" fill-opacity="${o.op||1}" font-family="${o.ff||"'DR Inter',Inter,sans-serif"}"${o.ls?` letter-spacing="${o.ls}"`:''}>${ae(t)}</text>`};
+const aT=(x,y,t,o)=>{o=o||{};t=unmk(t);const fs=aFs(t,o.fs||11,o.mw,o.ff);return `<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${fs}" font-weight="${o.fw||700}" fill="${o.f||'var(--fg)'}" fill-opacity="${o.op||1}" font-family="${o.ff||"'DR Inter',Inter,sans-serif"}"${o.ls?` letter-spacing="${o.ls}"`:''}>${ae(t)}</text>`};
 const aPill=(x,y,t,o)=>{o=o||{};const mw=Math.min(o.mw||330,2*Math.min(x,360-x)-24),fs=aFs(t,o.fs||10.5,mw),w=aW(t,fs)+18;return `<g transform="translate(${x} ${y})"><rect x="${(-w/2).toFixed(1)}" y="-10" width="${w.toFixed(1)}" height="20" rx="10" fill="${o.bg||'var(--ac)'}" fill-opacity="${o.bo??1}"/>${aT(0,3.8,t,{fs,f:o.f||'var(--bg3)',fw:800})}</g>`};
 let NOTAG=false;const aTag=(t)=>t&&!NOTAG?aPill(180,34,t,{bg:'var(--bg3)',bo:.78,f:'var(--fg)'}):'';
 const aSky=(o)=>{o=o||{};return `<rect width="360" height="200" fill="url(#aBg)"/><circle cx="${o.gx??280}" cy="${o.gy??46}" r="${o.gr??90}" fill="url(#aGl)" class="ag"/>${o.stars?Array.from({length:22},(_,i)=>`<circle cx="${(i*67+13)%360}" cy="${(i*37+9)%120}" r="${i%4?0.9:1.5}" fill="#fff" opacity="${.35+(i%3)*.2}" class="${i%5?'':'atw'}"/>`).join(''):''}`};
@@ -2218,7 +2236,7 @@ const fit=(s,n)=>{s=String(s==null?'':s).replace(/\s+/g,' ').trim();return s.len
 const hsh=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const tw=(s,fs)=>String(s).length*fs*.56;
 const fsFit=(s,fs,w)=>Math.max(fs*.55,Math.min(fs,w/(Math.max(1,String(s).length)*.56)));
-function wrap(s,n,lines){const w=String(s||'').split(/\s+/),out=[];let cur='';for(const x of w){if((cur+' '+x).trim().length>n){if(cur)out.push(cur);cur=x}else cur=(cur+' '+x).trim()}if(cur)out.push(cur);
+function wrap(s,n,lines){const w=unmk(s||'').split(/\s+/),out=[];let cur='';for(const x of w){if((cur+' '+x).trim().length>n){if(cur)out.push(cur);cur=x}else cur=(cur+' '+x).trim()}if(cur)out.push(cur);
  if(out.length>lines){const k=out.slice(0,lines);k[lines-1]=fit(k[lines-1]+' '+out.slice(lines).join(' '),n);return k}return out}
 
 /* ---------- backdrops: set pieces drawn behind a scene, so scenes that share a subject still look different ---------- */
@@ -2602,7 +2620,8 @@ function lessonIcons(list){const used=new Set();for(const p of list){let k=lesso
 const sents=t=>{const x=String(t||'').trim().replace(/(\d)\.(\d)/g,'$1\u2024$2').replace(/\b(U\.S|U\.K|U\.N|e\.g|i\.e|vs|Mr|Mrs|Ms|Dr|St|No|Inc|Ltd|Co)\./g,m=>m.replace(/\./g,'\u2024'));if(!x)return [];const out=(x.match(/[^.!?]+(?:[.!?]+["”’)]?|$)/g)||[x]).map(z=>z.replace(/\u2024/g,'.'));
  const m=[];for(const q of out.map(z=>z.trim()).filter(Boolean)){if(m.length&&(q.length<28||/^[a-z]/.test(q)))m[m.length-1]+=' '+q;else m.push(q)}return m};
 const NUMRE=/(?:(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.? )?(?:[$€£₹¥]\s?)?\d(?:[\d,]*\d)?(?:\.\d+)?(?:[–-]\d(?:[\d,]*\d)?(?:\.\d+)?)?(?:\s?(?:%|percent|per cent|bn|billion|million|trillion|lakh|crore|km|kg|GW|MW|bps|pts|points|x|×|°C|years?|months?|weeks?|days?|hours?))?(?![\w])/gi;
-const hl=t=>{const s=String(t??'');let o='',i=0;for(const m of s.matchAll(NUMRE)){const pv=s[m.index-1]||'';if(/[\w.-]/.test(pv)&&/\d/.test(m[0][0]))continue;o+=esc(s.slice(i,m.index))+'<b class="nm">'+esc(m[0])+'</b>';i=m.index+m[0].length}return o+esc(s.slice(i))};
+const hl=t=>{const s=String(t??'');let o='',i=0;for(const m of s.matchAll(/\*([^*\n]{1,60})\*|“([^”\n]{6,240})”/g)){o+=hlN(s.slice(i,m.index));o+=m[1]!=null?`<mark class="ky">${hlN(m[1])}</mark>`:`<span class="iq">“${hlN(m[2])}”</span>`;i=m.index+m[0].length}return o+hlN(s.slice(i))};
+const hlN=t=>{const s=String(t??'');let o='',i=0;for(const m of s.matchAll(NUMRE)){const pv=s[m.index-1]||'';if(/[\w.-]/.test(pv)&&/\d/.test(m[0][0]))continue;o+=esc(s.slice(i,m.index))+'<b class="nm">'+esc(m[0])+'</b>';i=m.index+m[0].length}return o+esc(s.slice(i))};
 let saved=ls.get('dr_saved',{}),seen=ls.get('dr_seen',{}),rev=ls.get('dr_rev',{}),act=ls.get('dr_act',{});
 let prof=ls.get('dr_prof',null);if(!prof||typeof prof!='object'||!prof.t)prof={t:{},c:{},fx:{},miss:{},mast:{},deep:{}};
 ['c','fx','miss','mast','deep'].forEach(k=>{if(!prof[k]||typeof prof[k]!='object')prof[k]={}});
@@ -2647,6 +2666,7 @@ const sk=s=>slug(typeof s=='string'?s:'');
 const sv=(o,dp=0)=>dp>4?null:typeof o=='number'?(Number.isFinite(o)?o:0):typeof o=='string'?o.replace(/[<>"'`\\]/g,'').slice(0,80):Array.isArray(o)?o.slice(0,24).map(x=>sv(x,dp+1)):o&&typeof o=='object'?Object.fromEntries(Object.entries(o).slice(0,20).map(([k,x])=>[k.replace(/\W/g,''),sv(x,dp+1)])):null;
 const san=p=>{p=p&&typeof p=='object'?p:{};const lg=typeof p.key=='string'&&/\s/.test(p.key);return {t:str(p.t,140),when:str(p.when,40),b:str(p.b,460),why:str(p.why,300),key:sk(lg?p.t:p.key),take:str(p.take||(lg?p.key:''),240),sh:str(p.sh,16),hook:str(p.hook,140),try:str(p.try,220),by:str(p.by,60),
  lv:Math.max(1,Math.min(9,+p.lv|0||1)),ref:sk(p.ref),fx:str(p.fx,40).replace(/[^a-z/]/g,''),rev:Math.max(1,+p.rev|0||1),
+ qt:p.qt&&typeof p.qt=='object'&&typeof p.qt.q=='string'&&p.qt.q.trim()?{q:str(p.qt.q,240),by:str(p.qt.by,80)}:undefined,
  lines:Array.isArray(p.lines)?p.lines.slice(0,6).map(l=>str(l,90)):undefined,
  links:Array.isArray(p.links)?p.links.filter(l=>l&&typeof l.to=='string').slice(0,4).map(l=>({to:sk(l.to),r:str(l.r,140),an:!!l.an})):[],
  facts:Array.isArray(p.facts)?p.facts.filter(f=>Array.isArray(f)&&f.length>1).slice(0,3).map(f=>[str(f[0],20),str(String(f[1]??''),24)]):[],
@@ -2783,7 +2803,7 @@ const lDots=(pts,r)=>pts.map(([x,y])=>lCirc(x,y,r)).join('');
 const lNumOf=v=>{if(typeof v=='number')return v;const n=parseFloat(String(v??'').replace(/[−–]/g,'-').replace(/[^\d.+-]/g,''));return isNaN(n)?null:n};
 const lFmt=(n,v,sg)=>{v=v||{};if(n==null||isNaN(n))return '';const d=v.dec!=null?v.dec:Math.abs(n)>=100||n%1==0?0:Math.abs(n)<1?2:1;
  const s=Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});return (n<0?'−':sg&&n>0?'+':'')+(v.pre||'')+s+(v.unit??v.suf??'')};
-const lWrap=(t,fs,w,max)=>{const cpl=Math.max(6,Math.floor(w/(fs*.56))),W=String(t||'').split(/\s+/).filter(Boolean),L=[];let c='';
+const lWrap=(t,fs,w,max)=>{const cpl=Math.max(6,Math.floor(w/(fs*.56))),W=unmk(t||'').split(/\s+/).filter(Boolean),L=[];let c='';
  for(const x of W){if((c+' '+x).trim().length>cpl&&c){L.push(c);c=x}else c=(c+' '+x).trim()}if(c)L.push(c);
  if(L.length>max){const k=L.slice(0,max);k[max-1]=(/\s/.test(k[max-1])?k[max-1].replace(/\s*\S*$/,''):k[max-1])+'…';return k}return L};
 
@@ -3097,13 +3117,13 @@ function page(p){const t=TOP[p._k]||TOP.news,dt=p.dt||{},isL=p._k=='lessons',isP
  if(dt.n)S.push({l:dt.n.h||(isP?'Words to know':isL?'Worked example':'By the numbers'),h:sectionArt('num',p)+tiles(dt.n.f,isP)+ch+(isP||ch?'':bars(dt.n.f))+(dt.n.p?`<p class="sp">${hl(sents(dt.n.p).join(' '))}</p>`:'')});
  else if(ch)S.push({l:isL?'In one picture':'By the numbers',h:sectionArt('num',p)+ch+(isL?'':tiles(p.facts))});
  const W=(dt.w&&dt.w.pts)||[];
- if(W.length||p.why||(isP&&p.take))S.push({l:(dt.w&&dt.w.h)||(isP?'Sit with it':isL?'Where you’ll see it':'What to watch'),h:sectionArt('watch',p)+(!isL&&!isP&&p.why?`<div class="why"><b class="wh">Why it matters</b>${hl(p.why)}</div>`:'')+(isP&&p.take?`<div class="why"><b class="wh">Take with you</b>${esc(p.take)}</div>`:'')+(W.length?`<ol class="tln">${W.map(x=>`<li><em>${ic(pico(x))}</em><span>${hl(x)}</span></li>`).join('')}</ol>`:'')});
+ if(W.length||p.why||(isP&&p.take))S.push({l:(dt.w&&dt.w.h)||(isP?'Sit with it':isL?'Where you’ll see it':'What to watch'),h:sectionArt('watch',p)+(!isL&&!isP&&p.why?`<div class="why"><b class="wh">Why it matters</b>${hl(p.why)}</div>`:'')+(isP&&p.take?`<div class="why"><b class="wh">Take with you</b>${hl(p.take)}</div>`:'')+(W.length?`<ol class="tln">${W.map(x=>`<li><em>${ic(pico(x))}</em><span>${hl(x)}</span></li>`).join('')}</ol>`:'')});
  const L=LINKS(p);
- if(isL)S.push({l:'Use it',h:sectionArt('use',p)+(p.try?`<div class="why"><b class="wh">Try it today</b>${esc(p.try)}</div>`:'')+(p.q?`<div class="quiz" id="qz"><p>${esc(p.q.q)}</p>${p.q.o.map((o,i)=>`<button data-i="${i}"><i>${'ABCD'[i]}</i><span>${esc(o)}</span></button>`).join('')}<p class="ex" aria-live="polite"></p></div>`:'')});
+ if(isL)S.push({l:'Use it',h:sectionArt('use',p)+(p.try?`<div class="why"><b class="wh">Try it today</b>${hl(p.try)}</div>`:'')+(p.q?`<div class="quiz" id="qz"><p>${esc(p.q.q)}</p>${p.q.o.map((o,i)=>`<button data-i="${i}"><i>${'ABCD'[i]}</i><span>${esc(o)}</span></button>`).join('')}<p class="ex" aria-live="polite"></p></div>`:'')});
  if(L.length)S.push({l:'Where it leads',h:sectionArt('links',p)+L.map(l=>{const q=prep(byKey[l.to]),tq=TOP[q._k]||TOP.news;return `<button class="lk" data-go="${esc(q.id)}" style="${vars(tq)}"><div class="av">${ic(tq.ic)}</div><span><small>${esc(l.r||tq.n)}</small><b>${esc(q.t)}</b></span></button>`}).join('')});
  const sn={},src=[...(p.s||[]),...((dt.s)||[])].filter(s=>s&&ok(s[1])&&!sn[s[1]]&&(sn[s[1]]=1)).slice(0,6);
- const top=isP?`<div class="pq">${(p.lines||[]).map(esc).join('<br>')}<cite>${esc(p.by||'')}</cite></div><h1>${kin(p,p.t)}</h1><p>${esc(p.b||'')}</p>`
-  :`${isL&&p.hook?`<p class="hk">${esc(p.hook)}</p>`:''}<h1>${kin(p,p.t)}</h1><p>${hl(p.b||'')}</p>${isL&&p.take?`<div class="why"><b class="wh">Remember</b>${esc(p.take)}</div>`:tiles(p.facts)}`;
+ const top=isP?`<div class="pq">${(p.lines||[]).map(esc).join('<br>')}<cite>${esc(p.by||'')}</cite></div><h1>${kin(p,p.t)}</h1><p>${hl(p.b||'')}</p>`
+  :`${isL&&p.hook?`<p class="hk">${esc(p.hook)}</p>`:''}<h1>${kin(p,p.t)}</h1><p>${hl(p.b||'')}</p>${p.qt?`<blockquote class="pq pqx">${esc(p.qt.q)}${p.qt.by?`<cite>${esc(p.qt.by)}</cite>`:''}</blockquote>`:''}${isL&&p.take?`<div class="why"><b class="wh">Remember</b>${hl(p.take)}</div>`:tiles(p.facts)}`;
  const tn=toneOf(p);
  return `<div class="dhd"><button class="back" aria-label="Back">${ic('back')}</button><div class="dht"><b>${esc(t.n)}</b><small>${S.length+1} parts${p.sh?' · '+esc(p.sh):''}</small></div><span class="tone t-${tn}">${TNAME[tn]}</span></div>
  <div class="dbody"><div class="dtop"><div class="ph1"><b>${esc(t.n)}</b><span class="hd">@${t.h}</span><span>·</span><span>${esc(whenOf(p))}</span></div>${top}
@@ -3327,7 +3347,7 @@ function toggleSave(p,b){let add=false;if(saved[p.id])delete saved[p.id];else{co
  setTimeout(()=>{if(add){tstat(p.tp).s++;persist()}ls.set('dr_saved',saved)},0);
  dev.querySelectorAll('.act.sv').forEach(x=>{const host=x.closest('[data-id]');if(host&&host.dataset.id===p.id||x.closest('.dp')&&state.det===p){x.classList.toggle('on',!!saved[p.id]);x.setAttribute('aria-pressed',!!saved[p.id]);const s=x.querySelector('span');if(s)s.textContent=saved[p.id]?'Saved':'Save'}});
  b.classList.remove('bump','burst');void b.offsetWidth;b.classList.add('bump');if(saved[p.id]&&!RM.matches)b.classList.add('burst');toast(saved[p.id]?'Saved':'Removed from saved')}
-async function share(p){const url=location.origin+location.pathname+'#p='+encodeURIComponent(p.id),text=p.t+(p.lines?'\n\n'+p.lines.join('\n')+'\n— '+(p.by||''):'')+(p.b&&!p.lines?'\n\n'+sents(p.b)[0]:'');
+async function share(p){const url=location.origin+location.pathname+'#p='+encodeURIComponent(p.id),text=p.t+(p.lines?'\n\n'+p.lines.join('\n')+'\n— '+(p.by||''):'')+(p.b&&!p.lines?'\n\n'+unmk(sents(p.b)[0]):'');
  try{if(navigator.share){await navigator.share({title:p.t,text,url});return}}catch(e){if(e&&e.name=='AbortError')return}
  try{await navigator.clipboard.writeText(text+'\n\n'+url);toast('Copied to share')}catch(e){toast('Sharing isn’t allowed here')}}
 function answer(b){const qz=b.closest('.quiz'),p=state.det;if(!qz||!p||!p.q||qz.classList.contains('done'))return;qz.classList.add('done');const i=+b.dataset.i,r=i===p.q.a;

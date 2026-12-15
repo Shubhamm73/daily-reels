@@ -576,6 +576,52 @@ def check_format1(D):
     check_text(D)
 
 
+# ---------- emphasis: key words, key points and quotes (DATA-SPEC 5.1) ----------
+MARK = re.compile(r'\*([^*\n]+)\*')
+MARK_OK = re.compile(r'^[a-z]+\[\d+\]\.(b|why|take|try|dt\.[dn]\.p|dt\.[dw]\.pts\[\d+\])$')
+
+
+def check_emphasis(D):
+    for p, s in walk_strings(D.d):
+        if '*' not in s and '\u201c' not in s and '\u201d' not in s:
+            continue
+        if '*' in s:
+            if not MARK_OK.match(p):
+                D.bad(p, 'key-word stars (*...*) are only allowed in b, why, take, try, dt.d.p, dt.n.p and the dt.d / dt.w points (DATA-SPEC 5.1)')
+            elif s.count('*') % 2:
+                D.bad(p, 'an unpaired * : every key word or phrase needs a star on both sides (DATA-SPEC 5.1)')
+            else:
+                ms = MARK.findall(s)
+                if len(ms) > 2:
+                    D.bad(p, f'{len(ms)} marked phrases; mark at most 2 per field (DATA-SPEC 5.1)')
+                for m in ms:
+                    if m != m.strip() or not m.strip():
+                        D.bad(p, f'marked phrase {m!r} starts or ends with a space')
+                    elif len(m.split()) > 8 or len(m) > 60:
+                        D.bad(p, f'marked phrase {m[:40]!r}... is too long: 1 to 8 words, at most 60 characters')
+        if s.count('\u201c') != s.count('\u201d'):
+            D.bad(p, 'unbalanced curly quotes: open with \u201c and close with \u201d (DATA-SPEC 5.1)')
+    for kind, i, c in cards(D.d):
+        w = where(kind, i, c)
+        b = c.get('b')
+        if isinstance(b, str) and b and not MARK.search(b):
+            D.bad(w, 'b marks no key word or phrase: wrap 1 or 2 of its key words in *stars* (DATA-SPEC 5.1)')
+        q = c.get('qt')
+        if q is None:
+            continue
+        if not isinstance(q, dict) or not isinstance(q.get('q'), str) or not isinstance(q.get('by'), str):
+            D.bad(w, 'qt must be {"q": the quoted words, "by": who said it} (DATA-SPEC 5.1)')
+            continue
+        if not 20 <= len(q['q']) <= 220:
+            D.bad(w, f'qt.q is {len(q["q"])} characters; keep it 20 to 220')
+        if not 2 <= len(q['by']) <= 80:
+            D.bad(w, 'qt.by must name who said it (2 to 80 characters)')
+        if '*' in q['q'] or '\u201c' in q['q'] or '\u201d' in q['q']:
+            D.bad(w, 'qt.q is the bare quoted words: no stars and no quote marks, the app adds them')
+        if kind in ('news', 'markets') and not (c.get('s') or []):
+            D.bad(w, 'a quote needs the source it was read in, listed in s (QUALITY-RULES 2 and 6a)')
+
+
 def check(path, raw=None):
     try:
         if raw is None:
@@ -598,6 +644,7 @@ def check(path, raw=None):
         D.bad('file', 'must not end with a newline (compact JSON)')
     check_day_fields(D)
     check_text(D)
+    check_emphasis(D)
     check_cards(D)
     check_against_past(D)
     return D

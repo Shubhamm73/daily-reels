@@ -81,6 +81,16 @@ under "What the checkers cannot verify".
 - `fx` varies: no part equal to the card before it, at least 7 entrances and 6 backgrounds a day, and no topic
   reuses yesterday's `fx`. **[checked]** Today the app draws only the headline part of `fx`.
 
+## 6a. Key words, key points and quotes
+
+- Every card marks 1 or 2 key words or phrases in `b` with stars (DATA-SPEC 5.1): the decision, the change
+  or the idea's name, never filler like "today" or "said". **[checked: present, paired, short]**
+- `why`, `take` and `try` are the key-point lines: one plain sentence each, the point a reader keeps.
+- A pull quote (`qt`) is optional and only when a person's exact words carry the story. Copy it word for
+  word from a page read that day and listed in `s`; never invent, merge or trim a quote so it changes
+  meaning. Grief stories quote with care, never for shock. **[checked: shape and a source; the words are not]**
+- Short quotations inside text use curly quotes and are balanced. **[checked]**
+
 ## 7. Lessons
 
 - One idea per lesson, tied to today's news when there is an honest link ("Today's deal sets a 17% tariff…").
@@ -110,6 +120,9 @@ under "What the checkers cannot verify".
 
 - Every card renders in Chrome at 390x844 and 1440x900 with no console errors, no cut-off text and no blank
   pictures, in the feed and in its full story. **[checked by render_check]**
+- Tapping a picture opens it full screen; the cross, Back or Escape closes only the picture and keeps your
+  place in the feed or the story. **[checked by render_check]**
+- A card's picture plays the first time it is reached scrolling down; scrolling back up shows it finished.
 - The newest day opens first; a missing day shows the newest one and says which day it is.
 
 ## 11. Good and bad, by example

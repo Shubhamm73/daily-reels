@@ -98,6 +98,30 @@ hopeful `warm`, upbeat `bright`, steady `report`). Set `ty` only to override tha
 Grief and poems (`elegy`, `ink`, `essay`, any grim card) only use the calm headline motions
 `rise blur slide`.
 
+### 5.1 Key words, key points and quotes
+
+Every card styles what matters the same way, so the reader's eye lands on it. Formatting only: the
+typeface does not change.
+
+| What | How to write it | How it shows |
+|---|---|---|
+| Key word or phrase | wrap it in stars: `*complete ceasefire*` | bold and bright, with a soft underline in the card's colour |
+| Key-point line | the fields `why` (news, markets), `take` (lessons, poems) and `try` (lessons) | a line with a coloured bar and a coloured label: Why it matters, Remember, Try it today, Take with you |
+| Short quotation inside the text | curly quotes: `“all is well, Ma”` (6 to 240 characters inside) | italic, set apart |
+| Pull quote | `qt`: `{"q": the exact words, "by": who said them}` (optional) | a set-apart block with a large quote mark and the speaker underneath, on the story page; poems' lines use the same look |
+
+- **Every card's `b` marks 1 or 2 key words or phrases** with stars. Stars may also go in `why`, `take`,
+  `try`, `dt.d.p`, `dt.n.p` and the `dt.d` / `dt.w` points; nowhere else (never in `t`, `sh`, `hook`,
+  `facts`, `lines`, sources or links). At most 2 per field; each 1 to 8 words, at most 60 characters,
+  no space just inside a star. Mark the words a reader should remember: the decision, the thing that
+  changed, the idea's name. Numbers are already shown bold, so mark words, not bare numbers.
+- Stars count toward a field's length limit. Anywhere the app cannot style them (share text, pictures,
+  search) it shows the plain words.
+- `qt.q` is the bare quoted words, 20 to 220 characters, no stars or quote marks (the app adds them).
+  `qt.by` names the speaker, 2 to 80 characters. Only a quote read word for word on a page listed in
+  that card's `s`, the same day. Never shorten a quote so it changes meaning, and never invent one.
+- Curly quotes must be balanced in every string.
+
 ## 6. Pictures: `art`
 
 ### 6.1 Preset scenes (works today)
@@ -340,7 +364,7 @@ A news card (hero, grim): the Gansu earthquake. Grim tone: a snowy mountain scen
     "sky": "snow",
     "tag": "Huining county, Gansu"
   },
-  "b": "The quake hit Huining county in Baiyin city at a depth of about 10 km, killing at least 59 in Gansu and 2 in neighbouring Ningxia, with more than 121 injured. About 900 rescuers are searching in snow and sub-zero cold.",
+  "b": "The quake hit Huining county in Baiyin city at a depth of about 10 km, *killing at least 59* in Gansu and 2 in neighbouring Ningxia, with more than 121 injured. About 900 rescuers are searching in snow and sub-zero cold.",
   "dt": {
     "d": {
       "h": "What happened",
@@ -464,7 +488,7 @@ A markets card: the US reversal on Monday. A `dbars` chart of the biggest movers
     "l": "SOX −3%",
     "s": "chip"
   },
-  "b": "The S&P 500 fell 81.59 points to 6,984.58 and the Dow lost 494.33 points, with the Philadelphia chip index down 3.07%. Boeing fell 5.44% and Intel 5.11%, while Tesla rose 3.84%.",
+  "b": "The S&P 500 fell 81.59 points to 6,984.58 and the Dow lost 494.33 points, with the *Philadelphia chip index* down 3.07%. Boeing fell 5.44% and Intel 5.11%, while Tesla rose 3.84%.",
   "dt": {
     "d": {
       "h": "What happened",
@@ -605,7 +629,7 @@ A World now card: the UN Security Council. World cards keep their key forever an
 
 ```json
 {
-  "b": "The UN Security Council has 15 members. Five are permanent: China, France, Russia, the UK and the US. The other ten are elected by the General Assembly for two-year terms.",
+  "b": "The UN Security Council has 15 members. *Five are permanent*: China, France, Russia, the UK and the US. The other ten are elected by the General Assembly for two-year terms.",
   "dt": {
     "d": {
       "h": "How the veto works",
@@ -724,7 +748,7 @@ A lesson: who really pays a tariff, tied to the day's India and US deal. One ide
 
 ```json
 {
-  "b": "A tariff is a tax on imports, paid at the border by the importer. Who bears it in the end depends on who can switch more easily: if buyers can find other suppliers, sellers cut prices and absorb it; if not, buyers pay more.",
+  "b": "A tariff is a tax on imports, paid at the border by the importer. Who bears it in the end depends on *who can switch more easily*: if buyers can find other suppliers, sellers cut prices and absorb it; if not, buyers pay more.",
   "dt": {
     "d": {
       "h": "How it works",
@@ -827,7 +851,7 @@ A poem: an original in Roman script, attributed "Original for Daily reels", endi
     "m": "moon",
     "s": "poem"
   },
-  "b": "Today’s work was left unfinished, but up on the roof the moon was full. The speaker decides: one more step tomorrow, and for today, this much was enough.",
+  "b": "Today’s work was left unfinished, but up on the roof the moon was full. The speaker decides: one more step tomorrow, and for today, *this much was enough*.",
   "by": "Original for Daily reels",
   "dt": {
     "d": {

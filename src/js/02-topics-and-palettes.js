@@ -13,6 +13,7 @@ const T={
  ai:{n:'Artificial intelligence',bg:'#4e0c27',bg2:'#962054',bg3:'#2e0616',fg:'#fff0f5',ac:'#ff8fb1',mu:'#d07a9a'},
  ml:{n:'Machine learning',bg:'#073d37',bg2:'#0f6e63',bg3:'#032420',fg:'#effbf8',ac:'#ffd166',mu:'#6fb8ad'}
 };
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MKRE=/\*([^*\n]{1,60})\*/g,unmk=s=>String(s??'').replace(MKRE,'$1');
+const esc=s=>unmk(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const F=(f,n=48)=>Array.from({length:n+1},(_,i)=>[i/n,f(i/n)]);

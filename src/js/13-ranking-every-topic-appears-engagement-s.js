@@ -11,6 +11,7 @@ const sk=s=>slug(typeof s=='string'?s:'');
 const sv=(o,dp=0)=>dp>4?null:typeof o=='number'?(Number.isFinite(o)?o:0):typeof o=='string'?o.replace(/[<>"'`\\]/g,'').slice(0,80):Array.isArray(o)?o.slice(0,24).map(x=>sv(x,dp+1)):o&&typeof o=='object'?Object.fromEntries(Object.entries(o).slice(0,20).map(([k,x])=>[k.replace(/\W/g,''),sv(x,dp+1)])):null;
 const san=p=>{p=p&&typeof p=='object'?p:{};const lg=typeof p.key=='string'&&/\s/.test(p.key);return {t:str(p.t,140),when:str(p.when,40),b:str(p.b,460),why:str(p.why,300),key:sk(lg?p.t:p.key),take:str(p.take||(lg?p.key:''),240),sh:str(p.sh,16),hook:str(p.hook,140),try:str(p.try,220),by:str(p.by,60),
  lv:Math.max(1,Math.min(9,+p.lv|0||1)),ref:sk(p.ref),fx:str(p.fx,40).replace(/[^a-z/]/g,''),rev:Math.max(1,+p.rev|0||1),
+ qt:p.qt&&typeof p.qt=='object'&&typeof p.qt.q=='string'&&p.qt.q.trim()?{q:str(p.qt.q,240),by:str(p.qt.by,80)}:undefined,
  lines:Array.isArray(p.lines)?p.lines.slice(0,6).map(l=>str(l,90)):undefined,
  links:Array.isArray(p.links)?p.links.filter(l=>l&&typeof l.to=='string').slice(0,4).map(l=>({to:sk(l.to),r:str(l.r,140),an:!!l.an})):[],
  facts:Array.isArray(p.facts)?p.facts.filter(f=>Array.isArray(f)&&f.length>1).slice(0,3).map(f=>[str(f[0],20),str(String(f[1]??''),24)]):[],

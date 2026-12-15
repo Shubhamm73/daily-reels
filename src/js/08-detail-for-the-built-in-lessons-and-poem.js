@@ -150,5 +150,5 @@ const fit=(s,n)=>{s=String(s==null?'':s).replace(/\s+/g,' ').trim();return s.len
 const hsh=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const tw=(s,fs)=>String(s).length*fs*.56;
 const fsFit=(s,fs,w)=>Math.max(fs*.55,Math.min(fs,w/(Math.max(1,String(s).length)*.56)));
-function wrap(s,n,lines){const w=String(s||'').split(/\s+/),out=[];let cur='';for(const x of w){if((cur+' '+x).trim().length>n){if(cur)out.push(cur);cur=x}else cur=(cur+' '+x).trim()}if(cur)out.push(cur);
+function wrap(s,n,lines){const w=unmk(s||'').split(/\s+/),out=[];let cur='';for(const x of w){if((cur+' '+x).trim().length>n){if(cur)out.push(cur);cur=x}else cur=(cur+' '+x).trim()}if(cur)out.push(cur);
  if(out.length>lines){const k=out.slice(0,lines);k[lines-1]=fit(k[lines-1]+' '+out.slice(lines).join(' '),n);return k}return out}

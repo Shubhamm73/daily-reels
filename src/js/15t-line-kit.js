@@ -17,7 +17,7 @@ const lDots=(pts,r)=>pts.map(([x,y])=>lCirc(x,y,r)).join('');
 const lNumOf=v=>{if(typeof v=='number')return v;const n=parseFloat(String(v??'').replace(/[−–]/g,'-').replace(/[^\d.+-]/g,''));return isNaN(n)?null:n};
 const lFmt=(n,v,sg)=>{v=v||{};if(n==null||isNaN(n))return '';const d=v.dec!=null?v.dec:Math.abs(n)>=100||n%1==0?0:Math.abs(n)<1?2:1;
  const s=Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});return (n<0?'−':sg&&n>0?'+':'')+(v.pre||'')+s+(v.unit??v.suf??'')};
-const lWrap=(t,fs,w,max)=>{const cpl=Math.max(6,Math.floor(w/(fs*.56))),W=String(t||'').split(/\s+/).filter(Boolean),L=[];let c='';
+const lWrap=(t,fs,w,max)=>{const cpl=Math.max(6,Math.floor(w/(fs*.56))),W=unmk(t||'').split(/\s+/).filter(Boolean),L=[];let c='';
  for(const x of W){if((c+' '+x).trim().length>cpl&&c){L.push(c);c=x}else c=(c+' '+x).trim()}if(c)L.push(c);
  if(L.length>max){const k=L.slice(0,max);k[max-1]=(/\s/.test(k[max-1])?k[max-1].replace(/\s*\S*$/,''):k[max-1])+'…';return k}return L};
 

@@ -37,6 +37,7 @@ Testing limits: cloud Chrome only, 60 Hz. Real Samsung S23 Ultra, real Safari an
 - [x] 20. Rulebook: DATA-SPEC 6.5 and QUALITY-RULES 4 describe the line-art pictures; check_day now fails a news or markets card with no key number (no facts and no numbers in v), so the 6:40 AM refresh keeps feeding the pictures. The day file's fields are unchanged.
 - [x] 21. Pictures play only on the way down: a card's picture draws the first time you reach it scrolling down; scrolling back up shows it finished and still (feed and full stories, counters included).
 - [x] 22. Tap a picture, chart or table: it zooms in from where it sits; the cross, Back, Escape or a swipe up or down closes only the picture and leaves you at the same place in the feed or the story. The screen check (render_check) now tests this at phone and laptop sizes.
+- [x] 23. Key words, key points and quotes look the same everywhere: key words marked with *stars* show bold with a soft underline in the card's colour; Why it matters, Remember and Try it today show as key-point lines with a coloured bar; quotations are set apart (poems' lines and pull quotes share one look). Formatting only, no new fonts. 13 to 15 Dec and the built-in lessons and poems are marked; DATA-SPEC 5.1 and QUALITY-RULES 6a describe it and check_day requires it, so each morning's refresh carries it.
 
 ## Standing rules
 - All art original: no photos, no copied artwork, no X or Twitter branding.

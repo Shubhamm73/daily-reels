@@ -42,17 +42,17 @@ LESSONS.push(
 );
 const POEMS=[
  {t:'A thousand desires',by:'Mirza Ghalib (1797–1869)',lines:['Hazaaron khwahishein aisi','ki har khwahish pe dam nikle','Bahut nikle mere armaan','lekin phir bhi kam nikle'],
-  b:'Thousands of desires, each one worth dying for. Many of my hopes came true, and still they felt too few.',key:'Wanting more is human. Notice one wish that already came true, and let it count.'},
+  b:'Thousands of desires, *each one worth dying for*. Many of my hopes came true, and still they felt too few.',key:'Wanting more is human. Notice one wish that already came true, and let it count.'},
  {t:'The unspoken weight',by:'Original for Daily reels',lines:['Jo dard kabhi kaha nahin,','woh chehre pe likha raha','Hum muskura ke chal diye,','aur dil akela raha'],
-  b:'The pain I never spoke stayed written on my face. I smiled and walked on, and my heart stayed alone.',key:'Strength isn’t silence. Tell one friend how you really are this week.'},
+  b:'The pain I never spoke *stayed written on my face*. I smiled and walked on, and my heart stayed alone.',key:'Strength isn’t silence. Tell one friend how you really are this week.'},
  {t:'Foolish heart',by:'Mirza Ghalib (1797–1869)',lines:['Dil-e-naadaan tujhe hua kya hai','Aakhir is dard ki dawa kya hai'],
-  b:'Foolish heart, what has happened to you? What, after all, is the cure for this pain?',key:'Naming a feeling is the first step to easing it. Say it plainly, to yourself or someone you trust.'},
+  b:'Foolish heart, *what has happened to you*? What, after all, is the cure for this pain?',key:'Naming a feeling is the first step to easing it. Say it plainly, to yourself or someone you trust.'},
  {t:'The whole garden knows',by:'Mir Taqi Mir (1723–1810)',lines:['Patta patta boota boota','haal hamaara jaane hai','Jaane na jaane gul hi na jaane','baagh to saara jaane hai'],
-  b:'Every leaf and every bud knows the state I’m in. Only the flower may not know; the whole garden does.',key:'The one we most want to notice us is sometimes the last to. Your worth doesn’t wait on them.'},
+  b:'Every leaf and every bud knows the state I’m in. Only the flower may not know; *the whole garden does*.',key:'The one we most want to notice us is sometimes the last to. Your worth doesn’t wait on them.'},
  {t:'Looking for the bad',by:'Kabir (15th century)',lines:['Bura jo dekhan main chala,','bura na milya koye','Jo dil khoja aapna,','mujhse bura na koye'],
-  b:'I went looking for the bad and found no one. When I searched my own heart, I found no one worse than me.',key:'Before you judge someone today, look honestly at your own part.'},
+  b:'I went looking for the bad and found no one. When I searched my own heart, I found *no one worse than me*.',key:'Before you judge someone today, look honestly at your own part.'},
  {t:'Slowly, O mind',by:'Kabir (15th century)',lines:['Dheere dheere re mana,','dheere sab kuch hoye','Maali seenche sau ghada,','ritu aaye phal hoye'],
-  b:'Slowly, O mind, everything happens slowly. The gardener pours a hundred pots, but fruit comes only in its season.',key:'Growth in life and in relationships takes seasons. Keep watering.'}
+  b:'Slowly, O mind, everything happens slowly. The gardener pours a hundred pots, but *fruit comes only in its season*.',key:'Growth in life and in relationships takes seasons. Keep watering.'}
 ].map(p=>({...p,tp:'poem'}));
 Object.assign(V,{
  rings(p){return S(`<circle class="pop" ${D(.1)} cx="180" cy="140" r="122" fill="var(--fg)" fill-opacity=".06" stroke="var(--fg)" stroke-opacity=".35" stroke-dasharray="4 6"/><g class="spin" style="animation-duration:50s"><circle cx="180" cy="140" r="122" fill="none" stroke="var(--mu)" stroke-opacity=".5" stroke-dasharray="2 14" stroke-width="3"/></g>
