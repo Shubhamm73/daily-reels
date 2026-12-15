@@ -234,7 +234,7 @@ SC.line=o=>{const hero=o.vb==HERO_VB,top=hero?-40:0,H=hero?240:200,dy=hero?-20:0
  else{/* news, markets, world */
   const v=o.v||{},wide=!F&&(v.k=='steps'||v.k=='quad'||v.k=='levers'),fx=flip?200:22,R=flip?{x:20,y:28,w:150,h:146}:{x:192,y:28,w:148,h:146};
   if(wide)body=lKick(ic,o.kick||'',22,32,260)+lChart(v,{x:22,y:52,w:316,h:128},ic);
-  else{const L=F||[[v.l||v.cap||'',lFmt(lNumOf(v.v),v)||'']],W=lWrap(v.cap||o.kick||'',12,140,5);body=lIcon(ic,fx,22,.92,{w:1.6,d:.05})+(L[0][1]?lFacts(L,fx,70,140):W.map((t,i)=>lF(lT(fx,72+i*17,t,{fs:12,fw:600,op:.85,a:'start',mw:140}),.15+i*.06)).join(''))+lP(`M${flip?184:178} 36V170`,{op:.12,w:.8,d:.1})+lChart(v,R,ic)}}
+  else{/* a single-number picture already prints its number and label on the right, so the left never repeats them */const one=!F&&FAM(v)=='stat',L=one?[['','']]:F||[[v.l||v.cap||'',lFmt(lNumOf(v.v),v)||'']],W=lWrap(one?(o.kick&&o.kick!==v.l?o.kick:''):v.cap||o.kick||'',12,140,5);body=lIcon(ic,fx,22,.92,{w:1.6,d:.05})+(L[0][1]?lFacts(L,fx,70,140):W.map((t,i)=>lF(lT(fx,72+i*17,t,{fs:12,fw:600,op:.85,a:'start',mw:140}),.15+i*.06)).join(''))+lP(`M${flip?184:178} 36V170`,{op:.12,w:.8,d:.1})+lChart(v,R,ic)}}
  return lBack(o,top,H)+(dy?`<g transform="translate(0 ${dy})">${body}</g>`:body)};
 
 
