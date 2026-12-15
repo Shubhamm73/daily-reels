@@ -2,11 +2,11 @@
 /* ---------- full page ---------- */
 let pushed=false,secIO=null;
 function open(p,how){if(!p)return;prep(p);const was=state.det;state.det=p;if(!state.posts.includes(p))state.posts.push(p);
- dp.style.cssText=vars(TOP[p._k]||TOP.news)+';'+fontVars(p);dp.dataset.id=p.id;dp.innerHTML=page(p);dp.scrollTop=0;dp.classList.add('open');setCur(null);dp.querySelectorAll('.dsec').forEach(x=>smil(x,0));colEl.classList.add('dim');document.body.classList.add('pg');document.documentElement.classList.add('lock');mood(p);
+ dp.style.cssText=vars(TOP[p._k]||TOP.news)+';'+fontVars(p);dp.dataset.id=p.id;dp.innerHTML=page(p);dp.scrollTop=0;MUP.p=false;dp.classList.add('open');setCur(null);dp.querySelectorAll('.dsec').forEach(x=>smil(x,0));colEl.classList.add('dim');document.body.classList.add('pg');document.documentElement.classList.add('lock');mood(p);
  if(!was){try{history.pushState({dr:1},'', '#p='+encodeURIComponent(p.id));pushed=true}catch(e){pushed=false}}else{try{history.replaceState({dr:1},'','#p='+encodeURIComponent(p.id))}catch(e){}}
  tstat(p.tp).dp++;prof.deep[p.id]=brief(p);markSeen(p);persist();
  const body=dp.querySelector('.dbody'),chips=[...dp.querySelectorAll('.prog button')];secIO&&secIO.disconnect();
- secIO=new IntersectionObserver(es=>{for(const e of es){const s=e.target;if(e.isIntersecting&&dscr)s.classList.add('kz');s.classList.toggle('on',e.isIntersecting);if(e.isIntersecting&&!dscr)markPl(s,'on');smil(s,e.isIntersecting);if(e.isIntersecting){s.classList.add('in');if(!s.dataset.cd){s.dataset.cd=1;count(s)}const i=+s.dataset.s;chips.forEach((c,k)=>c.classList.toggle('on',k==i));const c=chips[i];if(c){const n=c.parentNode;n.scrollTo({left:c.offsetLeft-40,behavior:beh()})}}}},{root:body,threshold:.25});
+ secIO=new IntersectionObserver(es=>{for(const e of es){const s=e.target;if(e.isIntersecting&&(s.classList.contains('st')||dscr&&MUP.p))still(s);else if(e.isIntersecting&&dscr)s.classList.add('kz');s.classList.toggle('on',e.isIntersecting);if(e.isIntersecting&&!dscr)markPl(s,'on');smil(s,e.isIntersecting);if(e.isIntersecting){s.classList.add('in');if(!s.dataset.cd){s.dataset.cd=1;count(s)}const i=+s.dataset.s;chips.forEach((c,k)=>c.classList.toggle('on',k==i));const c=chips[i];if(c){const n=c.parentNode;n.scrollTo({left:c.offsetLeft-40,behavior:beh()})}}}},{root:body,threshold:.25});
  dp.querySelectorAll('.dsec').forEach(s=>secIO.observe(s));
  if(how=='quiz')setTimeout(()=>jumpTo(dp.querySelector('#qz')),380);if(how=='num')setTimeout(()=>{const n=[...dp.querySelectorAll('.dsec')].find(s=>/numbers|example|picture|words/i.test(s.querySelector('h4').textContent));jumpTo(n)},380)}
 function jumpTo(el){if(!el)return;const b=dp.querySelector('.dbody'),pr=dp.querySelector('.prog');b.scrollTo({top:el.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-(pr?pr.offsetHeight:0)-8,behavior:beh()})}
@@ -19,4 +19,4 @@ function count(el){el.querySelectorAll('[data-c]').forEach(t=>{const v=+t.datase
 
 /* while a full story scrolls, sections that slide in arrive finished and looping motion holds its pose; when the story stops, the sections in view draw themselves in */
 let dscr=false,dscT=0;
-dp.addEventListener('scroll',e=>{const b=e.target;if(!b.classList||!b.classList.contains('dbody'))return;if(!dscr){dscr=true;dp.classList.add('scr')}clearTimeout(dscT);dscT=setTimeout(()=>{dscr=false;dp.classList.remove('scr');dp.querySelectorAll('.dsec.on.kz').forEach(replay)},140)},{capture:true,passive:true});
+dp.addEventListener('scroll',e=>{const b=e.target;if(!b.classList||!b.classList.contains('dbody'))return;{const y=b.scrollTop,d=y-(b._ly||0);b._ly=y;if(d)MUP.p=d<0}if(!dscr){dscr=true;dp.classList.add('scr')}clearTimeout(dscT);dscT=setTimeout(()=>{dscr=false;dp.classList.remove('scr');dp.querySelectorAll('.dsec.on.kz').forEach(replay)},140)},{capture:true,passive:true});

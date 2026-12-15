@@ -47,12 +47,12 @@ const nearIO=new IntersectionObserver(es=>{const fm=es.filter(e=>e.isIntersectin
  const b=e.boundingClientRect,r=e.rootBounds;if(r&&b.bottom>r.top-40&&b.top<r.bottom+40)fillArt(el);else artQ.push(el)}flushArt()},{rootMargin:'1400px 0px'});
 /* only the cards near the screen keep their pictures: one that scrolls far away gives its drawing back (its box stays, so nothing moves) and draws again on the way back */
 const farIO=new IntersectionObserver(es=>{for(const e of es)if(!e.isIntersecting){const el=e.target,f=el.querySelector('figure.md');if(f&&!f.dataset.r&&!el.querySelector('.mdh[data-a]')){f.dataset.r='1';f.innerHTML='';nearIO.observe(el)}}},{rootMargin:'4200px 0px'});
-const visIO=new IntersectionObserver(es=>{if(PERF.has('noio'))return;for(const e of es){const el=e.target;if(e.isIntersecting){if(scrolling){if(!el.classList.contains('in'))el.classList.add('kq');el.classList.add('kz')}el.classList.add('in','on');vis.set(el,e.intersectionRatio)}else{el.classList.remove('on');vis.delete(el)}}
+const visIO=new IntersectionObserver(es=>{if(PERF.has('noio'))return;for(const e of es){const el=e.target;if(e.isIntersecting){if(el.classList.contains('st')||MUP.f){if(!el.classList.contains('in'))el.classList.add('kq');still(el)}else if(scrolling){if(!el.classList.contains('in'))el.classList.add('kq');el.classList.add('kz')}el.classList.add('in','on');vis.set(el,e.intersectionRatio)}else{el.classList.remove('on');vis.delete(el)}}
  if(!scrolling)pickCur()},{threshold:[0,.2,.4,.6,.8,1]});
 function pickCur(){let best=null,r=-1;for(const [el,v] of vis){const b=el.getBoundingClientRect(),fr={top:0,height:innerHeight},mid=fr.top+fr.height*.42,d=Math.abs((b.top+b.bottom)/2-mid),s=v*2-d/fr.height;if(s>r){r=s;best=el}}if(best)focusOn(best)}
 let scrolling=false,scT=0,lastY=0,hidT=0;
 addEventListener('scroll',()=>{if(state.det||PERF.has('noscr'))return;if(!scrolling){scrolling=true;feed.classList.add('scr');document.documentElement.classList.add('scr')}clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;feed.classList.remove('scr');document.documentElement.classList.remove('scr');pickCur();flushArt();savePlace()},140);
- const y=PG.scrollTop,d=y-lastY;lastY=y;if(dev.dataset.v=='ph'){if(d>6&&y>120){if(!colEl.classList.contains('hid'))colEl.classList.add('hid')}else if((d<-6||y<60)&&colEl.classList.contains('hid'))colEl.classList.remove('hid')}
+ const y=PG.scrollTop,d=y-lastY;lastY=y;if(d)MUP.f=d<0;if(dev.dataset.v=='ph'){if(d>6&&y>120){if(!colEl.classList.contains('hid'))colEl.classList.add('hid')}else if((d<-6||y<60)&&colEl.classList.contains('hid'))colEl.classList.remove('hid')}
  if(y<40&&pending)newp.classList.add('top')},{passive:true});
 
 let LIST=[];
