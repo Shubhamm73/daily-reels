@@ -107,8 +107,8 @@ for (const [W, H, rate, name, touch] of [[390, 844, PCPU, 'phone', true], [1024,
     await wait(900); const r = await stop(); await cpu(1);
     const s = sum(`lessons ${how} to ${k ? 'Shastras and Vedas' : 'Lessons'}`, r);
     if (s.slow > BUDGET.slow) problems.push(`${name}: lessons ${how} ${(s.slow * 100).toFixed(0)}% slow frames`);
-    const st = await E(() => ({lt: state.lt}));
-    if (st.lt !== k) problems.push(`${name}: lessons ${how} did not switch`);
+    const on = await E(k => document.querySelector(`.htabs [data-lt="${k}"]`).classList.contains('on'), k);
+    if (!on) problems.push(`${name}: lessons ${how} did not switch`);
     if (k == 1 && how == 'tap') await page.screenshot({path: path.join(OUT, `${name}-veda.jpg`), type: 'jpeg', quality: 60, scale: 'css'});
   }
   { const m = await E(() => ({mut: window.__mut, same: window.__first === document.querySelector('.feedin .post')})); log(`      lessons switches added ${m.mut} nodes to the list, first post kept: ${m.same}`); if (!m.same) problems.push(`${name}: lessons list was rebuilt on a tab switch`); }

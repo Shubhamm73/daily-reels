@@ -73,7 +73,7 @@ html.vtx .dp.vt{transition:none!important}
 @media (hover:hover) and (pointer:fine){.pkh{display:none}}
 
 /* pull to refresh: the app draws its own, so the browser's own reload pull is turned off on phone and tablet */
-html:has(.vph),html:has(.vtb),html:has(.vph) body,html:has(.vtb) body{overscroll-behavior-y:contain}
+html[data-v=ph],html[data-v=tb],html[data-v=ph] body,html[data-v=tb] body{overscroll-behavior-y:contain}
 .ptr{position:fixed;z-index:6;top:calc(var(--hh,53px) - 34px);left:calc(var(--cl,0px) + var(--cw,100vw) / 2);width:34px;height:34px;border-radius:50%;background:#16181c;border:1px solid #2f3336;display:grid;place-items:center;opacity:0;transform:translate3d(-50%,0,0);pointer-events:none;transition:transform .34s var(--spring),opacity .2s;box-shadow:0 6px 18px #0008}
 .ptr i{width:16px;height:16px;border-radius:50%;border:2px solid #1d9bf0;border-right-color:transparent}
 .ptr.arm i{border-color:#1d9bf0}
@@ -162,3 +162,10 @@ html.amb .hdr,html.amb .dhd,html.amb .bnav,html.amb .sxtop{background-color:var(
  .act:not(.on):hover,.act.dd:hover,.act.sh:hover,.act.qz:hover,.act.nb:hover{background:none;color:var(--xg)}
  .lk:hover{transform:none}
 }
+/* Lessons tabs: the other list slides in beside this one; only during the slide is anything clipped */
+.ltpane{position:absolute;z-index:1;pointer-events:none;contain:layout paint}
+.ltpane[hidden]{display:none}
+.feed.ltsl{overflow-x:clip}
+/* the story page and search keep their scrolling to themselves, so the feed behind never moves and the page needs no lock */
+.dp,.sx{overscroll-behavior:contain}
+.dp,.sx{overflow:hidden}

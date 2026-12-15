@@ -775,7 +775,8 @@ body{min-height:100dvh}
    A card or story section that slides in while the page moves (class kz) shows its picture and chart finished at once;
    when you stop on it, it draws itself in (replay() in 00m-motion.js). Looping motion holds its pose while the page moves. */
 .kz :is(.draw,.pop,.gy,.gl,.gr,.fade,.tilt,.needle),.kz .art :is(.adr,.agrow,.agrowy,.apop,.lnd,.lnf),.kz .cmp tbody tr,.kz .cmp td.cb i{animation-duration:1ms!important;animation-delay:0s!important}
-.feed.scr .post.cur:not(.st) *,.dp.scr .dsec.on:not(.st) *{animation-play-state:paused!important}
+/* only the post being scrolled past is restyled at the start and end of a scroll, not the whole feed */
+.post.scp:not(.st) *,.dsec.scp:not(.st) *{animation-play-state:paused!important}
 /* the card itself: one that slides in mid-scroll is simply there, as on X (no fade or lift), so the page never shows a half-faded card while you move */
 .post.kq,.dsec.kz{transition:background .2s}
 /* the pointer: on a laptop the cards move under a resting pointer, and each one lit up on hover, repainting the whole card and its picture every frame; while the page moves, nothing lights up */
@@ -1323,11 +1324,11 @@ blockquote.pq{margin-inline:0}
 .sxtr b{display:block;font-size:15.5px;font-weight:700;color:#e7e9ea;margin:1px 0}
 .sxsg{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:10px 16px;font-size:15.5px;font-weight:600;color:#e7e9ea}
 .sxsg>svg{width:36px;height:36px;padding:8px;border-radius:50%;border:1px solid #2f3336;color:#71767b;flex:none}
-.sxsg span{flex:1;min-width:0}
+.sxsg>span:not(.av){flex:1;min-width:0}
 .sxsg small{display:block;color:#71767b;font-size:13px;font-weight:500;margin-top:1px}
 .sxsg svg.nw{width:18px;height:18px;padding:0;border:0;color:#71767b}
 .sxsg.sxp span:not(.av){overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.sxsg .av{width:36px;height:36px}.sxsg .av svg{width:18px;height:18px}
+.sxsg .av{width:36px;height:36px;flex:none}.sxsg .av svg{width:18px;height:18px}
 .sxrel{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;border-bottom:1px solid #2f3336}
 .sxrel::-webkit-scrollbar{display:none}
 .sxrel>span{flex:none;font-size:13px;color:#71767b;margin-right:2px}
@@ -1446,7 +1447,7 @@ html.vtx .dp.vt{transition:none!important}
 @media (hover:hover) and (pointer:fine){.pkh{display:none}}
 
 /* pull to refresh: the app draws its own, so the browser's own reload pull is turned off on phone and tablet */
-html:has(.vph),html:has(.vtb),html:has(.vph) body,html:has(.vtb) body{overscroll-behavior-y:contain}
+html[data-v=ph],html[data-v=tb],html[data-v=ph] body,html[data-v=tb] body{overscroll-behavior-y:contain}
 .ptr{position:fixed;z-index:6;top:calc(var(--hh,53px) - 34px);left:calc(var(--cl,0px) + var(--cw,100vw) / 2);width:34px;height:34px;border-radius:50%;background:#16181c;border:1px solid #2f3336;display:grid;place-items:center;opacity:0;transform:translate3d(-50%,0,0);pointer-events:none;transition:transform .34s var(--spring),opacity .2s;box-shadow:0 6px 18px #0008}
 .ptr i{width:16px;height:16px;border-radius:50%;border:2px solid #1d9bf0;border-right-color:transparent}
 .ptr.arm i{border-color:#1d9bf0}
@@ -1535,6 +1536,13 @@ html.amb .hdr,html.amb .dhd,html.amb .bnav,html.amb .sxtop{background-color:var(
  .act:not(.on):hover,.act.dd:hover,.act.sh:hover,.act.qz:hover,.act.nb:hover{background:none;color:var(--xg)}
  .lk:hover{transform:none}
 }
+/* Lessons tabs: the other list slides in beside this one; only during the slide is anything clipped */
+.ltpane{position:absolute;z-index:1;pointer-events:none;contain:layout paint}
+.ltpane[hidden]{display:none}
+.feed.ltsl{overflow-x:clip}
+/* the story page and search keep their scrolling to themselves, so the feed behind never moves and the page needs no lock */
+.dp,.sx{overscroll-behavior:contain}
+.dp,.sx{overflow:hidden}
 /* measuring aid for the scroll check (?perf=...): each class switches one part off; readers never get these classes */
 .pf-nocv .post{content-visibility:visible!important}
 .pf-nobg .bgl{display:none!important}
@@ -4054,7 +4062,7 @@ const feed=$('.feed'),fin=$('.feedin'),dp=$('.dp'),colEl=$('.col'),bgl=$('.bgl')
 const PG=document.scrollingElement||document.documentElement;try{history.scrollRestoration='manual'}catch(e){}
 const touch=matchMedia('(hover:none)').matches;
 /* phone, tablet or laptop, from the screen's width */
-function lay(){const w=innerWidth,k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;if(k!='ph'){colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
+function lay(){const w=innerWidth,k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;document.documentElement.dataset.v=k;if(k!='ph'){colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
  const hh=hdr.offsetHeight;if(hh)dev.style.setProperty('--hh',hh+'px');colBox()}
 /* the full story and the pills sit over the middle column, which no longer fills the window */
 /* Android tablets can report the window's new width before the page has laid itself out again (on load,
@@ -4095,9 +4103,10 @@ const farIO=new IntersectionObserver(es=>{for(const e of es)if(!e.isIntersecting
 const visIO=new IntersectionObserver(es=>{if(PERF.has('noio'))return;for(const e of es){const el=e.target;if(e.isIntersecting){if(el.classList.contains('st')||MUP.f){if(!el.classList.contains('in'))el.classList.add('kq');still(el)}else if(scrolling){if(!el.classList.contains('in'))el.classList.add('kq');el.classList.add('kz')}el.classList.add('in','on');vis.set(el,e.intersectionRatio)}else{el.classList.remove('on');vis.delete(el)}}
  if(!scrolling)pickCur()},{threshold:[0,.2,.4,.6,.8,1]});
 function pickCur(){let best=null,r=-1;for(const [el,v] of vis){const b=el.getBoundingClientRect(),fr={top:0,height:innerHeight},mid=fr.top+fr.height*.42,d=Math.abs((b.top+b.bottom)/2-mid),s=v*2-d/fr.height;if(s>r){r=s;best=el}}if(best)focusOn(best)}
-let scrolling=false,scT=0,lastY=0,hidT=0;
-addEventListener('scroll',()=>{if(state.det||PERF.has('noscr'))return;if(!scrolling){scrolling=true;feed.classList.add('scr');document.documentElement.classList.add('scr')}clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;feed.classList.remove('scr');document.documentElement.classList.remove('scr');pickCur();flushArt();savePlace()},140);
- const y=PG.scrollTop,d=y-lastY;lastY=y;if(d)MUP.f=d<0;if(dev.dataset.v!='lp'&&!SX.open){if(d>6&&y>120){if(!colEl.classList.contains('hid'))colEl.classList.add('hid')}else if((d<-6||y<60)&&colEl.classList.contains('hid'))colEl.classList.remove('hid')}
+let scpEl=null,scrolling=false,scT=0,lastY=0,hidT=0;
+addEventListener('scroll',()=>{if(state.det||PERF.has('noscr'))return;const y=PG.scrollTop,d=y-lastY;/* read first, then change classes: no forced layout */
+ if(!scrolling){scrolling=true;feed.classList.add('scr');document.documentElement.classList.add('scr');scpEl=curEl;if(scpEl)scpEl.classList.add('scp')}clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;feed.classList.remove('scr');document.documentElement.classList.remove('scr');if(scpEl){scpEl.classList.remove('scp');scpEl=null}pickCur();flushArt();savePlace()},140);
+lastY=y;if(d)MUP.f=d<0;if(dev.dataset.v!='lp'&&!SX.open){if(d>6&&y>120){if(!colEl.classList.contains('hid'))colEl.classList.add('hid')}else if((d<-6||y<60)&&colEl.classList.contains('hid'))colEl.classList.remove('hid')}
  if(y<40&&pending)newp.classList.add('top')},{passive:true});
 
 let LIST=[];
@@ -4125,7 +4134,7 @@ addEventListener('pagehide',savePlace);
 /* ---------- full page ---------- */
 let pushed=false,secIO=null;
 function open(p,how){if(!p)return;prep(p);const was=state.det;state.det=p;if(!state.posts.includes(p))state.posts.push(p);
- lay();dp.style.cssText=vars(TOP[p._k]||TOP.news)+';'+fontVars(p);dp.dataset.id=p.id;dp.innerHTML=page(p);dp.scrollTop=0;MUP.p=false;dp.classList.add('open');setCur(null);dp.querySelectorAll('.dsec').forEach(x=>smil(x,0));colEl.classList.add('dim');document.body.classList.add('pg');document.documentElement.classList.add('lock');mood(p);
+ lay();dp.style.cssText=vars(TOP[p._k]||TOP.news)+';'+fontVars(p);dp.dataset.id=p.id;dp.innerHTML=page(p);dp.scrollTop=0;MUP.p=false;dp.classList.add('open');setCur(null);dp.querySelectorAll('.dsec').forEach(x=>smil(x,0));colEl.classList.add('dim');document.body.classList.add('pg');/* the page behind is held still by the story itself (it contains its own scrolling); only the laptop, with a mouse wheel over the side columns, also locks the page, since switching the page's overflow re-lays out the whole feed */if(dev.dataset.v=='lp')document.documentElement.classList.add('lock');mood(p);
  if(!was){try{history.pushState({dr:1},'', '#p='+encodeURIComponent(p.id));pushed=true}catch(e){pushed=false}}else{try{history.replaceState({dr:1},'','#p='+encodeURIComponent(p.id))}catch(e){}}
  tstat(p.tp).dp++;prof.deep[p.id]=brief(p);markSeen(p);persist();
  const body=dp.querySelector('.dbody'),chips=[...dp.querySelectorAll('.prog button')];secIO&&secIO.disconnect();
@@ -4142,7 +4151,7 @@ function count(el,now){el.querySelectorAll('[data-c]').forEach(t=>{const v=+t.da
 
 /* while a full story scrolls, sections that slide in arrive finished and looping motion holds its pose; when the story stops, the sections in view draw themselves in */
 let dscr=false,dscT=0;
-dp.addEventListener('scroll',e=>{const b=e.target;if(!b.classList||!b.classList.contains('dbody'))return;{const y=b.scrollTop,d=y-(b._ly||0);b._ly=y;if(d)MUP.p=d<0}if(!dscr){dscr=true;dp.classList.add('scr')}clearTimeout(dscT);dscT=setTimeout(()=>{dscr=false;dp.classList.remove('scr');dp.querySelectorAll('.dsec.on.kz').forEach(replay)},140)},{capture:true,passive:true});
+dp.addEventListener('scroll',e=>{const b=e.target;if(!b.classList||!b.classList.contains('dbody'))return;{const y=b.scrollTop,d=y-(b._ly||0);b._ly=y;if(d)MUP.p=d<0}if(!dscr){dscr=true;dp.classList.add('scr');dp.querySelectorAll('.dsec.on').forEach(x=>x.classList.add('scp'))}clearTimeout(dscT);dscT=setTimeout(()=>{dscr=false;dp.classList.remove('scr');dp.querySelectorAll('.dsec.scp').forEach(x=>x.classList.remove('scp'));dp.querySelectorAll('.dsec.on.kz').forEach(replay)},140)},{capture:true,passive:true});
 /* ---------- tap a picture: see it full screen, as on X ---------- */
 let lbx=null,lbPushed=false,lbAfter=null,lbSkip=false;
 const lbOpen=()=>!!(lbx&&lbx.classList.contains('open'));
@@ -4271,21 +4280,52 @@ function rail(){if(dev.dataset.v!=='lp')return;const {mk,news,learn}=lists(),Ls=
    Tap a tab, or swipe the list sideways: the list follows the finger and the line under the tabs moves with it. */
 state.lt=0;
 const htabs=$('.htabs'),hln=htabs.querySelector('.hln'),ltB=[...htabs.querySelectorAll('button')];
-function ltShow(){const on=state.f=='lessons';htabs.hidden=!on;hdr.classList.toggle('tabs',on);ltMark();if(on)requestAnimationFrame(()=>{ltLine(state.lt,false);lay()})}
+function ltShow(){const on=state.f=='lessons';htabs.hidden=!on;hdr.classList.toggle('tabs',on);ltMark();if(on){requestAnimationFrame(()=>{ltLine(state.lt,false);lay()});setTimeout(()=>idle(ltPrep),900)}else ltUnstage()}
 function ltMark(){ltB.forEach((b,i)=>{b.classList.toggle('on',i==state.lt);b.setAttribute('aria-selected',i==state.lt)})}
 /* f runs from 0 (Lessons) to 1 (Shastras and Vedas); in between while a finger drags */
 function ltLine(f,anim){const a=ltB[0].querySelector('span'),b=ltB[1].querySelector('span');if(!a.offsetWidth)return;
  const ax=ltB[0].offsetLeft+a.offsetLeft,bx=ltB[1].offsetLeft+b.offsetLeft,x=ax+(bx-ax)*f,w=a.offsetWidth+(b.offsetWidth-a.offsetWidth)*f;
  hln.style.transition=anim?'':'none';hln.style.transform=`translateX(${x.toFixed(1)}px)`;hln.style.width=w.toFixed(1)+'px'}
-let ltBusy=false;
-function ltGo(n,from){if(n===state.lt||ltBusy)return;ltBusy=true;buzz(8);const dir=n>state.lt?-1:1,w=fin.offsetWidth||innerWidth,x0=from||0;
- PLACE[placeKey()]=PG.scrollTop;state.lt=n;ltMark();ltLine(n,true);
- const done=()=>{render();const y=PLACE[placeKey()];if(y)PG.scrollTop=y;
-  if(RM.matches){fin.style.transform='';ltBusy=false;return}
-  const a=fin.animate([{transform:`translate3d(${-dir*w*.22}px,0,0)`,opacity:.2},{transform:'none',opacity:1}],{duration:380,easing:SPRING});a.onfinish=a.oncancel=()=>{fin.style.transform='';ltBusy=false}};
- if(RM.matches){done();return}
- const a=fin.animate([{transform:`translate3d(${x0}px,0,0)`,opacity:1},{transform:`translate3d(${dir*w*.6}px,0,0)`,opacity:0}],{duration:150,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
- a.onfinish=()=>{a.cancel();fin.style.transform=`translate3d(${-dir*w*.22}px,0,0)`;done()}}
+/* Both lists are built once and kept: switching slides the other list in beside this one, as X does,
+   with no rebuild, no fade and no reload. The list you leave is kept whole, with its place, for when you come back. */
+let ltBusy=false,ltOwn=false;const LTC=[null,null];
+{const _r=render;render=function(k){if(!ltOwn){LTC[0]=LTC[1]=null}_r(k)}}
+const feedEl=fin.parentNode,ltp=document.createElement('div');ltp.className='feedin ltpane';ltp.hidden=true;ltp.setAttribute('aria-hidden','true');feedEl.appendChild(ltp);
+/* the other tab's list, from what was kept, or built now */
+function ltGet(n){if(LTC[n])return LTC[n];const o=state.lt;state.lt=n;let c;try{c=compose()}finally{state.lt=o}
+ let h=c.head+c.list.map(post).join('');if(!c.list.length)h+=n==1?empty('No verses yet','Shastras and Vedas posts arrive with each morning’s lessons.'):empty('All caught up here','New posts arrive every morning.');
+ const t=document.createElement('template');t.innerHTML=h;t.content.querySelectorAll('.post').forEach(el=>el.classList.add('in','kq'));
+ return LTC[n]={frag:t.content,list:c.list,posts:[...c.list,...c.seenL],y:null}}
+/* keep the other tab ready while the phone is idle, so the first switch is as quick as the rest */
+function ltPrep(){if(state.f!='lessons')return;const n=1-state.lt;try{const c=ltGet(n);if(c.frag&&!PLACE[state.f+'|lt'+n])[...c.frag.querySelectorAll('.post')].slice(0,5).forEach(fillArt)}catch(e){}}
+/* put the other list beside this one, lined up so it shows from its own remembered place */
+let ltTo=-1,ltY=0;
+function ltStage(n){if(ltTo===n&&!ltp.hidden)return;ltUnstage();const c=ltGet(n);ltTo=n;
+ ltp.appendChild(c.frag);c.frag=null;smil(ltp,0);ltp.hidden=false;feedEl.classList.add('ltsl');
+ const cur=PG.scrollTop,below=Math.max(0,PG.scrollHeight-(fin.offsetTop+fin.offsetHeight));
+ const want=PLACE[state.f+'|lt'+n]||0,max=Math.max(0,fin.offsetTop+ltp.offsetHeight+below-innerHeight);ltY=Math.min(want,max);
+ ltp.style.cssText=`top:${(fin.offsetTop+cur-ltY).toFixed(0)}px;left:${fin.offsetLeft}px;width:${fin.offsetWidth}px`
+ ltp.querySelectorAll('.post').forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom>-100&&r.top<innerHeight+100)fillArt(el)})}
+function ltUnstage(){if(ltTo<0)return;const n=ltTo;ltTo=-1;const f=document.createDocumentFragment();while(ltp.firstChild)f.appendChild(ltp.firstChild);if(LTC[n])LTC[n].frag=f;ltp.hidden=true;feedEl.classList.remove('ltsl');ltp.style.transform=''}
+/* the slide is done: the other list becomes the list, in place, without moving on screen */
+function ltSwap(n){const old=state.lt,keep=document.createDocumentFragment();PLACE[state.f+'|lt'+old]=PG.scrollTop;
+ visIO.disconnect();nearIO.disconnect();farIO.disconnect();vis.clear();smil(fin,0);
+ while(fin.firstChild)keep.appendChild(fin.firstChild);LTC[old]={frag:keep,list:LIST,posts:state.posts,y:null};
+ const c=LTC[n];while(ltp.firstChild)fin.appendChild(ltp.firstChild);c.frag=null;ltTo=-1;ltp.hidden=true;ltp.style.transform='';
+ state.lt=n;LIST=c.list;state.posts=c.posts;fin.style.transform='';PG.scrollTop=ltY;feedEl.classList.remove('ltsl');
+ fin.querySelectorAll('.post,.brief').forEach(el=>{visIO.observe(el);if(el.classList.contains('post')){nearIO.observe(el);farIO.observe(el)}});
+ curEl=null;curP=null;hdrStats();try{r6after()}catch(e){}idle(()=>{try{freshMarks()}catch(e){}ltPrep()})}
+const LTE='cubic-bezier(.25,.8,.25,1)';
+function ltGo(n,from){if(n===state.lt||ltBusy)return;ltBusy=true;buzz(8);ltMark();ltLine(n,true);
+ const w=fin.offsetWidth||innerWidth,dir=n>state.lt?-1:1,x0=from||0;ltOwn=true;
+ try{ltStage(n)}catch(e){ltOwn=false;ltBusy=false;state.lt=n;ltMark();render();return}
+ const fin1=()=>{ltSwap(n);ltOwn=false;ltBusy=false};
+ if(RM.matches){fin1();return}
+ const d=Math.round(Math.min(300,180+Math.abs(dir*w-x0)/w*140));
+ fin.style.willChange=ltp.style.willChange='transform';
+ const a=fin.animate([{transform:`translate3d(${x0}px,0,0)`},{transform:`translate3d(${dir*w}px,0,0)`}],{duration:d,easing:LTE,fill:'forwards'});
+ const b=ltp.animate([{transform:`translate3d(${x0-dir*w}px,0,0)`},{transform:'translate3d(0,0,0)'}],{duration:d,easing:LTE,fill:'forwards'});
+ let k=0;const both=()=>{if(++k<2)return;a.cancel();b.cancel();fin.style.willChange=ltp.style.willChange='';fin1()};a.onfinish=a.oncancel=both;b.onfinish=b.oncancel=both}
 htabs.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-lt]');if(!b)return;const n=+b.dataset.lt;
  if(n===state.lt){scrollTo({top:0,behavior:beh()});return}ltGo(n)});
 /* the sideways swipe */
@@ -4294,14 +4334,17 @@ htabs.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest(
  fin.addEventListener('touchstart',e=>{s=null;if(state.f!='lessons'||state.det||SX.open||ltBusy||e.touches.length>1)return;const t=e.touches[0];
   if(t.clientX<24||e.target.closest('input,textarea,.lbx')||hscroll(e.target))return;s={x:t.clientX,y:t.clientY,t:performance.now(),on:false,dx:0,lx:t.clientX,lt:performance.now(),v:0}},{passive:true});
  fin.addEventListener('touchmove',e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
-  if(!s.on){if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)){s=null;return}if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy)*1.3)return;s.on=true;s.x=t.clientX;fin.classList.add('ltdrag');cancelPress&&cancelPress()}
+  if(!s.on){if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)){s=null;return}if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy)*1.3)return;s.on=true;s.x=t.clientX;fin.classList.add('ltdrag');cancelPress&&cancelPress();try{ltStage(1-state.lt)}catch(e){}ltp.style.willChange='transform'}
   const now=performance.now(),d0=t.clientX-s.x;s.v=(t.clientX-s.lx)/Math.max(1,now-s.lt);s.lx=t.clientX;s.lt=now;
   /* at the first or last tab the list only gives a little, like a rubber band */
   const edge=(state.lt==0&&d0>0)||(state.lt==1&&d0<0),d=edge?d0*.22:d0;s.dx=d;
-  fin.style.transform=`translate3d(${d.toFixed(1)}px,0,0)`;if(!edge)ltLine(Math.max(0,Math.min(1,state.lt-d/W())),false)},{passive:true});
+  fin.style.transform=`translate3d(${d.toFixed(1)}px,0,0)`;ltp.style.transform=`translate3d(${(d+(state.lt==0?1:-1)*W()).toFixed(1)}px,0,0)`;if(!edge)ltLine(Math.max(0,Math.min(1,state.lt-d/W())),false)},{passive:true});
  const end=()=>{if(!s||!s.on){s=null;return}const d=s.dx,v=s.v,w=W();fin.classList.remove('ltdrag');const go=(d<-w*.22||(v<-.45&&d<-20))&&state.lt==0?1:(d>w*.22||(v>.45&&d>20))&&state.lt==1?0:-1;s=null;
   if(go>=0){ltGo(go,d);return}
-  ltLine(state.lt,true);if(RM.matches){fin.style.transform='';return}const a=fin.animate([{transform:`translate3d(${d}px,0,0)`},{transform:'none'}],{duration:360,easing:SPRING});fin.style.transform='';a.onfinish=()=>{}};
+  ltLine(state.lt,true);const side=(state.lt==0?1:-1)*w;if(RM.matches){fin.style.transform='';ltUnstage();return}
+  const a=fin.animate([{transform:`translate3d(${d}px,0,0)`},{transform:'none'}],{duration:320,easing:SPRING});fin.style.transform='';
+  const b=ltp.animate([{transform:`translate3d(${d+side}px,0,0)`},{transform:`translate3d(${side}px,0,0)`}],{duration:320,easing:SPRING});ltp.style.transform=`translate3d(${side}px,0,0)`;
+  b.onfinish=b.oncancel=()=>{if(!ltBusy){ltp.style.willChange='';ltUnstage()}}};
  fin.addEventListener('touchend',end,{passive:true});fin.addEventListener('touchcancel',end,{passive:true})})();
 addEventListener('resize',()=>{if(state.f=='lessons')ltLine(state.lt,false)},{passive:true});
 
@@ -4348,49 +4391,16 @@ let vtFrom=null;
 const vtFig=el=>el&&el.querySelector(':scope figure.md:not([data-r])');
 const heroOf=()=>dp.querySelector('.dtop figure.md');
 const onScreen=el=>{if(!el||!el.isConnected)return false;const r=el.getBoundingClientRect();return r.bottom>40&&r.top<innerHeight-40&&r.width>0};
-{const _o=open;
- open=function(p,how){const card=vtFrom;vtFrom=null;const f=card&&vtFig(card);
-  if(!f||state.det||RM.matches||!onScreen(f)||PERF.has('novt')){_o(p,how);return}
-  if(document.startViewTransition){f.style.viewTransitionName='sxart';dp.classList.add('vt');document.documentElement.classList.add('vtx');
-   let vt;try{vt=document.startViewTransition(()=>{f.style.viewTransitionName='';_o(p,how);const h=heroOf();if(h)h.style.viewTransitionName='sxart'})}catch(e){f.style.viewTransitionName='';dp.classList.remove('vt');document.documentElement.classList.remove('vtx');_o(p,how);return}
-   dp._card=card;vt.finished.finally(()=>{const h=heroOf();if(h)h.style.viewTransitionName='';dp.classList.remove('vt');document.documentElement.classList.remove('vtx')});return}
-  /* fallback: a copy of the picture flies from the card to the top of the story while the page fades in */
-  const a=f.getBoundingClientRect();_o(p,how);dp._card=card;const h=heroOf();if(!h)return;dp.classList.add('flip');
-  requestAnimationFrame(()=>{const b=h.getBoundingClientRect();if(!b.width){dp.classList.remove('flip');return}const c=f.cloneNode(true);c.classList.add('flipc');c.style.cssText=`position:fixed;left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px;margin:0;z-index:40;pointer-events:none;transform-origin:0 0`;document.body.appendChild(c);
-   h.style.opacity='0';const an=c.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`},{transform:'none'}],{duration:420,easing:SMOOTH});
-   an.onfinish=an.oncancel=()=>{h.style.opacity='';c.remove();dp.classList.remove('flip')}})}}
-{const _c=closeP;
- closeP=function(silent){const card=dp._card;dp._card=null;const h=state.det&&heroOf(),f=card&&vtFig(card);
-  if(!state.det||!h||!f||!onScreen(f)||RM.matches||!document.startViewTransition||dp.classList.contains('drag')||PERF.has('novt')){_c(silent);return}
-  h.style.viewTransitionName='sxart';dp.classList.add('vt');document.documentElement.classList.add('vtx');
-  let vt;try{vt=document.startViewTransition(()=>{h.style.viewTransitionName='';_c(silent);f.style.viewTransitionName='sxart'})}catch(e){h.style.viewTransitionName='';dp.classList.remove('vt');document.documentElement.classList.remove('vtx');_c(silent);return}
-  vt.finished.finally(()=>{f.style.viewTransitionName='';dp.classList.remove('vt');document.documentElement.classList.remove('vtx')})}}
-
-/* ---- swipe back: drag a story from the left edge; it follows the finger and springs home or away ---- */
-(()=>{let s=null;
- document.addEventListener('touchstart',e=>{s=null;if(!state.det||e.touches.length>1||!cine.hidden||lbOpen())return;const t=e.touches[0],dl=dp.getBoundingClientRect().left,rx=t.clientX-dl;if(!(t.clientX<28||(rx>=-24&&rx<=32)))return;s={x:t.clientX,y:t.clientY,on:false,dx:0,v:0,lx:t.clientX,lt:performance.now()}},{passive:true});
- document.addEventListener('touchmove',e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
-  if(!s.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){s=null;return}if(dx<8)return;s.on=true;dp.classList.add('drag');dp.style.transition='none'}
-  const now=performance.now();s.v=(t.clientX-s.lx)/Math.max(1,now-s.lt);s.lx=t.clientX;s.lt=now;s.dx=Math.max(0,dx);dp.style.transform=`translate3d(${s.dx.toFixed(1)}px,0,0)`},{passive:true});
- const end=()=>{if(!s||!s.on){s=null;return}const w=dp.offsetWidth||innerWidth,go=s.dx>w*.33||(s.v>.5&&s.dx>30),d=s.dx;s=null;
-  if(go){dp.style.transition=`transform ${RM.matches?1:260}ms cubic-bezier(.2,.7,.3,1)`;dp.style.transform='translate3d(102%,0,0)';buzz(6);setTimeout(()=>{dp.style.transition='none';closeP();requestAnimationFrame(()=>{dp.style.transition='';dp.style.transform='';dp.classList.remove('drag')})},RM.matches?0:250)}
-  else{dp.style.transition=`transform ${RM.matches?1:380}ms ${SPRING}`;dp.style.transform='';setTimeout(()=>{dp.style.transition='';dp.classList.remove('drag')},400)}};
- document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true})})();
-
-/* ---- feed gestures: double-tap to like (with a heart), long-press to peek ---- */
-const NOGEST='button,a,input,textarea,select,label,[data-msel],[data-mgo],[data-mall],.vzb,.quiz,.acts,.conn,.unote,.deep,.lplay,figure.md';
+/* The story page slides straight in as the tap lands. An earlier version also flew the post's picture into the story
+   with a View Transition; on phones that froze the screen for 100-190 ms while the browser photographed the page,
+   so it is gone: smoothness comes first. */
 let lastTap=null,tapT=0,skipCapture=false,peekOn=false,lpT=0;
 function burstHeart(card,x,y){if(RM.matches)return;const r=card.getBoundingClientRect(),h=document.createElement('div');h.className='hburst';h.innerHTML=ic('heartf');h.style.left=Math.max(46,Math.min(r.width-46,x-r.left))+'px';h.style.top=Math.max(48,Math.min(r.height-48,y-r.top))+'px';card.appendChild(h);setTimeout(()=>h.remove(),900)}
 let lastPT='mouse';addEventListener('pointerdown',e=>{lastPT=e.pointerType},{passive:true,capture:true});
 fin.addEventListener('click',e=>{if(skipCapture)return;const card=e.target.closest('.post');if(card&&e.target.closest('.act.dd,.act.qz,.act.nb')){vtFrom=card;setTimeout(()=>{vtFrom=null});return}if(!card||e.target.closest(NOGEST)||!e.isTrusted)return;if(lastPT=='mouse'&&!(peekOn||e.timeStamp-lpT<500)){vtFrom=card;setTimeout(()=>{vtFrom=null});return}
  if(peekOn||e.timeStamp-lpT<500){e.stopPropagation();e.preventDefault();return}
- const now=performance.now();
- if(lastTap&&lastTap.card===card&&now-lastTap.t<300&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40){clearTimeout(tapT);lastTap=null;e.stopPropagation();
-  const p=byId(card.dataset.id),b=card.querySelector('.act.lv');if(p&&b){if(!liked[p.id])toggleLike(p,b);else{buzz(6);b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}burstHeart(card,e.clientX,e.clientY)}return}
- /* a single tap opens the story a moment later, so a second tap can still make it a like */
- e.stopPropagation();lastTap={card,t:now,x:e.clientX,y:e.clientY};const tgt=e.target,cx=e.clientX,cy=e.clientY;clearTimeout(tapT);
- card.classList.add('prs');
- tapT=setTimeout(()=>{lastTap=null;card.classList.remove('prs');if(!card.isConnected)return;vtFrom=card;skipCapture=true;try{tgt.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:cx,clientY:cy}))}finally{skipCapture=false}if(vtFrom===card)vtFrom=null},230)},true);
+ /* a tap opens the story at once; nothing waits to see whether a second tap follows */
+ vtFrom=card;setTimeout(()=>{vtFrom=null})},true);
 /* long-press: a peek at the story; let go to close it, or slide onto Open story and let go to open it */
 const peek=document.createElement('div');peek.className='peek';peek.hidden=true;peek.setAttribute('role','dialog');peek.setAttribute('aria-label','Story preview');document.body.appendChild(peek);
 function showPeek(card){const p=byId(card.dataset.id);if(!p)return;prep(p);const t=TOP[p._k]||TOP.news,f=card.querySelector('figure.md');
@@ -4663,7 +4673,7 @@ function sxLoadAll(){if(sxLoadP)return sxLoadP;const want=state.index.map(x=>x.d
  SX.loading=true;sxLoadP=(async()=>{for(let i=0;i<want.length;i+=4)await Promise.all(want.slice(i,i+4).map(loadDay));KN=known();SX.loading=false;sxLoadP=null;if(SX.open)sxDraw();if(!railRes.hidden&&rIn.value.trim())railIn2Draw()})();return sxLoadP}
 let sxPushed=false;
 function openSearch(q,how){if(state.det)closeP(true);const was=SX.open;SX.open=true;SX.tab=how&&how.tab||'Top';SX.off={};SX.q=q||'';SX.typing=!q;KN=known();sxIndex();sxLoadAll();
- sxEl.hidden=false;sxIn.value=SX.q;dev.classList.add('sxon');document.documentElement.classList.add('lock');
+ sxEl.hidden=false;sxIn.value=SX.q;dev.classList.add('sxon');if(dev.dataset.v=='lp')document.documentElement.classList.add('lock');
  if(!was){sxEl.classList.remove('in');sxEl.offsetWidth;sxEl.classList.add('in');try{history.pushState({srch:1},'');sxPushed=true}catch(e){sxPushed=false}}
  sxDraw();sxBody.scrollTop=0;if(!q&&!wide())setTimeout(()=>{try{sxIn.focus({preventScroll:true})}catch(e){sxIn.focus()}},60);if(q)sxKeep(q)}
 function closeSearch(silent){if(!SX.open)return;SX.open=false;sxEl.classList.add('out');dev.classList.remove('sxon');if(!state.det)document.documentElement.classList.remove('lock');
@@ -4689,7 +4699,7 @@ sxEl.addEventListener('click',e=>{const T=e.target;e.stopPropagation();
  b.addEventListener('click',e=>{e.stopPropagation();openSearch('')})})();
 /* the back button (and Android's back gesture) steps out of a story to the results, then out of search */
 addEventListener('popstate',()=>{if(SX.open&&!state.det&&!(history.state&&history.state.srch)){sxPushed=false;closeSearch(true)}else if(SX.open&&!state.det)document.documentElement.classList.add('lock')});
-{const _cp=closeP;closeP=function(s){_cp(s);if(SX.open)document.documentElement.classList.add('lock')}}
+{const _cp=closeP;closeP=function(s){_cp(s);if(SX.open&&dev.dataset.v=='lp')document.documentElement.classList.add('lock')}}
 /* laptop: the box in the right column suggests while you type; Enter or a pick shows the results in the middle column */
 rIn.setAttribute('placeholder','Search Sutras');
 rIn.addEventListener('focus',()=>{KN=known();sxIndex();sxLoadAll();railIn2Draw()});
