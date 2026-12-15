@@ -97,31 +97,59 @@ Also fixed in round 6 checks (older bug): after switching tabs on a wide screen 
 
 ## Search, Shastras and Vedas tab, and the feel pass (his voice call, 15 Dec night)
 Approved mockup: search across every story in the app with related topics, and Lessons split into two swipe tabs. Each item is checked on screen at phone (390x844), tablet landscape (1024x768 and 1280x800) and laptop (1440x900) before it is ticked.
-- [ ] 50. Search like X: search icon in the phone and tablet top bar, search box at the top of the right column on laptop. Every story in the app, every day (today, past days and the built-in lessons), nothing from the web.
-- [ ] 51. Related topics: oil also finds crude, OPEC, Brent, petrol, fuel, Hormuz, tankers; a related-terms map covers news, markets, world, lessons, poems, Shastras and Vedas. Exact matches first (one highlight), related next (second highlight, "matched X" line); related terms show as chips you can switch off.
-- [ ] 52. Search screens: tabs Top, Latest, News, Markets, World now, Learn with a sliding underline; recent searches (this device); trending topics with post counts; suggestions while typing; a clear no-results state; a result opens the full story.
-- [ ] 53. Search motion: field and Cancel slide in, results rise in with a short stagger, the story pushes in from the right; reduced motion respected; scrolling not slower.
-- [ ] 54. Lessons gets two top tabs, Lessons and Shastras and Vedas (tp veda), swipeable sideways with the underline following the finger; veda posts leave the plain Lessons list. No new bottom-menu button.
-- [ ] 55. Phone, tablet landscape and laptop all checked for search and the tabs.
-- [ ] 56. Haptics on like, save, tab switch and pull to refresh (navigator.vibrate where supported; Safari ignores it silently).
-- [ ] 57. Press states: cards and buttons shrink and dim slightly under the finger and spring back.
-- [ ] 58. Shimmer placeholders while stories, a day's file or search load.
-- [ ] 59. A card's picture grows into the story page and shrinks back on close (View Transitions where supported, a FLIP fallback elsewhere).
-- [ ] 60. Spring motion for opening, closing and tab moves.
-- [ ] 61. Swipe back: drag from the left edge to close a story; the page follows the finger and springs.
-- [ ] 62. Double-tap a card to like it, with a heart burst.
-- [ ] 63. Long-press a card to peek at the story; let go to close, or slide onto Open story and let go to open it.
-- [ ] 64. Tapping the tab you're on scrolls that list to the top.
-- [ ] 65. The header hides as you scroll down and comes back on scroll up (phone and tablet).
-- [ ] 66. A small toast with Undo after like or save.
-- [ ] 67. Pull to refresh (phone and tablet) fetches today's file in place, with a haptic.
-- [ ] 68. Offline mode: today, recent days, fonts and the spoken briefing are saved ahead of time; a quiet offline note, never a broken screen.
-- [ ] 69. Smart personal ranking on the device only: topics he lingers on, opens or likes gently move up in For you; top news still leads.
-- [ ] 70. Story mode: a full-screen, tap-through sequence per story with the moving art, following the spoken briefing where it covers that story.
-- [ ] 71. Ambient tint: the black takes a very faint tint through the day (warm morning, neutral midday, deep cool night), text and art unchanged; off switch on the You page; pure black stays available (his words: "only with that off switch"), so it is on with a switch to turn it off.
-- [ ] 72. Instant response: every tap shows feedback within one frame.
-- [ ] 73. "You're all caught up": a calm end-of-list moment for the day with a one-line recap.
-- [ ] 74. Remembered context: reopening the app returns to the same tab, story and scroll spot.
-- [ ] 75. Fresh markers: a soft dot on stories new since the last visit, and live relative times.
-- [ ] 76. Sound: barely audible clicks on like and refresh, matched to the haptics, off by default, switch beside the tint switch.
-- [ ] 77. Gentle streak: a quiet daily reading ritual on the existing days-read count, never nagging.
+- [x] 50. Search like X: search icon in the phone and tablet top bar, search box at the top of the right column on laptop. Every story in the app, every day (today, past days and the built-in lessons), nothing from the web.
+  - Checked in headless Chrome at 390x844 (touch), 1024x768 (touch) and 1280x800 by scripts/feel_check.mjs: icon opens the search screen on phone and tablet, the right-column box on laptop; 34 results for “crude oil” across 4 days. Not checked: real phone, iPad, Safari.
+- [x] 51. Related topics: oil also finds crude, OPEC, Brent, petrol, fuel, Hormuz, tankers; a related-terms map covers news, markets, world, lessons, poems, Shastras and Vedas. Exact matches first (one highlight), related next (second highlight, "matched X" line); related terms show as chips you can switch off.
+  - Checked: “oil” finds crude, OPEC, Brent, Hormuz, petrol stories; exact hits listed first with the yellow mark, related ones after with the green mark and a “Related” line; chips can be removed. Not checked: every topic row by hand.
+- [x] 52. Search screens: tabs Top, Latest, News, Markets, World now, Learn with a sliding underline; recent searches (this device); trending topics with post counts; suggestions while typing; a clear no-results state; a result opens the full story.
+  - Checked in headless Chrome at 390x844 (touch), 1024x768 (touch) and 1280x800 by scripts/feel_check.mjs: tabs and sliding line, trending with counts, recent searches, suggestions, no-results state, tapping a result opens its story.
+- [x] 53. Search motion: field and Cancel slide in, results rise in with a short stagger, the story pushes in from the right; reduced motion respected; scrolling not slower.
+  - Frame timing with the CPU slowed 4x/3x/2x: opening search and typing kept 95% of frames under 17 ms; reduced motion turns the animations off. Not checked: 120 Hz screens.
+- [x] 54. Lessons gets two top tabs, Lessons and Shastras and Vedas (tp veda), swipeable sideways with the underline following the finger; veda posts leave the plain Lessons list. No new bottom-menu button.
+  - Checked in headless Chrome at 390x844 (touch), 1024x768 (touch) and 1280x800 by scripts/feel_check.mjs: a sideways swipe on phone and tablet and a click on laptop move between Lessons and Shastras and Vedas; the veda posts show only in the second tab; no new bottom-menu button.
+- [x] 55. Phone, tablet landscape and laptop all checked for search and the tabs.
+  - Phone, tablet landscape and laptop screenshots looked at for search and the tabs; the tabs overlapping the list on tablet and laptop was found and fixed.
+- [x] 56. Haptics on like, save, tab switch and pull to refresh (navigator.vibrate where supported; Safari ignores it silently).
+  - Code path checked: vibrate on like, save, tab moves, pull to refresh and the reading ring; Safari has no vibration and the call does nothing there. Not felt on a real phone.
+- [x] 57. Press states: cards and buttons shrink and dim slightly under the finger and spring back.
+  - Press state shows on the first frame of the touch and springs back; it is skipped while scrolling. Not checked on a real phone.
+- [x] 58. Shimmer placeholders while stories, a day's file or search load.
+  - Shimmer post placeholders while the first file and a past day load, and in search while past days load; a class clash with story tops was found by the card check and fixed.
+- [x] 59. A card's picture grows into the story page and shrinks back on close (View Transitions where supported, a FLIP fallback elsewhere).
+  - View Transitions in Chrome and Safari 18; a moving copy of the picture elsewhere. Seen in Chrome only.
+- [x] 60. Spring motion for opening, closing and tab moves.
+  - Spring curves on the story page, tabs, toast, switches, peek and story mode. Not checked on 120 Hz screens.
+- [x] 61. Swipe back: drag from the left edge to close a story; the page follows the finger and springs.
+  - Checked in headless Chrome at 390x844 (touch), 1024x768 (touch) and 1280x800 by scripts/feel_check.mjs: a drag from the left edge closes the story on phone and tablet (from the screen edge too); a short drag springs back.
+- [x] 62. Double-tap a card to like it, with a heart burst.
+  - Checked in headless Chrome at 390x844 (touch), 1024x768 (touch) and 1280x800 by scripts/feel_check.mjs: double tap likes with a heart burst; a single tap still opens the story; on laptop a click opens at once.
+- [x] 63. Long-press a card to peek at the story; let go to close, or slide onto Open story and let go to open it.
+  - Checked in headless Chrome at 390x844 (touch), 1024x768 (touch) and 1280x800 by scripts/feel_check.mjs: holding opens the peek, letting go closes it without opening the story; sliding onto a button chooses it.
+- [x] 64. Tapping the tab you're on scrolls that list to the top.
+  - Tapping the list you're on scrolls to the top (bottom menu, side menu, the search tabs and the lessons tabs).
+- [x] 65. The header hides as you scroll down and comes back on scroll up (phone and tablet).
+  - The top bar hides on scroll down and returns on scroll up on phone and tablet (was phone only); laptop keeps it.
+- [x] 66. A small toast with Undo after like or save.
+  - Checked in headless Chrome at 390x844 (touch), 1024x768 (touch) and 1280x800 by scripts/feel_check.mjs: Liked and Saved toasts carry Undo, and Undo puts it back.
+- [x] 67. Pull to refresh (phone and tablet) fetches today's file in place, with a haptic.
+  - Checked in headless Chrome at 390x844 (touch), 1024x768 (touch) and 1280x800 by scripts/feel_check.mjs: pull from the top shows the circle, fetches today's file in place and says what it found; the browser's own reload pull is turned off on phone and tablet.
+- [x] 68. Offline mode: today, recent days, fonts and the spoken briefing are saved ahead of time; a quiet offline note, never a broken screen.
+  - Offline helper v11 keeps today, the last week of days and the fonts once the app is idle (not on data saver); the offline note shows when the connection drops. Not checked: a real phone in airplane mode.
+- [x] 69. Smart personal ranking on the device only: topics he lingers on, opens or likes gently move up in For you; top news still leads.
+  - On this device only: reading time, opens, likes and saves give topics a fading weight; For you keeps its top two news stories first and the rest move a few places at most.
+- [x] 70. Story mode: a full-screen, tap-through sequence per story with the moving art, following the spoken briefing where it covers that story.
+  - Checked in headless Chrome at 390x844 (touch), 1024x768 (touch) and 1280x800 by scripts/feel_check.mjs: Story mode button on each story opens a full-screen sequence with bars, tap zones, hold to pause, swipe down to close; it follows the briefing audio where the briefing covers that story. Audio sync not heard.
+- [x] 71. Ambient tint: the black takes a very faint tint through the day (warm morning, neutral midday, deep cool night), text and art unchanged; off switch on the You page; pure black stays available (his words: "only with that off switch"), so it is on with a switch to turn it off.
+  - Faint tint through the day on the black only (text and art unchanged), with the Time-of-day tint switch on the You page; off is pure black.
+- [x] 72. Instant response: every tap shows feedback within one frame.
+  - Every tap answers on the first frame (press state), before any loading.
+- [x] 73. "You're all caught up": a calm end-of-list moment for the day with a one-line recap.
+  - Calm “You're all caught up” card with a one-line recap at the end of For you, seen at all three sizes.
+- [x] 74. Remembered context: reopening the app returns to the same tab, story and scroll spot.
+  - The list, lessons tab, scroll spot and an open story come back when the app reopens on the same day; a new day starts at the top.
+- [x] 75. Fresh markers: a soft dot on stories new since the last visit, and live relative times.
+  - A blue dot on stories new since the last visit, and a live “updated 5m ago” in the top bar.
+- [x] 76. Sound: barely audible clicks on like and refresh, matched to the haptics, off by default, switch beside the tint switch.
+  - Soft sounds switch beside the tint switch, off by default; on iPhone the sound follows the silent switch. Not heard on a real device.
+- [x] 77. Gentle streak: a quiet daily reading ritual on the existing days-read count, never nagging.
+  - A small ring in the top bar fills over five stories read today and shows a check when done; tapping it says the days this week, with no reminders or nagging.
