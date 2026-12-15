@@ -3580,17 +3580,17 @@ function sheetHTML(){const C=chapters(),j=LX.j,ticks=C.slice(1).map(c=>{const a=
  <div class="lctl"><button class="lprv" aria-label="Previous chapter">${aic('prev')}</button><button class="lbk" aria-label="Back 15 seconds">${aic('back')}</button><button class="lfw" aria-label="Forward 15 seconds">${aic('fwd')}</button><button class="lnx" aria-label="Next chapter">${aic('next')}</button></div></div>
  <nav class="lchs" aria-label="Chapters">${C.map((c,k)=>`<button data-li="${c.i}">${esc(CHN[c.ch])}</button>`).join('')}</nav>
  <div class="ltx">${P}<p class="lend">Read aloud from today’s cards. Tap any line to jump there.</p></div></div>`}
-function openSheet(play){if(!LX.j)return;const sh=$('.lsh');sh.innerHTML=sheetHTML();sh.hidden=false;LX.shown=true;document.documentElement.classList.add('lock');
+function openListen(play){if(!LX.j)return;const sh=$('.lsh');sh.innerHTML=sheetHTML();sh.hidden=false;LX.shown=true;document.documentElement.classList.add('lock');
  requestAnimationFrame(()=>sh.classList.add('open'));LX.i=-1;onTime();onState();if(play&&!(LX.a&&!LX.a.paused))playListen();setTimeout(()=>{const b=sh.querySelector('.lbig');b&&b.focus({preventScroll:true})},60)}
-function closeSheet(){const sh=$('.lsh');if(!sh||sh.hidden)return;sh.classList.remove('open');setTimeout(()=>{sh.hidden=true;if(!state.det)document.documentElement.classList.remove('lock');onState();LX.i=-1;onTime()},RM.matches?0:220)}
+function closeListen(){const sh=$('.lsh');if(!sh||sh.hidden)return;sh.classList.remove('open');setTimeout(()=>{sh.hidden=true;if(!state.det)document.documentElement.classList.remove('lock');onState();LX.i=-1;onTime()},RM.matches?0:220)}
 
 /* taps for everything above; called first by the app's tap handler. true = handled */
 function r6tap(T,e){
- const lc=T.closest('.lcard');if(lc){if(T.closest('.lplay')){LX.shown=true;toggleListen()}else openSheet(true);return true}
- if(T.closest('.lsh')){if(T.closest('.lsx')){closeSheet();return true}if(T.closest('.lbig')){toggleListen();return true}if(T.closest('.lsp')){setSpeed();return true}
+ const lc=T.closest('.lcard');if(lc){if(T.closest('.lplay')){LX.shown=true;toggleListen()}else openListen(true);return true}
+ if(T.closest('.lsh')){if(T.closest('.lsx')){closeListen();return true}if(T.closest('.lbig')){toggleListen();return true}if(T.closest('.lsp')){setSpeed();return true}
   if(T.closest('.lprv')){jumpCh(-1);return true}if(T.closest('.lnx')){jumpCh(1);return true}if(T.closest('.lbk')){seekBy(-15);return true}if(T.closest('.lfw')){seekBy(15);return true}
   const li=T.closest('[data-li]');if(li){seekPart(+li.dataset.li);return true}const lp=T.closest('.lp');if(lp){seekPart(+lp.dataset.i);return true}return true}
- if(T.closest('.lmini')){if(T.closest('.lmp')){toggleListen();return true}if(T.closest('.lmx')){stopListen();return true}openSheet(false);return true}
+ if(T.closest('.lmini')){if(T.closest('.lmp')){toggleListen();return true}if(T.closest('.lmx')){stopListen();return true}openListen(false);return true}
  const gd=T.closest('.gd');if(gd){const h=gd.closest('[data-id]');toggleDeep(gd,h?byId(h.dataset.id):null);return true}
  if(T.closest('.gdx'))return true;
  const fu=T.closest('[data-fu]');if(fu){openFu(fu.dataset.fu);return true}
@@ -3605,8 +3605,8 @@ function r6init(){if($('.lsh'))return;
  dev.insertAdjacentHTML('beforeend',`<div class="lsh" role="dialog" aria-modal="true" aria-label="Today’s briefing" hidden></div>`);
  colEl.insertAdjacentHTML('beforeend',`<div class="lmini" hidden><i class="lmb"></i><button class="lmp" aria-label="Play the briefing">${aic('play')}</button><div class="lmt"></div><button class="lmx" aria-label="Stop the briefing">${aic('x')}</button></div>`);
  dev.addEventListener('submit',e=>{const f=e.target.closest('.nform');if(f){e.preventDefault();saveNoteForm(f)}});
- dev.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('.lsh')&&!$('.lsh').hidden){e.stopPropagation();closeSheet()}
-  if((e.key=='Enter'||e.key==' ')&&e.target.classList&&e.target.classList.contains('lcard')){e.preventDefault();openSheet(true)}},true);
+ dev.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('.lsh')&&!$('.lsh').hidden){e.stopPropagation();closeListen()}
+  if((e.key=='Enter'||e.key==' ')&&e.target.classList&&e.target.classList.contains('lcard')){e.preventDefault();openListen(true)}},true);
  addEventListener('pagehide',savePos);document.addEventListener('visibilitychange',()=>{if(document.hidden)savePos();else listenLoad(true)})}
 function r6after(){listenLoad();if(LX.cur&&LX.a&&(!LX.a.paused||LX.a.currentTime>0)){const c=partCard(LX.cur);if(c)markReading(c.id)}if(LX.a)onTime()}
 
