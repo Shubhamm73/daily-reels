@@ -338,3 +338,6 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 /* while a finger or wheel is scrolling, the pictures hold still so every frame is spent on the scroll; they carry on the moment it stops */
 .feed.scr .md *,.feed.scr .md .fx::before,.feed.scr .md .fx::after{animation-play-state:paused!important}
 
+
+/* a kit picture draws its own weather from its sky, so the tone's falling rain stays off it (no rain indoors) */
+.md.kit .fx::before{display:none}

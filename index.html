@@ -529,6 +529,9 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 /* while a finger or wheel is scrolling, the pictures hold still so every frame is spent on the scroll; they carry on the moment it stops */
 .feed.scr .md *,.feed.scr .md .fx::before,.feed.scr .md .fx::after{animation-play-state:paused!important}
 
+
+/* a kit picture draws its own weather from its sky, so the tone's falling rain stays off it (no rain indoors) */
+.md.kit .fx::before{display:none}
 /* ---------- market tiles ---------- */
 .viz>.snap{width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:8px}
 .tile{position:relative;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:8px 12px 11px;border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--fg) 6%,transparent);border:1px solid color-mix(in srgb,var(--fg) 10%,transparent)}
@@ -2354,7 +2357,7 @@ const artT=(spec,cap,p)=>{if(!spec)return '';const tn=p?toneOf(p):'steady',pal=T
  /* under an overlay of facts or links, the scene's own words would collide with it, so the scene goes without them */
  if(spec.ov&&spec.bare&&svg)svg=svg.replace(/<g [^>]*class="[^"]*\blb\b[^"]*"[^>]*>[\s\S]*?<\/g>/g,'').replace(/<g transform="translate\([^)]*\)"><rect [^>]*height="20" rx="10"[^>]*\/>\s*<text[\s\S]*?<\/text><\/g>/g,'').replace(/<text\b[\s\S]*?<\/text>/g,'');
  if(spec.ov&&svg)svg=svg.slice(0,svg.lastIndexOf('</svg>'))+spec.ov+'</svg>';
- return `<figure class="md t-${tn}"${pal?` style="--ac:${pal.ac};--bg2:${pal.bg2};--bg3:${pal.bg3};--fg:${pal.fg}"`:''}>${svg}<i class="fx" aria-hidden="true"></i></figure>`};
+ return `<figure class="md t-${tn}${spec.s=='kit'?' kit':''}"${pal?` style="--ac:${pal.ac};--bg2:${pal.bg2};--bg3:${pal.bg3};--fg:${pal.fg}"`:''}>${svg}<i class="fx" aria-hidden="true"></i></figure>`};
 /* where the words sit in a drawn scene (in 360x200 units), so a crop never cuts a label in half */
 const aBoxes=svg=>{const out=[],st=[[0,0,1,0]],re=/<(\/?)(g|text)\b([^>]*)>/g;let m;
  while((m=re.exec(svg))){const [,cl,tag,at]=m,t=st[st.length-1];
