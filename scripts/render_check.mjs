@@ -259,11 +259,12 @@ for (const [W, H] of SIZES) {
         /* a card coming near redraws its picture (the figure is swapped for a fresh one), so try the scroll again */
         for (let k = 0; k < 4; k++) { try { await fig.scrollIntoViewIfNeeded({timeout: 3000}); break; } catch (e) { await page.waitForTimeout(400); } }
         await page.waitForTimeout(400);
-        const y0 = await pos(), story0 = !!(await page.$('.dp.open'));
+        const story0 = !!(await page.$('.dp.open'));
         await fig.click({position: {x: 12, y: 12}});
         const opened = await page.waitForSelector('.lbx.open', {timeout: 3000}).then(() => true).catch(() => false);
         if (!opened) { at(where, 'tapping a picture did not open it full screen'); return; }
-        await page.waitForTimeout(350); await close(); await page.waitForTimeout(700);
+        /* the place to keep is where the page sat while the picture was open (the tap itself may nudge a card into view) */
+        await page.waitForTimeout(350); const y0 = await pos(); await close(); await page.waitForTimeout(700);
         const still = await page.$('.lbx.open'), story1 = !!(await page.$('.dp.open')), y1 = await pos();
         if (still) { at(where, `the ${how} did not close the picture`); await page.keyboard.press('Escape'); await page.waitForTimeout(400); continue; }
         if (story0 && !story1) { at(where, `closing the picture with the ${how} also closed the story`); return; }
