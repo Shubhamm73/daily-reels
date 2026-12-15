@@ -62,7 +62,7 @@ const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);r
 const dayName=s=>{const d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})};
 const slug=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
 const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
-const state={data:DATA,f:'all',lib:null,posts:[],days:{},index:[],det:null};
+const state={data:DATA,yt:'saved',f:'all',lib:null,posts:[],days:{},index:[],det:null};
 
 /* ---- carried over from the earlier app: data cleaning, progress and ranking ----
  */
@@ -78,7 +78,7 @@ const sents=t=>{const x=String(t||'').trim().replace(/(\d)\.(\d)/g,'$1\u2024$2')
 const NUMRE=/(?:(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.? )?(?:[$€£₹¥]\s?)?\d(?:[\d,]*\d)?(?:\.\d+)?(?:[–-]\d(?:[\d,]*\d)?(?:\.\d+)?)?(?:\s?(?:%|percent|per cent|bn|billion|million|trillion|lakh|crore|km|kg|GW|MW|bps|pts|points|x|×|°C|years?|months?|weeks?|days?|hours?))?(?![\w])/gi;
 const hl=t=>{const s=String(t??'');let o='',i=0;for(const m of s.matchAll(/\*([^*\n]{1,60})\*|“([^”\n]{6,240})”/g)){o+=hlN(s.slice(i,m.index));o+=m[1]!=null?`<mark class="ky">${hlN(m[1])}</mark>`:`<span class="iq">“${hlN(m[2])}”</span>`;i=m.index+m[0].length}return o+hlN(s.slice(i))};
 const hlN=t=>{const s=String(t??'');let o='',i=0;for(const m of s.matchAll(NUMRE)){const pv=s[m.index-1]||'';if(/[\w.-]/.test(pv)&&/\d/.test(m[0][0]))continue;o+=esc(s.slice(i,m.index))+'<b class="nm">'+esc(m[0])+'</b>';i=m.index+m[0].length}return o+esc(s.slice(i))};
-let saved=ls.get('dr_saved',{}),seen=ls.get('dr_seen',{}),rev=ls.get('dr_rev',{}),act=ls.get('dr_act',{});
+let saved=ls.get('dr_saved',{}),liked=ls.get('dr_liked',{}),seen=ls.get('dr_seen',{}),rev=ls.get('dr_rev',{}),act=ls.get('dr_act',{});
 let prof=ls.get('dr_prof',null);if(!prof||typeof prof!='object'||!prof.t)prof={t:{},c:{},fx:{},miss:{},mast:{},deep:{}};
 ['c','fx','miss','mast','deep'].forEach(k=>{if(!prof[k]||typeof prof[k]!='object')prof[k]={}});
 const GOAL=5;
@@ -107,5 +107,5 @@ function dayPosts(d){if(!d)return [];const dt=d.date||'';
 const BASE=[...LESSONS.map((p,i)=>({...p,take:p.take||p.key,key:slug(p.t),id:'l'+i})),...POEMS.map((p,i)=>({...p,tp:'poem',take:p.take||p.key,key:slug(p.t),id:'p'+i}))];
 function known(){const m=new Map(),add=p=>{if(!m.has(p.id))m.set(p.id,p)};dayPosts(state.data).forEach(add);
  Object.keys(state.days).sort().reverse().forEach(k=>dayPosts(state.days[k]).forEach(add));BASE.forEach(add);
- for(const [id,v] of Object.entries(saved))if(v&&typeof v=='object'&&!m.has(id))m.set(id,{...v,id});return m}
+ for(const S of [saved,liked])for(const [id,v] of Object.entries(S))if(v&&typeof v=='object'&&!m.has(id))m.set(id,{...v,id});return m}
 

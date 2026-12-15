@@ -1068,6 +1068,38 @@ blockquote.pq{margin-inline:0}
 
 /* Right column: say what each market number is, so a lone figure never reads as the headline move */
 .mk span small{display:block;color:#71767b;font-size:12px;margin-top:1px}
+/* ===== Like (heart, pink) and Save (bookmark, blue) on every post, kept on this device only.
+   Tap: the outline fills with one quick pop and a ring of small dots that fade (plays once, never loops).
+   Tap again to undo. ===== */
+.act.lk{--mc:#f91880;--mc2:#ff8fc4;position:relative}.act.sv{--mc:#1d9bf0;--mc2:#7cc8f8}
+.act.lk svg path,.act.sv svg path{transition:fill .15s ease}
+.act.lk:hover,.act.sv:hover{color:var(--mc);background:color-mix(in srgb,var(--mc) 10%,transparent)}
+.act.lk.on,.act.sv.on{color:var(--mc)}.act.lk.on svg path,.act.sv.on svg path{fill:var(--mc)}
+.act.lk svg,.act.sv svg{transform-origin:50% 50%}
+.act.lk.bump svg,.act.sv.bump svg{animation:svpop .32s cubic-bezier(.2,.7,.3,1)}
+@keyframes svpop{0%{transform:scale(1)}35%{transform:scale(.8)}70%{transform:scale(1.22)}100%{transform:scale(1)}}
+.act.lk.burst::after,.act.sv.burst::after{content:"";position:absolute;left:8px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;pointer-events:none;
+ border:2px solid var(--mc);background:none;animation:svring .4s ease-out forwards}
+@keyframes svring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.act.lk.burst::before,.act.sv.burst::before{content:"";position:absolute;left:17px;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;pointer-events:none;color:var(--mc);
+ box-shadow:0 -13px 0 0 currentColor,11px -7px 0 0 var(--mc2),11px 7px 0 0 currentColor,0 13px 0 0 var(--mc2),-11px 7px 0 0 currentColor,-11px -7px 0 0 var(--mc2);
+ animation:svdots .45s ease-out .08s both}
+@keyframes svdots{0%{transform:scale(.4);opacity:0}30%{opacity:1}100%{transform:scale(1.45);opacity:0}}
+@media (prefers-reduced-motion:reduce){.act.lk.bump svg,.act.sv.bump svg{animation:none}.act.lk.burst::before,.act.lk.burst::after,.act.sv.burst::before,.act.sv.burst::after{display:none}}
+/* the You page: the person icon in the top bar, then one tab per list */
+.hb.you.on{color:#e7e9ea}
+.you{border-bottom:1px solid #2f3336}
+.you .yh{display:flex;gap:12px;align-items:center;padding:16px 16px 12px}
+.you .yav{width:48px;height:48px;border-radius:50%;background:#16181c;border:1px solid #2f3336;display:grid;place-items:center;color:#71767b;flex:none}
+.you .yav svg{width:26px;height:26px}
+.you h3{margin:0;font-size:20px;font-weight:800;color:#e7e9ea}
+.you p{margin:2px 0 0;font-size:13px;color:#71767b}
+.ytabs{display:flex;overflow-x:auto;scrollbar-width:none}
+.ytabs button{flex:1;min-width:96px;background:none;border:0;color:#71767b;font:inherit;font-size:15px;font-weight:500;padding:14px 8px;position:relative;cursor:pointer}
+.ytabs button:hover{background:#ffffff0d}
+.ytabs button.on{color:#e7e9ea;font-weight:700}
+.ytabs button.on::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:56px;height:4px;border-radius:2px;background:#1d9bf0}
+.ytabs em{font-style:normal;color:#71767b;font-weight:400}
 /* measuring aid for the scroll check (?perf=...): each class switches one part off; readers never get these classes */
 .pf-nocv .post{content-visibility:visible!important}
 .pf-nobg .bgl{display:none!important}
@@ -2706,7 +2738,7 @@ const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);r
 const dayName=s=>{const d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})};
 const slug=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
 const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
-const state={data:DATA,f:'all',lib:null,posts:[],days:{},index:[],det:null};
+const state={data:DATA,yt:'saved',f:'all',lib:null,posts:[],days:{},index:[],det:null};
 
 /* ---- carried over from the earlier app: data cleaning, progress and ranking ----
  */
@@ -2722,7 +2754,7 @@ const sents=t=>{const x=String(t||'').trim().replace(/(\d)\.(\d)/g,'$1\u2024$2')
 const NUMRE=/(?:(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.? )?(?:[$€£₹¥]\s?)?\d(?:[\d,]*\d)?(?:\.\d+)?(?:[–-]\d(?:[\d,]*\d)?(?:\.\d+)?)?(?:\s?(?:%|percent|per cent|bn|billion|million|trillion|lakh|crore|km|kg|GW|MW|bps|pts|points|x|×|°C|years?|months?|weeks?|days?|hours?))?(?![\w])/gi;
 const hl=t=>{const s=String(t??'');let o='',i=0;for(const m of s.matchAll(/\*([^*\n]{1,60})\*|“([^”\n]{6,240})”/g)){o+=hlN(s.slice(i,m.index));o+=m[1]!=null?`<mark class="ky">${hlN(m[1])}</mark>`:`<span class="iq">“${hlN(m[2])}”</span>`;i=m.index+m[0].length}return o+hlN(s.slice(i))};
 const hlN=t=>{const s=String(t??'');let o='',i=0;for(const m of s.matchAll(NUMRE)){const pv=s[m.index-1]||'';if(/[\w.-]/.test(pv)&&/\d/.test(m[0][0]))continue;o+=esc(s.slice(i,m.index))+'<b class="nm">'+esc(m[0])+'</b>';i=m.index+m[0].length}return o+esc(s.slice(i))};
-let saved=ls.get('dr_saved',{}),seen=ls.get('dr_seen',{}),rev=ls.get('dr_rev',{}),act=ls.get('dr_act',{});
+let saved=ls.get('dr_saved',{}),liked=ls.get('dr_liked',{}),seen=ls.get('dr_seen',{}),rev=ls.get('dr_rev',{}),act=ls.get('dr_act',{});
 let prof=ls.get('dr_prof',null);if(!prof||typeof prof!='object'||!prof.t)prof={t:{},c:{},fx:{},miss:{},mast:{},deep:{}};
 ['c','fx','miss','mast','deep'].forEach(k=>{if(!prof[k]||typeof prof[k]!='object')prof[k]={}});
 const GOAL=5;
@@ -2751,7 +2783,7 @@ function dayPosts(d){if(!d)return [];const dt=d.date||'';
 const BASE=[...LESSONS.map((p,i)=>({...p,take:p.take||p.key,key:slug(p.t),id:'l'+i})),...POEMS.map((p,i)=>({...p,tp:'poem',take:p.take||p.key,key:slug(p.t),id:'p'+i}))];
 function known(){const m=new Map(),add=p=>{if(!m.has(p.id))m.set(p.id,p)};dayPosts(state.data).forEach(add);
  Object.keys(state.days).sort().reverse().forEach(k=>dayPosts(state.days[k]).forEach(add));BASE.forEach(add);
- for(const [id,v] of Object.entries(saved))if(v&&typeof v=='object'&&!m.has(id))m.set(id,{...v,id});return m}
+ for(const S of [saved,liked])for(const [id,v] of Object.entries(S))if(v&&typeof v=='object'&&!m.has(id))m.set(id,{...v,id});return m}
 
 
 /* ---------- ranking: every topic appears; engagement shifts how many and in what order ---------- */
@@ -2800,7 +2832,7 @@ const timed=(pr,ms=10000)=>Promise.race([pr,new Promise(r=>setTimeout(()=>r(null
 async function loadDay(dt){if(!db)return;try{const s=await timed(db.doc('feed/day-'+dt).get());if(s&&s.exists){const d=clean(s.data());if(d)state.days[dt]=d}}catch(e){}}
 /* ---------- shell: icons, topics, colours ---------- */
 const X={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',share:'<path d="M4 13v6a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6M12 3v12M7 8l5-5 5 5"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
- link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',mark:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',mark:'<path d="M6 3h12v18l-6-4-6 4z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
  heartf:'<path d="M12 20s-7-4.4-9-8.6C1.6 8.4 3.4 5 6.8 5c2 0 3.4 1.2 5.2 3 1.8-1.8 3.2-3 5.2-3 3.4 0 5.2 3.4 3.8 6.4C19 15.6 12 20 12 20z"/>',
  search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',arch:'<path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 8v4l3 2"/>',
  full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',upa:'<path d="M12 19V5M6 11l6-6 6 6"/>',chk:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -2812,7 +2844,7 @@ const TOP={news:{n:'World news',h:'news',ac:'#7c9cff',bg2:'#1b2340',bg3:'#121933
  world:{n:'World now',h:'worldnow',ac:'#4fd1e8',bg2:'#123038',bg3:'#0c2128',ic:'eye'},lessons:{n:'Lessons',h:'lessons',ac:'#ffc857',bg2:'#33280f',bg3:'#221a0a',ic:'bulb'},poems:{n:'Poetry & shayari',h:'poetry',ac:'#ff7aa8',bg2:'#351a2a',bg3:'#22101b',ic:'heart'}};
 const SUBJ={micro:'Economics',game:'Game theory',psych:'Psychology',pers:'Persuasion',ethics:'Ethics',math:'Math',ml:'Machine learning',philo:'Philosophy',veda:'Shastras and Vedas',cs:'Computing',ai:'AI',power:'Power',hist:'History',money:'Money',stat:'Statistics',bio:'Biology',phys:'Physics'};
 const MENU=[['all','For you','home'],['news','News','globe'],['markets','Markets','up'],['world','World now','eye'],['lessons','Lessons','bulb'],['poems','Poems','heart']];
-const TITLE={all:'For you',news:'News',markets:'Markets',world:'World now',lessons:'Lessons',poems:'Poetry',saved:'Saved',archive:'Archive'};
+const TITLE={all:'For you',news:'News',markets:'Markets',world:'World now',lessons:'Lessons',poems:'Poetry',saved:'Saved',you:'You',archive:'Archive'};
 const vars=t=>`--ac:${t.ac};--bg2:${t.bg2};--bg3:${t.bg3};--fg:#eef2f8;--mu:#8b98a5;--up:#00ba7c;--dn:#f4212e`;
 /* headline lettering: each card names its style (p.ty), else the story's kind and mood choose one; body text stays in one readable face.
    [face, weight, tracking, size, italic, width, variable-font settings, line height, motion length, stagger, easing] */
@@ -3226,7 +3258,7 @@ function post(p,i){const t=TOP[p._k]||TOP.news,nL=LINKS(p).length;
  return `<article class="post ${areaOf(p)}${nL?' thr':''}" data-id="${esc(p.id)}" style="${vars(t)};${fontVars(p)}" tabindex="0"><div class="av">${ic(t.ic)}</div><div class="pb">
  <div class="ph1"><b>${esc(t.n)}</b><span class="hd">@${t.h}</span><span>·</span><span class="wh">${esc(whenOf(p))}</span>${tag?`<span>·</span><span class="tg">${esc(tag)}</span>`:''}${stTag(p)}${sn}</div>
  ${body}${fig}${fts}${conn}
- <div class="acts"><button class="act dd" aria-label="Open the full story">${ic('book')}<span>${partsOf(p)} parts</span></button>${p.tp=='poem'?'':p.q?`<button class="act qz" aria-label="Take the quiz">${ic('target')}<span>Quiz</span></button>`:p.dt&&p.dt.n?`<button class="act nb" aria-label="See the numbers">${ic('chart')}<span>Numbers</span></button>`:''}<button class="act sv${saved[p.id]?' on':''}" aria-label="Save" aria-pressed="${!!saved[p.id]}">${ic('heartf')}</button><button class="act sh" aria-label="Share">${ic('share')}</button></div></div></article>`}
+ <div class="acts"><button class="act dd" aria-label="Open the full story">${ic('book')}<span>${partsOf(p)} parts</span></button>${p.tp=='poem'?'':p.q?`<button class="act qz" aria-label="Take the quiz">${ic('target')}<span>Quiz</span></button>`:p.dt&&p.dt.n?`<button class="act nb" aria-label="See the numbers">${ic('chart')}<span>Numbers</span></button>`:''}<button class="act lk${liked[p.id]?' on':''}" aria-label="${liked[p.id]?'Unlike':'Like'}" aria-pressed="${!!liked[p.id]}">${ic('heartf')}</button><button class="act sv${saved[p.id]?' on':''}" aria-label="${saved[p.id]?'Remove from Saved':'Save'}" aria-pressed="${!!saved[p.id]}">${ic('mark')}</button><button class="act sh" aria-label="Share">${ic('share')}</button></div></div></article>`}
 function briefCard(N){const g=doneToday(),st=streak();
  return `<section class="brief" data-id="cover" style="${vars(TOP.news)}">${stale()?`<small>Latest edition · ${esc(longDay(state.data.date))}</small><h3>${N.length?`Here’s ${esc(shortWk(state.data.date))}’s world.`:'You’re all caught up.'}</h3><p class="bold">Today’s edition (${esc(longDay(today()))}) isn’t out yet, so you’re reading ${esc(shortWk(state.data.date))}’s stories.</p>`:`<small>${esc(longDay(state.data.date))}</small><h3>${N.length?'Here’s your world today.':'You’re all caught up.'}</h3>`}${N.length?`<ol>${N.slice(0,3).map((p,i)=>`<li data-id="${esc(p.id)}"><b>0${i+1}</b><span>${esc(p.t)}</span></li>`).join('')}</ol>`:''}
  <div class="bst"><span><b>${st}</b> day streak</span><span><b>${Math.min(g,GOAL)}/${GOAL}</b> quiz answers right today</span><span><b>${Object.keys(seen).length}</b> watched</span></div></section>`}
@@ -3249,7 +3281,7 @@ function page(p){const t=TOP[p._k]||TOP.news,dt=p.dt||{},isL=p._k=='lessons',isP
  const tn=toneOf(p);
  return `<div class="dhd"><button class="back" aria-label="Back">${ic('back')}</button><div class="dht"><b>${esc(t.n)}</b><small>${S.length+1} parts${p.sh?' · '+esc(p.sh):''}</small></div><span class="tone t-${tn}">${TNAME[tn]}</span></div>
  <div class="dbody ${areaOf(p)}"><div class="dtop"><div class="ph1"><b>${esc(t.n)}</b><span class="hd">@${t.h}</span><span>·</span><span>${esc(whenOf(p))}</span></div>${top}
- <div class="acts dacts">${p.q?`<button class="act qz">${ic('target')}<span>Quiz</span></button>`:''}<button class="act sv${saved[p.id]?' on':''}" aria-label="Save" aria-pressed="${!!saved[p.id]}">${ic('heartf')}<span>${saved[p.id]?'Saved':'Save'}</span></button><button class="act sh" aria-label="Share">${ic('share')}<span>Share</span></button></div></div>
+ <div class="acts dacts">${p.q?`<button class="act qz">${ic('target')}<span>Quiz</span></button>`:''}<button class="act lk${liked[p.id]?' on':''}" aria-label="${liked[p.id]?'Unlike':'Like'}" aria-pressed="${!!liked[p.id]}">${ic('heartf')}<span>${liked[p.id]?'Liked':'Like'}</span></button><button class="act sv${saved[p.id]?' on':''}" aria-label="${saved[p.id]?'Remove from Saved':'Save'}" aria-pressed="${!!saved[p.id]}">${ic('mark')}<span>${saved[p.id]?'Saved':'Save'}</span></button><button class="act sh" aria-label="Share">${ic('share')}<span>Share</span></button></div></div>
  ${S.length?`<nav class="prog">${S.map((s,i)=>`<button data-s="${i}">${esc(s.l)}</button>`).join('')}</nav>`:''}
  ${S.map((s,i)=>`<section class="dsec" data-s="${i}"><h4><i>${i+1}</i>${esc(s.l)}</h4>${s.h}</section>`).join('')}
  ${src.length?`<div class="srcs"><small>Sources</small>${src.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])} ↗</a>`).join('')}</div>`:''}
@@ -3262,6 +3294,14 @@ function lists(){const m=known();KN=m;const all=[...m.values()].map(prep);byKey=
  const td=dayPosts(state.data).map(p=>prep(m.get(p.id)||p));td.forEach(p=>{if(p.key)byKey[p.key]=p});
  try{assignLooks(td,(state.data.date||'')+'|'+(state.data.updated||''))}catch(e){}
  return {m,all,td,news:td.filter(p=>p.tp=='news'),mk:td.filter(p=>p.tp=='markets'),wd:td.filter(p=>p.tp=='world'),learn:all.filter(p=>p.q||p.tp=='poem')}}
+/* saved posts, the one saved most recently first (each save keeps its own time) */
+const savedList=all=>marked(saved,all);
+/* the You page (top-bar person icon): one tab per list kept on this device. To add a section later, add a row here. */
+const YOU_TABS=[['saved','Saved','mark',null],['liked','Liked','heartf',null]];
+YOU_TABS[0][3]=['Nothing saved yet','Tap the bookmark on any post to keep it here.'];YOU_TABS[1][3]=['Nothing liked yet','Tap the heart on any post you enjoyed.'];
+const marked=(S,all)=>all.filter(p=>S[p.id]).map((p,i)=>[p,+(S[p.id]._at||S[p.id]._sv||0),i]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).map(x=>x[0]);
+function youHead(all){if(!YOU_TABS.some(t=>t[0]==state.yt))state.yt='saved';const n={saved:marked(saved,all).length,liked:marked(liked,all).length};
+ return `<section class="you"><div class="yh"><span class="yav">${ic('user')}</span><div><h3>You</h3><p>Kept on this device only. Nothing here is shared or synced.</p></div></div><div class="ytabs" role="tablist">${YOU_TABS.map(([k,l])=>`<button role="tab" data-yt="${k}" aria-selected="${state.yt===k}" class="${state.yt===k?'on':''}">${l}${n[k]!=null?` <em>${n[k]}</em>`:''}</button>`).join('')}</div></section>`}
 const order=a=>[...a.filter(fresh),...a.filter(p=>!fresh(p))];
 function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let head='',list=[],tail='',seenL=[];
  if(f=='news'){list=order(news);head=mapBlock(Lx.td)}else if(f=='markets')list=order(mk);else if(f=='world'){list=order(wd);if(!list.length){/* no new world story today (stories are never copied forward): show the last week's, newest first */
@@ -3270,9 +3310,10 @@ function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let he
   head=divider('No new world story today',list.length?'Earlier this week':'New world stories appear when something changes.')}}
  else if(f=='poems'){const P=learn.filter(p=>p.tp=='poem');list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
  else if(f=='lessons'){const P=learn.filter(p=>p.tp!='poem');list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
- else if(f=='saved'){list=all.filter(p=>saved[p.id]).reverse()}
+ else if(f=='saved'){list=savedList(all)}
+ else if(f=='you'){head=youHead(all);list=state.yt=='liked'?marked(liked,all):savedList(all)}
  else if(f=='archive'){head=archHead(all);const k=state.lib;
-  if(k=='saved')list=all.filter(p=>saved[p.id]).reverse();else if(k=='watched')list=all.filter(p=>seen[p.id]).sort((a,b)=>String(seen[b.id]).localeCompare(String(seen[a.id])));
+  if(k=='saved')list=savedList(all);else if(k=='watched')list=all.filter(p=>seen[p.id]).sort((a,b)=>String(seen[b.id]).localeCompare(String(seen[a.id])));
   else if(k=='starter')list=BASE.map(prep);else if(k){const d=k===state.data.date?state.data:state.days[k];list=d?dayPosts(d).map(p=>prep(m.get(p.id)||p)):[]}}
  else{const due=Object.entries(rev).filter(([id,r])=>r&&r.due<=today()&&m.has(id)).map(([id])=>({...m.get(id),_rev:1})).slice(0,3);
   const q={N:news.filter(fresh),W:wd.filter(fresh),M:mk.filter(fresh),R:due,L:rankLearn(learn.filter(p=>fresh(p)&&!rev[p.id]))};
@@ -3283,7 +3324,7 @@ function archHead(all){const days=[...new Set([state.data.date,...state.index.ma
  const nS=all.filter(p=>saved[p.id]).length,nW=all.filter(p=>seen[p.id]).length;
  if(!state.lib)state.lib=days.find(d=>d!==state.data.date)||'saved';
  const b=(k,l)=>`<button data-lib="${esc(k)}" class="${state.lib===k?'on':''}">${l}</button>`;
- return `<section class="arch"><h3>Every day stays here</h3><p>Past days, the posts you saved and the ones you’ve watched.</p><div class="achips">${b('saved',`${ic('heartf')}Saved <em>${nS}</em>`)}${b('watched',`${ic('chk')}Watched <em>${nW}</em>`)}${days.map(d=>b(d,d===today()?'Today':esc(dayName(d)))).join('')}${b('starter','Starter lessons')}</div></section>`}
+ return `<section class="arch"><h3>Every day stays here</h3><p>Past days, the posts you saved and the ones you’ve watched.</p><div class="achips">${b('saved',`${ic('mark')}Saved <em>${nS}</em>`)}${b('watched',`${ic('chk')}Watched <em>${nW}</em>`)}${days.map(d=>b(d,d===today()?'Today':esc(dayName(d)))).join('')}${b('starter','Starter lessons')}</div></section>`}
 
 /* ---------- News only: a map of how today's stories connect ----------
    a ring of stories grouped by section, curved links through the middle; tap a dot to light up its links
@@ -3336,9 +3377,9 @@ function mapSelect(k){const sec=fin.querySelector('.smap');if(!sec||!SMAP)return
 
 /* ---------- the app ---------- */
 const dev=document.createElement('div');dev.className='device vph';dev.id='app';dev.style.cssText=vars(TOP.news);
-const sideH=`<div class="edge" aria-hidden="true"></div><nav class="side" aria-label="Menu"><button class="mark" data-f="all" aria-label="For you">${ic('logo')}</button>${MENU.map(([k,l,i])=>`<button class="it${k=='all'?' on':''}" data-f="${k}">${ic(i)}<span>${l}</span></button>`).join('')}<div class="sep"></div><button class="it" data-f="saved">${ic('mark')}<span>Saved</span></button><button class="it" data-f="archive">${ic('arch')}<span>Archive</span></button><button class="it inst" hidden>${ic('dl')}<span>Install app</span></button><p class="hint">Hover or tap the left edge to open</p></nav>`;
+const sideH=`<div class="edge" aria-hidden="true"></div><nav class="side" aria-label="Menu"><button class="mark" data-f="all" aria-label="For you">${ic('logo')}</button>${MENU.map(([k,l,i])=>`<button class="it${k=='all'?' on':''}" data-f="${k}">${ic(i)}<span>${l}</span></button>`).join('')}<div class="sep"></div><button class="it" data-f="you">${ic('user')}<span>You</span></button><button class="it" data-f="archive">${ic('arch')}<span>Archive</span></button><button class="it inst" hidden>${ic('dl')}<span>Install app</span></button><p class="hint">Hover or tap the left edge to open</p></nav>`;
 dev.innerHTML=`<div class="bgl" aria-hidden="true"><i></i><i></i><i></i></div><div class="app">${sideH}
- <div class="col"><header class="hdr"><button class="mark" data-f="all" aria-label="For you">${ic('logo')}</button><h2>For you</h2><div class="sub"><span class="chip dte"></span><span class="chip stk"></span><button class="hb fs" aria-label="Full screen" hidden>${ic('full')}</button><button class="hb inst" aria-label="Install app" hidden>${ic('dl')}</button><button class="hb ar" data-f="archive" aria-label="Archive">${ic('arch')}</button></div></header>
+ <div class="col"><header class="hdr"><button class="mark" data-f="all" aria-label="For you">${ic('logo')}</button><h2>For you</h2><div class="sub"><span class="chip dte"></span><span class="chip stk"></span><button class="hb fs" aria-label="Full screen" hidden>${ic('full')}</button><button class="hb inst" aria-label="Install app" hidden>${ic('dl')}</button><button class="hb you" data-f="you" aria-label="You: saved and liked posts">${ic('user')}</button><button class="hb ar" data-f="archive" aria-label="Archive">${ic('arch')}</button></div></header>
  <button class="newp" hidden>${ic('upa')}New posts</button>
  <main class="feed" id="feed" aria-live="polite"><div class="feedin"><div class="load"><i></i><i></i><i></i><span>Getting today’s posts…</span></div></div></main>
  <div class="dp" role="dialog" aria-modal="true" aria-label="Full story"></div>
@@ -3396,13 +3437,13 @@ function render(keep){visIO.disconnect();nearIO.disconnect();farIO.disconnect();
  let h=head;
  if(list.length)h+=list.map(post).join('');
  if(state.f=='all'){h+=divider(list.length?'You’re all caught up':'Nothing new right now',seenL.length?(stale()?'Posts you’ve already seen':'Today’s posts you’ve already seen'):'New posts arrive every morning')+seenL.map(post).join('')}
- else if(!list.length)h+=state.f=='saved'||state.lib=='saved'?empty('Nothing saved yet','Tap the heart on any post to keep it here.'):state.lib=='watched'?empty('Nothing watched yet','Posts you read stay here with their day.'):state.f=='archive'&&state.lib&&state.lib!=='starter'&&!state.days[state.lib]&&state.lib!==state.data.date?empty('Loading this day…',''):empty('All caught up here','New posts arrive every morning.');
+ else if(!list.length)h+=state.f=='you'?empty(...(YOU_TABS.find(t=>t[0]==state.yt)||YOU_TABS[0])[3]):state.f=='saved'||state.lib=='saved'?empty('Nothing saved yet','Tap the bookmark on any post to keep it here. Saves stay on this device only.'):state.lib=='watched'?empty('Nothing watched yet','Posts you read stay here with their day.'):state.f=='archive'&&state.lib&&state.lib!=='starter'&&!state.days[state.lib]&&state.lib!==state.data.date?empty('Loading this day…',''):empty('All caught up here','New posts arrive every morning.');
  fin.innerHTML=h;
  fin.querySelectorAll('.post,.brief').forEach(el=>{visIO.observe(el);if(el.classList.contains('post')){nearIO.observe(el);farIO.observe(el)}});
  smil(fin,0);curEl=null;PG.scrollTop=keep?y:0;hdrStats();if(!keep)curP=null}
 function hdrStats(){const dt=$('.dte'),o=stale();dt.textContent=(o?'Latest: ':'')+dayName(state.data.date);dt.classList.toggle('old',o);dt.title=o?'Today’s edition isn’t out yet':'';const s=streak();$('.stk').textContent=s+(s==1?' day':' days')+' streak'}
 function setF(f,lib){if(f==state.f&&!lib&&f!='archive'){scrollTo({top:0,behavior:beh()});return}PLACE[placeKey()]=PG.scrollTop;state.f=f;if(lib)state.lib=lib;$('.hdr h2').textContent=TITLE[f]||'For you';
- dev.style.cssText=vars(TOP[f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';dev.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==f&&!b.classList.contains('mark')&&!b.classList.contains('hb')));
+ dev.style.cssText=vars(TOP[f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';dev.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==f&&!b.classList.contains('mark')&&(!b.classList.contains('hb')||b.classList.contains('you'))));
  colEl.classList.remove('hid');closeP(true);fin.classList.add('sw');setTimeout(()=>{render();rail();fin.classList.remove('sw');const y=PLACE[placeKey()];if(y)PG.scrollTop=y},170)}
 /* Back keeps your place: each list remembers where you were, and the page remembers its spot when you leave and come back */
 const PLACE={};const placeKey=()=>state.f+'|'+(state.f=='archive'?state.lib||'':'');
@@ -3467,11 +3508,15 @@ function lbPop(){if(lbSkip){lbSkip=false;return true}if(lbAfter){const q=lbAfter
  document.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dy)>90&&Math.abs(dx)<Math.abs(dy)*.6)closeLB()},{passive:true})})();
 
 /* ---------- save, share, quiz ---------- */
-function toggleSave(p,b){let add=false;if(saved[p.id])delete saved[p.id];else{const {_rev,_k,_id,_tn,...keep}=p;saved[p.id]=keep;add=true}
+function toggleSave(p,b){let add=false;if(saved[p.id])delete saved[p.id];else{const {_rev,_k,_id,_tn,...keep}=p;saved[p.id]={...keep,_sv:Date.now()};add=true}
  /* the heart changes first; saving to the phone waits until after the screen has updated */
  setTimeout(()=>{if(add){tstat(p.tp).s++;persist()}ls.set('dr_saved',saved)},0);
- dev.querySelectorAll('.act.sv').forEach(x=>{const host=x.closest('[data-id]');if(host&&host.dataset.id===p.id||x.closest('.dp')&&state.det===p){x.classList.toggle('on',!!saved[p.id]);x.setAttribute('aria-pressed',!!saved[p.id]);const s=x.querySelector('span');if(s)s.textContent=saved[p.id]?'Saved':'Save'}});
- b.classList.remove('bump','burst');void b.offsetWidth;b.classList.add('bump');if(saved[p.id]&&!RM.matches)b.classList.add('burst');toast(saved[p.id]?'Saved':'Removed from saved')}
+ dev.querySelectorAll('.act.sv').forEach(x=>{const host=x.closest('[data-id]');if(host&&host.dataset.id===p.id||x.closest('.dp')&&state.det===p){x.classList.toggle('on',!!saved[p.id]);x.setAttribute('aria-pressed',!!saved[p.id]);x.setAttribute('aria-label',saved[p.id]?'Remove from Saved':'Save');const s=x.querySelector('span');if(s)s.textContent=saved[p.id]?'Saved':'Save'}});
+ b.classList.remove('bump','burst');void b.offsetWidth;b.classList.add('bump');if(saved[p.id]&&!RM.matches)b.classList.add('burst');toast(saved[p.id]?'Added to Saved':'Removed from Saved')}
+function toggleLike(p,b){let add=false;if(liked[p.id])delete liked[p.id];else{const {_rev,_k,_id,_tn,...keep}=p;liked[p.id]={...keep,_at:Date.now()};add=true}
+ setTimeout(()=>ls.set('dr_liked',liked),0);
+ dev.querySelectorAll('.act.lk').forEach(x=>{const host=x.closest('[data-id]');if(host&&host.dataset.id===p.id||x.closest('.dp')&&state.det===p){x.classList.toggle('on',!!liked[p.id]);x.setAttribute('aria-pressed',!!liked[p.id]);x.setAttribute('aria-label',liked[p.id]?'Unlike':'Like');const s=x.querySelector('span');if(s)s.textContent=liked[p.id]?'Liked':'Like'}});
+ b.classList.remove('bump','burst');void b.offsetWidth;b.classList.add('bump');if(add&&!RM.matches)b.classList.add('burst')}
 async function share(p){const url=location.origin+location.pathname+'#p='+encodeURIComponent(p.id),text=p.t+(p.lines?'\n\n'+p.lines.join('\n')+'\n— '+(p.by||''):'')+(p.b&&!p.lines?'\n\n'+unmk(sents(p.b)[0]):'');
  try{if(navigator.share){await navigator.share({title:p.t,text,url});return}}catch(e){if(e&&e.name=='AbortError')return}
  try{await navigator.clipboard.writeText(text+'\n\n'+url);toast('Copied to share')}catch(e){toast('Sharing isn’t allowed here')}}
@@ -3513,10 +3558,12 @@ dev.addEventListener('click',e=>{const T=e.target;
  if(T.closest('.inst')){install();return}
  if(T.closest('.newp')){takePending();return}
  if(T.closest('.fs')){const d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else d.requestFullscreen&&d.requestFullscreen().catch(()=>{});return}
+ const yt=T.closest('[data-yt]');if(yt){state.yt=yt.dataset.yt;render(true);return}
  const lb=T.closest('[data-lib]');if(lb){const k=lb.dataset.lib;state.lib=k;if(/^\d{4}-/.test(k)&&k!==state.data.date&&!state.days[k]){render(true);loadDay(k).then(()=>{if(state.f=='archive'&&state.lib===k)render(true)})}else render(true);return}
  const vb=T.closest('.vzb,.dp .vz');if(vb){const b=vb.classList.contains('vzb')?vb:vb.nextElementSibling;const t=b&&b.classList.contains('vzb')?b.nextElementSibling:null;if(t){const o=t.hidden;t.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('span').textContent=o?'Hide the exact figures':'Show the exact figures'}return}
  if(T.closest('.back')){closeP();return}
  const host=T.closest('[data-id]'),p=host&&host.dataset.id!=='cover'?byId(host.dataset.id):null;
+ const lk=T.closest('.act.lk');if(lk){const q=T.closest('.dp')?state.det:p;if(q)toggleLike(q,lk);return}
  const sv=T.closest('.act.sv');if(sv){const q=T.closest('.dp')?state.det:p;if(q)toggleSave(q,sv);return}
  const sh=T.closest('.act.sh');if(sh){const q=T.closest('.dp')?state.det:p;if(q)share(q);return}
  const qb=T.closest('.quiz button');if(qb){answer(qb);return}

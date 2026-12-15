@@ -6,6 +6,14 @@ function lists(){const m=known();KN=m;const all=[...m.values()].map(prep);byKey=
  const td=dayPosts(state.data).map(p=>prep(m.get(p.id)||p));td.forEach(p=>{if(p.key)byKey[p.key]=p});
  try{assignLooks(td,(state.data.date||'')+'|'+(state.data.updated||''))}catch(e){}
  return {m,all,td,news:td.filter(p=>p.tp=='news'),mk:td.filter(p=>p.tp=='markets'),wd:td.filter(p=>p.tp=='world'),learn:all.filter(p=>p.q||p.tp=='poem')}}
+/* saved posts, the one saved most recently first (each save keeps its own time) */
+const savedList=all=>marked(saved,all);
+/* the You page (top-bar person icon): one tab per list kept on this device. To add a section later, add a row here. */
+const YOU_TABS=[['saved','Saved','mark',null],['liked','Liked','heartf',null]];
+YOU_TABS[0][3]=['Nothing saved yet','Tap the bookmark on any post to keep it here.'];YOU_TABS[1][3]=['Nothing liked yet','Tap the heart on any post you enjoyed.'];
+const marked=(S,all)=>all.filter(p=>S[p.id]).map((p,i)=>[p,+(S[p.id]._at||S[p.id]._sv||0),i]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).map(x=>x[0]);
+function youHead(all){if(!YOU_TABS.some(t=>t[0]==state.yt))state.yt='saved';const n={saved:marked(saved,all).length,liked:marked(liked,all).length};
+ return `<section class="you"><div class="yh"><span class="yav">${ic('user')}</span><div><h3>You</h3><p>Kept on this device only. Nothing here is shared or synced.</p></div></div><div class="ytabs" role="tablist">${YOU_TABS.map(([k,l])=>`<button role="tab" data-yt="${k}" aria-selected="${state.yt===k}" class="${state.yt===k?'on':''}">${l}${n[k]!=null?` <em>${n[k]}</em>`:''}</button>`).join('')}</div></section>`}
 const order=a=>[...a.filter(fresh),...a.filter(p=>!fresh(p))];
 function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let head='',list=[],tail='',seenL=[];
  if(f=='news'){list=order(news);head=mapBlock(Lx.td)}else if(f=='markets')list=order(mk);else if(f=='world'){list=order(wd);if(!list.length){/* no new world story today (stories are never copied forward): show the last week's, newest first */
@@ -14,9 +22,10 @@ function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let he
   head=divider('No new world story today',list.length?'Earlier this week':'New world stories appear when something changes.')}}
  else if(f=='poems'){const P=learn.filter(p=>p.tp=='poem');list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
  else if(f=='lessons'){const P=learn.filter(p=>p.tp!='poem');list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
- else if(f=='saved'){list=all.filter(p=>saved[p.id]).reverse()}
+ else if(f=='saved'){list=savedList(all)}
+ else if(f=='you'){head=youHead(all);list=state.yt=='liked'?marked(liked,all):savedList(all)}
  else if(f=='archive'){head=archHead(all);const k=state.lib;
-  if(k=='saved')list=all.filter(p=>saved[p.id]).reverse();else if(k=='watched')list=all.filter(p=>seen[p.id]).sort((a,b)=>String(seen[b.id]).localeCompare(String(seen[a.id])));
+  if(k=='saved')list=savedList(all);else if(k=='watched')list=all.filter(p=>seen[p.id]).sort((a,b)=>String(seen[b.id]).localeCompare(String(seen[a.id])));
   else if(k=='starter')list=BASE.map(prep);else if(k){const d=k===state.data.date?state.data:state.days[k];list=d?dayPosts(d).map(p=>prep(m.get(p.id)||p)):[]}}
  else{const due=Object.entries(rev).filter(([id,r])=>r&&r.due<=today()&&m.has(id)).map(([id])=>({...m.get(id),_rev:1})).slice(0,3);
   const q={N:news.filter(fresh),W:wd.filter(fresh),M:mk.filter(fresh),R:due,L:rankLearn(learn.filter(p=>fresh(p)&&!rev[p.id]))};
@@ -27,7 +36,7 @@ function archHead(all){const days=[...new Set([state.data.date,...state.index.ma
  const nS=all.filter(p=>saved[p.id]).length,nW=all.filter(p=>seen[p.id]).length;
  if(!state.lib)state.lib=days.find(d=>d!==state.data.date)||'saved';
  const b=(k,l)=>`<button data-lib="${esc(k)}" class="${state.lib===k?'on':''}">${l}</button>`;
- return `<section class="arch"><h3>Every day stays here</h3><p>Past days, the posts you saved and the ones you’ve watched.</p><div class="achips">${b('saved',`${ic('heartf')}Saved <em>${nS}</em>`)}${b('watched',`${ic('chk')}Watched <em>${nW}</em>`)}${days.map(d=>b(d,d===today()?'Today':esc(dayName(d)))).join('')}${b('starter','Starter lessons')}</div></section>`}
+ return `<section class="arch"><h3>Every day stays here</h3><p>Past days, the posts you saved and the ones you’ve watched.</p><div class="achips">${b('saved',`${ic('mark')}Saved <em>${nS}</em>`)}${b('watched',`${ic('chk')}Watched <em>${nW}</em>`)}${days.map(d=>b(d,d===today()?'Today':esc(dayName(d)))).join('')}${b('starter','Starter lessons')}</div></section>`}
 
 /* ---------- News only: a map of how today's stories connect ----------
    a ring of stories grouped by section, curved links through the middle; tap a dot to light up its links
