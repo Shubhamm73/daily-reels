@@ -79,16 +79,16 @@ mark.ky{color:#fff;font-weight:700;background:linear-gradient(transparent 62%,co
 .tag::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
 /* versus: two sources give two numbers */
 .vs{display:flex;align-items:stretch;border:1px solid var(--xl);border-radius:14px;overflow:hidden}
-.vs div{flex:1;padding:8px 12px}
-.vs div+div{border-left:1px solid var(--xl)}
+.vs>div{flex:1;padding:8px 12px}
+.vs>div+div{border-left:1px solid var(--xl)}
 .vs b{display:block;font-size:22px;line-height:26px;font-weight:800;font-variant-numeric:tabular-nums}
 .vs span{color:var(--xg);font-size:12px}
 /* term and meaning */
 .term{display:inline-block;font-weight:800;border-bottom:2px dotted var(--ac,var(--xb))}
 /* scoreboard: a figure against what was expected */
 .score{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--xl);border-radius:14px;overflow:hidden}
-.score div{padding:8px 12px}
-.score div+div{border-left:1px solid var(--xl)}
+.score>div{padding:8px 12px;min-width:0}
+.score>div+div{border-left:1px solid var(--xl)}
 .score .l{color:var(--xg);font-size:12px}
 .score .v{font-size:20px;line-height:24px;font-weight:800;font-variant-numeric:tabular-nums}
 .score .e{font-size:12px;color:var(--xg)}
@@ -114,8 +114,8 @@ mark.ky{color:#fff;font-weight:700;background:linear-gradient(transparent 62%,co
 .post figure svg{display:block;width:100%;height:auto}
 .post figure figcaption{font-size:12px;color:var(--xg);padding:0 12px 8px}
 .strip{display:flex;border:1px solid var(--xl);border-radius:14px;overflow:hidden;margin:0 0 10px}
-.strip div{flex:1;padding:7px 10px;min-width:0}
-.strip div+div{border-left:1px solid var(--xl)}
+.strip>div{flex:1;padding:7px 10px;min-width:0}
+.strip>div+div{border-left:1px solid var(--xl)}
 .strip .l{color:var(--xg);font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .strip .v{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .post .why,.post .rem,.post .said,.post .pq,.post .score{margin:0 0 10px}
@@ -199,8 +199,8 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
     <span class="f n">5.8</span><span class="w"><span class="chip hot">headline</span><span class="chip hot">why it matters</span><span class="chip hot">what happened</span><span class="chip hot">by the numbers</span></span>
     <span class="f n">61</span><span class="w"><span class="chip hot">headline</span><span class="chip hot">number strip</span><span class="chip hot">picture</span><span class="chip hot">by the numbers</span></span>
     <span class="f n">59 / 2</span><span class="w"><span class="chip hot">text</span><span class="chip hot">picture</span><span class="chip hot">story picture</span><span class="chip hot">by the numbers</span></span>
-    <span class="f n">5:13</span><span class="w"><span class="chip hot">hook</span><span class="chip hot">what happened</span><span class="chip hot">number strip</span></span>
-    <span class="f n">5.4</span><span class="w"><span class="chip hot">why it matters</span><span class="chip hot">what happened</span><span class="chip hot">number strip</span></span>
+    <span class="f n">5:13</span><span class="w"><span class="chip hot">hook</span><span class="chip hot">what happened</span><span class="chip hot">by the numbers</span></span>
+    <span class="f n">5.4</span><span class="w"><span class="chip hot">why it matters</span><span class="chip hot">what happened</span><span class="chip hot">by the numbers</span></span>
     <span class="f">Snow</span><span class="w"><span class="chip hot">hook</span><span class="chip hot">text</span><span class="chip hot">what happened</span><span class="chip hot">what to watch</span></span>
     <span class="f">Xi at G20</span><span class="w"><span class="chip hot">why it matters</span><span class="chip hot">what happened</span><span class="chip hot">connects to</span></span>
   </div>
@@ -296,8 +296,8 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
       <p>About 900 rescuers are working on frozen mountain roads in Huining county. More than 121 people are hurt.</p>
       <div class="strip">
         <div><div class="l">Depth</div><div class="v">~10 km</div></div>
-        <div><div class="l">Felt in Lanzhou</div><div class="v">143 km off</div></div>
-        <div><div class="l">Snowing since</div><div class="v">Dec 12</div></div>
+        <div><div class="l">Felt in</div><div class="v">Lanzhou</div></div>
+        <div><div class="l">Snow since</div><div class="v">Dec 12</div></div>
       </div>
       <div class="why"><div class="wh">Why it matters</div>Xi Jinping ordered an all-out rescue from the G20 in Miami.</div>
       <div class="acts"><span>5 parts</span><span>Numbers</span><span>Save</span><span>Share</span></div>
@@ -318,7 +318,7 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
   <details class="map"><summary>Where each fact lives now</summary>
     <div class="maptab">
       <b>61</b><span>headline only</span><b>5:13</b><span>hook only</span><b>59 / 2</b><span>picture only</span><b>900, 121</b><span>text only</span>
-      <b>10 km, 143 km, Dec 12</b><span>number strip only</span><b>Xi at G20</b><span>Why it matters only</span><b>5.8 vs 5.4</b><span>By the numbers only</span><b>39</b><span>By the numbers only</span><b>Mud brick</b><span>Remember only</span>
+      <b>10 km, Lanzhou, Dec 12</b><span>number strip only</span><b>Xi at G20</b><span>Why it matters only</span><b>5.8 vs 5.4</b><span>By the numbers only</span><b>39</b><span>By the numbers only</span><b>Mud brick</b><span>Remember only</span>
     </div></details>
 </section>
 
@@ -509,7 +509,7 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
 <!-- ===================== CHECKLIST ===================== -->
 <section id="check">
   <h2>What goes on the checklist</h2>
-  <p class="lead">Added to CHECKLIST.md as items 24 to 31. Nothing is built until you say go.</p>
+  <p class="lead">Added to CHECKLIST.md as items 24 to 32. Nothing is built until you say go.</p>
   <ul class="items">
     <li><b>24.</b>Write the one-job rule and the formatting kit into the rulebook (DATA-SPEC and QUALITY-RULES), with the moods above.</li>
     <li><b>25.</b>Day checker: fail a card when a number, name or phrase is repeated across parts, and stop requiring a key number on every news card.</li>
@@ -519,6 +519,7 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
     <li><b>29.</b>Rewrite 13, 14 and 15 Dec and the built-in lessons and poems to the new rule.</li>
     <li><b>30.</b>Update the 6:40 AM refresh so each new day is written this way, and the checker blocks a repeat before it goes live.</li>
     <li><b>31.</b>Check every card at phone, tablet and laptop sizes, and add a repeat count to the screen check.</li>
+    <li><b>32.</b>Small fix found on the way: the offline copy of the app should never be replaced by another page, like this mockup.</li>
   </ul>
 </section>
 
