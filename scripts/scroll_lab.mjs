@@ -32,10 +32,11 @@ const startTiming = () => {
   window.__fr = []; window.__loaf = []; let last = performance.now();
   try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__loaf.push({d: e.duration, block: e.blockingDuration, style: e.styleAndLayoutStart ? e.startTime + e.duration - e.styleAndLayoutStart : 0, scripts: (e.scripts || []).map(s => ({d: s.duration, fl: s.forcedStyleAndLayoutDuration, src: (s.sourceFunctionName || '?') + '@' + (s.sourceURL || '').split('/').pop() + ':' + (s.sourceCharPosition ?? ''), inv: s.invoker}))}); }).observe({type: 'long-animation-frame'}); } catch (e) {}
   const tick = (t) => { window.__fr.push(t - last); last = t; if (window.__go) requestAnimationFrame(tick); };
+  window.__an = {}; window.__ai = setInterval(() => { for (const a of document.getAnimations()) if (a.playState === 'running') { const t = a.effect && a.effect.target; const k = (a.animationName || a.transitionProperty || a.constructor.name) + ' on ' + (t ? (t.tagName || '').toLowerCase() + '.' + String(t.getAttribute && t.getAttribute('class') || '').split(' ').slice(0, 2).join('.') + ' in ' + ((t.closest && t.closest('.post,.dsec,.bgl,.hdr,.side,.rc')) ? t.closest('.post,.dsec,.bgl,.hdr,.side,.rc').className.split(' ').slice(0, 4).join('.') : '?') : '?'); window.__an[k] = (window.__an[k] || 0) + 1; } }, 200);
   window.__go = true; requestAnimationFrame(tick);
 };
-const stopTiming = () => { window.__go = false; const f = window.__fr.slice(2).sort((a, b) => a - b); const q = (p) => f[Math.min(f.length - 1, Math.floor(f.length * p))] || 0;
-  return {frames: f.length, p50: q(.5), p95: q(.95), slow: f.filter(x => x > 20).length / Math.max(1, f.length), loaf: window.__loaf}; };
+const stopTiming = () => { window.__go = false; clearInterval(window.__ai); const f = window.__fr.slice(2).sort((a, b) => a - b); const q = (p) => f[Math.min(f.length - 1, Math.floor(f.length * p))] || 0;
+  return {frames: f.length, p50: q(.5), p95: q(.95), slow: f.filter(x => x > 20).length / Math.max(1, f.length), loaf: window.__loaf, an: window.__an}; };
 async function wheel(page, ms, dy) { const t = Date.now(); while (Date.now() - t < ms) { await page.mouse.wheel(0, dy); await page.waitForTimeout(16); } }
 const med = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
 
@@ -77,6 +78,7 @@ for (const size of SIZES) {
     console.log(`  WHERE ${t.where}`);
     console.log(`  COUNTS ${t.counts}`);
     console.log(`  JS ${t.js}`);
+    console.log(`  RUNNING (samples every 200 ms) ` + Object.entries(t.an).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, n]) => `${k} x${n}`).join(' | '));
     console.log(`  PIPE ${JSON.stringify(t.pipe)} ${t.shape}`);
     if (!v) { const agg = {}; let fl = 0, n = 0; for (const r of runs) for (const l of r.loaf) { n++; for (const s of l.scripts) { const k = s.inv + ' ' + s.src; agg[k] = (agg[k] || 0) + s.d; fl += s.fl || 0; } }
       console.log(`  LOAF ${n} long frames over ${REPS} runs; forced layout in scripts ${Math.round(fl)} ms; scripts: ` + Object.entries(agg).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, x]) => `${k} ${Math.round(x)}`).join(' | ')); }
