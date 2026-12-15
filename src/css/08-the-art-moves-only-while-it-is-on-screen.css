@@ -40,7 +40,7 @@
 .dhd b{font-size:20px}
 .dtop h1{font-size:22px;font-weight:800}
 .dtop p{color:#e7e9ea;font-size:16px;line-height:1.4}
-.prog{background:#000000e0;border-bottom:1px solid #2f3336}
+.prog{background:#000;border-bottom:1px solid #2f3336}
 .prog button{border:1px solid #2f3336;color:#e7e9ea;font-weight:600}
 .prog button.on{background:#e7e9ea;color:#000;border-color:#e7e9ea}
 .dsec{border-bottom:1px solid #2f3336}

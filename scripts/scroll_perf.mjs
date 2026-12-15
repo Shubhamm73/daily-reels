@@ -49,7 +49,8 @@ for (const [W, H, rate, name] of [[390, 844, 4, 'phone'], [1440, 900, 2, 'laptop
   await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1500);
   const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', {rate});
   await page.mouse.move(W / 2, H / 2);
-  const run = async (what, fn) => { await page.evaluate(startTiming); await fn(); const r = await page.evaluate(stopTiming); results.push({size: name, cpu: `${rate}x slower`, what, ...r}); };
+  const pos = () => page.evaluate(() => { const b = document.querySelector('.dp.open .dbody'); return b ? b.scrollTop : (document.scrollingElement || document.documentElement).scrollTop; });
+  const run = async (what, fn) => { const y0 = await pos(); await page.evaluate(startTiming); await fn(); const r = await page.evaluate(stopTiming); const moved = Math.abs((await pos()) - y0); results.push({size: name, cpu: `${rate}x slower`, what, moved, ...r}); };
   await run('feed, down', () => wheel(page, 4000, 120));
   await run('feed, back up', () => wheel(page, 2500, -160));
   await cdp.send('Emulation.setCPUThrottlingRate', {rate: 1});
@@ -61,7 +62,7 @@ for (const [W, H, rate, name] of [[390, 844, 4, 'phone'], [1440, 900, 2, 'laptop
 await browser.close(); server.close();
 let miss = 0;
 for (const r of results) {
-  const bad = r.p95 > 34 || r.slow > 0.15; if (bad) miss++;
-  console.log(`${bad ? 'SLOW' : 'OK  '} ${r.size} (CPU ${r.cpu}) ${r.what}: ${r.frames} frames, median ${r.p50.toFixed(1)} ms, 95% under ${r.p95.toFixed(1)} ms, ${(r.slow * 100).toFixed(0)}% over 20 ms, longest task ${Math.round(r.longest)} ms`);
+  const still = r.moved < 300, bad = still || r.p95 > 34 || r.slow > 0.15; if (bad) miss++;
+  console.log(`${still ? 'STUCK' : bad ? 'SLOW' : 'OK  '} ${r.size} (CPU ${r.cpu}) ${r.what}: moved ${Math.round(r.moved)} px, ${r.frames} frames, median ${r.p50.toFixed(1)} ms, 95% under ${r.p95.toFixed(1)} ms, ${(r.slow * 100).toFixed(0)}% over 20 ms, longest task ${Math.round(r.longest)} ms`);
 }
 process.exit(BUDGET && miss ? 1 : 0);

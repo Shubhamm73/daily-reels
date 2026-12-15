@@ -13,6 +13,6 @@ function jumpTo(el){if(!el)return;const b=dp.querySelector('.dbody'),pr=dp.query
 function closeP(silent){if(!state.det)return;dp.classList.remove('open');colEl.classList.remove('dim');document.body.classList.remove('pg');document.documentElement.classList.remove('lock');state.det=null;secIO&&secIO.disconnect();
  if(pushed&&!silent){pushed=false;try{history.back()}catch(e){}}else if(pushed){pushed=false;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
  const el=[...vis.keys()][0];curP=null;setCur(null);if(el)focusOn(el);setTimeout(()=>{if(!state.det)dp.innerHTML=''},450)}
-addEventListener('popstate',()=>{if(state.det){pushed=false;closeP(true)}});
+addEventListener('popstate',()=>{if(lbPop())return;if(state.det){pushed=false;closeP(true)}});
 function count(el){el.querySelectorAll('[data-c]').forEach(t=>{const v=+t.dataset.c,dec=+t.dataset.dec||0,pre=t.dataset.pre||'',suf=t.dataset.suf||'';if(!isFinite(v)||!v)return;const s0=performance.now()+120;if(RM.matches){t.textContent=pre+(v<0?'−':'')+num(Math.abs(v),dec)+suf;return}
  const step=n=>{const k=Math.max(0,Math.min(1,(n-s0)/1300)),e=1-(1-k)**4;t.textContent=pre+(v<0?'−':'')+num(Math.abs(v)*e,dec)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}

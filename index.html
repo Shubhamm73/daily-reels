@@ -231,7 +231,7 @@ svg.i{width:20px;height:20px;display:block;flex:none}
 .dhd b{font-size:20px}
 .dtop h1{font-size:22px;font-weight:800}
 .dtop p{color:#e7e9ea;font-size:16px;line-height:1.4}
-.prog{background:#000000e0;border-bottom:1px solid #2f3336}
+.prog{background:#000;border-bottom:1px solid #2f3336}
 .prog button{border:1px solid #2f3336;color:#e7e9ea;font-weight:600}
 .prog button.on{background:#e7e9ea;color:#000;border-color:#e7e9ea}
 .dsec{border-bottom:1px solid #2f3336}
@@ -706,6 +706,30 @@ body{min-height:100dvh}
 /* while a finger or wheel is scrolling, cards ignore the pointer, so no hover colour repaints a picture mid-scroll */
 .feed.scr .post{pointer-events:none}
 .col.dim .feed{transform:none;opacity:1;transition:none}
+/* ---------- full-screen picture (tap a picture) ---------- */
+.lbx{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(56px,env(safe-area-inset-top)) 2vw max(20px,env(safe-area-inset-bottom));background:#000000f2;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s;overscroll-behavior:contain}
+.lbx.open{opacity:1;visibility:visible;transition:opacity .2s}
+.lbin{width:min(96vw,1200px);display:flex;justify-content:center;transform:scale(.96);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.lbx.open .lbin{transform:none}
+.lbx .md{margin:0;width:min(100%,calc((100dvh - 190px) * 1.8));height:auto;aspect-ratio:360/200;border-radius:14px;cursor:default}
+.lbx .md.hero{aspect-ratio:auto}
+.lbx .md.hero svg.art{height:auto;max-height:calc(100dvh - 190px)}
+.lbt{width:min(96vw,720px);text-align:center;color:#e7e9ea;display:flex;flex-direction:column;align-items:center;gap:6px}
+.lbt p{margin:0;font-size:15px;line-height:1.35;font-weight:600}
+.lbt small{color:#8b98a5;font-size:13px}
+.lbgo{margin-top:6px;padding:9px 18px;border-radius:999px;background:#eff3f4;color:#0f1419;font-weight:700;font-size:14px;border:0;cursor:pointer}
+.lbc{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;display:grid;place-items:center;cursor:pointer}
+.lbc svg{width:20px;height:20px}
+.lbc:hover{background:#ffffff33}
+.post figure.md,.dsec figure.md{cursor:zoom-in}
+.box figure.md{cursor:auto}
+/* ---------- Save: a small ring of dots when a post is saved ---------- */
+.act.sv{position:relative}
+.act.sv.burst::after{content:"";position:absolute;left:8px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,#f91880 0 2px,transparent 2.5px) 50% 0/6px 6px no-repeat,radial-gradient(circle,#f91880 0 2px,transparent 2.5px) 100% 50%/6px 6px no-repeat,radial-gradient(circle,#ffad1f 0 2px,transparent 2.5px) 50% 100%/6px 6px no-repeat,radial-gradient(circle,#1d9bf0 0 2px,transparent 2.5px) 0 50%/6px 6px no-repeat,radial-gradient(circle,#f91880 0 2px,transparent 2.5px) 15% 15%/6px 6px no-repeat,radial-gradient(circle,#17bf63 0 2px,transparent 2.5px) 85% 85%/6px 6px no-repeat;
+ animation:svburst .5s ease-out forwards}
+@keyframes svburst{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lbx,.lbin{transition:none}.act.sv.burst::after{display:none}}
 </style>
 </head>
 <body>
@@ -2719,14 +2743,41 @@ function jumpTo(el){if(!el)return;const b=dp.querySelector('.dbody'),pr=dp.query
 function closeP(silent){if(!state.det)return;dp.classList.remove('open');colEl.classList.remove('dim');document.body.classList.remove('pg');document.documentElement.classList.remove('lock');state.det=null;secIO&&secIO.disconnect();
  if(pushed&&!silent){pushed=false;try{history.back()}catch(e){}}else if(pushed){pushed=false;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
  const el=[...vis.keys()][0];curP=null;setCur(null);if(el)focusOn(el);setTimeout(()=>{if(!state.det)dp.innerHTML=''},450)}
-addEventListener('popstate',()=>{if(state.det){pushed=false;closeP(true)}});
+addEventListener('popstate',()=>{if(lbPop())return;if(state.det){pushed=false;closeP(true)}});
 function count(el){el.querySelectorAll('[data-c]').forEach(t=>{const v=+t.dataset.c,dec=+t.dataset.dec||0,pre=t.dataset.pre||'',suf=t.dataset.suf||'';if(!isFinite(v)||!v)return;const s0=performance.now()+120;if(RM.matches){t.textContent=pre+(v<0?'−':'')+num(Math.abs(v),dec)+suf;return}
  const step=n=>{const k=Math.max(0,Math.min(1,(n-s0)/1300)),e=1-(1-k)**4;t.textContent=pre+(v<0?'−':'')+num(Math.abs(v)*e,dec)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+/* ---------- tap a picture: see it full screen, as on X ---------- */
+let lbx=null,lbPushed=false,lbAfter=null;
+const lbOpen=()=>!!(lbx&&lbx.classList.contains('open'));
+function openLB(fig,p){if(!fig)return;
+ if(!lbx){lbx=document.createElement('div');lbx.className='lbx';lbx.setAttribute('role','dialog');lbx.setAttribute('aria-modal','true');document.body.appendChild(lbx)}
+ /* the copy gets its own ids, so its gradients still work if the feed lets go of the original */
+ let h=fig.outerHTML;const ids=[...h.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+ for(const id of new Set(ids)){const e=id.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp(`(\\sid=")${e}(")`,'g'),`$1${id}_lb$2`).replace(new RegExp(`(url\\(#)${e}(\\))`,'g'),`$1${id}_lb$2`).replace(new RegExp(`(href="#)${e}(")`,'g'),`$1${id}_lb$2`)}
+ const inStory=!!fig.closest('.dp'),t=p?(p.sh||p.t||''):'',sec=fig.closest('.dsec'),cap=sec&&sec.querySelector('h4')?sec.querySelector('h4').textContent.replace(/^\d+\s*/,''):'';
+ lbx.innerHTML=`<button class="lbc" aria-label="Close picture">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'}</button><div class="lbin">${h}</div><div class="lbt">${t?`<p>${esc(t)}</p>`:''}${cap?`<small>${esc(cap)}</small>`:''}${p&&!inStory?`<button class="lbgo" data-lbgo="${esc(p.id)}">Read the story</button>`:''}</div>`;
+ lbx.style.cssText=fig.getAttribute('style')||'';
+ lbx.querySelectorAll('[data-r],[data-a]').forEach(x=>{x.removeAttribute('data-r');x.removeAttribute('data-a')});
+ lbx.classList.add('open');document.documentElement.classList.add('lock');
+ smil(lbx,1);
+ try{history.pushState({dr:1,lb:1},'',location.href);lbPushed=true}catch(e){lbPushed=false}
+ setTimeout(()=>{const c=lbx.querySelector('.lbc');c&&c.focus({preventScroll:true})},30)}
+function closeLB(fromPop){if(!lbOpen())return;lbx.classList.remove('open');
+ if(!state.det)document.documentElement.classList.remove('lock');
+ if(lbPushed&&!fromPop){lbPushed=false;try{history.back()}catch(e){}}else lbPushed=false;
+ setTimeout(()=>{if(!lbOpen())lbx.innerHTML=''},260)}
+document.addEventListener('click',e=>{const T=e.target;if(!lbOpen()||!T.closest('.lbx'))return;
+ const go=T.closest('[data-lbgo]');if(go){const q=byId(go.dataset.lbgo);if(q&&lbPushed){lbAfter=q;closeLB()}else{closeLB();if(q)open(q)}return}
+ if(T.closest('.lbc')||!T.closest('.lbin figure,.lbt p,.lbt small'))closeLB()});
+/* Back closes the picture first; a waiting story opens once the picture's own step is gone */
+function lbPop(){if(lbAfter){const q=lbAfter;lbAfter=null;closeLB(true);open(q);return true}if(lbOpen()){closeLB(true);return true}return false}
 
 /* ---------- save, share, quiz ---------- */
-function toggleSave(p,b){if(saved[p.id])delete saved[p.id];else{const {_rev,_k,_id,_tn,...keep}=p;saved[p.id]=keep;tstat(p.tp).s++;persist()}ls.set('dr_saved',saved);
+function toggleSave(p,b){let add=false;if(saved[p.id])delete saved[p.id];else{const {_rev,_k,_id,_tn,...keep}=p;saved[p.id]=keep;add=true}
+ /* the heart changes first; saving to the phone waits until after the screen has updated */
+ setTimeout(()=>{if(add){tstat(p.tp).s++;persist()}ls.set('dr_saved',saved)},0);
  dev.querySelectorAll('.act.sv').forEach(x=>{const host=x.closest('[data-id]');if(host&&host.dataset.id===p.id||x.closest('.dp')&&state.det===p){x.classList.toggle('on',!!saved[p.id]);x.setAttribute('aria-pressed',!!saved[p.id]);const s=x.querySelector('span');if(s)s.textContent=saved[p.id]?'Saved':'Save'}});
- b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');toast(saved[p.id]?'Saved':'Removed from saved')}
+ b.classList.remove('bump','burst');void b.offsetWidth;b.classList.add('bump');if(saved[p.id]&&!RM.matches)b.classList.add('burst');toast(saved[p.id]?'Saved':'Removed from saved')}
 async function share(p){const url=location.origin+location.pathname+'#p='+encodeURIComponent(p.id),text=p.t+(p.lines?'\n\n'+p.lines.join('\n')+'\n— '+(p.by||''):'')+(p.b&&!p.lines?'\n\n'+sents(p.b)[0]:'');
  try{if(navigator.share){await navigator.share({title:p.t,text,url});return}}catch(e){if(e&&e.name=='AbortError')return}
  try{await navigator.clipboard.writeText(text+'\n\n'+url);toast('Copied to share')}catch(e){toast('Sharing isn’t allowed here')}}
@@ -2781,11 +2832,12 @@ dev.addEventListener('click',e=>{const T=e.target;
  if(T.closest('[data-mall]')){mapSelect(null);return}
  const mg=T.closest('[data-mgo]');if(mg){const q=byKey[mg.dataset.mgo];if(q)open(KN.get(q.id)||q);return}
  const go=T.closest('[data-go]');if(go){const q=byId(go.dataset.go);if(q){dp.classList.add('swap');setTimeout(()=>{dp.classList.remove('swap');open(q)},200)}return}
+ const fg=T.closest('figure.md');if(fg&&!fg.closest('.lbx,.box')&&!T.closest('a,button,[data-msel],[data-mall],[data-mgo],[data-go],.vzb')&&(p||T.closest('.dp'))){openLB(fg,T.closest('.dp')?state.det:p);return}
  if(T.closest('a'))return;
  if(T.closest('.sres [data-id],.rail [data-id]')&&p){open(p);$('.sres').hidden=true;return}
  if(p&&!T.closest('.dp'))open(p,T.closest('.qz')?'quiz':T.closest('.nb')?'num':'')});
 dev.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.dataset&&e.target.dataset.msel){e.preventDefault();mapSelect(e.target.dataset.msel);return}if(e.key=='Enter'&&e.target.classList&&e.target.classList.contains('post')){const p=byId(e.target.dataset.id);if(p)open(p)}});
-addEventListener('keydown',e=>{if(e.key=='Escape'){if(state.det)closeP()}});
+addEventListener('keydown',e=>{if(e.key=='Escape'){if(lbOpen())closeLB();else if(state.det)closeP()}});
 /* swipe right from the left edge of a full page to go back, as in other apps */
 (()=>{let x0=0,y0=0,on=false;dp.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;on=x0<40},{passive:true});
  dp.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0];if(t.clientX-x0>80&&Math.abs(t.clientY-y0)<60)closeP()},{passive:true})})();
