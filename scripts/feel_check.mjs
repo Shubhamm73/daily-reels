@@ -61,12 +61,13 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   await E(() => scrollTo(0, 0)); await wait(400);
   /* like with the heart button (a tap on the card itself opens the story at once, so there is no double-tap) */
   const card = await page.$('article.post .ph1');
-  if (card && touch) { const r = await card.boundingBox(); const x = r.x + r.width / 2, y = r.y + Math.min(30, r.height / 2);
+  if (card && touch) { let r = await card.boundingBox(); let x = r.x + r.width / 2, y = r.y + Math.min(30, r.height / 2);
     await run('like', async () => { await tap('article.post .act.lv'); await wait(200); await page.screenshot({path: path.join(OUT, `${name}-03-like.jpg`), type: 'jpeg', quality: 62, scale: 'css'}); await wait(700); });
     const liked = await E(() => Object.keys(JSON.parse(localStorage.getItem('dr_liked') || '{}')).length); if (!liked) problems.push(`${name}: like did not register`);
     await shot('04-toast-undo');
     await tap('.toast .tu'); await wait(300);
-    /* long-press peek */
+    /* long-press peek (measure again: the heart tap may have scrolled the page) */
+    await card.evaluate(el => { const q = el.getBoundingClientRect(); if (q.top < 70 || q.top > innerHeight - 160) el.scrollIntoView({block: 'center'}); }); await wait(350); r = await card.boundingBox(); x = r.x + r.width / 2; y = r.y + Math.min(30, r.height / 2);
     await T('touchStart', [{x, y}]); await wait(700); await page.screenshot({path: path.join(OUT, `${name}-05-peek.jpg`), type: 'jpeg', quality: 62, scale: 'css'}); if (!(await E(() => !!document.querySelector('.peek.on')))) problems.push(`${name}: long-press peek did not open`); await T('touchEnd', []); await wait(400);
     if (await E(() => !!document.querySelector('.peek.on'))) problems.push(`${name}: peek stayed open after letting go`);
     if (await E(() => !!document.querySelector('.dp.open'))) { problems.push(`${name}: letting go of peek opened the story`); await E(() => history.back()); await wait(600); }
