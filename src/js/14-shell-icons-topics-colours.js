@@ -15,22 +15,32 @@ const SUBJ={micro:'Economics',game:'Game theory',psych:'Psychology',pers:'Persua
 const MENU=[['all','For you','home'],['news','News','globe'],['markets','Markets','up'],['world','World now','eye'],['lessons','Lessons','bulb'],['poems','Poems','heart']];
 const TITLE={all:'For you',news:'News',markets:'Markets',world:'World now',lessons:'Lessons',poems:'Poetry',saved:'Saved',archive:'Archive'};
 const vars=t=>`--ac:${t.ac};--bg2:${t.bg2};--bg3:${t.bg3};--fg:#eef2f8;--mu:#8b98a5;--up:#00ba7c;--dn:#f4212e`;
-/* headline faces: the story's mood and subject choose the font; body text stays in one readable face */
-const HFONT={
- grim:["'Newsreader',Georgia,'Times New Roman',serif",600,'-.005em',1.08,'normal'],
- tense:["'Barlow Condensed','Arial Narrow',sans-serif",600,'.005em',1.16,'normal'],
- steady:["'Inter Tight',Inter,system-ui,sans-serif",700,'-.02em',1,'normal'],
- hopeful:["'Fraunces',Georgia,serif",600,'-.01em',1.04,'normal'],
- upbeat:["'Bricolage Grotesque','Inter Tight',system-ui,sans-serif",700,'-.02em',1.02,'normal'],
- think:["'Fraunces',Georgia,serif",600,'-.01em',1.04,'italic'],
- tech:["'Space Grotesk','Inter Tight',system-ui,sans-serif",600,'-.02em',1.02,'normal'],
- mind:["'Bricolage Grotesque','Inter Tight',system-ui,sans-serif",700,'-.02em',1.02,'normal'],
- poem:["'Cormorant Garamond',Georgia,serif",600,'0em',1.2,'italic'],
- numbers:["'Space Grotesk','Inter Tight',system-ui,sans-serif",600,'-.02em',1.02,'normal']};
-const fontKey=p=>{if(!p)return 'steady';const k=p._k||grpOf(p);if(k=='poems')return 'poem';
- if(k=='lessons')return ['philo','ethics','hist'].includes(p.tp)?'think':['math','cs','ml','ai','stat','phys'].includes(p.tp)?'tech':'mind';
- const tn=toneOf(p);if(k=='markets'&&(tn=='steady'||tn=='hopeful'))return 'numbers';return HFONT[tn]?tn:'steady'};
-const fontVars=p=>{const f=HFONT[fontKey(p)];return `--hf:${f[0]};--hw:${f[1]};--hl:${f[2]};--hs:${f[3]};--hi:${f[4]}`};
+/* headline lettering: each card names its style (p.ty), else the story's kind and mood choose one; body text stays in one readable face.
+   [face, weight, tracking, size, italic, width, variable-font settings, line height, motion length, stagger, easing] */
+const TY={
+ report:["'DR Inter',Inter,system-ui,sans-serif",760,'-.024em',1.06,'normal','100%','"opsz" 32',1.24,'.5s','.03s','cubic-bezier(.2,.7,.2,1)'],
+ elegy:["'DR Newsreader',Georgia,'Times New Roman',serif",500,'-.004em',1.14,'normal','100%','normal',1.24,'1.1s','.08s','cubic-bezier(.25,.1,.25,1)'],
+ alarm:["'DR Anybody','Arial Narrow',sans-serif",820,'.006em',1.16,'normal','66%','normal',1.12,'.36s','.03s','cubic-bezier(.2,1.5,.4,1)'],
+ warm:["'DR Fraunces',Georgia,serif",620,'-.012em',1.1,'normal','100%','"SOFT" 100,"WONK" 0,"opsz" 72',1.2,'.8s','.06s','cubic-bezier(.2,.8,.2,1)'],
+ bright:["'DR Bricolage','DR Inter',system-ui,sans-serif",780,'-.022em',1.1,'normal','100%','normal',1.16,'.55s','.045s','cubic-bezier(.3,1.6,.5,1)'],
+ ledger:["'DR Space Grotesk','DR Inter',system-ui,sans-serif",640,'-.022em',1.06,'normal','100%','normal',1.22,'.5s','.03s','cubic-bezier(.2,.7,.2,1)'],
+ essay:["'DR Fraunces',Georgia,serif",540,'-.006em',1.12,'italic','100%','"opsz" 72',1.2,'.9s','.07s','cubic-bezier(.2,.6,.3,1)'],
+ lab:["'DR Space Grotesk','DR Inter',system-ui,sans-serif",620,'-.026em',1.06,'normal','100%','normal',1.22,'.5s','.03s','cubic-bezier(.2,.7,.2,1)'],
+ play:["'DR Bricolage','DR Inter',system-ui,sans-serif",740,'-.016em',1.08,'normal','86%','normal',1.16,'.55s','.045s','cubic-bezier(.3,1.6,.5,1)'],
+ ink:["'DR Cormorant',Georgia,serif",620,'0em',1.3,'italic','100%','normal',1.18,'1.2s','.09s','ease'],
+ atlas:["'DR Anybody','DR Inter',system-ui,sans-serif",720,'-.012em',1.04,'normal','118%','normal',1.18,'.7s','.05s','cubic-bezier(.16,1,.3,1)']};
+const tyOf=p=>{if(!p)return 'report';if(TY[p.ty])return p.ty;const k=p._k||grpOf(p);if(k=='poems')return 'ink';
+ if(k=='lessons')return ['philo','ethics','hist'].includes(p.tp)?'essay':['math','cs','ml','ai','stat','phys'].includes(p.tp)?'lab':'play';
+ if(k=='world')return 'atlas';const tn=toneOf(p);
+ if(k=='markets')return tn=='grim'||tn=='tense'?'alarm':'ledger';
+ return {grim:'elegy',tense:'alarm',hopeful:'warm',upbeat:'bright'}[tn]||'report'};
+const fontKey=tyOf;
+const fontVars=p=>{const f=TY[tyOf(p)];return `--hf:${f[0]};--hw:${f[1]};--hl:${f[2]};--hs:${f[3]};--hi:${f[4]};--hx:${f[5]};--hv:${f[6]};--hlh:${f[7]};--kd:${f[8]};--ks:${f[9]};--ke:${f[10]}`};
+/* kinetic headline: each word moves in once, the way the card's fx asks (its third part); sombre cards and poems only move softly */
+const HDS=['rise','blur','slide','scale','drop','skew','flip'];
+const hdOf=p=>{const ty=tyOf(p),tn=toneOf(p);let h=String(p&&p.fx||'').split('/')[2];if(!HDS.includes(h))h=HDS[hsh(String(p&&(p.key||p.t)||''))%HDS.length];
+ if(ty=='ink'||ty=='elegy'||ty=='essay'||tn=='grim')return ['rise','blur','slide'].includes(h)?h:'blur';return h};
+const kin=(p,t)=>{const w=String(t||'').split(/\s+/).filter(Boolean);return `<span class="kin k-${hdOf(p)}">${w.map((x,i)=>`<span class="kw" style="--i:${Math.min(i,12)}">${esc(x)}</span>`).join(' ')}</span>`};
 const TNAME={grim:'Sombre',tense:'Tense',steady:'Steady',hopeful:'Hopeful',upbeat:'Good news'};
 /* every post gets its group and, for starter lessons, its detail pages */
 const prep=p=>{if(!p||p._k)return p;p._k=grpOf(p);p._id=p.id;if(!p.dt&&typeof DTL!='undefined'&&DTL[p.t])p.dt=DTL[p.t];return p};

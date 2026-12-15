@@ -12,13 +12,23 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Daily reels</title>
 <meta name="description" content="A daily timeline of world news, markets, world power, short lessons and poems, each with its own illustrated full page.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Newsreader:wght@600&family=Barlow+Condensed:wght@600&family=Fraunces:ital,wght@0,600;1,600&family=Bricolage+Grotesque:wght@700&family=Space+Grotesk:wght@600&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
-<style>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* fonts: all free (SIL Open Font License 1.1), stored in fonts/ and loaded only when a card uses them; see fonts/LICENSES.md */
+@font-face{font-family:'DR Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DR Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DR Newsreader';font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/newsreader-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DR Anybody';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:50% 150%;src:url(fonts/anybody-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DR Fraunces';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/fraunces-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DR Fraunces';font-style:italic;font-display:swap;font-weight:100 900;src:url(fonts/fraunces-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DR Bricolage';font-style:normal;font-display:swap;font-weight:200 800;font-stretch:75% 100%;src:url(fonts/bricolage-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DR Space Grotesk';font-style:normal;font-display:swap;font-weight:300 700;src:url(fonts/space-grotesk-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DR Cormorant';font-style:italic;font-display:swap;font-weight:300 700;src:url(fonts/cormorant-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DR Cormorant';font-style:italic;font-display:swap;font-weight:300 700;src:url(fonts/cormorant-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DR Caveat';font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/caveat-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:#000;color:#e7e9ea;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:#000;color:#e7e9ea;font-family:'DR Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 svg.i{width:20px;height:20px;display:block;flex:none}
 .device{position:fixed;inset:0;overflow:hidden;background:#000}
@@ -73,7 +83,7 @@ svg.i{width:20px;height:20px;display:block;flex:none}
 .pl .nm,.dsec .nm{color:var(--ac);font-weight:700}
 .hook{font-size:14.5px;line-height:1.45;color:#e7e9ea;margin-top:3px}
 .pq{margin:6px 0 2px;padding:12px 14px;border-left:3px solid var(--ac);background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 12%,transparent),transparent);border-radius:0 12px 12px 0;font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.5;font-style:italic;color:#f4eef0}
-.pq cite{display:block;margin-top:6px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-style:normal;font-size:12px;font-weight:700;color:#71767b}
+.pq cite{display:block;margin-top:6px;font-family:'DR Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-style:normal;font-size:12px;font-weight:700;color:#71767b}
 .md{margin-top:10px;border-radius:16px;overflow:hidden;border:1px solid #2f3336;aspect-ratio:360/200;position:relative;background:var(--bg3)}
 .md svg.art{display:block;width:100%;height:100%}
 .md .ovl{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
@@ -425,7 +435,7 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .msvg.sel .mn{opacity:.35}.msvg.sel .mn.hi{opacity:1}
 .msvg .mn .dot{stroke:#000;stroke-width:2.5}
 .msvg .mn.me .dot,.msvg .mn:focus-visible .dot{stroke:#fff;stroke-width:3}
-.msvg text{fill:#e7e9ea;font:600 12px/1 Inter,system-ui,sans-serif;paint-order:stroke;stroke:#000;stroke-width:3.5px;stroke-linejoin:round}
+.msvg text{fill:#e7e9ea;font:600 12px/1 'DR Inter',Inter,system-ui,sans-serif;paint-order:stroke;stroke:#000;stroke-width:3.5px;stroke-linejoin:round}
 .msvg .mn.me text{font-weight:800}
 .mleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 2px 8px;font-size:12px;color:#71767b;line-height:1.4}
 .mleg span{display:inline-flex;align-items:center;gap:6px}
@@ -438,11 +448,11 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .mhd span{align-self:center}
 .mhd span{font-size:12px;color:#71767b}
 .mact{display:flex;gap:8px;margin:10px 0 4px}
-.mact button{font:700 13px/1 Inter,system-ui,sans-serif;border-radius:999px;padding:8px 14px;cursor:pointer;border:1px solid #536471;background:transparent;color:#e7e9ea}
+.mact button{font:700 13px/1 'DR Inter',Inter,system-ui,sans-serif;border-radius:999px;padding:8px 14px;cursor:pointer;border:1px solid #536471;background:transparent;color:#e7e9ea}
 .mact .mopen{background:#e7e9ea;color:#0f1419;border-color:#e7e9ea}
 .mlst{list-style:none;margin:6px 0 0;padding:0}
 .mlst li+li{border-top:1px solid #1f2327}
-.mlst button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;color:#a6adb4;font:400 14px/1.45 Inter,system-ui,sans-serif;padding:10px 2px;cursor:pointer}
+.mlst button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;color:#a6adb4;font:400 14px/1.45 'DR Inter',Inter,system-ui,sans-serif;padding:10px 2px;cursor:pointer}
 .mlst button:hover{background:#080808}
 .mlst button i{width:8px;height:8px;border-radius:50%;flex:none;margin-top:7px}
 .mlst button b{color:#e7e9ea;font-weight:700;margin-right:4px}
@@ -486,10 +496,10 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .box .mm circle{fill:#16181c;stroke:var(--ac);stroke-width:1.6}
 .box .mm circle.hb{fill:color-mix(in srgb,var(--ac) 30%,#000)}
 .box .mm path{stroke:#ffffff30;stroke-width:1.3;fill:none}
-.box .mm text{fill:#cfd6dd;font:600 9.5px Inter,system-ui,sans-serif}
+.box .mm text{fill:#cfd6dd;font:600 9.5px 'DR Inter',Inter,system-ui,sans-serif}
 .box .mmgo{display:inline-block;margin-top:8px;font-size:14px;color:var(--ac);font-weight:700;cursor:pointer}
 /* headline faces chosen by each story's mood and subject */
-.post .pt,.dtop h1,.box .lsn b{font-family:var(--hf,inherit);font-weight:var(--hw,800);letter-spacing:var(--hl,-.015em);font-style:var(--hi,normal)}
+.post .pt,.dtop h1,.box .lsn b{font-family:var(--hf,inherit);font-weight:var(--hw,800);letter-spacing:var(--hl,-.015em);font-style:var(--hi,normal);font-stretch:var(--hx,100%);font-variation-settings:var(--hv,normal);line-height:var(--hlh,1.3);font-variant-numeric:lining-nums;font-kerning:normal}
 .post .pt{font-size:calc(15px * var(--hs,1))}
 .dtop h1{font-size:calc(22px * var(--hs,1))}
 .box .lsn b{font-size:calc(15px * var(--hs,1))}
@@ -519,16 +529,16 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .viz>.snap{width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:8px}
 .tile{position:relative;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:8px 12px 11px;border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--fg) 6%,transparent);border:1px solid color-mix(in srgb,var(--fg) 10%,transparent)}
 .tile .tl{font-size:11.5px;font-weight:600;letter-spacing:.03em;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile b{font:700 clamp(16px,4.7vw,21px)/1.15 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile b{font:700 clamp(16px,4.7vw,21px)/1.15 'DR Inter',Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tile .tc{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
 .tc.u{color:var(--up)}.tc.d{color:var(--dn)}
 .tb2{position:absolute;left:12px;right:12px;bottom:6px;height:3px;border-radius:2px;background:color-mix(in srgb,var(--fg) 8%,transparent)}
 .tb2 i{display:block;height:100%;border-radius:2px}
 /* ---------- svg text ---------- */
-.t{fill:currentColor;font:600 14px Inter,sans-serif;font-variant-numeric:tabular-nums}
-.ts{fill:currentColor;font:500 12.5px Inter,sans-serif;opacity:.72}
-.tb{fill:currentColor;font:800 46px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.tm{fill:currentColor;font:800 28px "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.t{fill:currentColor;font:600 14px 'DR Inter',Inter,sans-serif;font-variant-numeric:tabular-nums}
+.ts{fill:currentColor;font:500 12.5px 'DR Inter',Inter,sans-serif;opacity:.72}
+.tb{fill:currentColor;font:800 46px 'DR Inter',Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tm{fill:currentColor;font:800 28px 'DR Inter',Inter,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .fg{fill:var(--fg)}.ac{fill:var(--ac)}.mu{fill:var(--mu)}.up{fill:var(--up)}
 .sf{stroke:var(--fg)}.sa{stroke:var(--ac)}.sm{stroke:var(--mu)}
 /* ---------- motion ---------- */
@@ -618,6 +628,20 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .on .art .adriveR{animation:a-drR 3s ease-in-out infinite alternate}
 .on .art .adriveL{animation:a-drL 3s ease-in-out infinite alternate}
 @keyframes a-glow{from{opacity:.65}to{opacity:1}}@keyframes a-tw{from{opacity:.35}to{opacity:1}}@keyframes a-fl{from{translate:0 0}to{translate:0 -5px}}@keyframes a-bob{from{translate:0 0;rotate:0deg}to{translate:0 2.5px;rotate:.8deg}}@keyframes a-wv{from{translate:0 0}to{translate:-80px 0}}@keyframes a-dr{to{stroke-dashoffset:0}}@keyframes a-sm{from{translate:0 0;opacity:.85}to{translate:0 -8px;opacity:1}}@keyframes a-pump{from{rotate:-7deg}to{rotate:7deg}}@keyframes a-rot{from{rotate:0deg}to{rotate:360deg}}@keyframes a-sig{from{stroke-dashoffset:0}to{stroke-dashoffset:-24}}@keyframes a-dash{to{stroke-dashoffset:-28}}@keyframes a-tk{from{translate:0 0}to{translate:-50% 0}}@keyframes a-beat{0%,100%{scale:1}20%{scale:1.08}40%{scale:.98}}@keyframes a-sway{from{rotate:-4deg}to{rotate:4deg}}@keyframes a-drip{0%{translate:0 -6px;opacity:0}30%{opacity:1}100%{translate:0 40px;opacity:0}}@keyframes a-grow{from{scale:1 .2}to{scale:1 1}}@keyframes a-growy{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}@keyframes a-pop{from{scale:0}to{scale:1}}@keyframes a-wave{from{rotate:-8deg}to{rotate:10deg}}@keyframes a-blink{0%,94%,100%{scale:1 1}96%{scale:1 .1}}@keyframes a-br{from{translate:0 0}to{translate:0 -1.2px}}@keyframes a-wg{from{rotate:-12deg}to{rotate:14deg}}@keyframes a-roll{from{translate:-8px -14px}to{translate:14px 10px}}@keyframes a-drR{from{translate:0 0}to{translate:26px 0}}@keyframes a-drL{from{translate:0 0}to{translate:-26px 0}}
+/* ---------- kinetic headlines: each word moves in once when the card first comes on screen ---------- */
+.kin{display:inline}
+.kw{display:inline-block;white-space:nowrap}
+.post.in .pt .kw,.dp.open .dtop h1 .kw{animation:var(--kn,kw-rise) var(--kd,.5s) var(--ke,ease) calc(var(--i,0) * var(--ks,.04s)) both}
+.k-rise{--kn:kw-rise}.k-blur{--kn:kw-blur}.k-slide{--kn:kw-slide}.k-scale{--kn:kw-scale}.k-drop{--kn:kw-drop}.k-skew{--kn:kw-skew}.k-flip{--kn:kw-flip}
+.k-flip .kw{transform-origin:50% 100%}
+@keyframes kw-rise{from{opacity:0;transform:translateY(.55em)}}
+@keyframes kw-blur{from{opacity:0;filter:blur(7px)}}
+@keyframes kw-slide{from{opacity:0;transform:translateX(-.7em)}}
+@keyframes kw-scale{from{opacity:0;transform:scale(.55)}}
+@keyframes kw-drop{from{opacity:0;transform:translateY(-.7em)}}
+@keyframes kw-skew{from{opacity:0;transform:translateX(.35em) skewX(-16deg)}}
+@keyframes kw-flip{from{opacity:0;transform:perspective(420px) rotateX(-85deg)}}
+@media (prefers-reduced-motion:reduce){.kw{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1248,7 +1272,7 @@ function aFlag(c,x,y,w,pole){w=w||36;const h=w*2/3,u='af'+(++AUID),r=(X,Y,W,H,f)
   case 'eg':b=hz(['#ce1126','#fff','#000']);break;
   case 'kr':b=r(0,0,w,h,'#fff')+`<circle cx="${w/2}" cy="${h/2}" r="${h*.22}" fill="#cd2e3a"/><path d="M${w/2-h*.22} ${h/2}a${h*.11} ${h*.11} 0 0 0 ${h*.22} 0a${h*.11} ${h*.11} 0 0 1 ${h*.22} 0a${h*.22} ${h*.22} 0 0 1-${h*.44} 0z" fill="#0047a0"/>`;break;
   case 'un':b=r(0,0,w,h,'#5b92e5')+`<circle cx="${w/2}" cy="${h/2}" r="${h*.26}" fill="none" stroke="#fff" stroke-width="${w*.03}"/><path d="M${w/2} ${h*.24}V${h*.76}M${w/2-h*.26} ${h/2}H${w/2+h*.26}" stroke="#fff" stroke-width="${w*.02}"/>`;break;
-  case 'g20':b=r(0,0,w,h,'#f4f1ea')+`<text x="${w/2}" y="${h*.66}" text-anchor="middle" font-size="${h*.46}" font-weight="800" fill="#1f2d5c" font-family="Inter,sans-serif">G20</text>`;break;
+  case 'g20':b=r(0,0,w,h,'#f4f1ea')+`<text x="${w/2}" y="${h*.66}" text-anchor="middle" font-size="${h*.46}" font-weight="800" fill="#1f2d5c" font-family="'DR Inter',Inter,sans-serif">G20</text>`;break;
   default:b=r(0,0,w,h,'#ccc');
  }
  const p=pole?`<path d="M${x} ${y}V${y+pole}" stroke="#9aa3b2" stroke-width="2.2" stroke-linecap="round"/><circle cx="${x}" cy="${y-1.5}" r="2.4" fill="#d7dbe3"/>`:'';
@@ -1276,13 +1300,13 @@ function aPer(x,y,o){o=o||{};const sad=ATONE=='grim',tight=ATONE=='tense';if((sa
  const gl=o.gl?`<g fill="none" stroke="#2b2b2b" stroke-width="1.1"><circle cx="-4.4" cy="-89" r="3.2"/><circle cx="4.4" cy="-89" r="3.2"/><path d="M-1.2 -89h2.4"/></g>`:'';
  const body=o.ku?`<path d="M-16 -38L-14 -71Q0 -79 14 -71L16 -38z" fill="${su}"/><path d="M-10 -72L-10 -40M10 -72L10 -40" stroke="${o.ve||'#6b5a3e'}" stroke-width="7" opacity=".9"/><path d="M-3 -74Q0 -70 3 -74" stroke="#000" stroke-opacity=".25" fill="none"/>`:o.w?`<path d="M-15 -38L-13 -70Q0 -79 13 -70L15 -38Q0 -34 -15 -38z" fill="${su}"/>`:`<path d="M-16 -40L-14 -71Q0 -79 14 -71L16 -40z" fill="${su}"/><path d="M-5.4 -74L0 -60L5.4 -74z" fill="#f4f4f2"/><path d="M-1.8 -71H1.8L2.8 -55L0 -51L-2.8 -55z" fill="${ti}"/><path d="M-5.4 -74L-2 -64M5.4 -74L2 -64" stroke="#000" stroke-opacity=".25" stroke-width="1"/>`;
  const fp=o.f?`<g transform="translate(-11.5 -67) scale(.2)">${aFlag(o.f,0,0,30)}</g>`:'';
- const nm=o.n?`<g transform="translate(0 ${o.ny??-122})"><rect x="${-(String(o.n).length*3.3+9)}" y="-9" width="${String(o.n).length*6.6+18}" height="17" rx="8.5" fill="var(--bg3)" fill-opacity=".82" stroke="var(--ac)" stroke-opacity=".6"/><text y="3.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--fg)" font-family="Inter,sans-serif">${ae(o.n)}</text></g>`:'';
+ const nm=o.n?`<g transform="translate(0 ${o.ny??-122})"><rect x="${-(String(o.n).length*3.3+9)}" y="-9" width="${String(o.n).length*6.6+18}" height="17" rx="8.5" fill="var(--bg3)" fill-opacity=".82" stroke="var(--ac)" stroke-opacity=".6"/><text y="3.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--fg)" font-family="'DR Inter',Inter,sans-serif">${ae(o.n)}</text></g>`:'';
  return `<g transform="translate(${x} ${y}) scale(${s})"><g class="${o.c||'abr'}"><ellipse cx="0" cy="1" rx="17" ry="3.4" fill="#000" opacity=".22"/>
  <rect x="-9.6" y="-40" width="8" height="39" rx="3" fill="${d=='#000'?'#1b1f29':d}"/><rect x="1.6" y="-40" width="8" height="39" rx="3" fill="${d=='#000'?'#1b1f29':d}"/><ellipse cx="-6" cy="-1" rx="6" ry="2.8" fill="#111"/><ellipse cx="6" cy="-1" rx="6" ry="2.8" fill="#111"/>
  ${body}${A}<rect x="-4" y="-79" width="8" height="7" fill="${sk}"/><circle cx="0" cy="-89" r="12.4" fill="${sk}"/><circle cx="-12.2" cy="-88" r="2.6" fill="${sk}"/><circle cx="12.2" cy="-88" r="2.6" fill="${sk}"/>
  ${H}${bd}<g class="ab"><circle cx="-4.4" cy="-89" r="1.35" fill="#2b2420"/><circle cx="4.4" cy="-89" r="1.35" fill="#2b2420"/></g>${o.bd?'':`<path d="${sad?'M-3.4 -80.8Q0 -83 3.4 -80.8':tight?'M-3.2 -81.6H3.2':'M-3.6 -82.6Q0 -80 3.6 -82.6'}" stroke="#7a3b2a" stroke-width="1.3" fill="none" stroke-linecap="round"/>`}${gl}${fp}</g>${nm}</g>`}
 /* ---- shared bits ---- */
-const aT=(x,y,t,o)=>{o=o||{};return `<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.fs||11}" font-weight="${o.fw||700}" fill="${o.f||'var(--fg)'}" fill-opacity="${o.op||1}" font-family="${o.ff||'Inter,sans-serif'}"${o.ls?` letter-spacing="${o.ls}"`:''}>${ae(t)}</text>`};
+const aT=(x,y,t,o)=>{o=o||{};return `<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.fs||11}" font-weight="${o.fw||700}" fill="${o.f||'var(--fg)'}" fill-opacity="${o.op||1}" font-family="${o.ff||"'DR Inter',Inter,sans-serif"}"${o.ls?` letter-spacing="${o.ls}"`:''}>${ae(t)}</text>`};
 const aPill=(x,y,t,o)=>{o=o||{};const w=String(t).length*(o.fs||10.5)*.6+18;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10" fill="${o.bg||'var(--ac)'}" fill-opacity="${o.bo??1}"/>${aT(0,3.8,t,{fs:o.fs||10.5,f:o.f||'var(--bg3)',fw:800})}</g>`};
 let NOTAG=false;const aTag=(t)=>t&&!NOTAG?aPill(180,34,t,{bg:'var(--bg3)',bo:.78,f:'var(--fg)'}):'';
 const aSky=(o)=>{o=o||{};return `<rect width="360" height="200" fill="url(#aBg)"/><circle cx="${o.gx??280}" cy="${o.gy??46}" r="${o.gr??90}" fill="url(#aGl)" class="ag"/>${o.stars?Array.from({length:22},(_,i)=>`<circle cx="${(i*67+13)%360}" cy="${(i*37+9)%120}" r="${i%4?0.9:1.5}" fill="#fff" opacity="${.35+(i%3)*.2}" class="${i%5?'':'atw'}"/>`).join(''):''}`};
@@ -1319,7 +1343,7 @@ const aBoard=(x,y,w,h,inner)=>{const v=ABV%6;let f;
  else f=`<rect x="${x-6}" y="${y-6}" width="${w+12}" height="${h+12}" rx="8" fill="#6b4a2e"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#1f3b33"/>`;
  return f+`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="url(#aSh)" opacity=".5"/>${inner}`};
 const aChalk=(d,o)=>`<path class="adr" pathLength="1" d="${d}" fill="none" stroke="${(o&&o.c)||'#f3efe2'}" stroke-width="${(o&&o.w)||2.2}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const aCT=(x,y,t,fs,c,a)=>aT(x,y,t,{fs:fs||12,f:c||'#f3efe2',fw:600,ff:'"Comic Sans MS","Segoe Print",cursive',a});
+const aCT=(x,y,t,fs,c,a)=>aT(x,y,t,{fs:fs||12,f:c||'#f3efe2',fw:600,ff:"'DR Caveat','Segoe Print',cursive",a});
 const aLaptop=(x,y,s,inner)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><rect x="-70" y="-92" width="140" height="88" rx="8" fill="#20283a" stroke="#4b5872" stroke-width="2"/><rect x="-62" y="-84" width="124" height="72" rx="3" fill="#0c1220"/>${inner||''}<path d="M-84 -4H84L76 6H-76z" fill="#5d6a84"/></g>`;
 const aBubble=(x,y,w,h,t,o)=>{o=o||{};return `<g transform="translate(${x} ${y})" class="${o.c||'afl'}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${Math.min(14,h/2)}" fill="${o.bg||'#fff'}" fill-opacity="${o.op||.95}"/><path d="M${o.tx||-8} ${h/2-1}l${o.tl||-6} 10 14-10" fill="${o.bg||'#fff'}" fill-opacity="${o.op||.95}"/>${t?aT(0,4,t,{fs:o.fs||11,f:o.f||'#1f2633',fw:800}):''}${o.in||''}</g>`};
 const aHeart=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s||1})" d="M0 6C-10 -2 -12 -10 -6 -13C-2 -15 0 -12 0 -10C0 -12 2 -15 6 -13C12 -10 10 -2 0 6z" fill="${c||'#ff6b8a'}"/>`;
@@ -1350,7 +1374,7 @@ const SC={
  bank:o=>{const F=o.flags||[];const n=F.length||1;return aSky()+aFloor(160)+F.map((f,i)=>{const x=n==1?180:70+i*(220/(n-1||1));return aBuild('bank',x,160,n==1?1.3:.86,{l:(o.ls||[])[i]||''})+aFlag(f,x-14,n==1?40:58,28,0)+(o.dir?`<g transform="translate(${x+(n==1?70:38)} ${n==1?80:92})">${aArrow(0,o.dir=='up'?16:-16,0,o.dir=='up'?-16:16,o.dir=='up'?'#ff6b6b':'#4fd18b',3.4)}</g>`:'')}).join('')+aTag(o.tag)},
  market:o=>{const dir=o.dir||'mixed';return aSky({gx:90,gy:40})+`<rect x="0" y="156" width="360" height="44" fill="#0d1422"/>`+aChart(36,52,170,84,dir,{l:o.l||''})+
   `<g transform="translate(222 44)"><rect width="112" height="100" rx="10" fill="#0d1422" stroke="#fff" stroke-opacity=".12"/>${aCand(14,56,9,dir)}</g>`+
-  `<g class="atk">${(o.tick||[]).concat(o.tick||[]).map((t,i)=>{const up=String(t[1]).trim()[0]!='-'&&String(t[1]).trim()[0]!='−';return `<text x="${20+i*120}" y="183" font-size="11" font-weight="700" font-family="Inter,sans-serif" fill="var(--fg)">${ae(t[0])} <tspan fill="${up?'#4fd18b':'#ff6b6b'}">${ae(t[1])}</tspan></text>`}).join('')}</g>`+aTag(o.tag)},
+  `<g class="atk">${(o.tick||[]).concat(o.tick||[]).map((t,i)=>{const up=String(t[1]).trim()[0]!='-'&&String(t[1]).trim()[0]!='−';return `<text x="${20+i*120}" y="183" font-size="11" font-weight="700" font-family="'DR Inter',Inter,sans-serif" fill="var(--fg)">${ae(t[0])} <tspan fill="${up?'#4fd18b':'#ff6b6b'}">${ae(t[1])}</tspan></text>`}).join('')}</g>`+aTag(o.tag)},
  oil:o=>aSky({gx:300,gy:60})+aFloor(160,'#4b3a2a')+aDerrick(90,160,1.2)+aBarrel(176,160,1)+aBarrel(200,160,1)+aBarrel(188,134,1)+aWave(172,'#174a72')+aShip(290,168,.62,{oil:1})+
   (()=>{const t=o.price||'',w=Math.max(56,t.length*8.4+26),L=-w/2-6;return `<g transform="translate(246 78)" class="afl"><path d="M${L} -18H${w/2-8}L${w/2+6} 0L${w/2-8} 18H${L}z" fill="#fff"/><circle cx="${L+9}" cy="0" r="3.5" fill="var(--bg3)"/>${aT(4,5,t,{fs:14,f:'#1f2633',fw:900})}</g>`})()+(o.dir?`<g transform="translate(320 70)">${aArrow(0,o.dir=='down'?-18:18,0,o.dir=='down'?18:-18,o.dir=='down'?'#ff6b6b':'#4fd18b',3.4)}</g>`:'')+(o.flag?aFlag(o.flag,26,26,38,0):'')+aTag(o.tag),
  factory:o=>aSky({gx:250,gy:70})+aFloor(160)+aBuild('factory',120,160,1.2,{lit:1})+aSmoke(146,74)+`<g transform="translate(272 120)"><rect x="-56" y="-60" width="112" height="78" rx="14" fill="#0d1422" stroke="#fff" stroke-opacity=".12"/>${aGauge(0,0,40,o.g??.7,o.gl||'',o.gc)}</g>`+(o.flag?aFlag(o.flag,22,24,40,0):'')+aTag(o.tag),
@@ -1380,7 +1404,7 @@ const SC={
 };
 /* poem moods: landscapes and quiet scenes */
 const SP={
- moon:o=>aSky({stars:1,gx:270,gy:56,gr:70})+aMoon(270,56,22)+`<path d="M0 200V150Q60 120 130 146T260 136T360 150V200z" fill="#0e1424"/>`+`<g transform="translate(96 150)"><rect x="-26" y="-50" width="52" height="50" fill="#1b2236"/><rect x="-14" y="-38" width="12" height="14" fill="#ffd27a" class="ag"/><rect x="2" y="-38" width="12" height="14" fill="#ffd27a" opacity=".6"/><path d="M-32 -50L0 -72L32 -50z" fill="#141a2c"/></g>`+(o.t?aT(250,170,o.t,{fs:12,ff:'"Cormorant Garamond",Georgia,serif',fw:600,op:.85}):''),
+ moon:o=>aSky({stars:1,gx:270,gy:56,gr:70})+aMoon(270,56,22)+`<path d="M0 200V150Q60 120 130 146T260 136T360 150V200z" fill="#0e1424"/>`+`<g transform="translate(96 150)"><rect x="-26" y="-50" width="52" height="50" fill="#1b2236"/><rect x="-14" y="-38" width="12" height="14" fill="#ffd27a" class="ag"/><rect x="2" y="-38" width="12" height="14" fill="#ffd27a" opacity=".6"/><path d="M-32 -50L0 -72L32 -50z" fill="#141a2c"/></g>`+(o.t?aT(250,170,o.t,{fs:12,ff:"'DR Cormorant',Georgia,serif",fw:600,op:.85}):''),
  weight:o=>aSky({gx:180,gy:90})+aFloor(160)+aPer(180,160,{s:1.05,su:AK.suit.char,sk:2,hs:'short',p:'stand'})+`<g transform="translate(180 ${160-104})"><path d="M-30 -6Q0 -30 30 -6" fill="none" stroke="var(--fg)" stroke-opacity=".25" stroke-width="2"/></g><g transform="translate(220 92)" class="afl"><rect x="-18" y="-14" width="36" height="28" rx="6" fill="#4b5363"/>${aT(0,5,'kg',{fs:10,f:'#cfd5e0'})}</g>`+aBubble(110,50,86,26,'I’m fine',{tx:14,tl:8,fs:11}),
  heart:o=>aSky({gx:180,gy:100})+`<g transform="translate(180 108)" class="abeat">${aHeart(0,0,4.6,'#ff6b8a')}</g>`+[[90,60],[270,60],[120,150],[250,150]].map(([x,y],i)=>`<g class="afl" style="animation-delay:${i*.4}s">${aHeart(x,y,1.2,'#ffb3c4')}</g>`).join(''),
  garden:o=>aSky({gx:300,gy:40})+aFloor(150,'#2f5a3a')+aSun(300,42,16)+[50,110,170,230,290].map((x,i)=>`<g transform="translate(${x} 150)" class="asway" style="animation-delay:${i*.3}s"><path d="M0 0V-36" stroke="#3f8f5a" stroke-width="3"/>${[0,72,144,216,288].map(a=>`<ellipse cx="${Math.cos(a*Math.PI/180)*7}" cy="${-40+Math.sin(a*Math.PI/180)*7}" rx="6" ry="4" transform="rotate(${a} ${Math.cos(a*Math.PI/180)*7} ${-40+Math.sin(a*Math.PI/180)*7})" fill="${['#ff8fb1','#ffd166','#ff9f7a','#c79bff','#7fd3ff'][i]}"/>`).join('')}<circle cx="0" cy="-40" r="4" fill="#ffd166"/></g>`).join('')+`<g class="afl">${aHeart(210,80,1.2,'#ff6b8a')}</g>`,
@@ -1642,7 +1666,7 @@ Object.assign(SC,{
   Array.from({length:12},(_,i)=>`<rect x="${-28+(i%3)*20}" y="${-18+Math.floor(i/3)*17}" width="16" height="13" rx="3" fill="${i==11?'var(--ac)':'#4b5872'}"/>`).join('')+
   `</g><g transform="translate(232 160) rotate(-32)"><rect x="-4" y="-46" width="8" height="46" rx="2" fill="#f2c230"/><path d="M-4 0L0 10L4 0z" fill="#e8c9a0"/><path d="M-1.4 6L0 10L1.4 6z" fill="#333"/><rect x="-4" y="-50" width="8" height="6" rx="2" fill="#e88b9b"/></g>`},
  /* Words to know: an open book with the words and their meanings */
- fbook:o=>{const f=o.f||[],W=(x,cx)=>x?aT(cx,98,cut(x[0],15),{fs:15,fw:800,f:'#3b2a1a',ff:'Georgia,serif'})+aT(cx,118,cut(x[1],18),{fs:10,fw:600,f:'#7a6a50',ff:'Georgia,serif'})+`<path d="M${cx-30} 128H${cx+30}" stroke="#d9c9a8" stroke-width="1.4"/>`:'';
+ fbook:o=>{const f=o.f||[],W=(x,cx)=>x?aT(cx,98,cut(x[0],15),{fs:15,fw:800,f:'#3b2a1a',ff:"'DR Newsreader',Georgia,serif"})+aT(cx,118,cut(x[1],18),{fs:10,fw:600,f:'#7a6a50',ff:"'DR Newsreader',Georgia,serif"})+`<path d="M${cx-30} 128H${cx+30}" stroke="#d9c9a8" stroke-width="1.4"/>`:'';
   return aSky({stars:1,gx:180,gy:70})+aFloor(168,'#4a3426')+
   `<path d="M180 160Q126 140 58 150V62Q126 52 180 72Q234 52 302 62V150Q234 140 180 160z" fill="#5b3a26"/>`+
   `<path d="M180 152Q130 134 68 142V64Q130 56 180 74z" fill="#fbf8f0"/><path d="M180 152Q230 134 292 142V64Q230 56 180 74z" fill="#f4efe2"/><path d="M180 74V152" stroke="#c9bfa8" stroke-width="2"/>`+
@@ -1681,7 +1705,7 @@ Object.assign(SC,{
   `<rect x="226" y="18" width="108" height="86" rx="6" fill="#0f1626" stroke="#6b4a2e" stroke-width="5"/><path d="M280 18V104M226 61H334" stroke="#6b4a2e" stroke-width="3"/>`+aMoon(302,44,13)+
   aFloor(146,'#5b4030')+
   `<g transform="translate(160 130) rotate(-5)"><rect x="-74" y="-30" width="148" height="66" rx="3" fill="#fbf8f0"/>`+
-  aT(0,-6,cut(o.n,22),{fs:13.5,fw:700,f:'#3b2a1a',ff:'"Segoe Print","Comic Sans MS",cursive'})+(o.y?aT(0,12,cut(o.y,16),{fs:9.5,fw:600,f:'#7a6a50',ff:'Georgia,serif'}):'')+
+  aT(0,-6,cut(o.n,22),{fs:13.5,fw:700,f:'#3b2a1a',ff:"'DR Caveat','Segoe Print',cursive"})+(o.y?aT(0,12,cut(o.y,16),{fs:9.5,fw:600,f:'#7a6a50',ff:"'DR Newsreader',Georgia,serif"}):'')+
   `<path class="adr" pathLength="1" d="M-50 24q10-5 20 0t20 0 20 0 20 0 20 0" fill="none" stroke="#b9ab8e" stroke-width="1.6"/></g>`+
   `<g transform="translate(62 146)"><circle cy="-52" r="34" fill="url(#aGl)" class="ag"/><rect x="-8" y="-40" width="16" height="40" rx="3" fill="#f4efe2"/><path class="asway" d="M0 -58Q8 -48 0 -42Q-8 -48 0 -58z" fill="#ffd166"/></g>`+
   `<g transform="translate(272 144)"><path d="M-14 0Q-16 -20 0 -22Q16 -20 14 0z" fill="#1f2633"/><rect x="-8" y="-28" width="16" height="7" rx="2" fill="#2f3b52"/><g class="asway"><path d="M2 -24Q22 -66 44 -84Q36 -56 6 -22z" fill="#f4efe2"/><path d="M4 -24L40 -80" stroke="#c9bfa8" stroke-width="1.2"/></g></g>`
@@ -1897,7 +1921,7 @@ const OV={
  dim:(x,y,w,h,side)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#ovg${side}${OVID})"/>`,
  grad:()=>`<defs>${['l','r','b','t'].map(s=>{const c={l:'x1="0" y1="0" x2="1" y2="0"',r:'x1="1" y1="0" x2="0" y2="0"',b:'x1="0" y1="1" x2="0" y2="0"',t:'x1="0" y1="0" x2="0" y2="1"'}[s];return `<linearGradient id="ovg${s}${OVID}" ${c}><stop offset="0" stop-color="#000" stop-opacity=".82"/><stop offset=".55" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>`}).join('')}</defs>`};
 function facts(p,f,vb,lay){const [X,Y,W,H]=vb.split(' ').map(Number),u=W/240,F=(f||[]).filter(x=>x&&x[1]).slice(0,4),n=F.length;if(!n)return '';
- const val=(s,fs,w)=>fsFit(s,fs,w).toFixed(1),T=(x,y,s,fs,o)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="Inter,system-ui,sans-serif" font-size="${fs}" ${o||''}>${esc(s)}</text>`;
+ const val=(s,fs,w)=>fsFit(s,fs,w).toFixed(1),T=(x,y,s,fs,o)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="'DR Inter',Inter,system-ui,sans-serif" font-size="${fs}" ${o||''}>${esc(s)}</text>`;
  const lab=x=>fit(x[0],26),vl=x=>fit(x[1],18);let o='';
  if(lay==0){/* plaques down the right side */o+=OV.dim(X+W*.4,Y,W*.6,H,'r');const ph=H*.86/n,px=X+W*.6,pw=W*.37;
   F.forEach((x,i)=>{const y=Y+H*.07+i*ph;o+=`<g class="pop" ${D(.15+i*.15)}><rect x="${px}" y="${y}" width="${pw}" height="${ph-4*u}" rx="${5*u}" fill="#000" fill-opacity=".55" stroke="var(--ac)" stroke-opacity=".55" stroke-width="${u}"/>`+T(px+6*u,y+ph*.48,vl(x),val(vl(x),13*u,pw-12*u),'font-weight="800" fill="var(--ac)"')+T(px+6*u,y+ph*.8,lab(x),val(lab(x),7*u,pw-12*u),'fill="#e7e9ea" opacity=".85"')+'</g>'})}
@@ -1914,14 +1938,14 @@ function facts(p,f,vb,lay){const [X,Y,W,H]=vb.split(' ').map(Number),u=W/240,F=(
   F.forEach((x,i)=>{const cx=X+cw*i+cw/2,len=(16+(i%2)*14)*u,w=cw-10*u,y=Y+len;o+=`<g class="pop" ${D(.15+i*.15)}><path d="M${cx} ${Y}V${y}" stroke="#fff" stroke-opacity=".5" stroke-width="${u}"/><rect x="${cx-w/2}" y="${y}" width="${w}" height="${30*u}" rx="${5*u}" fill="var(--ac)" fill-opacity=".92"/><circle cx="${cx}" cy="${y+4*u}" r="${1.6*u}" fill="#000" fill-opacity=".5"/>`+T(cx,y+17*u,vl(x),val(vl(x),11*u,w-8*u),'text-anchor="middle" font-weight="800" fill="#000"')+T(cx,y+26*u,lab(x),val(lab(x),6*u,w-8*u),'text-anchor="middle" fill="#000" opacity=".75"')+'</g>'})}
  return o}
 function marks(vb,icons,lay){const [X,Y,W,H]=vb.split(' ').map(Number),u=W/240,n=icons.length;let o='';const I=(k,x,y,s)=>`<g transform="translate(${(x-s/2).toFixed(1)} ${(y-s/2).toFixed(1)}) scale(${(s/24).toFixed(3)})" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${(typeof IIC!='undefined'&&IIC[k])||''}</g>`;
- const node=(x,y,i,k,r)=>`<g class="pop" ${D(.2+i*.2)}><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#000" fill-opacity=".72" stroke="var(--ac)" stroke-width="${1.4*u}"/>${I(k,x,y,r*1.1)}<circle cx="${(x+r*.75).toFixed(1)}" cy="${(y-r*.75).toFixed(1)}" r="${5*u}" fill="var(--ac)"/><text x="${(x+r*.75).toFixed(1)}" y="${(y-r*.75+2.4*u).toFixed(1)}" font-family="Inter,system-ui,sans-serif" font-size="${7*u}" font-weight="800" text-anchor="middle" fill="#000">${i+1}</text></g>`;
+ const node=(x,y,i,k,r)=>`<g class="pop" ${D(.2+i*.2)}><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#000" fill-opacity=".72" stroke="var(--ac)" stroke-width="${1.4*u}"/>${I(k,x,y,r*1.1)}<circle cx="${(x+r*.75).toFixed(1)}" cy="${(y-r*.75).toFixed(1)}" r="${5*u}" fill="var(--ac)"/><text x="${(x+r*.75).toFixed(1)}" y="${(y-r*.75+2.4*u).toFixed(1)}" font-family="'DR Inter',Inter,system-ui,sans-serif" font-size="${7*u}" font-weight="800" text-anchor="middle" fill="#000">${i+1}</text></g>`;
  if(lay==0){/* a dotted road across the scene */const P=icons.map((_,i)=>[X+W*(.18+.64*i/Math.max(1,n-1)),Y+H*(i%2?.4:.62)]);o+=`<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#000" fill-opacity=".3"/><path class="draw" ${D(.1)} pathLength="1" d="M${P.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}" fill="none" stroke="var(--ac)" stroke-width="${2*u}" stroke-dasharray="1"/>`;P.forEach((q,i)=>o+=node(q[0],q[1],i,icons[i],14*u))}
  else if(lay==1){/* a radar in the corner */const cx=X+W*.8,cy=Y+H*.82;o+=OV.dim(X+W*.35,Y,W*.65,H,'r')+[1,2,3].map(r=>`<circle cx="${cx}" cy="${cy}" r="${r*30*u}" fill="none" stroke="var(--ac)" stroke-opacity="${.5-r*.12}" stroke-width="${u}"/>`).join('')+`<path class="asway" d="M${cx} ${cy}L${cx-80*u} ${cy-50*u}" stroke="var(--ac)" stroke-opacity=".6" stroke-width="${1.5*u}"/>`;icons.forEach((k,i)=>{const a=Math.PI*(1.08+i*.2),r=(34+i*24)*u;o+=node(cx+Math.cos(a)*r,cy+Math.sin(a)*r,i,k,12*u)})}
  else if(lay==2){/* a column of signals at the left */o+=OV.dim(X,Y,W*.5,H,'l');icons.forEach((k,i)=>o+=node(X+22*u,Y+H*(.2+.3*i),i,k,13*u)+`<rect class="grow" ${D(.3+i*.2)} x="${X+40*u}" y="${Y+H*(.2+.3*i)-2*u}" width="${(40+(hsh(k+i)%40))*u}" height="${4*u}" rx="${2*u}" fill="var(--ac)" fill-opacity=".6" style="transform-origin:${X+40*u}px 0"/>`)}
  else{/* beacons along the bottom */o+=OV.dim(X,Y+H*.4,W,H*.6,'b');icons.forEach((k,i)=>{const x=X+W*(.2+.6*i/Math.max(1,n-1)),y=Y+H*.74;o+=`<path d="M${x} ${y}L${x-10*u} ${Y+H*.2}M${x} ${y}L${x+10*u} ${Y+H*.2}" stroke="var(--ac)" stroke-opacity=".25" stroke-width="${6*u}"/>`+node(x,y,i,k,14*u)})}
  return o}
 function linkOv(vb,me,ls,lay){const [X,Y,W,H]=vb.split(' ').map(Number),u=W/240;let o=`<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#000" fill-opacity=".5"/>`;
- const box=(cx,cy,s,hi,i)=>{const t=fit(s,22),w=Math.min(W*.46,tw(t,7.6*u)+16*u);return `<g class="pop" ${D(.15+i*.15)}><rect x="${(cx-w/2).toFixed(1)}" y="${(cy-10*u).toFixed(1)}" width="${w.toFixed(1)}" height="${20*u}" rx="${10*u}" fill="${hi?'var(--ac)':'#000'}" fill-opacity="${hi?1:.75}" stroke="var(--ac)" stroke-width="${u}"/><text x="${cx.toFixed(1)}" y="${(cy+2.8*u).toFixed(1)}" font-family="Inter,system-ui,sans-serif" font-size="${fsFit(t,7.6*u,w-12*u).toFixed(1)}" font-weight="700" text-anchor="middle" fill="${hi?'#000':'#fff'}">${esc(t)}</text></g>`};
+ const box=(cx,cy,s,hi,i)=>{const t=fit(s,22),w=Math.min(W*.46,tw(t,7.6*u)+16*u);return `<g class="pop" ${D(.15+i*.15)}><rect x="${(cx-w/2).toFixed(1)}" y="${(cy-10*u).toFixed(1)}" width="${w.toFixed(1)}" height="${20*u}" rx="${10*u}" fill="${hi?'var(--ac)':'#000'}" fill-opacity="${hi?1:.75}" stroke="var(--ac)" stroke-width="${u}"/><text x="${cx.toFixed(1)}" y="${(cy+2.8*u).toFixed(1)}" font-family="'DR Inter',Inter,system-ui,sans-serif" font-size="${fsFit(t,7.6*u,w-12*u).toFixed(1)}" font-weight="700" text-anchor="middle" fill="${hi?'#000':'#fff'}">${esc(t)}</text></g>`};
  const n=ls.length;let C,P;if(lay==0){C=[X+W/2,Y+H/2];P=ls.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/Math.max(n,1)+.4;return [X+W/2+Math.cos(a)*W*.32,Y+H/2+Math.sin(a)*H*.34]})}
  else if(lay==1){C=[X+W*.26,Y+H/2];P=ls.map((_,i)=>[X+W*.72,Y+H*(n==1?.5:.18+.64*i/(n-1))])}
  else{C=[X+W/2,Y+H*.24];P=ls.map((_,i)=>[X+W*(n==1?.5:.2+.6*i/(n-1)),Y+H*.76])}
@@ -2005,7 +2029,7 @@ const san=p=>{p=p&&typeof p=='object'?p:{};const lg=typeof p.key=='string'&&/\s/
  links:Array.isArray(p.links)?p.links.filter(l=>l&&typeof l.to=='string').slice(0,4).map(l=>({to:sk(l.to),r:str(l.r,140),an:!!l.an})):[],
  facts:Array.isArray(p.facts)?p.facts.filter(f=>Array.isArray(f)&&f.length>1).slice(0,3).map(f=>[str(f[0],20),str(String(f[1]??''),24)]):[],
  v:p.v&&typeof p.v=='object'?sv(p.v):null,s:Array.isArray(p.s)?p.s.filter(s=>Array.isArray(s)&&ok(s[1])).slice(0,3).map(s=>[str(s[0],40),s[1]]):[],tp:T[p.tp]?p.tp:undefined,
- dt:typeof SDT!=='undefined'?SDT(p.dt):undefined,mood:str(p.mood,12).toLowerCase().replace(/[^a-z]/g,''),tone:TONES.includes(p.tone)?p.tone:undefined,prop:typeof p.prop=='string'?p.prop.toLowerCase().replace(/[^a-z:,]/g,'').slice(0,24):undefined,art:p.art&&typeof p.art=='object'&&!Array.isArray(p.art)?sv(p.art):undefined,ill:typeof SILL!=='undefined'?SILL(p.ill):undefined,
+ dt:typeof SDT!=='undefined'?SDT(p.dt):undefined,mood:str(p.mood,12).toLowerCase().replace(/[^a-z]/g,''),tone:TONES.includes(p.tone)?p.tone:undefined,ty:typeof TY!='undefined'&&TY[p.ty]?p.ty:undefined,hero:p.hero?1:undefined,prop:typeof p.prop=='string'?p.prop.toLowerCase().replace(/[^a-z:,]/g,'').slice(0,24):undefined,art:p.art&&typeof p.art=='object'&&!Array.isArray(p.art)?sv(p.art):undefined,ill:typeof SILL!=='undefined'?SILL(p.ill):undefined,
  q:p.q&&Array.isArray(p.q.o)?{q:str(p.q.q,160),o:p.q.o.slice(0,4).map(o=>str(o,80)),a:Math.min(3,Math.max(0,+p.q.a|0)),w:str(p.q.w,200)}:undefined}};
 const clean=d=>{if(!d||typeof d.date!='string'||!/^\d{4}-\d\d-\d\d$/.test(d.date)||!Array.isArray(d.news)||!Array.isArray(d.markets))return null;
  const arr=(a,n)=>Array.isArray(a)?a.slice(0,n).map(san):[];
@@ -2042,22 +2066,32 @@ const SUBJ={micro:'Economics',game:'Game theory',psych:'Psychology',pers:'Persua
 const MENU=[['all','For you','home'],['news','News','globe'],['markets','Markets','up'],['world','World now','eye'],['lessons','Lessons','bulb'],['poems','Poems','heart']];
 const TITLE={all:'For you',news:'News',markets:'Markets',world:'World now',lessons:'Lessons',poems:'Poetry',saved:'Saved',archive:'Archive'};
 const vars=t=>`--ac:${t.ac};--bg2:${t.bg2};--bg3:${t.bg3};--fg:#eef2f8;--mu:#8b98a5;--up:#00ba7c;--dn:#f4212e`;
-/* headline faces: the story's mood and subject choose the font; body text stays in one readable face */
-const HFONT={
- grim:["'Newsreader',Georgia,'Times New Roman',serif",600,'-.005em',1.08,'normal'],
- tense:["'Barlow Condensed','Arial Narrow',sans-serif",600,'.005em',1.16,'normal'],
- steady:["'Inter Tight',Inter,system-ui,sans-serif",700,'-.02em',1,'normal'],
- hopeful:["'Fraunces',Georgia,serif",600,'-.01em',1.04,'normal'],
- upbeat:["'Bricolage Grotesque','Inter Tight',system-ui,sans-serif",700,'-.02em',1.02,'normal'],
- think:["'Fraunces',Georgia,serif",600,'-.01em',1.04,'italic'],
- tech:["'Space Grotesk','Inter Tight',system-ui,sans-serif",600,'-.02em',1.02,'normal'],
- mind:["'Bricolage Grotesque','Inter Tight',system-ui,sans-serif",700,'-.02em',1.02,'normal'],
- poem:["'Cormorant Garamond',Georgia,serif",600,'0em',1.2,'italic'],
- numbers:["'Space Grotesk','Inter Tight',system-ui,sans-serif",600,'-.02em',1.02,'normal']};
-const fontKey=p=>{if(!p)return 'steady';const k=p._k||grpOf(p);if(k=='poems')return 'poem';
- if(k=='lessons')return ['philo','ethics','hist'].includes(p.tp)?'think':['math','cs','ml','ai','stat','phys'].includes(p.tp)?'tech':'mind';
- const tn=toneOf(p);if(k=='markets'&&(tn=='steady'||tn=='hopeful'))return 'numbers';return HFONT[tn]?tn:'steady'};
-const fontVars=p=>{const f=HFONT[fontKey(p)];return `--hf:${f[0]};--hw:${f[1]};--hl:${f[2]};--hs:${f[3]};--hi:${f[4]}`};
+/* headline lettering: each card names its style (p.ty), else the story's kind and mood choose one; body text stays in one readable face.
+   [face, weight, tracking, size, italic, width, variable-font settings, line height, motion length, stagger, easing] */
+const TY={
+ report:["'DR Inter',Inter,system-ui,sans-serif",760,'-.024em',1.06,'normal','100%','"opsz" 32',1.24,'.5s','.03s','cubic-bezier(.2,.7,.2,1)'],
+ elegy:["'DR Newsreader',Georgia,'Times New Roman',serif",500,'-.004em',1.14,'normal','100%','normal',1.24,'1.1s','.08s','cubic-bezier(.25,.1,.25,1)'],
+ alarm:["'DR Anybody','Arial Narrow',sans-serif",820,'.006em',1.16,'normal','66%','normal',1.12,'.36s','.03s','cubic-bezier(.2,1.5,.4,1)'],
+ warm:["'DR Fraunces',Georgia,serif",620,'-.012em',1.1,'normal','100%','"SOFT" 100,"WONK" 0,"opsz" 72',1.2,'.8s','.06s','cubic-bezier(.2,.8,.2,1)'],
+ bright:["'DR Bricolage','DR Inter',system-ui,sans-serif",780,'-.022em',1.1,'normal','100%','normal',1.16,'.55s','.045s','cubic-bezier(.3,1.6,.5,1)'],
+ ledger:["'DR Space Grotesk','DR Inter',system-ui,sans-serif",640,'-.022em',1.06,'normal','100%','normal',1.22,'.5s','.03s','cubic-bezier(.2,.7,.2,1)'],
+ essay:["'DR Fraunces',Georgia,serif",540,'-.006em',1.12,'italic','100%','"opsz" 72',1.2,'.9s','.07s','cubic-bezier(.2,.6,.3,1)'],
+ lab:["'DR Space Grotesk','DR Inter',system-ui,sans-serif",620,'-.026em',1.06,'normal','100%','normal',1.22,'.5s','.03s','cubic-bezier(.2,.7,.2,1)'],
+ play:["'DR Bricolage','DR Inter',system-ui,sans-serif",740,'-.016em',1.08,'normal','86%','normal',1.16,'.55s','.045s','cubic-bezier(.3,1.6,.5,1)'],
+ ink:["'DR Cormorant',Georgia,serif",620,'0em',1.3,'italic','100%','normal',1.18,'1.2s','.09s','ease'],
+ atlas:["'DR Anybody','DR Inter',system-ui,sans-serif",720,'-.012em',1.04,'normal','118%','normal',1.18,'.7s','.05s','cubic-bezier(.16,1,.3,1)']};
+const tyOf=p=>{if(!p)return 'report';if(TY[p.ty])return p.ty;const k=p._k||grpOf(p);if(k=='poems')return 'ink';
+ if(k=='lessons')return ['philo','ethics','hist'].includes(p.tp)?'essay':['math','cs','ml','ai','stat','phys'].includes(p.tp)?'lab':'play';
+ if(k=='world')return 'atlas';const tn=toneOf(p);
+ if(k=='markets')return tn=='grim'||tn=='tense'?'alarm':'ledger';
+ return {grim:'elegy',tense:'alarm',hopeful:'warm',upbeat:'bright'}[tn]||'report'};
+const fontKey=tyOf;
+const fontVars=p=>{const f=TY[tyOf(p)];return `--hf:${f[0]};--hw:${f[1]};--hl:${f[2]};--hs:${f[3]};--hi:${f[4]};--hx:${f[5]};--hv:${f[6]};--hlh:${f[7]};--kd:${f[8]};--ks:${f[9]};--ke:${f[10]}`};
+/* kinetic headline: each word moves in once, the way the card's fx asks (its third part); sombre cards and poems only move softly */
+const HDS=['rise','blur','slide','scale','drop','skew','flip'];
+const hdOf=p=>{const ty=tyOf(p),tn=toneOf(p);let h=String(p&&p.fx||'').split('/')[2];if(!HDS.includes(h))h=HDS[hsh(String(p&&(p.key||p.t)||''))%HDS.length];
+ if(ty=='ink'||ty=='elegy'||ty=='essay'||tn=='grim')return ['rise','blur','slide'].includes(h)?h:'blur';return h};
+const kin=(p,t)=>{const w=String(t||'').split(/\s+/).filter(Boolean);return `<span class="kin k-${hdOf(p)}">${w.map((x,i)=>`<span class="kw" style="--i:${Math.min(i,12)}">${esc(x)}</span>`).join(' ')}</span>`};
 const TNAME={grim:'Sombre',tense:'Tense',steady:'Steady',hopeful:'Hopeful',upbeat:'Good news'};
 /* every post gets its group and, for starter lessons, its detail pages */
 const prep=p=>{if(!p||p._k)return p;p._k=grpOf(p);p._id=p.id;if(!p.dt&&typeof DTL!='undefined'&&DTL[p.t])p.dt=DTL[p.t];return p};
@@ -2092,8 +2126,8 @@ function post(p,i){const t=TOP[p._k]||TOP.news,nL=LINKS(p).length;
  const tag=p._rev?'Review':p._k=='lessons'?(SUBJ[p.tp]||'Lesson'):(p.sh||'');
  let body;
  if(p._k=='poems')body=`<div class="pq">${(p.lines||[]).map(esc).join('<br>')}<cite>${esc(String(p.by||'').split(',')[0])}</cite></div>`;
- else if(p._k=='lessons')body=`${p.hook?`<p class="hook">${esc(p.hook)}</p>`:''}<h3 class="pt">${esc(p.t)}</h3>`;
- else body=`<h3 class="pt">${esc(p.t)}</h3><p class="pl">${hl(sents(p.b)[0]||'')}</p>`;
+ else if(p._k=='lessons')body=`${p.hook?`<p class="hook">${esc(p.hook)}</p>`:''}<h3 class="pt">${kin(p,p.t)}</h3>`;
+ else body=`<h3 class="pt">${kin(p,p.t)}</h3><p class="pl">${hl(sents(p.b)[0]||'')}</p>`;
  const fig=`<div class="mdh" data-a="1"></div>`,fts=p._k=='news'||p._k=='markets'||p._k=='world'?tiles(p.facts):'';
  const ln=nL?LINKS(p)[0]:null,conn=nL?`<div class="conn">${ic('link')}<span>Connects to <b>${esc(byKey[ln.to].sh||byKey[ln.to].t)}</b>${nL>1?` and ${nL-1} more`:''}</span></div>`:'';
  const sn=state.f=='archive'&&seen[p.id]?`<span class="sn">${ic('chk')}Watched</span>`:'';
@@ -2119,8 +2153,8 @@ function page(p){const t=TOP[p._k]||TOP.news,dt=p.dt||{},isL=p._k=='lessons',isP
  if(isL)S.push({l:'Use it',h:sectionArt('use',p)+(p.try?`<div class="why"><b>Try it today</b>${esc(p.try)}</div>`:'')+(p.q?`<div class="quiz" id="qz"><p>${esc(p.q.q)}</p>${p.q.o.map((o,i)=>`<button data-i="${i}"><i>${'ABCD'[i]}</i><span>${esc(o)}</span></button>`).join('')}<p class="ex" aria-live="polite"></p></div>`:'')});
  if(L.length)S.push({l:'Where it leads',h:sectionArt('links',p)+L.map(l=>{const q=prep(byKey[l.to]),tq=TOP[q._k]||TOP.news;return `<button class="lk" data-go="${esc(q.id)}" style="${vars(tq)}"><div class="av">${ic(tq.ic)}</div><span><small>${esc(l.r||tq.n)}</small><b>${esc(q.t)}</b></span></button>`}).join('')});
  const sn={},src=[...(p.s||[]),...((dt.s)||[])].filter(s=>s&&ok(s[1])&&!sn[s[1]]&&(sn[s[1]]=1)).slice(0,6);
- const top=isP?`<div class="pq">${(p.lines||[]).map(esc).join('<br>')}<cite>${esc(p.by||'')}</cite></div><h1>${esc(p.t)}</h1><p>${esc(p.b||'')}</p>`
-  :`${isL&&p.hook?`<p class="hk">${esc(p.hook)}</p>`:''}<h1>${esc(p.t)}</h1><p>${hl(p.b||'')}</p>${isL&&p.take?`<div class="why"><b>Remember</b>${esc(p.take)}</div>`:tiles(p.facts)}`;
+ const top=isP?`<div class="pq">${(p.lines||[]).map(esc).join('<br>')}<cite>${esc(p.by||'')}</cite></div><h1>${kin(p,p.t)}</h1><p>${esc(p.b||'')}</p>`
+  :`${isL&&p.hook?`<p class="hk">${esc(p.hook)}</p>`:''}<h1>${kin(p,p.t)}</h1><p>${hl(p.b||'')}</p>${isL&&p.take?`<div class="why"><b>Remember</b>${esc(p.take)}</div>`:tiles(p.facts)}`;
  const tn=toneOf(p);
  return `<div class="dhd"><button class="back" aria-label="Back">${ic('back')}</button><div class="dht"><b>${esc(t.n)}</b><small>${S.length+1} parts${p.sh?' · '+esc(p.sh):''}</small></div><span class="tone t-${tn}">${TNAME[tn]}</span></div>
  <div class="dbody"><div class="dtop"><div class="ph1"><b>${esc(t.n)}</b><span class="hd">@${t.h}</span><span>·</span><span>${esc(whenOf(p))}</span></div>${top}

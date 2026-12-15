@@ -11,8 +11,8 @@ function page(p){const t=TOP[p._k]||TOP.news,dt=p.dt||{},isL=p._k=='lessons',isP
  if(isL)S.push({l:'Use it',h:sectionArt('use',p)+(p.try?`<div class="why"><b>Try it today</b>${esc(p.try)}</div>`:'')+(p.q?`<div class="quiz" id="qz"><p>${esc(p.q.q)}</p>${p.q.o.map((o,i)=>`<button data-i="${i}"><i>${'ABCD'[i]}</i><span>${esc(o)}</span></button>`).join('')}<p class="ex" aria-live="polite"></p></div>`:'')});
  if(L.length)S.push({l:'Where it leads',h:sectionArt('links',p)+L.map(l=>{const q=prep(byKey[l.to]),tq=TOP[q._k]||TOP.news;return `<button class="lk" data-go="${esc(q.id)}" style="${vars(tq)}"><div class="av">${ic(tq.ic)}</div><span><small>${esc(l.r||tq.n)}</small><b>${esc(q.t)}</b></span></button>`}).join('')});
  const sn={},src=[...(p.s||[]),...((dt.s)||[])].filter(s=>s&&ok(s[1])&&!sn[s[1]]&&(sn[s[1]]=1)).slice(0,6);
- const top=isP?`<div class="pq">${(p.lines||[]).map(esc).join('<br>')}<cite>${esc(p.by||'')}</cite></div><h1>${esc(p.t)}</h1><p>${esc(p.b||'')}</p>`
-  :`${isL&&p.hook?`<p class="hk">${esc(p.hook)}</p>`:''}<h1>${esc(p.t)}</h1><p>${hl(p.b||'')}</p>${isL&&p.take?`<div class="why"><b>Remember</b>${esc(p.take)}</div>`:tiles(p.facts)}`;
+ const top=isP?`<div class="pq">${(p.lines||[]).map(esc).join('<br>')}<cite>${esc(p.by||'')}</cite></div><h1>${kin(p,p.t)}</h1><p>${esc(p.b||'')}</p>`
+  :`${isL&&p.hook?`<p class="hk">${esc(p.hook)}</p>`:''}<h1>${kin(p,p.t)}</h1><p>${hl(p.b||'')}</p>${isL&&p.take?`<div class="why"><b>Remember</b>${esc(p.take)}</div>`:tiles(p.facts)}`;
  const tn=toneOf(p);
  return `<div class="dhd"><button class="back" aria-label="Back">${ic('back')}</button><div class="dht"><b>${esc(t.n)}</b><small>${S.length+1} parts${p.sh?' · '+esc(p.sh):''}</small></div><span class="tone t-${tn}">${TNAME[tn]}</span></div>
  <div class="dbody"><div class="dtop"><div class="ph1"><b>${esc(t.n)}</b><span class="hd">@${t.h}</span><span>·</span><span>${esc(whenOf(p))}</span></div>${top}

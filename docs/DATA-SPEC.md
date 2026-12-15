@@ -42,7 +42,7 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 | `tone` | `grim tense steady hopeful upbeat` — how the story feels; drives palette, lettering and motion strength |
 | `mood` | markets `up down flat`; news and world `good bad tense neutral`; lessons and poems `curious thinking playful tender proud calm` |
 | `fx` | `entrance/background/headline` — see section 7 |
-| `ty` | lettering style *(planned: item 1)* — section 5 |
+| `ty` | lettering style, optional — section 5 |
 | `art` | picture plan — section 6. Required on news, markets, world, poems. Optional on lessons (chalkboard fallback) |
 | `prop` | the story's subject, drawn small on its section pages: one of `oil chip coins bank capitol parl factory ship blast storm tree globe dish house wheat car`, or `flags:xx` / `flags:xx,yy` (2 flags max) |
 | `links` | `[{to, r <90, an:1 if it is our analysis}]`; every `to` is a key in this day; each news card links to at least one card |
@@ -71,10 +71,31 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 public domain, always attributed. Never glorifies despair, self-harm or giving up; ends on reflection,
 dignity or a small way forward.
 
-## 5. Lettering: `ty` *(planned: item 1)*
+## 5. Lettering: `ty`
 
-One named style per card. If missing, the app picks from `tp` and `tone`. Names are fixed by item 1 and
-listed here when it lands. All fonts free, open-licence, self-hosted in `fonts/`.
+One named style per card, optional. All fonts are free (SIL OFL 1.1) and stored in `fonts/` (see
+fonts/LICENSES.md). Body text is always Inter. The headline animates word by word with the third part of
+`fx`.
+
+| `ty` | face | feel | use for |
+|---|---|---|---|
+| `report` | Inter, heavy | plain and firm | steady news, default |
+| `elegy` | Newsreader | quiet serif | deaths, disasters, grief |
+| `alarm` | Anybody, condensed and heavy | urgent | tense news, sharp market falls |
+| `warm` | Fraunces, soft | warm and human | hopeful news, deals, rescues |
+| `bright` | Bricolage Grotesque | lively | upbeat news, records, launches |
+| `ledger` | Space Grotesk | numbers first | markets on an ordinary day |
+| `essay` | Fraunces italic | reflective | philosophy and ethics lessons |
+| `lab` | Space Grotesk | precise | maths, computing, ML and AI lessons |
+| `play` | Bricolage, slightly narrow | curious | game theory, psychology, persuasion, economics lessons |
+| `ink` | Cormorant italic | lyrical | poems |
+| `atlas` | Anybody, wide | big picture | World now |
+
+If `ty` is missing or unknown, the app picks: poems `ink`; World now `atlas`; lessons by topic as above;
+markets `alarm` when tone is grim or tense, else `ledger`; news by tone (grim `elegy`, tense `alarm`,
+hopeful `warm`, upbeat `bright`, steady `report`). Set `ty` only to override that choice.
+Grief and poems (`elegy`, `ink`, `essay`, any grim card) only use the calm headline motions
+`rise blur slide`.
 
 ## 6. Pictures: `art`
 
