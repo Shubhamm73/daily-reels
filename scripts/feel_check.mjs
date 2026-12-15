@@ -44,7 +44,7 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message)); page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
   await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1800);
   const cdp = await ctx.newCDPSession(page);
-  const shot = async (k) => { await page.waitForTimeout(450); await page.screenshot({path: path.join(OUT, `${name}-${k}.png`)}); };
+  const shot = async (k) => { await page.waitForTimeout(450); await page.screenshot({path: path.join(OUT, `${name}-${k}.jpg`), type: 'jpeg', quality: 62, scale: 'css'}); };
   const T = (type, pts) => cdp.send('Input.dispatchTouchEvent', {type, touchPoints: pts});
   /* one finger drag from a to b over ms, a move every 16 ms */
   const drag = async (x0, y0, x1, y1, ms = 320, hold = 0) => { await T('touchStart', [{x: x0, y: y0}]); if (hold) await wait(hold); const n = Math.max(4, Math.round(ms / 16));
@@ -62,16 +62,16 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   /* double-tap like on the first card's text */
   const card = await page.$('article.post .ph1');
   if (card && touch) { const r = await card.boundingBox(); const x = r.x + r.width / 2, y = r.y + Math.min(30, r.height / 2);
-    await run('double-tap like', async () => { await T('touchStart', [{x, y}]); await wait(30); await T('touchEnd', []); await wait(90); await T('touchStart', [{x, y}]); await wait(30); await T('touchEnd', []); await wait(200); await page.screenshot({path: path.join(OUT, `${name}-03-heart.png`)}); await wait(700); });
+    await run('double-tap like', async () => { await T('touchStart', [{x, y}]); await wait(30); await T('touchEnd', []); await wait(90); await T('touchStart', [{x, y}]); await wait(30); await T('touchEnd', []); await wait(200); await page.screenshot({path: path.join(OUT, `${name}-03-heart.jpg`), type: 'jpeg', quality: 62, scale: 'css'}); await wait(700); });
     const liked = await E(() => Object.keys(JSON.parse(localStorage.getItem('dr_liked') || '{}')).length); if (!liked) problems.push(`${name}: double-tap did not like`);
     await shot('04-toast-undo');
     await tap('.toast .tu'); await wait(300);
     /* long-press peek */
-    await T('touchStart', [{x, y}]); await wait(700); await page.screenshot({path: path.join(OUT, `${name}-05-peek.png`)}); if (!(await E(() => !!document.querySelector('.peek.on')))) problems.push(`${name}: long-press peek did not open`); await T('touchEnd', []); await wait(400);
+    await T('touchStart', [{x, y}]); await wait(700); await page.screenshot({path: path.join(OUT, `${name}-05-peek.jpg`), type: 'jpeg', quality: 62, scale: 'css'}); if (!(await E(() => !!document.querySelector('.peek.on')))) problems.push(`${name}: long-press peek did not open`); await T('touchEnd', []); await wait(400);
     if (await E(() => !!document.querySelector('.peek.on'))) problems.push(`${name}: peek stayed open after letting go`);
     if (await E(() => !!document.querySelector('.dp.open'))) { problems.push(`${name}: letting go of peek opened the story`); await E(() => history.back()); await wait(600); }
     /* pull to refresh */
-    await run('pull to refresh', async () => { await T('touchStart', [{x: W / 2, y: 140}]); for (let i = 1; i <= 16; i++) { await T('touchMove', [{x: W / 2, y: 140 + i * 13}]); await wait(16); } await page.screenshot({path: path.join(OUT, `${name}-06-pull.png`)}); await T('touchEnd', []); await wait(1200); });
+    await run('pull to refresh', async () => { await T('touchStart', [{x: W / 2, y: 140}]); for (let i = 1; i <= 16; i++) { await T('touchMove', [{x: W / 2, y: 140 + i * 13}]); await wait(16); } await page.screenshot({path: path.join(OUT, `${name}-06-pull.jpg`), type: 'jpeg', quality: 62, scale: 'css'}); await T('touchEnd', []); await wait(1200); });
   }
   /* open a story with a tap on the card, close it with an edge swipe (touch) or Back (mouse) */
   await E(() => scrollTo(0, 0)); await wait(300);

@@ -85,12 +85,12 @@ mark.sxr{background:none;color:var(--rlx);font-weight:650}
 .sxbody.still *{animation:none!important}
 /* shimmer rows while more days load */
 .sxsk{padding:6px 0}
-.sk{display:flex;gap:12px;padding:14px 16px}
-.sk>div{flex:1;display:grid;gap:9px;padding-top:4px}
-.sk i{display:block;height:12px;border-radius:6px;background:#16181c;position:relative;overflow:hidden}
-.sk i.ska{width:40px;height:40px;border-radius:50%;flex:none}
-.sk i.s{width:60%}
-.sk i::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,#ffffff0f,transparent);animation:skm 1.3s ease-in-out infinite}
+.sxsk .sxk{display:flex;gap:12px;padding:14px 16px}
+.sxsk .sxk>div{flex:1;display:grid;gap:9px;padding-top:4px}
+.sxsk .sxk i{display:block;height:12px;border-radius:6px;background:#16181c;position:relative;overflow:hidden}
+.sxsk .sxk i.ska{width:40px;height:40px;border-radius:50%;flex:none}
+.sxsk .sxk i.s{width:60%}
+.sxsk .sxk i::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,#ffffff0f,transparent);animation:skm 1.3s ease-in-out infinite}
 @keyframes skm{to{transform:translateX(100%)}}
 /* laptop: the right column box and its suggestions */
 .rail .sres{max-height:min(560px,70vh);overflow-y:auto;padding:4px 0 8px;border-radius:16px;box-shadow:0 0 18px #ffffff1f;border:0;animation:sxpop .2s var(--ease)}

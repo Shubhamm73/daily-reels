@@ -60,14 +60,14 @@ const onScreen=el=>{if(!el||!el.isConnected)return false;const r=el.getBoundingC
 
 /* ---- swipe back: drag a story from the left edge; it follows the finger and springs home or away ---- */
 (()=>{let s=null;
- dp.addEventListener('touchstart',e=>{s=null;if(!state.det||e.touches.length>1)return;const t=e.touches[0];if(t.clientX-(dp.getBoundingClientRect().left)>32)return;s={x:t.clientX,y:t.clientY,on:false,dx:0,v:0,lx:t.clientX,lt:performance.now()}},{passive:true});
- dp.addEventListener('touchmove',e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
+ document.addEventListener('touchstart',e=>{s=null;if(!state.det||e.touches.length>1||!cine.hidden||lbOpen())return;const t=e.touches[0],dl=dp.getBoundingClientRect().left,rx=t.clientX-dl;if(!(t.clientX<28||(rx>=-24&&rx<=32)))return;s={x:t.clientX,y:t.clientY,on:false,dx:0,v:0,lx:t.clientX,lt:performance.now()}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
   if(!s.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){s=null;return}if(dx<8)return;s.on=true;dp.classList.add('drag');dp.style.transition='none'}
   const now=performance.now();s.v=(t.clientX-s.lx)/Math.max(1,now-s.lt);s.lx=t.clientX;s.lt=now;s.dx=Math.max(0,dx);dp.style.transform=`translate3d(${s.dx.toFixed(1)}px,0,0)`},{passive:true});
  const end=()=>{if(!s||!s.on){s=null;return}const w=dp.offsetWidth||innerWidth,go=s.dx>w*.33||(s.v>.5&&s.dx>30),d=s.dx;s=null;
   if(go){dp.style.transition=`transform ${RM.matches?1:260}ms cubic-bezier(.2,.7,.3,1)`;dp.style.transform='translate3d(102%,0,0)';buzz(6);setTimeout(()=>{dp.style.transition='none';closeP();requestAnimationFrame(()=>{dp.style.transition='';dp.style.transform='';dp.classList.remove('drag')})},RM.matches?0:250)}
   else{dp.style.transition=`transform ${RM.matches?1:380}ms ${SPRING}`;dp.style.transform='';setTimeout(()=>{dp.style.transition='';dp.classList.remove('drag')},400)}};
- dp.addEventListener('touchend',end,{passive:true});dp.addEventListener('touchcancel',end,{passive:true})})();
+ document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true})})();
 
 /* ---- feed gestures: double-tap to like (with a heart), long-press to peek ---- */
 const NOGEST='button,a,input,textarea,select,label,[data-msel],[data-mgo],[data-mall],.vzb,.quiz,.acts,.conn,.unote,.deep,.lplay,figure.md';
@@ -109,14 +109,14 @@ peek.addEventListener('click',e=>{const b=e.target.closest('[data-pk]');hidePeek
 
 /* ---- pull to refresh (phone and tablet): pull the top of the list down to fetch today's file in place ---- */
 const ptr=document.createElement('div');ptr.className='ptr';ptr.innerHTML='<i></i>';ptr.setAttribute('aria-hidden','true');colEl.appendChild(ptr);
-async function refreshNow(){ptr.classList.add('spin');clk();const t0=performance.now();let d=null;
+async function refreshNow(){ptr.classList.add('go');clk();const t0=performance.now();let d=null;
  try{const r=await fetch('data/latest.json?t='+Date.now(),{cache:'no-store'});if(r.ok)d=clean(await r.json())}catch(e){}
  await new Promise(r=>setTimeout(r,Math.max(0,520-(performance.now()-t0))));
  if(d&&newer(d)){adopt(d);pending=null;newp.hidden=true;render();rail();buzz([6,40,10]);toast('New posts are in')}
  else if(d){render(true);hdrStats();toast('You’re up to date')}else toast(navigator.onLine===false?'You’re offline. Showing saved stories.':'Couldn’t reach the server. Showing saved stories.');
- ptr.classList.remove('spin','arm');ptr.style.transform='';ptr.style.opacity=''}
+ ptr.classList.remove('go','arm');ptr.style.transform='';ptr.style.opacity=''}
 (()=>{let s=null;const MAX=110,ARM=72;
- document.addEventListener('touchstart',e=>{s=null;if(dev.dataset.v=='lp'||state.det||SX.open||peekOn||PG.scrollTop>0||e.touches.length>1||ptr.classList.contains('spin'))return;if(e.target.closest('.sx,.dp,.lbx,.lsh,.isheet,.cine,.peek'))return;s={y:e.touches[0].clientY,x:e.touches[0].clientX,d:0,on:false}},{passive:true});
+ document.addEventListener('touchstart',e=>{s=null;if(dev.dataset.v=='lp'||state.det||SX.open||peekOn||PG.scrollTop>0||e.touches.length>1||ptr.classList.contains('go'))return;if(e.target.closest('.sx,.dp,.lbx,.lsh,.isheet,.cine,.peek'))return;s={y:e.touches[0].clientY,x:e.touches[0].clientX,d:0,on:false}},{passive:true});
  document.addEventListener('touchmove',e=>{if(!s)return;const t=e.touches[0],dy=t.clientY-s.y,dx=t.clientX-s.x;if(!s.on){if(dy<10||Math.abs(dx)>dy||PG.scrollTop>0){if(dy<-4||Math.abs(dx)>14)s=null;return}s.on=true;cancelPress()}
   const d=Math.min(MAX,(dy-10)*.5);s.d=d;ptr.style.transform=`translate3d(-50%,${d.toFixed(1)}px,0) rotate(${(d*3.2).toFixed(0)}deg)`;ptr.style.opacity=Math.min(1,d/40).toFixed(2);
   const arm=d>=ARM*.62;if(arm!==ptr.classList.contains('arm')){ptr.classList.toggle('arm',arm);if(arm)buzz(10)}},{passive:true});
@@ -236,3 +236,6 @@ function caughtUp(list,sub){const r=act[today()]||0,n=list.length,w=weekDots().f
 
 /* after each list is drawn: fresh dots */
 {const _r=render;render=function(keep){_r(keep);idle(freshMarks)}}
+
+/* the search index is built in a quiet moment after start, so the first search opens at once */
+setTimeout(()=>idle(()=>{try{sxIndex()}catch(e){}}),4000);

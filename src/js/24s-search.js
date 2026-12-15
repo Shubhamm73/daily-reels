@@ -83,7 +83,7 @@ const sxRecentHTML=()=>SX.recent.length?`<div class="sxh2"><h4 class="sxh">Recen
 function sxSuggest(q){const n=sxN(q).trim();if(!n)return '';const {r}=sxRun(q);
  const tops=SG.filter(g=>sxN(g[0]).startsWith(n)||g.slice(1).some(t=>t.startsWith(n))).slice(0,3);
  return `${tops.map(g=>`<button class="sxsg" data-sq="${esc(g[0])}">${ic('search')}<span>${esc(g[0])}<small>Topic</small></span>${ic('nw','nw')}</button>`).join('')}<button class="sxsg sxall" data-sq="${esc(q.trim())}">${ic('search')}<span>Search for “${esc(q.trim())}”<small>${r.length} ${r.length==1?'post':'posts'}, related topics included</small></span></button>${r.slice(0,4).map(x=>{const t=TOP[x.p._k]||TOP.news;return `<button class="sxsg sxp" data-sid="${esc(x.p.id)}" style="${vars(t)}"><span class="av">${ic(t.ic)}</span><span>${esc(x.p.t||(x.p.lines||[])[0]||'')}<small>${esc(t.n)} · ${esc(sxDay(x.p))}</small></span></button>`}).join('')}`}
-const sxSkel=n=>`<div class="sxsk" aria-hidden="true">${Array.from({length:n},()=>'<div class="sk"><i class="ska"></i><div><i></i><i></i><i class="s"></i></div></div>').join('')}</div>`;
+const sxSkel=n=>`<div class="sxsk" aria-hidden="true">${Array.from({length:n},()=>'<div class="sxk"><i class="ska"></i><div><i></i><i></i><i class="s"></i></div></div>').join('')}</div>`;
 /* the results screen: tabs, related chips and the list */
 function sxResults(){const {r,ex,rel,on}=sxRun(SX.q),f=(SXT.find(t=>t[0]==SX.tab)||SXT[0])[1];
  let L=r.filter(x=>f(x.p));if(SX.tab=='Latest')L=[...L].sort((a,b)=>String(b.d).localeCompare(String(a.d))||b.sc-a.sc);
