@@ -37,6 +37,11 @@ const startTiming = () => {
 };
 const stopTiming = () => { window.__go = false; clearInterval(window.__ai); const f = window.__fr.slice(2).sort((a, b) => a - b); const q = (p) => f[Math.min(f.length - 1, Math.floor(f.length * p))] || 0;
   return {frames: f.length, p50: q(.5), p95: q(.95), slow: f.filter(x => x > 20).length / Math.max(1, f.length), loaf: window.__loaf, an: window.__an}; };
+/* a thumb: repeated swipes up the screen (touch start, moves every 16 ms, lift), like flicking through a feed */
+async function finger(cdp, ms, W, H) { const t = Date.now(); const x = Math.round(W / 2);
+  while (Date.now() - t < ms) { let y = Math.round(H * 0.8); await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y}]});
+    for (let i = 0; i < 14; i++) { y -= 36; await cdp.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x, y}]}); await new Promise(r => setTimeout(r, 16)); }
+    await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []}); await new Promise(r => setTimeout(r, 120)); } }
 async function wheel(page, ms, dy) { const t = Date.now(); while (Date.now() - t < ms) { await page.mouse.wheel(0, dy); await page.waitForTimeout(16); } }
 const med = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
 
@@ -46,7 +51,7 @@ for (const size of SIZES) {
   for (const v of VARIANTS) {
     const runs = [];
     for (let rep = 0; rep < REPS; rep++) {
-      const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: W < 600 ? 3 : 2, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
+      const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: W < 600 ? 3 : 2, hasTouch: process.env.GESTURE === 'finger', serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
       await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D})()`);
       const page = await ctx.newPage();
       await page.goto(BASE + (v ? '?perf=' + v : ''), {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1500);
@@ -57,7 +62,7 @@ for (const size of SIZES) {
       if (trace) { cdp.on('Tracing.dataCollected', d => ev.push(...d.value)); done = new Promise(r => cdp.once('Tracing.tracingComplete', r));
         await cdp.send('Tracing.start', {traceConfig: {includedCategories: ['benchmark', 'devtools.timeline', 'disabled-by-default-devtools.timeline']}, transferMode: 'ReportEvents'}); }
       const y0 = await page.evaluate(() => document.scrollingElement.scrollTop);
-      await page.evaluate(startTiming); await wheel(page, 3500, 120); const r = await page.evaluate(stopTiming);
+      await page.evaluate(startTiming); if (process.env.GESTURE === 'finger') await finger(cdp, 3500, W, H); else await wheel(page, 3500, 120); const r = await page.evaluate(stopTiming);
       r.moved = (await page.evaluate(() => document.scrollingElement.scrollTop)) - y0;
       if (trace) { await cdp.send('Tracing.end'); await done;
         const st = {}; let shape = '';

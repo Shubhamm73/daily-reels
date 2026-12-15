@@ -10,6 +10,10 @@ on:
       sizes:
         required: false
         default: 'phone'
+      gesture:
+        description: 'wheel or finger'
+        required: false
+        default: 'wheel'
   push:
     branches: [main]
     paths: ['scripts/scroll_lab.mjs', '.github/workflows/scroll-lab.yml']
@@ -25,6 +29,7 @@ jobs:
         env:
           VARIANTS: ${{ inputs.variants }}
           SIZES: ${{ inputs.sizes || 'phone' }}
+          GESTURE: ${{ inputs.gesture || 'wheel' }}
         run: |
           if [ -z "$VARIANTS" ]; then unset VARIANTS; fi
           node scripts/scroll_lab.mjs
