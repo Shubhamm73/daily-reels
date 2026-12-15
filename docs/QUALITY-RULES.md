@@ -96,7 +96,8 @@ under "What the checkers cannot verify".
 
 - Each fact is said once per card: in the text, the picture, the number strip or one story-page part, never
   two of them (DATA-SPEC 5.2). Before writing a part, ask what it adds that the reader has not seen yet; if
-  nothing, leave it out. **[checked: numbers and 4-word phrases; meaning is not]**
+  nothing, leave it out. "20 million" in the text and "20M" in a tile is the same fact said twice.
+  **[checked: numbers in any spelling, and 4-word phrases; meaning is not]**
 - Each part has one job: `b` what happened, the picture what words can't show (a split, a change, a
   comparison, a timeline), `why` why it matters, `dt.d` background, `dt.n` extra numbers, `dt.w` what to
   watch, `take` the line to keep.

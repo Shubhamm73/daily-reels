@@ -628,6 +628,10 @@ def check_emphasis(D):
 # ---------- one fact, one place (DATA-SPEC 5.2, QUALITY-RULES 6b) ----------
 # A number or a phrase lives in one part of a card. The headline carries no numbers.
 NUM = re.compile(r'(?<![\w.\-/])[+\-−]?[$₹€£]?\d[\d,]*(?:[.:]\d+)?(?![\w])')
+# a figure with its scale, so 20M, 20 million and 20,000,000 are the same fact
+SCALED = re.compile(r'(?<![\w.\-/])[+\-−]?[$₹€£]?(\d[\d,]*(?:\.\d+)?)\s?(K|M|B|T|bn|mn|tn|cr|thousand|million|billion|trillion|crore|lakh)(?![A-Za-z])', re.I)
+SCALE = {'k': 1e3, 'thousand': 1e3, 'm': 1e6, 'mn': 1e6, 'million': 1e6, 'b': 1e9, 'bn': 1e9, 'billion': 1e9,
+         't': 1e12, 'tn': 1e12, 'trillion': 1e12, 'cr': 1e7, 'crore': 1e7, 'lakh': 1e5}
 HEAD_NUM = re.compile(r'(?<![\w.\-/])[+\-−]?[$₹€£]?\d[\d,]*(?:[.:]\d+)?%?(?![\w\-])')
 WORD = re.compile(r"[a-z0-9À-ɏ]+(?:['’][a-z]+)?")
 NGRAM = 4
@@ -643,7 +647,17 @@ NAME_NUM = re.compile(r'\b(?:S&P|Nifty|Nikkei|FTSE|Sensex|Russell|Stoxx|DAX|CAC|
 
 def _nums(t):
     out = set()
-    for m in NUM.finditer(NAME_NUM.sub(' ', _plain(t))):
+    txt = NAME_NUM.sub(' ', _plain(t))
+    for m in SCALED.finditer(txt):
+        unit = m.group(2)
+        # a capital M/B/T/K only; a lone small m or t is metres or tonnes
+        if len(unit) == 1 and unit.islower():
+            continue
+        try:
+            out.add(_key(float(m.group(1).replace(',', '')) * SCALE[unit.lower()]))
+        except ValueError:
+            pass
+    for m in NUM.finditer(txt):
         raw = m.group(0)
         core = re.sub(r'^[+\-−]?[$₹€£]?', '', raw).replace(',', '')
         if ':' in core:
@@ -656,8 +670,16 @@ def _nums(t):
         # small whole counts (0-9) are too common to tell apart; everything else must live in one place
         if n.is_integer() and n < 10 and '.' not in core:
             continue
-        out.add(('%g' % n))
+        out.add(_key(n))
     return out
+
+
+def _key(n):
+    """One spelling per value, so the message reads like the card: 20M, $22.1B and 22,100,000,000 all match."""
+    for lim, suf in ((1e12, 'T'), (1e9, 'B'), (1e6, 'M')):
+        if abs(n) >= lim:
+            return '%g%s' % (round(n / lim, 6), suf)
+    return '%g' % n
 
 
 def _grams(t):

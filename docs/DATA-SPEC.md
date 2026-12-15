@@ -137,6 +137,9 @@ page should meet something new at every step, never the same fact twice.
 - **Each number appears once on a card**: in `b`, `hook`, `why`, `take`, `facts`, the picture (`v`), `dt.d`,
   `dt.n` or `dt.w`, but not in two of them. The picture is a place: if the chart shows 121 injured, the
   text does not say 121.
+  The same value in another spelling is the same number: "20 million", "20M" and "20,000,000", or
+  "₹2 lakh" and "200,000", all count as one figure. The checker reads K, M, B, T, bn, mn, cr, lakh, crore,
+  thousand, million, billion and trillion.
 - **The number strip (`facts`) only carries numbers said nowhere else.** If every number already sits in the
   text or picture, leave `facts` out.
 - **No phrase of 4 or more words repeats** across a card's parts (the quiz excepted: it tests the card).
