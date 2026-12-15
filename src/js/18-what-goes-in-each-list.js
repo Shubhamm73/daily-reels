@@ -14,7 +14,7 @@ YOU_TABS.push(['notes','Notes','pen',null]);
 YOU_TABS[0][3]=['Nothing saved yet','Tap the bookmark on any post to keep it here.'];YOU_TABS[1][3]=['Nothing liked yet','Tap the heart on any post you enjoyed.'];YOU_TABS[2][3]=['No notes yet','Open any story and tap Note to keep a line for yourself.'];
 const marked=(S,all)=>all.filter(p=>S[p.id]).map((p,i)=>[p,+(S[p.id]._at||S[p.id]._sv||0),i]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).map(x=>x[0]);
 function youHead(all){if(!YOU_TABS.some(t=>t[0]==state.yt))state.yt='saved';const n={saved:marked(saved,all).length,liked:marked(liked,all).length,notes:marked(notes,all).length};
- return `<section class="you"><div class="yh"><span class="yav">${ic('user')}</span><div><h3>You</h3><p>Kept on this device only. Nothing here is shared or synced.</p></div></div><div class="ytabs" role="tablist">${YOU_TABS.map(([k,l])=>`<button role="tab" data-yt="${k}" aria-selected="${state.yt===k}" class="${state.yt===k?'on':''}">${l}${n[k]!=null?` <em>${n[k]}</em>`:''}</button>`).join('')}</div></section>`}
+ return `<section class="you"><div class="yh"><span class="yav">${ic('user')}</span><div><h3>You</h3><p>Kept on this device only. Nothing here is shared or synced.</p></div></div><div class="ytabs" role="tablist">${YOU_TABS.map(([k,l])=>`<button role="tab" data-yt="${k}" aria-selected="${state.yt===k}" class="${state.yt===k?'on':''}">${l}${n[k]!=null?` <em>${n[k]}</em>`:''}</button>`).join('')}</div>${setRows()}</section>`}
 const order=a=>[...a.filter(fresh),...a.filter(p=>!fresh(p))];
 function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let head='',list=[],tail='',seenL=[];
  if(f=='news'){list=order(news);head=mapBlock(Lx.td)}else if(f=='markets')list=order(mk);else if(f=='world'){list=order(wd);if(!list.length){/* no new world story today (stories are never copied forward): show the last week's, newest first */
@@ -22,14 +22,14 @@ function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let he
   list=all.filter(p=>p.tp=='world'&&p.d&&p.d<(state.data.date||'')&&p.d>=wk).sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,8);
   head=divider('No new world story today',list.length?'Earlier this week':'New world stories appear when something changes.')}}
  else if(f=='poems'){const P=learn.filter(p=>p.tp=='poem');list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
- else if(f=='lessons'){const P=learn.filter(p=>p.tp!='poem');list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
+ else if(f=='lessons'){/* two tabs: Lessons, and Shastras and Vedas (tp veda) */const P=learn.filter(p=>p.tp!='poem'&&(state.lt==1?p.tp=='veda':p.tp!='veda'));list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
  else if(f=='saved'){list=savedList(all)}
  else if(f=='you'){head=youHead(all);list=state.yt=='liked'?marked(liked,all):state.yt=='notes'?marked(notes,all):savedList(all)}
  else if(f=='archive'){head=archHead(all);const k=state.lib;
   if(k=='saved')list=savedList(all);else if(k=='watched')list=all.filter(p=>seen[p.id]).sort((a,b)=>String(seen[b.id]).localeCompare(String(seen[a.id])));
   else if(k=='starter')list=BASE.map(prep);else if(k=='week'){head+=digestCard(true);list=digestList()}else if(k){const d=k===state.data.date?state.data:state.days[k];list=d?dayPosts(d).map(p=>prep(m.get(p.id)||p)):[]}}
  else{const due=Object.entries(rev).filter(([id,r])=>r&&r.due<=today()&&m.has(id)).map(([id])=>({...m.get(id),_rev:1})).slice(0,3);
-  const q={N:mineFirst(news.filter(fresh)),W:mineFirst(wd.filter(fresh)),M:mineFirst(mk.filter(fresh)),R:due,L:rankLearn(learn.filter(p=>fresh(p)&&!rev[p.id]))};
+  const q={N:mineFirst(affSort(news.filter(fresh))),W:mineFirst(affSort(wd.filter(fresh))),M:mineFirst(mk.filter(fresh)),R:due,L:rankLearn(learn.filter(p=>fresh(p)&&!rev[p.id]))};
   const pat='NLMLNWLRNLMLNWLL';let i=0;while(Object.values(q).some(x=>x.length)){const k=pat[i++%pat.length];if(q[k].length)list.push(q[k].shift())}
   head=listenCard()+(isSun(today())&&state.data.date>=addDays(today(),-1)?digestCard():'')+briefCard(news.filter(fresh))+verseCard();seenL=[...news,...mk,...wd].filter(p=>!fresh(p))}
  return {head,list,seenL,Lx}}

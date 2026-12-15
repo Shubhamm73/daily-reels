@@ -28,6 +28,4 @@ dev.addEventListener('click',e=>{const T=e.target;
  if(p&&!T.closest('.dp'))open(p,T.closest('.qz')?'quiz':T.closest('.nb')?'num':'')});
 dev.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.dataset&&e.target.dataset.msel){e.preventDefault();mapSelect(e.target.dataset.msel);return}if(e.key=='Enter'&&e.target.classList&&e.target.classList.contains('post')){const p=byId(e.target.dataset.id);if(p)open(p)}});
 addEventListener('keydown',e=>{if(e.key=='Escape'){if(lbOpen())closeLB();else if(state.det)closeP()}});
-/* swipe right from the left edge of a full page to go back, as in other apps */
-(()=>{let x0=0,y0=0,on=false;dp.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;on=x0<40},{passive:true});
- dp.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0];if(t.clientX-x0>80&&Math.abs(t.clientY-y0)<60)closeP()},{passive:true})})();
+/* swipe back from the left edge lives in 24p-feel.js: the page follows the finger */
