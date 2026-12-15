@@ -122,7 +122,7 @@
 .wkm p{font-size:13px;color:var(--xg);margin:2px 0 0}
 .wkl{width:100%;height:auto;display:block;margin-top:6px}
 .wkl .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.wkl.up .ln{stroke:#00ba7c}.wkl.dn .ln{stroke:#f4212e}
+.wkl.up .ln{stroke:#00ba7c}.wkl.dn .ln{stroke:#f4212e}.wkl.fl .ln{stroke:var(--xg)}
 .wkl circle{fill:#000;stroke:var(--xt);stroke-width:1.5}
 .wkl text{fill:var(--xg);font-size:11px;font-family:var(--xf)}
 .wkr{font-size:14px;color:var(--xg);margin:0}

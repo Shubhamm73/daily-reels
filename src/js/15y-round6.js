@@ -102,13 +102,15 @@ function weekStory(D){const cs=[];D.forEach(d=>(d.news||[]).forEach((c,i)=>cs.pu
  if(!best)return null;best.sort((a,b)=>a.d.localeCompare(b.d));return {last:best[best.length-1],n:best.length,first:best[0]}}
 function weekIndex(D,name){const pts=[];for(const d of D){const v=d.markets&&d.markets[0]&&d.markets[0].v;const t=v&&v.k=='snapshot'&&(v.tiles||[]).find(x=>x.l===name);
  if(t&&isFinite(+t.v)){if(pts.length&&pts[pts.length-1].v===+t.v)continue;pts.push({d:d.date,v:+t.v,dec:t.dec??2})}}return pts}
-function lineSVG(pts){const W=300,H=86,px=10,py=14;if(pts.length<2)return '';const vs=pts.map(p=>p.v),lo=Math.min(...vs),hi=Math.max(...vs),r=hi-lo||1;
- const X=i=>px+i*(W-2*px)/(pts.length-1),Y=v=>py+(H-2*py)*(1-(v-lo)/r);const up=pts[pts.length-1].v>=pts[0].v;
- return `<svg class="wkl ${up?'up':'dn'}" viewBox="0 0 ${W} ${H+18}" role="img" aria-label="Sensex closes this week"><path class="ln" d="M${pts.map((p,i)=>X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' L')}"/>${pts.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.6"/><text x="${X(i).toFixed(1)}" y="${H+14}" text-anchor="${i==0?'start':i==pts.length-1?'end':'middle'}">${esc(new Date(p.d+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short'}))}</text>`).join('')}</svg>`}
+function lineSVG(pts){const W=460,H=96,px=10,py=14;if(pts.length<2)return '';const vs=pts.map(p=>p.v),mid=(Math.min(...vs)+Math.max(...vs))/2,
+ /* at least 1% of the level from top to bottom, so a tiny move draws as the near-flat line it is */
+ r=Math.max(Math.max(...vs)-Math.min(...vs),Math.abs(mid)*.01)||1,lo=mid-r/2;
+ const X=i=>px+i*(W-2*px)/(pts.length-1),Y=v=>py+(H-2*py)*(1-(v-lo)/r);const a0=pts[0].v,a1=pts[pts.length-1].v,fl=Math.abs((a1-a0)/a0*100)<0.005;
+ return `<svg class="wkl ${fl?'fl':a1>=a0?'up':'dn'}" viewBox="0 0 ${W} ${H+18}" role="img" aria-label="Sensex closes this week"><path class="ln" d="M${pts.map((p,i)=>X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' L')}"/>${pts.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.6"/><text x="${X(i).toFixed(1)}" y="${H+14}" text-anchor="${i==0?'start':i==pts.length-1?'end':'middle'}">${esc(new Date(p.d+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short'}))}</text>`).join('')}</svg>`}
 const fmtN=(v,dec)=>(+v).toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec});
 function digestCard(inArch){const D=weekDays();if(!D.length)return '';const st=weekStory(D),sx=weekIndex(D,'Sensex'),[vp]=weekVerse();
  const W=weekDots(),k=W.filter(x=>x.on).length;let mk='';
- if(sx.length>=2){const a=sx[0],b=sx[sx.length-1],ch=(b.v-a.v)/a.v*100;mk=`<div class="wkm"><div class="wkh"><b>Sensex</b><span class="${Math.abs(ch)<0.005?'':ch>=0?'up':'dn'}">${Math.abs(ch)<0.005?'Flat':(ch>=0?'+':'−')+Math.abs(ch).toFixed(2)+'%'} this week</span></div>${lineSVG(sx)}<p>${esc(fmtN(a.v,a.dec))} on ${esc(dayName(a.d))} to ${esc(fmtN(b.v,b.dec))} on ${esc(dayName(b.d))}</p></div>`}
+ if(sx.length>=2){const a=sx[0],b=sx[sx.length-1],ch=(b.v-a.v)/a.v*100;mk=`<div class="wkm"><div class="wkh"><b>Sensex</b><span class="${Math.abs(ch)<0.005?'':ch>=0?'up':'dn'}">${Math.abs(ch)<0.005?'Flat':(ch>=0?'+':'−')+Math.abs(ch).toFixed(2)+'%'} this week</span></div>${lineSVG(sx)}<p>Last close in each day’s feed: ${esc(fmtN(a.v,a.dec))} (${esc(dayName(a.d))}) to ${esc(fmtN(b.v,b.dec))} (${esc(dayName(b.d))})</p></div>`}
  const sid=st?st.last.id:'';
  return `<section class="wkd-card" data-id="cover"><small>${inArch?'This week':'Sunday · your week'}</small><h3>The week in Sutras</h3>
  ${st?`<button class="wks" data-go="${esc(sid)}"><small>Biggest story${st.n>1?` · followed on ${st.n} days`:''}</small><b>${esc(st.last.c.t)}</b></button>`:''}
