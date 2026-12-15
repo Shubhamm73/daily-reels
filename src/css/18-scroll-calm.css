@@ -1,0 +1,6 @@
+/* ---------- calm while scrolling (round 2b) ----------
+   Measured on a slowed phone: motion that starts mid-scroll was what made frames run long.
+   A card or story section that slides in while the page moves (class kz) shows its picture and chart finished at once;
+   when you stop on it, it draws itself in (replay() in 00m-motion.js). Looping motion holds its pose while the page moves. */
+.kz :is(.draw,.pop,.gy,.gl,.gr,.fade,.tilt,.needle),.kz .art :is(.adr,.agrow,.agrowy,.apop),.kz .cmp tbody tr,.kz .cmp td.cb i{animation-duration:1ms!important;animation-delay:0s!important}
+.feed.scr .post.cur *,.dp.scr .dsec.on *{animation-play-state:paused!important}

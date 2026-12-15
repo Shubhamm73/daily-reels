@@ -6,7 +6,7 @@ function open(p,how){if(!p)return;prep(p);const was=state.det;state.det=p;if(!st
  if(!was){try{history.pushState({dr:1},'', '#p='+encodeURIComponent(p.id));pushed=true}catch(e){pushed=false}}else{try{history.replaceState({dr:1},'','#p='+encodeURIComponent(p.id))}catch(e){}}
  tstat(p.tp).dp++;prof.deep[p.id]=brief(p);markSeen(p);persist();
  const body=dp.querySelector('.dbody'),chips=[...dp.querySelectorAll('.prog button')];secIO&&secIO.disconnect();
- secIO=new IntersectionObserver(es=>{for(const e of es){const s=e.target;s.classList.toggle('on',e.isIntersecting);smil(s,e.isIntersecting);if(e.isIntersecting){s.classList.add('in');if(!s.dataset.cd){s.dataset.cd=1;count(s)}const i=+s.dataset.s;chips.forEach((c,k)=>c.classList.toggle('on',k==i));const c=chips[i];if(c){const n=c.parentNode;n.scrollTo({left:c.offsetLeft-40,behavior:beh()})}}}},{root:body,threshold:.25});
+ secIO=new IntersectionObserver(es=>{for(const e of es){const s=e.target;if(e.isIntersecting&&dscr)s.classList.add('kz');s.classList.toggle('on',e.isIntersecting);smil(s,e.isIntersecting);if(e.isIntersecting){s.classList.add('in');if(!s.dataset.cd){s.dataset.cd=1;count(s)}const i=+s.dataset.s;chips.forEach((c,k)=>c.classList.toggle('on',k==i));const c=chips[i];if(c){const n=c.parentNode;n.scrollTo({left:c.offsetLeft-40,behavior:beh()})}}}},{root:body,threshold:.25});
  dp.querySelectorAll('.dsec').forEach(s=>secIO.observe(s));
  if(how=='quiz')setTimeout(()=>jumpTo(dp.querySelector('#qz')),380);if(how=='num')setTimeout(()=>{const n=[...dp.querySelectorAll('.dsec')].find(s=>/numbers|example|picture|words/i.test(s.querySelector('h4').textContent));jumpTo(n)},380)}
 function jumpTo(el){if(!el)return;const b=dp.querySelector('.dbody'),pr=dp.querySelector('.prog');b.scrollTo({top:el.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-(pr?pr.offsetHeight:0)-8,behavior:beh()})}
@@ -16,3 +16,7 @@ function closeP(silent){if(!state.det)return;dp.classList.remove('open');colEl.c
 addEventListener('popstate',()=>{if(lbPop())return;if(state.det){pushed=false;closeP(true)}});
 function count(el){el.querySelectorAll('[data-c]').forEach(t=>{const v=+t.dataset.c,dec=+t.dataset.dec||0,pre=t.dataset.pre||'',suf=t.dataset.suf||'';if(!isFinite(v)||!v)return;const s0=performance.now()+120;if(RM.matches){t.textContent=pre+(v<0?'−':'')+num(Math.abs(v),dec)+suf;return}
  const step=n=>{const k=Math.max(0,Math.min(1,(n-s0)/1300)),e=1-(1-k)**4;t.textContent=pre+(v<0?'−':'')+num(Math.abs(v)*e,dec)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+
+/* while a full story scrolls, sections that slide in arrive finished and looping motion holds its pose; when the story stops, the sections in view draw themselves in */
+let dscr=false,dscT=0;
+dp.addEventListener('scroll',e=>{const b=e.target;if(!b.classList||!b.classList.contains('dbody'))return;if(!dscr){dscr=true;dp.classList.add('scr')}clearTimeout(dscT);dscT=setTimeout(()=>{dscr=false;dp.classList.remove('scr');dp.querySelectorAll('.dsec.on.kz').forEach(replay)},140)},{capture:true,passive:true});
