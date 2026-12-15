@@ -20,6 +20,10 @@ Testing limits: cloud Chrome only, 60 Hz. Real Samsung S23 Ultra, real Safari an
 - [ ] 7. No regressions: 60 fps scroll (120 where supported), no cut-off text, tone-matched art, black X-style layout, install button, opens on the newest day; first load under about 1.5 MB with art loaded as you scroll.
 - [ ] Redraw 13 and 14 Dec with the new art so the Archive matches.
 
+## After items 1 to 8 are done (Shubham's refresh handover, 15 Dec, 7:33 AM IST)
+- [ ] 9. Rulebook and checker in the repo (his Part 1): docs/DATA-SPEC.md (every field, allowed values, limits, a full worked example card per kind), docs/QUALITY-RULES.md (creative bar, tone, respect and uniqueness rules), scripts/check_day.py (exits non-zero with a problem list), scripts/render_check (headless load at 390x844 and 1440x900, console errors, cut-off text, blank pictures, screenshots of every card). Run both on every existing day and fix what they catch. From then on, any change to what the app can draw updates all four in the same commit. Report the commit and what the checker can't verify.
+- [ ] 10. Daily refresh prompt (his Part 2): reads the docs fresh every run and publishes only a day that passes check_day.py. Adapted to the Drive plus GitHub Action route (the routine can't push to GitHub); the Action runs check_day.py and refuses to commit a failing day. All his safety rules kept. The routine itself is set up from the channel.
+
 ## Standing rules
 - All art original: no photos, no copied artwork, no X or Twitter branding.
 - No owl mascot.
