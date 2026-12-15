@@ -269,17 +269,16 @@ for (const [W, H] of SIZES) {
       }
     };
     await page.evaluate(() => (document.scrollingElement || document.documentElement).scrollTop = 0);
-    const feedFigs = await page.$$('article.post figure.md');
-    const ff = feedFigs[Math.min(2, feedFigs.length - 1)];
-    if (!ff) at('feed', 'no picture found to tap'); else await tryClose('feed', ff);
+    /* locators, not element handles: a card far off screen has its picture rebuilt when it comes back near */
+    const nF = await page.locator('article.post figure.md').count();
+    if (!nF) at('feed', 'no picture found to tap'); else await tryClose('feed', page.locator('article.post figure.md').nth(Math.min(2, nF - 1)));
     const hosts = await page.$$('article.post .act.dd');
     const dd = hosts[Math.min(1, hosts.length - 1)];
     if (dd) {
       await dd.scrollIntoViewIfNeeded(); await dd.click(); await page.waitForSelector('.dp.open', {timeout: 5000}).catch(() => {});
       await page.waitForTimeout(500);
-      const sf = await page.$$('.dp.open figure.md');
-      const f2 = sf[Math.min(1, sf.length - 1)];
-      if (!f2) at('story', 'no picture found to tap'); else await tryClose('story', f2);
+      const nS = await page.locator('.dp.open figure.md').count();
+      if (!nS) at('story', 'no picture found to tap'); else await tryClose('story', page.locator('.dp.open figure.md').nth(Math.min(1, nS - 1)));
       await page.keyboard.press('Escape'); await page.waitForTimeout(400);
     }
     console.log(`${size}: picture viewer checked in the feed and in a story`);
