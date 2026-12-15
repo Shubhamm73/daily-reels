@@ -29,7 +29,7 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 OUT = os.path.join(DATA, 'audio')
-VOICE = os.environ.get('SUTRAS_VOICE', 'Sulafat')   # Shubham's pick on 15 Dec (warm), from the three samples
+VOICE = os.environ.get('SUTRAS_VOICE', 'Kore')   # Shubham's pick on 15 Dec (firm), from the three samples
 MODEL = os.environ.get('SUTRAS_TTS_MODEL', 'gemini-3.8-flash-tts')
 SAMPLE_VOICES = ['Sulafat', 'Charon', 'Kore']   # warm, informative, firm (Google's own words for them)
 MAX_CHARS = 9000   # hard cap on text sent in one day
