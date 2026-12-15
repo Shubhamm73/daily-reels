@@ -23,7 +23,7 @@ const fitCrop=(svg,want,list)=>{if(!want)return '';const B=aBoxes(svg),ok=vb=>{c
 const mainArt=p=>{try{const a=artFor(p),L=lookOf(p);let h=artT(a,p.t,p);
  if(a&&!a.vb&&L.vb){const vb=fitCrop(h,L.vb);if(vb)h=h.replace('viewBox="0 0 360 200"',`viewBox="${vb}"`)}return h}catch(e){return ''}};
 const pnum=v=>{const m=String(v).replace(/,/g,'').match(/([-−+]?)\s*[$€£₹]?\s*(\d+(?:\.\d+)?)\s*(.*)/);if(!m)return null;return {n:+m[2]*(m[1]=='-'||m[1]=='−'?-1:1),u:m[3].trim().toLowerCase(),s:m[1]=='+'?1:m[1]?-1:0}};
-const tiles=(f,poem)=>f&&f.length?`<div class="fts" style="--n:${Math.min(f.length,poem?2:3)}">${f.slice(0,poem?4:3).map(x=>{const q=poem?null:pnum(x[1]),c=q&&q.s?(q.s>0?' up':' dn'):'';return `<div class="ft${c}"><span>${esc(x[0])}</span><b>${q&&q.s?(q.s>0?'▲ ':'▼ '):''}${esc(x[1])}</b></div>`}).join('')}</div>`:'';
+const tiles=(f,poem)=>f&&f.length?`<div class="fts" style="--n:${Math.min(f.length,poem?2:3)}">${f.slice(0,poem?4:3).map(x=>{const q=poem?null:pnum(x[1]),c=q&&q.s?(q.s>0?' up':' dn'):'';const v=(q&&q.s?(q.s>0?'▲ ':'▼ '):'')+x[1],n=q&&String(v).length<=12?` class="fn" style="--l:${String(v).length}"`:'';return `<div class="ft${c}"><span>${esc(x[0])}</span><b${n}>${esc(v)}</b></div>`}).join('')}</div>`:'';
 const bars=f=>{const q=(f||[]).map(x=>[x,pnum(x[1])]).filter(z=>z[1]&&!z[1].s);if(q.length<2)return '';const u=q[0][1].u,same=q.filter(z=>z[1].u==u);if(same.length<2)return '';
  const mx=Math.max(...same.map(z=>Math.abs(z[1].n)));if(!mx||same.every(z=>z[1].n==same[0][1].n))return '';
  return `<div class="bars">${same.map(z=>`<div><span>${esc(z[0][0])}</span><span><s style="--w:${(Math.abs(z[1].n)/mx*82+6).toFixed(0)}%"></s><b>${esc(z[0][1])}</b></span></div>`).join('')}</div>`};

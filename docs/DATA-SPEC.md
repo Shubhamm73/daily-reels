@@ -104,7 +104,7 @@ Grief and poems (`elegy`, `ink`, `essay`, any grim card) only use the calm headl
 
 Scenes in use: `deal summit peace road blast climate space market oil bond bank chip dial piles vote capitol
 strait factory flows council levers board duo ship lock meet poem chalk`. Each has its own parameters
-(for example `deal`: `fa fb la lb doc goal`; `dial`: `v` (the figure shown), `g` (needle 0–1, or a short name such as `VIX`; then `v` sets the needle on `min`–`max`, VIX defaults 10–45), `lo hi tag`; `piles`: `items [label, n, colour, text]`;
+(for example `deal`: `fa fb la lb doc goal`; `dial`: `v` (the figure shown), `g` (needle 0–1, or a short name such as `VIX`; then `v` sets the needle on `min`–`max`, VIX defaults 10–45), `lo hi tag`; `piles`: `items [label, n, colour, text]` (n is the real amount; piles are scaled so the biggest is 14 coins);
 `poem`: `m` = `moon stars heart garden sunlight seasons mirror phone weight`). The full parameter table is
 added in item 9. The scene `scene` (raw drawing) is never written by the daily run.
 
