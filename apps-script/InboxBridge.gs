@@ -24,8 +24,13 @@ function setup() {
   }
   DriveApp.getFolderById(FOLDER_ID).getName(); // checks the folder is reachable (asks for Drive permission once)
   const url = ScriptApp.getService().getUrl();
-  if (!url || /\/dev$/.test(url)) {
+  if (!url) {
     Logger.log('Deploy it first: Deploy > New deployment > Web app. Then run setup again.');
+    return;
+  }
+  if (/\/dev$/.test(url)) {
+    // the editor sometimes reports the test address: then build the line from the deployment's own address
+    Logger.log('Copy the Web app URL from Deploy > Manage deployments (it ends in /exec) and add this after it: ?key=' + key);
     return;
   }
   Logger.log(url + '?key=' + key);
