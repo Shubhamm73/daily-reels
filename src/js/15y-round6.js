@@ -80,7 +80,9 @@ function weekVerse(){const w=wkStart(today());
  if(keepV&&keepV.w===w){const p=KN.get(keepV.id)||keepV.p;if(p&&p.vr)return [p,true]}
  const V=[...KN.values()].filter(p=>p.tp=='veda'&&p.vr&&p.d);
  const inW=V.filter(p=>wkStart(p.d)===w).sort((a,b)=>a.d.localeCompare(b.d));
- if(inW.length)return [inW[0],false];
+ /* the week's verse is the first one of the week; once Monday's is known it is kept, so it never changes while older days load */
+ const wv=ls.get('dr_wv',null);if(wv&&wv.w===w&&wv.p&&(!inW.length||inW[0].d>=wv.p.d))return [KN.get(wv.id)||wv.p,false];
+ if(inW.length){const p=inW[0];if(p.d===w){const {_rev,_k,_id,_tn,...keep}=p;ls.set('dr_wv',{w,id:p.id,p:keep})}return [p,false]}
  const recent=V.filter(p=>p.d>=addDays(today(),-7)).sort((a,b)=>b.d.localeCompare(a.d));return recent.length?[recent[0],false]:[null,false]}
 function verseCard(){const [p,kept]=weekVerse();if(!p)return '';const dv=(p.vr.dv||[]).slice(0,4);
  return `<section class="vkeep post0" data-id="${esc(p.id)}" style="${vars(TOP[p.tp]||TOP.news)}"><small>${aic('pin')}${kept?'Your verse this week':'Verse of the week'}</small><div class="vdv" lang="sa">${dv.map(l=>`<span>${esc(l)}</span>`).join('')}</div><cite>${esc(p.vr.src||'')}</cite></section>`}
@@ -106,7 +108,7 @@ function lineSVG(pts){const W=300,H=86,px=10,py=14;if(pts.length<2)return '';con
 const fmtN=(v,dec)=>(+v).toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec});
 function digestCard(inArch){const D=weekDays();if(!D.length)return '';const st=weekStory(D),sx=weekIndex(D,'Sensex'),[vp]=weekVerse();
  const W=weekDots(),k=W.filter(x=>x.on).length;let mk='';
- if(sx.length>=2){const a=sx[0],b=sx[sx.length-1],ch=(b.v-a.v)/a.v*100;mk=`<div class="wkm"><div class="wkh"><b>Sensex</b><span class="${ch>=0?'up':'dn'}">${ch>=0?'+':'−'}${Math.abs(ch).toFixed(2)}% this week</span></div>${lineSVG(sx)}<p>${esc(fmtN(a.v,a.dec))} on ${esc(dayName(a.d))} to ${esc(fmtN(b.v,b.dec))} on ${esc(dayName(b.d))}</p></div>`}
+ if(sx.length>=2){const a=sx[0],b=sx[sx.length-1],ch=(b.v-a.v)/a.v*100;mk=`<div class="wkm"><div class="wkh"><b>Sensex</b><span class="${Math.abs(ch)<0.005?'':ch>=0?'up':'dn'}">${Math.abs(ch)<0.005?'Flat':(ch>=0?'+':'−')+Math.abs(ch).toFixed(2)+'%'} this week</span></div>${lineSVG(sx)}<p>${esc(fmtN(a.v,a.dec))} on ${esc(dayName(a.d))} to ${esc(fmtN(b.v,b.dec))} on ${esc(dayName(b.d))}</p></div>`}
  const sid=st?st.last.id:'';
  return `<section class="wkd-card" data-id="cover"><small>${inArch?'This week':'Sunday · your week'}</small><h3>The week in Sutras</h3>
  ${st?`<button class="wks" data-go="${esc(sid)}"><small>Biggest story${st.n>1?` · followed on ${st.n} days`:''}</small><b>${esc(st.last.c.t)}</b></button>`:''}
@@ -216,3 +218,6 @@ function r6init(){if($('.lsh'))return;
   if((e.key=='Enter'||e.key==' ')&&e.target.classList&&e.target.classList.contains('lcard')){e.preventDefault();openSheet(true)}},true);
  addEventListener('pagehide',savePos);document.addEventListener('visibilitychange',()=>{if(document.hidden)savePos();else listenLoad(true)})}
 function r6after(){listenLoad();if(LX.cur&&LX.a&&(!LX.a.paused||LX.a.currentTime>0)){const c=partCard(LX.cur);if(c)markReading(c.id)}if(LX.a)onTime()}
+
+/* earlier days arrive after the first paint: put the right verse of the week in place without redrawing the feed */
+function r6days(){KN=known();const el=fin&&fin.querySelector('.vkeep');if(!el)return;const [p]=weekVerse();if(p&&el.dataset.id!==p.id){const t=document.createElement('div');t.innerHTML=verseCard();if(t.firstElementChild)el.replaceWith(t.firstElementChild)}}
