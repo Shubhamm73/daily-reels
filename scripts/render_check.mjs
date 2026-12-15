@@ -116,7 +116,7 @@ for (const [W, H] of SIZES) {
   if (errs.length) { errs.splice(0).forEach(e => problems.push({size, day: 'start', card: '', type: 'console-error', detail: e})); }
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   if (wide > 1) problems.push({size, day: 'start', card: '', type: 'too-wide', detail: `page is ${wide}px wider than the screen`});
-  await page.click('button[data-f="archive"]');
+  await page.locator('button[data-f="archive"]:visible').first().click();
 
   for (const day of DAYS) {
     const chip = await page.$(`button[data-lib="${day}"]`);
