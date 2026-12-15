@@ -11,4 +11,6 @@
 @keyframes kw-drop{from{opacity:0;transform:translateY(-.7em)}}
 @keyframes kw-skew{from{opacity:0;transform:translateX(.35em) skewX(-16deg)}}
 @keyframes kw-flip{from{opacity:0;transform:perspective(420px) rotateX(-85deg)}}
+/* a card that slides in while you are scrolling shows its headline straight away: words only move on cards that appear while the page is still, so scrolling stays light */
+.post.kq .pt .kw{animation:none}
 @media (prefers-reduced-motion:reduce){.kw{animation:none!important}}

@@ -338,8 +338,7 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .newp svg{width:17px;height:17px;stroke-width:2.6}
 @keyframes newp{from{opacity:0;transform:translate(-50%,-14px)}}
 /* posts */
-/* no content-visibility here: it held back each card's drawing until the card reached the screen, so the cost landed mid-scroll. Pictures are drawn in quiet moments ahead of the screen and given back far away instead */
-.post{outline:none}
+.post{content-visibility:auto;contain-intrinsic-size:auto 460px;outline:none}
 .post:focus-visible{box-shadow:inset 0 0 0 2px var(--ac)}
 .mdh{margin-top:10px;border-radius:16px;border:1px solid #2f3336;aspect-ratio:360/200;background:#050505}
 /* the day's top stories get a taller picture */
@@ -666,6 +665,8 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 @keyframes kw-drop{from{opacity:0;transform:translateY(-.7em)}}
 @keyframes kw-skew{from{opacity:0;transform:translateX(.35em) skewX(-16deg)}}
 @keyframes kw-flip{from{opacity:0;transform:perspective(420px) rotateX(-85deg)}}
+/* a card that slides in while you are scrolling shows its headline straight away: words only move on cards that appear while the page is still, so scrolling stays light */
+.post.kq .pt .kw{animation:none}
 @media (prefers-reduced-motion:reduce){.kw{animation:none!important}}
 /* ---------- item 5: calm motion ---------- */
 /* while a full story is open, the feed behind it holds still */
@@ -3147,7 +3148,7 @@ const nearIO=new IntersectionObserver(es=>{const fm=es.filter(e=>e.isIntersectin
  const b=e.boundingClientRect,r=e.rootBounds;if(r&&b.bottom>r.top-40&&b.top<r.bottom+40)fillArt(el);else artQ.push(el)}flushArt()},{rootMargin:'1400px 0px'});
 /* only the cards near the screen keep their pictures: one that scrolls far away gives its drawing back (its box stays, so nothing moves) and draws again on the way back */
 const farIO=new IntersectionObserver(es=>{for(const e of es)if(!e.isIntersecting){const el=e.target,f=el.querySelector('figure.md');if(f&&!f.dataset.r&&!el.querySelector('.mdh[data-a]')){f.dataset.r='1';f.innerHTML='';nearIO.observe(el)}}},{rootMargin:'4200px 0px'});
-const visIO=new IntersectionObserver(es=>{for(const e of es){const el=e.target;if(e.isIntersecting){el.classList.add('in','on');vis.set(el,e.intersectionRatio)}else{el.classList.remove('on');vis.delete(el)}}
+const visIO=new IntersectionObserver(es=>{for(const e of es){const el=e.target;if(e.isIntersecting){if(scrolling&&!el.classList.contains('in'))el.classList.add('kq');el.classList.add('in','on');vis.set(el,e.intersectionRatio)}else{el.classList.remove('on');vis.delete(el)}}
  if(!scrolling)pickCur()},{threshold:[0,.2,.4,.6,.8,1]});
 function pickCur(){let best=null,r=-1;for(const [el,v] of vis){const b=el.getBoundingClientRect(),fr={top:0,height:innerHeight},mid=fr.top+fr.height*.42,d=Math.abs((b.top+b.bottom)/2-mid),s=v*2-d/fr.height;if(s>r){r=s;best=el}}if(best)focusOn(best)}
 let scrolling=false,scT=0,lastY=0,hidT=0;

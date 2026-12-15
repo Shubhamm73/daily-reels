@@ -147,8 +147,7 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .newp svg{width:17px;height:17px;stroke-width:2.6}
 @keyframes newp{from{opacity:0;transform:translate(-50%,-14px)}}
 /* posts */
-/* no content-visibility here: it held back each card's drawing until the card reached the screen, so the cost landed mid-scroll. Pictures are drawn in quiet moments ahead of the screen and given back far away instead */
-.post{outline:none}
+.post{content-visibility:auto;contain-intrinsic-size:auto 460px;outline:none}
 .post:focus-visible{box-shadow:inset 0 0 0 2px var(--ac)}
 .mdh{margin-top:10px;border-radius:16px;border:1px solid #2f3336;aspect-ratio:360/200;background:#050505}
 /* the day's top stories get a taller picture */
