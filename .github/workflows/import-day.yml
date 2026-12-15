@@ -28,8 +28,9 @@ concurrency:
 
 jobs:
   import:
-    # Scheduled runs start only once the daily routine is live (repository variable DAILY_FEED_LIVE = yes).
-    if: github.event_name == 'workflow_dispatch' || vars.DAILY_FEED_LIVE == 'yes'
+    # The daily routine is live from 16 Dec 2026 (set up 15 Dec), so scheduled runs import every morning.
+    # To pause them, set the repository variable DAILY_FEED_PAUSED to yes.
+    if: github.event_name == 'workflow_dispatch' || vars.DAILY_FEED_PAUSED != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
