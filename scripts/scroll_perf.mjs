@@ -40,6 +40,11 @@ const stopTiming = () => { window.__go = false; const f = window.__fr.slice(2).s
   return {frames: f.length, p50: q(.5), p95: q(.95), slow: f.filter(x => x > 20).length / Math.max(1, f.length), longest: window.__lt}; };
 
 const results = [];
+/* a thumb: repeated swipes up the screen (touch start, a move every 16 ms, lift), like flicking through a feed */
+async function finger(cdp, ms, W, H) { const t = Date.now(); const x = Math.round(W / 2);
+  while (Date.now() - t < ms) { let y = Math.round(H * 0.8); await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y}]});
+    for (let i = 0; i < 14; i++) { y -= 36; await cdp.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x, y}]}); await new Promise(r => setTimeout(r, 16)); }
+    await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []}); await new Promise(r => setTimeout(r, 120)); } }
 async function wheel(page, ms, dy) { const t = Date.now(); while (Date.now() - t < ms) { await page.mouse.wheel(0, dy); await page.waitForTimeout(16); } }
 
 for (const [W, H, rate, name] of [[390, 844, 4, 'phone'], [1440, 900, 2, 'laptop']]) {
@@ -62,7 +67,7 @@ for (const [W, H, rate, name] of [[390, 844, 4, 'phone'], [1440, 900, 2, 'laptop
   results.push({where: `${name} feed down, main thread ms: ` + Object.entries(tot).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, v]) => `${k} ${Math.round(v)}`).join(', ')});
   await run('feed, back up', () => wheel(page, 2500, -160));
   /* a phone is scrolled by a finger, not a wheel: the same swipe as a real thumb, with no pointer resting on the cards */
-  if (name === 'phone') await run('feed, down by finger', () => cdp.send('Input.synthesizeScrollGesture', {x: Math.round(W / 2), y: Math.round(H * 0.75), yDistance: -6000, speed: 1700, gestureSourceType: 'touch', preventFling: true}));
+  if (name === 'phone') await run('feed, down by finger', () => finger(cdp, 4000, W, H));
   await cdp.send('Emulation.setCPUThrottlingRate', {rate: 1});
   const btn = await page.$('article.post .act.dd'); if (btn) { await btn.click(); await page.waitForTimeout(900); }
   await cdp.send('Emulation.setCPUThrottlingRate', {rate});
