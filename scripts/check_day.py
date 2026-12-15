@@ -472,6 +472,23 @@ def check_cards(D):
         D.bad('day', f'only {len(entr)} different entrances (at least 7)')
     if len(back) < 6:
         D.bad('day', f'only {len(back)} different backgrounds (at least 6)')
+    # within the day: no two cards share the same picture, composed scene, chart or whole motion
+    same_art, same_kit, same_v, same_fx = {}, {}, {}, {}
+    for kind, i, c in cards(d):
+        w = where(kind, i, c)
+        a = c.get('art')
+        if isinstance(a, dict) and a.get('s') not in ('poem', 'chalk'):
+            same_art.setdefault(canon(a), []).append(w)
+        if isinstance(a, dict) and a.get('s') == 'kit':
+            same_kit.setdefault((a.get('set'), tuple(sorted(str(x.get('p', '')) for x in a.get('parts') or [] if isinstance(x, dict)))), []).append(w)
+        if isinstance(c.get('v'), dict):
+            same_v.setdefault(canon(c['v']), []).append(w)
+        if c.get('fx'):
+            same_fx.setdefault(str(c['fx']), []).append(w)
+    for what, m in (('picture', same_art), ('composed scene (same place and parts)', same_kit), ('chart', same_v), ('motion', same_fx)):
+        for ws in m.values():
+            if len(ws) > 1:
+                D.bad('day', f'same {what} on {len(ws)} cards: {", ".join(ws)}')
     # no part of a card's motion (entrance, background or headline) equals the same part on the card before it
     for kind in KINDS:
         prev = None

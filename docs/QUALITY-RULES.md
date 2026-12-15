@@ -30,7 +30,9 @@ under "What the checkers cannot verify".
 
 - `tone` matches the story honestly: `grim` for deaths and disasters, `tense` for conflict and risk,
   `steady` for routine, `hopeful` and `upbeat` only when the news is genuinely good.
-- Grim and tense cards get no cheerful scenes, skies, poses or parts, and soft motion only. **[checked]**
+- Grim and tense cards get no cheerful scenes, skies, poses or parts, and soft motion only. The checker also
+  checks that `tone` and `mood` agree (a grim story is never `up`, an upbeat market is never `down`).
+  **[checked]**
 - Deaths, disasters and violence: name the place and the number, show the response (rescuers, aid), never
   the injured or dead. No gore, no faces of victims, no jokes.
 - People are drawn with dignity: no caricature, no mocking features, skin tones from the kit's range chosen
@@ -89,6 +91,10 @@ under "What the checkers cannot verify".
 ## 9. Uniqueness
 
 - No key repeats history; no headline shares more than 4 fingerprint words with an earlier one. **[checked]**
+- Within a day, no two cards share the same picture, composed scene (same set and parts), chart or whole
+  motion; a preset scene is used by at most 2 cards. **[checked]**
+- Nothing repeats the last 7 days: no identical picture, composed scene, chart or headline, and no topic
+  reuses yesterday's motion. **[checked]**
 - Two stories on the same event are merged into one card with the strongest facts.
 
 ## 10. On screen
@@ -96,6 +102,52 @@ under "What the checkers cannot verify".
 - Every card renders in Chrome at 390x844 and 1440x900 with no console errors, no cut-off text and no blank
   pictures, in the feed and in its full story. **[checked by render_check]**
 - The newest day opens first; a missing day shows the newest one and says which day it is.
+
+## 11. Good and bad, by example
+
+The good examples are real cards from 15 Dec 2026 (the full JSON is in DATA-SPEC section 11).
+
+### A picture made for its story
+
+- Good: the Gansu earthquake. A snowy mountain village with collapsed mud-brick houses, rescuers and a
+  relief tent, pines on the slope. It shows the place, the season and the response, and nobody hurt.
+- Good: the India–US trade deal. Indian and US flags at a port, a cargo ship and crates, two officials
+  shaking hands: who agreed, and what it is about (goods crossing).
+- Good: Saudi Arabia skipping the G20. An empty chair with a Saudi flag between two seated leaders. One
+  object carries the whole story.
+- Bad: a generic "earthquake" icon, a cracked-ground clip-art or a red alert sign. It could sit on any
+  quake story in any country.
+- Bad: two smiling figures and confetti for a summit that ended in a walk-out (wrong tone), or the same
+  handshake scene on two cards in a day (repeats; the checker rejects it).
+- Bad: a likeness of a real leader, a photo, a logo or anything traced from someone else's art.
+
+### A headline treatment that fits
+
+The headline treatment is the lettering (`ty`, chosen by tone unless set) plus the headline part of `fx`.
+
+- Good: the Gansu earthquake uses the quiet `blur` landing, so the words settle slowly, in the sombre
+  lettering the app picks for grim cards.
+- Good: Oracle's results use the clean report lettering with a crisp `drop`: a business story, told
+  plainly.
+- Good: a poem in `ink` lettering with a calm `rise`, so it reads like a page, not a poster.
+- Bad: a bouncy `scale` or a spinning headline on a disaster, a famine or a death toll.
+- Bad: the same lettering and landing on every card, so the feed has one voice from top to bottom.
+- Bad: ALL CAPS, exclamation marks or puns on serious news.
+
+### A data visual that says one thing
+
+- Good: "US tariff on each country's goods": five bars, India highlighted at 17% beside Bangladesh,
+  Indonesia, Vietnam and China. One look tells you India got the best deal.
+- Good: Monday's Nifty and Sensex on a fixed scale of 1% either way, so a near-flat day looks near-flat.
+- Good: "Of at least 57 dead, 32 were due to be exchanged": a donut that shows the part inside the whole,
+  with the total in the middle.
+- Good: Planet X2's distance with the model estimates dashed, and the caption saying they are estimates.
+- Bad: a 12-bar chart with long labels that wrap on a phone, or two ideas on one chart.
+- Bad: a half-point market move drawn on a scale that fills the frame, so it looks like a crash.
+- Bad: plain amounts drawn as circles of different sizes, a 3D bar, or a stacked bar whose parts don't add
+  up to the total.
+- Bad: the same chart form on every card in a list (five bar charts in a row); pick the shape that fits
+  each story (bars, split, donut, timeline, gauge, stat, steps).
 
 ## What the checkers cannot verify
 
