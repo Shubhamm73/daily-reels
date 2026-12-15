@@ -6,9 +6,9 @@ function openLB(fig,p){if(!fig)return;
  /* the copy gets its own ids, so its gradients still work if the feed lets go of the original */
  let h=fig.outerHTML;const ids=[...h.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
  for(const id of new Set(ids)){const e=id.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp(`(\\sid=")${e}(")`,'g'),`$1${id}_lb$2`).replace(new RegExp(`(url\\(#)${e}(\\))`,'g'),`$1${id}_lb$2`).replace(new RegExp(`(href="#)${e}(")`,'g'),`$1${id}_lb$2`)}
- const inStory=!!fig.closest('.dp'),t=p?(p.sh||p.t||''):'',sec=fig.closest('.dsec'),cap=sec&&sec.querySelector('h4')?sec.querySelector('h4').textContent.replace(/^\d+\s*/,''):'';
+ const inStory=!!fig.closest('.dp'),t=p?(p.t||p.sh||''):'',sec=fig.closest('.dsec'),cap=sec&&sec.querySelector('h4')?sec.querySelector('h4').textContent.replace(/^\d+\s*/,''):'';
  lbx.innerHTML=`<button class="lbc" aria-label="Close picture">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'}</button><div class="lbin">${h}</div><div class="lbt">${t?`<p>${esc(t)}</p>`:''}${cap?`<small>${esc(cap)}</small>`:''}${p&&!inStory?`<button class="lbgo" data-lbgo="${esc(p.id)}">Read the story</button>`:''}</div>`;
- lbx.style.cssText=fig.getAttribute('style')||'';
+ const host=fig.closest('[data-id],.dp');lbx.style.cssText=(host&&host.getAttribute('style')||'')+';'+(fig.getAttribute('style')||'');
  lbx.querySelectorAll('[data-r],[data-a]').forEach(x=>{x.removeAttribute('data-r');x.removeAttribute('data-a')});
  lbx.classList.add('open');document.documentElement.classList.add('lock');
  smil(lbx,1);
