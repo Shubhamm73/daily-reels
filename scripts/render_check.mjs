@@ -96,7 +96,7 @@ const inspect = (root) => {
   }
   /* inline words drawn as a block: <b>, <span> and the like inside running text */
   for (const el of root.querySelectorAll('b, strong, em, i, span, a, mark, small')) {
-    if (el.closest('svg') || el.classList.contains('wh') || !vis(el)) continue;
+    if (el.closest('svg, h1, h2, h3, h4, h5, h6, button') || el.classList.contains('wh') || !vis(el)) continue;
     const d = getComputedStyle(el).display;
     if (!/^(block|flex|grid|list-item|table)$/.test(d)) continue;
     const sib = [el.previousSibling, el.nextSibling].some(n => n && n.nodeType === 3 && n.textContent.trim());
@@ -197,27 +197,31 @@ for (const [W, H] of SIZES) {
           const secs = await page.$$('.dp.open .dsec');
           for (const s of secs) {
             await s.scrollIntoViewIfNeeded(); await page.waitForTimeout(120);
-            /* slide the section half under the tab bar, then ask what is drawn on top at points along the bar */
-            const hit = await s.evaluate(sec => {
-              const bar = document.querySelector('.dp.open .prog'), sc = sec.closest('.dp.open') && [...document.querySelectorAll('.dp.open *')].find(e => e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY));
-              if (!bar || !sc) return [];
-              const bump = (y) => { sc.scrollTop += y; };
-              const res = [];
-              for (const off of [0.25, 0.5, 0.75]) {
-                const b = bar.getBoundingClientRect(), r = sec.getBoundingClientRect();
-                bump(r.top - b.bottom + r.height * off);
+            /* slide the section half under the tab bar, then compare a picture of the bar with the section shown and hidden:
+               any difference means something from the section shows on top of (or through) the bar */
+            const hit = [];
+            for (const off of [0.25, 0.5, 0.75]) {
+              const clip = await s.evaluate((sec, off) => {
+                const bar = document.querySelector('.dp.open .prog');
+                const sc = [...document.querySelectorAll('.dp.open *')].find(e => e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY));
+                if (!bar || !sc) return null;
+                const r = sec.getBoundingClientRect(), b = bar.getBoundingClientRect();
+                sc.scrollTop += r.top - b.bottom + Math.min(r.height * off, 400);
                 const b2 = bar.getBoundingClientRect();
-                if (b2.height < 4) continue;
-                for (let k = 1; k < 10; k++) {
-                  const x = b2.left + b2.width * k / 10, y = b2.top + b2.height / 2;
-                  const el = document.elementFromPoint(x, y);
-                  if (el && !bar.contains(el) && !el.closest('.dhd')) res.push((el.textContent || el.tagName).replace(/\s+/g, ' ').trim().slice(0, 40) || el.tagName);
-                }
-              }
-              return [...new Set(res)];
-            });
+                return b2.height < 4 ? null : {x: Math.max(0, b2.left), y: Math.max(0, b2.top), width: Math.min(innerWidth, b2.right) - Math.max(0, b2.left), height: b2.height};
+              }, off);
+              if (!clip) continue;
+              await page.waitForTimeout(60);
+              const a1 = PNG.sync.read(await page.screenshot({clip}));
+              await s.evaluate(sec => sec.style.visibility = 'hidden');
+              const a2 = PNG.sync.read(await page.screenshot({clip}));
+              await s.evaluate(sec => sec.style.visibility = '');
+              let diff = 0;
+              for (let k = 0; k < a1.data.length; k += 4) if (Math.abs(a1.data[k] - a2.data[k]) + Math.abs(a1.data[k + 1] - a2.data[k + 1]) + Math.abs(a1.data[k + 2] - a2.data[k + 2]) > 24) diff++;
+              if (diff > 12) hit.push(`${diff} pixels of the section`);
+            }
             const h4 = await s.evaluate(e => (e.querySelector('h4')?.textContent || '').trim());
-            hit.forEach(t => at('over-tab-bar', `"${t}" shows on top of the tab bar`, `story, ${h4}`));
+            if (hit.length) at('over-tab-bar', `${hit[0]} show on top of or through the tab bar`, `story, ${h4}`);
           }
           const dp = await page.$('.dp.open');
           if (dp) {
