@@ -583,8 +583,10 @@ function artFor(p){if(!p)return null;let a=p.art&&SC[p.art.s]?p.art:ARTD[p.t];
  if(a)return a;
  const t=String(p.t||''),L=t.toLowerCase(),F=flagsIn(t),tp=p.tp;
  if(tp=='poem'){const m=/moon|night|star|wish|desire/.test(L)?'stars':/heart|love/.test(L)?'heart':/garden|flower|spring/.test(L)?'garden':/sun|light|morning/.test(L)?'sunlight':/slow|patien|season|wait/.test(L)?'seasons':/mirror|self|bad/.test(L)?'mirror':/call|phone|far|home|miss/.test(L)?'phone':/weight|heavy|silent|unspoken/.test(L)?'weight':'moon';return {s:'poem',m}}
- if(['micro','game','psych','pers','ethics','math','ml','philo','cs','ai'].includes(tp)){const parts=t.split(/:\s*/),head=parts[0].length<=26?parts[0]:parts[0].split(' ').slice(0,4).join(' ');
-  const rest=(parts[1]||'').split(' '),l2=[];let cur='';for(const w of rest){if((cur+' '+w).trim().length>24){l2.push(cur.trim());cur=w}else cur+=' '+w}if(cur.trim())l2.push(cur.trim());
+ if(['micro','game','psych','pers','ethics','math','ml','philo','cs','ai'].includes(tp)){const ci=t.indexOf(': '),hasH=ci>0&&ci<=30,wrap=(s,W)=>{const o=[];let c='';for(const w of s.split(' ').filter(Boolean)){if(c&&(c+' '+w).length>W){o.push(c);c=w}else c=c?c+' '+w:w}if(c)o.push(c);return o};
+  /* every word is kept: wrap wider (the board shrinks the writing to fit) until it fits in three lines */
+  let W=22,l2;do{l2=wrap(hasH?t.slice(ci+2):t,W);W+=2}while(l2.length>(hasH?2:3)&&W<60);
+  const head=hasH?t.slice(0,ci):l2.shift();
   const IC={micro:'coin',game:'target',psych:'brain',pers:'chat',ethics:'scale',math:'target',cs:'server',ai:'chip',ml:'gear',philo:'book'};
   return {s:'chalk',i:typeof pico=='function'?(PICO.find(([re])=>re.test(t))||[0,IC[tp]])[1]:IC[tp],lines:[head,...l2.slice(0,2)],cap:t}}
  const tag=F.length?'':'';
