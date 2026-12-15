@@ -7,10 +7,10 @@ Testing limits: cloud Chrome only, 60 Hz. Real Samsung S23 Ultra, real Safari an
 ## Done
 - [x] 0. Split index.html into `src/` with a build step (`node tools/build.mjs`); output stays one index.html.
 - [x] 8. Missing day: when today's file isn't out, show the newest day and say clearly which day it is.
+- [x] 15 Dec feed: a real feed for 15 Dec (data files only).
+- [x] 6a. New day-data format: written up in docs/DATA-SPEC.md (format 2). Every card carries its own tone, mood, art, prop and motion; lettering (`ty`), composed pictures (`art.s = kit`) and hero cards are filled in by items 1 and 3.
 
 ## To do (in this order)
-- [ ] 15 Dec feed: write a real feed for 15 Dec (data files only).
-- [ ] 6a. New day-data format: every card carries its own art, type, chart and motion plan, so new days look as good as hand-made ones (the 13 and 14 Dec art plans now live inside the app code).
 - [ ] 1. Fonts: bold, expressive headline lettering for each topic, tone and situation (width, weight, kinetic type); body stays easy to read; free fonts, stored in the repo.
 - [ ] 2. Art quality: find and fix every weak picture and chart, today's and in how future cards are drawn.
 - [ ] 3. Unique art: each story drawn from its own subject, place and event. Larger kit of well-drawn parts (places, landmarks, objects, maps, poses) composed from each card's facts, plus a bespoke drawing for the top 3 to 5 stories.
