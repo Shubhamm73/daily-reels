@@ -77,3 +77,14 @@ Root cause, from the Gansu quake story: every part (headline, hook, text, number
 ## Tablet layout (his Android tablet in landscape, 15 Dec evening)
 
 - [x] 41. On a tablet the full story sits beside the side menu, never under it, in both orientations, at widths 768 to 1366. Cause: the story page takes its place from the middle column, measured only on a resize event; Android can fire that before the page has laid itself out again, which left the story full width under the menu. Now measured again whenever the column, the menu or the window changes size, after rotating, and each time a story opens. Offline copy dr-v8 so his tablet drops the old build. Checked in a desktop browser at 768, 800, 1024, 1280 and 1366 wide, and turning 800 to 1280 with a story open. Untested: his real Android tablet.
+
+## Round 6 (15 Dec evening, his voice call): seven additions, in this order
+
+- [ ] 42. Listen mode. A "Today's briefing" card on top of For you opens a calm, minimal listen screen: one play button, chapters, the card being read lit up, speed, and it keeps playing with the screen off (Media Session). The briefing runs 5 to 6 minutes at most, in this order: opening, news, markets, lessons, shayari and poems (Hindi in Hindi, English in English), the shloka read slowly, its meaning and how to use it today, a short close. Narration is Hinglish, as he speaks: Hindi in Devanagari with English words left in Roman, one Kokoro voice (free, open source). The audio is made once a day in the GitHub Action after the morning import, kept small, and saved for offline.
+- [ ] 43. Go deeper: a "Why it matters" line you can open under each card, without leaving the feed.
+- [ ] 44. Weekly digest on Sundays: the week's biggest story, a chart of how markets moved through the week, and the week's verse.
+- [ ] 45. Streaks without guilt: a quiet count of days read and this week's dots; no streak to lose, no nagging.
+- [ ] 46. A verse to keep: one shloka pinned at the top of For you for the week; any verse card can be kept instead.
+- [ ] 47. Story follow-ups: when a story you liked or saved gets news, the new card says so and links to the first card, and the first card points forward to the update. Never a repeat: the checker stops an update from repeating the earlier card's facts.
+- [ ] 48. Your own notes: a one-line note on any post, kept on this device only, shown on the card and in a Notes tab on the You page.
+- [ ] 49. Data rules, checker and the morning prompt cover the new fields (listen script, follow-up links); the prompt change goes to Shubham for a yes before the routine changes.
