@@ -1,0 +1,122 @@
+#!/usr/bin/env node
+/* Feel check: every new tap, swipe and screen of the search and feel pass, in real headless Chrome,
+   at phone 390x844 (touch), tablet landscape 1024x768 (touch) and laptop 1280x800 (mouse).
+   For each size it saves screenshots of each screen and times every frame of each gesture
+   (CPU slowed 4x on phone, 3x on tablet, 2x on laptop), and reports console and page errors.
+   Usage:  node scripts/feel_check.mjs [--out DIR]
+   Needs:  npm i --no-save playwright-core  and Google Chrome (or set CHROME_PATH)
+   Exit:   0 clean, 1 errors or a gesture that missed the budget */
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {chromium} from 'playwright-core';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = path.resolve(process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : path.join(ROOT, 'feel-check'));
+fs.mkdirSync(OUT, {recursive: true});
+const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.css': 'text/css', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4'};
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
+  const f = path.join(ROOT, p);
+  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, {'content-type': MIME[path.extname(f)] || 'application/octet-stream'}); fs.createReadStream(f).pipe(res);
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const BASE = `http://127.0.0.1:${server.address().port}/`;
+const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/index.json'), 'utf8'));
+const NEWEST = [...(index.days || []).map(d => d.date || d)].sort().pop();
+const exe = process.env.CHROME_PATH || ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium'].find(p => fs.existsSync(p));
+const browser = await chromium.launch(exe ? {executablePath: exe} : {channel: 'chrome'});
+const startTiming = () => {
+  window.__fr = []; window.__lt = 0; let last = performance.now();
+  try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__lt = Math.max(window.__lt, e.duration); }).observe({type: 'longtask'}); } catch (e) {}
+  const tick = (t) => { window.__fr.push(t - last); last = t; if (window.__go) requestAnimationFrame(tick); };
+  window.__go = true; requestAnimationFrame(tick);
+};
+const stopTiming = () => { window.__go = false; const f = window.__fr.slice(2).sort((a, b) => a - b); const q = (p) => f[Math.min(f.length - 1, Math.floor(f.length * p))] || 0;
+  return {frames: f.length, p50: q(.5), p95: q(.95), max: f[f.length - 1] || 0, slow: f.filter(x => x > 20).length / Math.max(1, f.length), longest: window.__lt}; };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const results = [], problems = [];
+for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 768, 3, 'tablet-landscape', true], [1280, 800, 2, 'laptop', false]]) {
+  const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: touch ? (W < 600 ? 3 : 2) : 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
+  await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{localStorage.setItem('dr_kn',JSON.stringify(['x']))}catch(e){}})()`);
+  const page = await ctx.newPage();
+  const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message)); page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
+  await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1800);
+  const cdp = await ctx.newCDPSession(page);
+  const shot = async (k) => { await page.waitForTimeout(450); await page.screenshot({path: path.join(OUT, `${name}-${k}.png`)}); };
+  const T = (type, pts) => cdp.send('Input.dispatchTouchEvent', {type, touchPoints: pts});
+  /* one finger drag from a to b over ms, a move every 16 ms */
+  const drag = async (x0, y0, x1, y1, ms = 320, hold = 0) => { await T('touchStart', [{x: x0, y: y0}]); if (hold) await wait(hold); const n = Math.max(4, Math.round(ms / 16));
+    for (let i = 1; i <= n; i++) { await T('touchMove', [{x: Math.round(x0 + (x1 - x0) * i / n), y: Math.round(y0 + (y1 - y0) * i / n)}]); await wait(16); } await T('touchEnd', []); };
+  const tap = async (sel) => { const b = await page.$(sel); if (!b) { problems.push(`${name}: no ${sel}`); return false; } const r = await b.boundingBox(); if (touch) { await T('touchStart', [{x: r.x + r.width / 2, y: r.y + r.height / 2}]); await wait(40); await T('touchEnd', []); } else await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2); return true; };
+  const run = async (what, fn) => { await cdp.send('Emulation.setCPUThrottlingRate', {rate}); await page.evaluate(startTiming); try { await fn(); } catch (e) { problems.push(`${name} ${what}: ${e.message}`); } const r = await page.evaluate(stopTiming); await cdp.send('Emulation.setCPUThrottlingRate', {rate: 1}); results.push({size: name, cpu: rate, what, ...r}); };
+  const E = (f, a) => page.evaluate(f, a);
+  const pg = () => E(() => (document.scrollingElement || document.documentElement).scrollTop);
+
+  await shot('01-feed');
+  /* scroll the feed */
+  await run('feed scroll', async () => { if (touch) { const t = Date.now(); while (Date.now() - t < 3500) await drag(W / 2, H * .8, W / 2, H * .3, 220); } else { const t = Date.now(); while (Date.now() - t < 3500) { await page.mouse.wheel(0, 120); await wait(16); } } });
+  await shot('02-feed-scrolled-header');
+  await E(() => scrollTo(0, 0)); await wait(400);
+  /* double-tap like on the first card's text */
+  const card = await page.$('article.post .ph1');
+  if (card && touch) { const r = await card.boundingBox(); const x = r.x + r.width / 2, y = r.y + Math.min(30, r.height / 2);
+    await run('double-tap like', async () => { await T('touchStart', [{x, y}]); await wait(30); await T('touchEnd', []); await wait(90); await T('touchStart', [{x, y}]); await wait(30); await T('touchEnd', []); await wait(200); await page.screenshot({path: path.join(OUT, `${name}-03-heart.png`)}); await wait(700); });
+    const liked = await E(() => Object.keys(JSON.parse(localStorage.getItem('dr_liked') || '{}')).length); if (!liked) problems.push(`${name}: double-tap did not like`);
+    await shot('04-toast-undo');
+    await tap('.toast .tu'); await wait(300);
+    /* long-press peek */
+    await T('touchStart', [{x, y}]); await wait(700); await page.screenshot({path: path.join(OUT, `${name}-05-peek.png`)}); if (!(await E(() => !!document.querySelector('.peek.on')))) problems.push(`${name}: long-press peek did not open`); await T('touchEnd', []); await wait(400);
+    if (await E(() => !!document.querySelector('.peek.on'))) problems.push(`${name}: peek stayed open after letting go`);
+    if (await E(() => !!document.querySelector('.dp.open'))) { problems.push(`${name}: letting go of peek opened the story`); await E(() => history.back()); await wait(600); }
+    /* pull to refresh */
+    await run('pull to refresh', async () => { await T('touchStart', [{x: W / 2, y: 140}]); for (let i = 1; i <= 16; i++) { await T('touchMove', [{x: W / 2, y: 140 + i * 13}]); await wait(16); } await page.screenshot({path: path.join(OUT, `${name}-06-pull.png`)}); await T('touchEnd', []); await wait(1200); });
+  }
+  /* open a story with a tap on the card, close it with an edge swipe (touch) or Back (mouse) */
+  await E(() => scrollTo(0, 0)); await wait(300);
+  await run('open story', async () => { await tap('article.post .ph1'); await wait(1100); });
+  if (!(await E(() => !!document.querySelector('.dp.open')))) problems.push(`${name}: tapping a card did not open the story`);
+  await shot('07-story');
+  await run('story mode', async () => { await tap('.dp .cgo'); await wait(2600); });
+  await shot('08-story-mode');
+  if (!(await E(() => !!document.querySelector('.cine.on')))) problems.push(`${name}: story mode did not open`);
+  await page.keyboard.press('Escape'); await wait(500);
+  await run('close story', async () => { if (touch) await drag(6, H / 2, W * .7, H / 2, 260); else { await page.keyboard.press('Escape'); } await wait(900); });
+  if (await E(() => !!document.querySelector('.dp.open'))) { problems.push(`${name}: story did not close`); await page.keyboard.press('Escape'); await wait(600); }
+  /* search */
+  await run('open search', async () => { if (W >= 1100) await page.click('.srch input'); else await tap('.hb.sxo'); await wait(700); });
+  await shot('09-search-start');
+  await run('type in search', async () => { if (W >= 1100) await page.type('.srch input', 'crude oil', {delay: 110}); else await page.type('.sx .sxf input', 'crude oil', {delay: 110}); await wait(300); await page.keyboard.press('Enter'); await wait(900); });
+  await shot('10-search-results');
+  const nres = await E(() => document.querySelectorAll('.sxr-row').length); if (!nres) problems.push(`${name}: search for crude oil found nothing`);
+  await run('search tabs', async () => { for (const k of ['News', 'Markets', 'Top']) { await E(k => { const b = [...document.querySelectorAll('.sxtabs button')].find(b => b.textContent.trim().startsWith(k)); b && b.click(); }, k); await wait(500); } });
+  await shot('11-search-tab');
+  await E(() => { const b = document.querySelector('.sxr-row'); b && b.click(); }); await wait(1000); await shot('12-search-opened-story');
+  await E(() => history.back()); await wait(700); await E(() => { if (typeof closeSearch === 'function') closeSearch(); }); await page.keyboard.press('Escape'); await wait(400);
+  await E(() => { const c = document.querySelector('.sxc,.sxbk'); if (document.querySelector('.sx.in') && c) c.click(); }); await wait(500);
+  /* lessons tabs */
+  await E(() => { const b = [...document.querySelectorAll('[data-f="lessons"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
+  await shot('13-lessons');
+  await run('lessons tab swipe', async () => { if (touch) { await drag(W * .8, H * .55, W * .2, H * .55, 300); await wait(700); } else { await page.click('.htabs [data-lt="1"]'); await wait(700); } });
+  await shot('14-shastras-vedas');
+  const lt = await E(() => document.querySelector('.htabs [data-lt="1"]').classList.contains('on')); if (!lt) problems.push(`${name}: Shastras and Vedas tab did not open`);
+  if (touch) { await drag(W * .2, H * .55, W * .8, H * .55, 300); await wait(700); } else { await page.click('.htabs [data-lt="0"]'); await wait(700); }
+  /* You page with the two switches */
+  await E(() => { const b = [...document.querySelectorAll('[data-f="you"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
+  await shot('15-you-switches');
+  /* the end of For you */
+  await E(() => { const b = [...document.querySelectorAll('[data-f="all"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
+  await E(() => { const c = document.querySelector('.cup'); if (c) c.scrollIntoView({block: 'center'}); }); await wait(900); await shot('16-caught-up');
+  /* offline note */
+  await ctx.setOffline(true); await E(() => dispatchEvent(new Event('offline'))); await shot('17-offline'); await ctx.setOffline(false); await E(() => dispatchEvent(new Event('online')));
+  for (const e of errs) problems.push(`${name}: ${e}`);
+  await ctx.close();
+}
+await browser.close(); server.close();
+let miss = 0;
+for (const r of results) { const bad = r.p95 > 34 || r.slow > 0.15; if (bad) miss++;
+  console.log(`${bad ? 'SLOW' : 'OK  '} ${r.size} (CPU ${r.cpu}x slower) ${r.what}: ${r.frames} frames, median ${r.p50.toFixed(1)} ms, 95% under ${r.p95.toFixed(1)} ms, worst ${r.max.toFixed(0)} ms, ${(r.slow * 100).toFixed(0)}% over 20 ms, longest task ${Math.round(r.longest)} ms`); }
+for (const p of problems) console.log('PROBLEM ' + p);
+fs.writeFileSync(path.join(OUT, 'report.txt'), results.map(r => JSON.stringify(r)).join('\n') + '\n' + problems.join('\n'));
+process.exit(problems.length || miss ? 1 : 0);

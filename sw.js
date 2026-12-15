@@ -1,5 +1,5 @@
 /* Sutras service worker: the app opens offline, and each day's news is always fetched fresh first. */
-const V='dr-v10',SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon.svg','./fonts/inter-latin.woff2'];
+const V='dr-v11',SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon.svg','./fonts/inter-latin.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&!k.startsWith('sutras-audio')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const put=(name,req,res)=>{if(res&&(res.ok||res.type==='opaque')){const c=res.clone();caches.open(name).then(x=>x.put(req,c)).catch(()=>{})}return res};
@@ -17,3 +17,9 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
   e.respondWith(fetch(r).then(res=>(r.mode==='navigate'&&res.status===404)?caches.match('./index.html',{ignoreSearch:true}).then(m=>m||res):put(V,key,res)).catch(()=>caches.match(key,{ignoreSearch:true}).then(m=>m||caches.match('./',{ignoreSearch:true}))));return}
  /* icons and other files: saved copy first */
  e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>put(V,r,res))))});
+/* the app asks, once it is idle, for the last week of days and the fonts to be kept ready for offline reading */
+const FONTS=['anybody-latin','bricolage-latin','caveat-latin','cormorant-italic-latin','cormorant-italic-latin-ext','fraunces-latin','fraunces-italic-latin','inter-latin','inter-latin-ext','newsreader-latin','noto-serif-devanagari','space-grotesk-latin'].map(f=>'./fonts/'+f+'.woff2');
+self.addEventListener('message',e=>{const w=e.data&&e.data.warm;if(!Array.isArray(w))return;const base=new URL(self.registration.scope).pathname;
+ const days=w.filter(x=>typeof x=='string'&&/^data\/[a-z0-9-]+\.json$/.test(x)).slice(0,12);
+ e.waitUntil(caches.open(V).then(async c=>{for(const f of FONTS){if(!(await c.match(f)))try{const r=await fetch(f);if(r.ok)await c.put(f,r)}catch(x){}}
+  for(const d of days){const key=base+d;if(/day-/.test(d)&&await c.match(key,{ignoreSearch:true}))continue;try{const r=await fetch(d,{cache:'no-cache'});if(r.ok)await c.put(key,r)}catch(x){}}}))});

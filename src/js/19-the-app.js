@@ -3,9 +3,9 @@
 const dev=document.createElement('div');dev.className='device vph';dev.id='app';dev.style.cssText=vars(TOP.news);
 const sideH=`<div class="edge" aria-hidden="true"></div><nav class="side" aria-label="Menu"><button class="mark" data-f="all" aria-label="For you">${ic('logo')}</button>${MENU.map(([k,l,i])=>`<button class="it${k=='all'?' on':''}" data-f="${k}">${ic(i)}<span>${l}</span></button>`).join('')}<div class="sep"></div><button class="it" data-f="you">${ic('user')}<span>You</span></button><button class="it" data-f="archive">${ic('arch')}<span>Archive</span></button><button class="it inst" hidden>${ic('dl')}<span>Install app</span></button><p class="hint">Hover or tap the left edge to open</p></nav>`;
 dev.innerHTML=`<div class="bgl" aria-hidden="true"><i></i><i></i><i></i></div><div class="app">${sideH}
- <div class="col"><header class="hdr"><button class="mark" data-f="all" aria-label="For you">${ic('logo')}</button><h2>For you</h2><div class="sub"><span class="chip dte"></span><span class="chip stk"></span><button class="hb fs" aria-label="Full screen" hidden>${ic('full')}</button><button class="hb inst" aria-label="Install app" hidden>${ic('dl')}</button><button class="hb you" data-f="you" aria-label="You: saved, liked and notes">${ic('user')}</button><button class="hb ar" data-f="archive" aria-label="Archive">${ic('arch')}</button></div></header>
+ <div class="col"><header class="hdr"><button class="mark" data-f="all" aria-label="For you">${ic('logo')}</button><h2>For you</h2><div class="sub"><span class="chip dte"></span><span class="chip stk"></span><button class="hb fs" aria-label="Full screen" hidden>${ic('full')}</button><button class="hb inst" aria-label="Install app" hidden>${ic('dl')}</button><button class="hb you" data-f="you" aria-label="You: saved, liked and notes">${ic('user')}</button><button class="hb ar" data-f="archive" aria-label="Archive">${ic('arch')}</button></div><div class="htabs" role="tablist" aria-label="Lessons" hidden><button role="tab" data-lt="0"><span>Lessons</span></button><button role="tab" data-lt="1"><span>Shastras and Vedas</span></button><i class="hln"></i></div></header>
  <button class="newp" hidden>${ic('upa')}New posts</button>
- <main class="feed" id="feed" aria-live="polite"><div class="feedin"><div class="load"><i></i><i></i><i></i><span>Getting today’s posts…</span></div></div></main>
+ <main class="feed" id="feed" aria-live="polite"><div class="feedin"><div class="load skl" aria-label="Getting today’s posts"><span class="vh">Getting today’s posts…</span>${skelPosts(4)}</div></div></main>
  <div class="dp" role="dialog" aria-modal="true" aria-label="Full story"></div>
  <nav class="bnav" aria-label="Menu">${MENU.map(([k,l,i])=>`<button data-f="${k}" class="${k=='all'?'on':''}">${ic(i)}<span>${l.replace('World now','World')}</span></button>`).join('')}</nav></div>
  <aside class="rail"><label class="srch">${ic('search')}<input type="search" placeholder="Search posts" aria-label="Search posts" autocomplete="off"></label><div class="sres" hidden></div><div class="rbox"></div></aside></div>
@@ -30,7 +30,7 @@ addEventListener('resize',()=>{lay();layLater()},{passive:true});
 addEventListener('orientationchange',()=>{layLater();setTimeout(lay,300)},{passive:true});
 addEventListener('pageshow',layLater);
 if(window.ResizeObserver){const ro=new ResizeObserver(layLater);ro.observe(document.documentElement);ro.observe(colEl);side&&ro.observe(side)}
-let toastT;function toast(s){const t=$('.toast');t.textContent=s;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+let toastT;function toast(s,undo){const t=$('.toast');t.textContent=s;t._u=undo||null;t.classList.toggle('hasu',!!undo);if(undo)t.insertAdjacentHTML('beforeend','<button class="tu">Undo</button>');t.classList.remove('show');void t.offsetWidth;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>{t.classList.remove('show');t._u=null},undo?4200:2200)}
 
 /* the moving background follows the post on screen */
 let curP=null,t0=0,seenT=0;
@@ -60,7 +60,7 @@ const visIO=new IntersectionObserver(es=>{if(PERF.has('noio'))return;for(const e
 function pickCur(){let best=null,r=-1;for(const [el,v] of vis){const b=el.getBoundingClientRect(),fr={top:0,height:innerHeight},mid=fr.top+fr.height*.42,d=Math.abs((b.top+b.bottom)/2-mid),s=v*2-d/fr.height;if(s>r){r=s;best=el}}if(best)focusOn(best)}
 let scrolling=false,scT=0,lastY=0,hidT=0;
 addEventListener('scroll',()=>{if(state.det||PERF.has('noscr'))return;if(!scrolling){scrolling=true;feed.classList.add('scr');document.documentElement.classList.add('scr')}clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;feed.classList.remove('scr');document.documentElement.classList.remove('scr');pickCur();flushArt();savePlace()},140);
- const y=PG.scrollTop,d=y-lastY;lastY=y;if(d)MUP.f=d<0;if(dev.dataset.v=='ph'){if(d>6&&y>120){if(!colEl.classList.contains('hid'))colEl.classList.add('hid')}else if((d<-6||y<60)&&colEl.classList.contains('hid'))colEl.classList.remove('hid')}
+ const y=PG.scrollTop,d=y-lastY;lastY=y;if(d)MUP.f=d<0;if(dev.dataset.v!='lp'&&!SX.open){if(d>6&&y>120){if(!colEl.classList.contains('hid'))colEl.classList.add('hid')}else if((d<-6||y<60)&&colEl.classList.contains('hid'))colEl.classList.remove('hid')}
  if(y<40&&pending)newp.classList.add('top')},{passive:true});
 
 let LIST=[];
@@ -68,17 +68,17 @@ function render(keep){visIO.disconnect();nearIO.disconnect();farIO.disconnect();
  const {head,list,seenL}=compose();LIST=list;state.posts=[...list,...seenL];
  let h=head;
  if(list.length)h+=list.map(post).join('');
- if(state.f=='all'){h+=divider(list.length?'You’re all caught up':'Nothing new right now',seenL.length?(stale()?'Posts you’ve already seen':'Today’s posts you’ve already seen'):'New posts arrive every morning')+seenL.map(post).join('')}
- else if(!list.length)h+=state.f=='you'?empty(...(YOU_TABS.find(t=>t[0]==state.yt)||YOU_TABS[0])[3]):state.f=='saved'||state.lib=='saved'?empty('Nothing saved yet','Tap the bookmark on any post to keep it here. Saves stay on this device only.'):state.lib=='watched'?empty('Nothing watched yet','Posts you read stay here with their day.'):state.f=='archive'&&state.lib&&state.lib!=='starter'&&!state.days[state.lib]&&state.lib!==state.data.date?empty('Loading this day…',''):empty('All caught up here','New posts arrive every morning.');
+ if(state.f=='all'){const sub=seenL.length?(stale()?'Posts you’ve already seen':'Today’s posts you’ve already seen'):'New posts arrive every morning';h+=(list.length?caughtUp(list,sub):divider('Nothing new right now',sub))+seenL.map(post).join('')}
+ else if(!list.length)h+=state.f=='lessons'&&state.lt==1?empty('No verses yet','Shastras and Vedas posts arrive with each morning’s lessons.'):state.f=='you'?empty(...(YOU_TABS.find(t=>t[0]==state.yt)||YOU_TABS[0])[3]):state.f=='saved'||state.lib=='saved'?empty('Nothing saved yet','Tap the bookmark on any post to keep it here. Saves stay on this device only.'):state.lib=='watched'?empty('Nothing watched yet','Posts you read stay here with their day.'):state.f=='archive'&&state.lib&&state.lib!=='starter'&&!state.days[state.lib]&&state.lib!==state.data.date?skelPosts(3):empty('All caught up here','New posts arrive every morning.');
  fin.innerHTML=h;
  fin.querySelectorAll('.post,.brief').forEach(el=>{visIO.observe(el);if(el.classList.contains('post')){nearIO.observe(el);farIO.observe(el)}});
  smil(fin,0);curEl=null;PG.scrollTop=keep?y:0;hdrStats();if(!keep)curP=null;r6after()}
 function hdrStats(){const dt=$('.dte'),o=stale();dt.textContent=(o?'Latest: ':'')+dayName(state.data.date);dt.classList.toggle('old',o);dt.title=o?'Today’s edition isn’t out yet':'';const s=readDays().size,k=$('.stk');k.textContent=s+(s==1?' day':' days')+' read';k.hidden=!s||state.f=='all';const nu=hasNewUpdate();dev.querySelectorAll('.hb.you,.side .it[data-f="you"]').forEach(b=>b.classList.toggle('dot',nu))}
-function setF(f,lib){if(f==state.f&&!lib&&f!='archive'){scrollTo({top:0,behavior:beh()});return}PLACE[placeKey()]=PG.scrollTop;state.f=f;if(lib)state.lib=lib;$('.hdr h2').textContent=TITLE[f]||'For you';
+function setF(f,lib){if(f==state.f&&!lib&&f!='archive'){scrollTo({top:0,behavior:beh()});return}PLACE[placeKey()]=PG.scrollTop;state.f=f;if(lib)state.lib=lib;ltShow();$('.hdr h2').textContent=TITLE[f]||'For you';
  dev.style.cssText=vars(TOP[f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';cbL=cbW=-1;colBox();dev.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==f&&!b.classList.contains('mark')&&(!b.classList.contains('hb')||b.classList.contains('you'))));
  colEl.classList.remove('hid');closeP(true);fin.classList.add('sw');setTimeout(()=>{render();rail();fin.classList.remove('sw');const y=PLACE[placeKey()];if(y)PG.scrollTop=y},170)}
 /* Back keeps your place: each list remembers where you were, and the page remembers its spot when you leave and come back */
-const PLACE={};const placeKey=()=>state.f+'|'+(state.f=='archive'?state.lib||'':'');
+const PLACE={};const placeKey=()=>state.f+'|'+(state.f=='archive'?state.lib||'':state.f=='lessons'?'lt'+(state.lt|0):'');
 function savePlace(){if(state.det)return;const top=(hdr.getBoundingClientRect().bottom||0)+4;let at=null;for(const el of fin.querySelectorAll('.post')){const r=el.getBoundingClientRect();if(r.bottom>top){at={id:el.dataset.id,dy:Math.round(r.top-top)};break}}
  try{sessionStorage.setItem('dr_place',JSON.stringify({k:placeKey(),d:state.data.date,y:PG.scrollTop,at}))}catch(e){}}
 function restorePlace(){let s=null;try{s=JSON.parse(sessionStorage.getItem('dr_place')||'null')}catch(e){}if(!s||s.k!==placeKey()||s.d!==state.data.date)return;

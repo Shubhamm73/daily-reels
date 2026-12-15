@@ -1,0 +1,39 @@
+name: Feel check
+# Screens, taps and frame times of the search and feel pass at phone, tablet landscape and laptop size.
+# Runs on Claude's work branches and on demand; it changes nothing and only keeps the screenshots.
+on:
+  push:
+    branches: ['claude/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: feel-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  feel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: npm i --no-save --no-audit --no-fund playwright-core pngjs
+      - name: Build is current
+        run: node tools/build.mjs --check
+      - name: Feel check
+        run: node scripts/feel_check.mjs --out feel-check
+      - name: Scroll smoothness
+        if: always()
+        run: node scripts/scroll_perf.mjs
+      - name: Render check, newest day, phone tablet laptop
+        if: always()
+        run: node scripts/render_check.mjs --day "$(ls data | sed -n 's/^day-\(.*\)\.json$/\1/p' | sort | tail -1)" --size 390x844 --size 1024x768 --size 1280x800 --out render-check
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: feel-check
+          path: |
+            feel-check/
+            render-check/
+          retention-days: 7
