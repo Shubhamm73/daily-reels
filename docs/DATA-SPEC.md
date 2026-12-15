@@ -374,9 +374,9 @@ When a story from the last 14 days has real news, the new card says so with `fu`
    `latest.json`, and appends to `index.json` and `history-YYYY-MM.json`. Nothing else in the repo changes.
 4. The Action commits "Feed for DATE", pushes to main and waits until the live `latest.json` shows the date.
    A failure shows as a failed run, which GitHub emails to the repo owner.
-5. In the same run, `scripts/make_briefing.py DATE` reads the day's `listen` script (section 12) aloud with
-   Kokoro, an open-source voice that runs inside the Action, and commits `data/audio/brief-DATE.mp3` (mono MP3,
-   about 1.5 MB) and `brief-DATE.json` (its chapters with start and end times). Only the last 7 MP3s are kept.
+5. Right after, the "Make the spoken briefing" Action runs `scripts/make_briefing.py DATE`: it reads the day's
+   `listen` script (section 12) aloud with Gemini text-to-speech (key only in the repo secret GEMINI_API_KEY,
+   never printed or shipped to the site) and commits `data/audio/brief-DATE.mp3` (mono MP3, about 1.5 MB) and `brief-DATE.json` (its chapters with start and end times). Only the last 7 MP3s are kept.
    If the briefing fails, the day is still published and the app simply shows no briefing card that day.
 
 **Before anything is published, the day must pass:** `python3 scripts/check_day.py FILE` (every rule in

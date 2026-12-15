@@ -974,7 +974,7 @@ def check_pieces(D):
 
 # ---------- listen mode script (DATA-SPEC 12) and story follow-ups (DATA-SPEC 9.1) ----------
 LISTEN_ORDER = ['open', 'news', 'markets', 'world', 'lessons', 'poems', 'verse', 'close']
-LISTEN_WPS = 2.55   # words a second, measured on Kokoro's Hindi voice
+LISTEN_WPS = 2.55   # words a second, a calm Hinglish narration pace
 LISTEN_MAX = 360    # seconds
 FU_DAYS = 14
 FU_KIND = {'news': 'news', 'markets': 'markets', 'world': 'world'}
