@@ -37,7 +37,9 @@ function fillArt(el){const h=el.querySelector('.mdh[data-a]');if(!h)return;const
 function flushArt(){if(artBusy||!artQ.length)return;artBusy=true;idleRun(dl=>{artBusy=false;let n=0;
  while(artQ.length&&(n<1||(!scrolling&&dl.timeRemaining()>5))){const el=artQ.shift();if(el.isConnected)fillArt(el);n++}
  if(artQ.length)flushArt()})}
-const nearIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const el=e.target;nearIO.unobserve(el);
+/* a meta row too long for the card (a long topic on a phone) moves its topic to a second line instead of cutting it: all reads first, then the writes */
+function fitMeta(els){const two=els.map(el=>{const m=el.querySelector('.ph1');const g=m&&m.querySelector('.tg');return m&&g&&!m.classList.contains('two')&&(g.scrollWidth>g.clientWidth+1||m.scrollWidth>m.clientWidth+1)?m:null});for(const m of two)if(m)m.classList.add('two')}
+const nearIO=new IntersectionObserver(es=>{fitMeta(es.filter(e=>e.isIntersecting).map(e=>e.target));for(const e of es)if(e.isIntersecting){const el=e.target;nearIO.unobserve(el);
  const b=e.boundingClientRect,r=e.rootBounds;if(r&&b.bottom>r.top-40&&b.top<r.bottom+40)fillArt(el);else artQ.push(el)}flushArt()},{root:feed,rootMargin:'1400px 0px'});
 const visIO=new IntersectionObserver(es=>{for(const e of es){const el=e.target;if(e.isIntersecting){el.classList.add('in','on');vis.set(el,e.intersectionRatio)}else{el.classList.remove('on');vis.delete(el)}}
  if(!scrolling)pickCur()},{root:feed,threshold:[0,.2,.4,.6,.8,1]});

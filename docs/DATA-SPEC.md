@@ -189,7 +189,7 @@ figures" table), `dec` (decimals), `pre` (before a value, such as `$`), `suf` or
 | `dbars` | `items` (2–6), `dec`, `unit`, `lim` (fixed scale either way, so a tiny move looks tiny) | `l`, `v` (signed) |
 | `split` | `rows`, `mode` | `l`, `a`, `b`, `la`, `lb` |
 | `line` | `pts` (2–12), `dec`, `pre`, `unit` | `l`, `v` |
-| `donut` | `items` (parts of one whole, 2–5), `dec`, `unit` | `l`, `v` |
+| `donut` | `items` (parts of one whole, 2–5), `dec`, `unit` | `l` (≤ 30 characters; wraps onto two lines of about 16), `v` |
 | `gauge` | `v`, `max`, `t`, `dec`, `suf`, `l`, `sub` | |
 | `stat` | `v`, `l`, `dec`, `pre`, `suf`, `of` (the whole it is part of) | |
 | `steps` | `items` (2–5 strings; "Date: text" for dated steps), `cycle` (true only if the steps loop) | |

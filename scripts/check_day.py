@@ -284,7 +284,7 @@ def check_chart(D, w, v, where_):
             for it in items:
                 if not isinstance(it, dict) or not isinstance(it.get('v'), (int, float)) or isinstance(it.get('v'), bool):
                     D.bad(w, f'{where_} {k} item without a number: {it!r}')
-                lim = {'bars': 12, 'hbars': 22}.get(k, 40)
+                lim = {'bars': 12, 'hbars': 22, 'donut': 30}.get(k, 40)
                 if isinstance(it, dict) and len(str(it.get('l', ''))) > lim:
                     D.bad(w, f'{where_} {k} label {it.get("l")!r} over {lim} characters')
     if k == 'line' and (not isinstance(v.get('pts'), list) or not 2 <= len(v['pts']) <= 12):
