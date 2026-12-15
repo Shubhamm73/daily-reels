@@ -192,7 +192,10 @@ function tLabs(L){const placed=[];return L.map(({t,x,y})=>{const w=Math.min(150,
  placed.push({x:cx,y:cy,w});return kLab(t,cx,cy)}).join('')}
 /* ---- News: a 3D toy diorama of the story's place and people, with its key fact on a pedestal beside it ---- */
 const TWATER={ship:1};
-SC.toon=o=>{TGR=new Map();TM=o.k=='mkt'?'m':'';try{return (TOON[o.k]||TOON.news)(o)+''}finally{TM=''}};
+SC.toon=o=>{TGR=new Map();TM=o.k=='mkt'?'m':'';try{return (o.bare&&TBARE[o.k]?TBARE[o.k]:TOON[o.k]||TOON.news)(o)+''}finally{TM=''}};
+/* behind a full-story section the page writes its own figures, so the scene stays calm: no numbers, labels or pills of its own */
+const TBARE={world:o=>tBoard(o.base=='strait'?'#2f78ad':'#3d86b0')+`<g opacity=".9">${tLand([[.02,.06],[.3,.03],[.36,.4],[.2,.9],[.04,.7]],'#7fae63')+tLand([[.52,.1],[.98,.06],[.96,.5],[.72,.94],[.48,.6]],'#8fbf6a')}</g>`+tDefs(),
+ mkt:o=>tClayRoom()+`<g transform="translate(250 146)">${tSh(0,4,40,.25)}<g class="tpop">${tGold(-16,0)+tGold(16,0)+tGold(0,-11)}</g></g>`+tDefs()};
 const TOON={};
 TOON.news=o=>{const tn=ATONE,sk=kSky(o.sky,tn),S=KSKY[sk]||KSKY.day,sn=sk=='snow',right=!o.left,cx=o.bare?180:right?132:228,fx=right?298:62,st=KSET[o.set]||KSET.plain,h0=st.h||150;
  const sky=`<rect y="-60" width="360" height="260" fill="url(#aKtsky)"/>${S.back?S.back():''}<ellipse cx="${cx}" cy="118" rx="170" ry="96" fill="url(#aGl)" opacity=".55"/>`;
