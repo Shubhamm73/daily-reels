@@ -38,13 +38,14 @@ function linkOv(vb,me,ls,lay){const [X,Y,W,H]=vb.split(' ').map(Number),u=W/240;
 function useOv(vb,lay,k){const [X,Y,W,H]=vb.split(' ').map(Number),u=W/240;const x=lay?X+W*.56:X+W*.06,y=Y+H*.12,w=W*.38,h=H*.76;
  return OV.dim(lay?X+W*.4:X,Y,W*.6,H,lay?'r':'l')+`<g class="pop" ${D(.15)}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${6*u}" fill="#f4efe2"/><path d="M${x} ${y+14*u}H${x+w}" stroke="var(--ac)" stroke-width="${2*u}"/>${[0,1,2].map(i=>`<rect x="${x+8*u}" y="${y+(24+i*22)*u}" width="${10*u}" height="${10*u}" rx="${2*u}" fill="none" stroke="#333" stroke-width="${1.2*u}"/>${i==0?`<path class="draw" ${D(.6)} pathLength="1" d="M${x+10*u} ${y+29*u}l${3*u} ${3*u}l${6*u} ${-7*u}" stroke="var(--ac)" stroke-width="${2*u}" fill="none" stroke-dasharray="1"/>`:''}<rect x="${x+24*u}" y="${y+(27+i*22)*u}" width="${w-34*u-i*10*u}" height="${3.4*u}" rx="${1.7*u}" fill="#333" fill-opacity="${i?.35:.6}"/>`).join('')}</g>`}
 function sbArt(p,kind,cap){const base=artFor(p);if(!base)return '';const L=lookOf(p),ks={bg:0,num:1,watch:2,use:3,links:4}[kind]||0,h=hsh(p.id+kind);
- OVID++;const vb=kind=='bg'?(L.vb||''):SECCROP[(hsh(p.id)+ks*2)%SECCROP.length];const box=vb||'0 0 360 200';let ov='';const dt=p.dt||{};
+ OVID++;let vb=kind=='bg'?(L.vb||''):SECCROP[(hsh(p.id)+ks*2)%SECCROP.length];
+ if(vb&&!base.vb){NOTAG=kind!='bg'||p._k=='poems';try{vb=fitCrop(artT(base,cap,p),vb,kind=='bg'?CROPS:SECCROP)}finally{NOTAG=false}}const box=vb||'0 0 360 200';let ov='';const dt=p.dt||{};
  if(kind=='num')ov=facts(p,(dt.n&&dt.n.f)||p.facts||[],box,h%6);
  else if(kind=='watch'){const pts=(dt.w&&dt.w.pts)||[p.why||p.take||p.t],icn=[];pts.slice(0,3).forEach(t=>{let k=pico(t);if(icn.includes(k))k=['eye','clock','globe','target','flag','bulb'].find(x=>!icn.includes(x));icn.push(k)});ov=marks(box,icn,h%4)}
  else if(kind=='use')ov=useOv(box,h%2,pico(p.try||p.t));
  else if(kind=='links'){const ls=LINKS(p).slice(0,3).map(l=>{const t=byKey[l.to];return t.sh||t.t});ov=linkOv(box,p.sh||p.t,ls,h%3)}
  else if(kind=='bg'&&p._k=='poems'){const by=String(p.by||''),nm=by.split('(')[0].split(',')[0].trim();ov=facts(p,[[/^original/i.test(nm)?'An original poem':'Poet',/^original/i.test(nm)?'Daily reels':nm]],box,h%2?2:1)}
- NOTAG=!!ov;try{return artT({...base,vb:box=='0 0 360 200'?'':box,ov:OV.grad()+ov},cap,p)}finally{NOTAG=false}}
+ NOTAG=!!ov;try{return artT({...base,vb:box=='0 0 360 200'?'':box,ov:OV.grad()+ov,bare:!!ov},cap,p)}finally{NOTAG=false}}
 
 /* ===== Daily reels: a timeline of posts, one full page per post ===== */
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};

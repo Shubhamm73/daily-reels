@@ -15,6 +15,14 @@ const BACK={
  plain:()=>''};
 const BACK_TONE={grim:['plain','skyline','clouds','grid','arches','water'],tense:['skyline','grid','clouds','arches','mesh','water','plain'],
  steady:['window','shelf','grid','hills','mesh','skyline','clouds','arches','water','plain'],hopeful:['rays','hills','clouds','window','water','mesh','plain'],upbeat:['rays','hills','stars','clouds','mesh','window','plain']};
+/* where each scene happens, so a backdrop never puts a bookshelf in space or a window on a beach */
+const SETTING={board:'in',chalk:'in',code:'in',mind:'in',duo:'in',dial:'in',council:'in',lock:'in',chip:'in',fbook:'in',fdesk:'in',
+ bank:'land',blast:'land',capitol:'land',factory:'land',meet:'land',peace:'land',road:'land',summit:'land',vote:'land',deal:'land',garden:'land',poem:'land',sunlight:'land',seasons:'land',
+ dig:'desert',ship:'sea',strait:'sea',oil:'sea',climate:'sea',space:'space',stars:'space',moon:'space'};
+const BACK_SET={in:['window','shelf','grid','mesh','plain'],land:['skyline','hills','clouds','rays','arches','grid','plain'],desert:['hills','clouds','rays','plain'],
+ sea:['water','clouds','rays','hills','plain'],space:['stars','mesh','plain'],any:['grid','mesh','rays','clouds','skyline','hills','plain']};
+const backOpts=(scene,tone)=>{const set=BACK_SET[SETTING[scene]||'any'].filter(b=>!(scene=='code'&&b=='window')),t=BACK_TONE[tone]||BACK_TONE.steady,both=t.filter(b=>set.includes(b));
+ return both.length>1?both:set.filter(b=>!((tone=='grim'||tone=='tense')&&b=='rays'))};
 const CROPS=['','0 0 252 140','108 0 252 140','54 30 252 140','0 54 252 140','108 60 252 140'];
 /* framings for the full page: each section looks at a different part of the card's own scene */
 const SECCROP=['0 0 230 128','130 0 230 128','64 34 230 128','0 70 230 128','130 72 230 128','24 14 300 167','60 0 240 133'];

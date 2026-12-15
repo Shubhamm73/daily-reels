@@ -1249,6 +1249,8 @@ const AK={skin:['#f3cfae','#e2b08a','#c68a5e','#9a6440','#714528'],suit:{navy:'#
 const ae=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---- flags, simplified ---- */
 function aFlag(c,x,y,w,pole){w=w||36;const h=w*2/3,u='af'+(++AUID),r=(X,Y,W,H,f)=>`<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="${f}"/>`;let b='';
+
+ const st=(cx,cy,R,f)=>`<path d="${Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?R*.4:R;return (i?'L':'M')+(cx+Math.cos(a)*q).toFixed(1)+' '+(cy+Math.sin(a)*q).toFixed(1)}).join('')}z" fill="${f}"/>`;
  const hz=(cs)=>cs.map((f,i)=>r(0,i*h/cs.length,w,h/cs.length+.2,f)).join(''),vt=(cs)=>cs.map((f,i)=>r(i*w/cs.length,0,w/cs.length+.2,h,f)).join('');
  switch(c){
   case 'us':b=Array.from({length:7},(_,i)=>r(0,i*h/7,w,h/7+.1,i%2?'#fff':'#c8102e')).join('')+r(0,0,w*.42,h*4/7,'#1f2d5c')+Array.from({length:6},(_,i)=>`<circle cx="${w*.06+(i%3)*w*.14}" cy="${h*.1+Math.floor(i/3)*h*.2}" r="${w*.022}" fill="#fff"/>`).join('');break;
@@ -1273,7 +1275,81 @@ function aFlag(c,x,y,w,pole){w=w||36;const h=w*2/3,u='af'+(++AUID),r=(X,Y,W,H,f)
   case 'kr':b=r(0,0,w,h,'#fff')+`<circle cx="${w/2}" cy="${h/2}" r="${h*.22}" fill="#cd2e3a"/><path d="M${w/2-h*.22} ${h/2}a${h*.11} ${h*.11} 0 0 0 ${h*.22} 0a${h*.11} ${h*.11} 0 0 1 ${h*.22} 0a${h*.22} ${h*.22} 0 0 1-${h*.44} 0z" fill="#0047a0"/>`;break;
   case 'un':b=r(0,0,w,h,'#5b92e5')+`<circle cx="${w/2}" cy="${h/2}" r="${h*.26}" fill="none" stroke="#fff" stroke-width="${w*.03}"/><path d="M${w/2} ${h*.24}V${h*.76}M${w/2-h*.26} ${h/2}H${w/2+h*.26}" stroke="#fff" stroke-width="${w*.02}"/>`;break;
   case 'g20':b=r(0,0,w,h,'#f4f1ea')+`<text x="${w/2}" y="${h*.66}" text-anchor="middle" font-size="${h*.46}" font-weight="800" fill="#1f2d5c" font-family="'DR Inter',Inter,sans-serif">G20</text>`;break;
-  default:b=r(0,0,w,h,'#ccc');
+  /* more simple flags: stripes, plus a star or a shape where the flag has one */
+  case 'sa':b=r(0,0,w,h,'#006c35')+`<path d="M${w*.24} ${h*.36}h${w*.52}M${w*.28} ${h*.46}h${w*.44}" stroke="#fff" stroke-width="${h*.05}" stroke-linecap="round"/><path d="M${w*.22} ${h*.7}H${w*.74}l${w*.06}-${h*.04}" stroke="#fff" stroke-width="${h*.05}" fill="none" stroke-linecap="round"/>`;break;
+  case 'so':b=r(0,0,w,h,'#4189dd')+st(w/2,h/2,h*.28,'#fff');break;
+  case 'ss':b=hz(['#000','#fff','#da121a','#fff','#078930'])+`<path d="M0 0L${w*.42} ${h/2}L0 ${h}z" fill="#0f47af"/>`+st(w*.14,h/2,h*.13,'#fcdd09');break;
+  case 'ye':b=hz(['#ce1126','#fff','#000']);break;
+  case 'sy':b=hz(['#007a3d','#fff','#000'])+st(w*.38,h/2,h*.1,'#ce1126')+st(w*.62,h/2,h*.1,'#ce1126');break;
+  case 'iq':b=hz(['#ce1126','#fff','#000']);break;
+  case 'ae':b=hz(['#00732f','#fff','#000'])+r(0,0,w*.26,h,'#ff0000');break;
+  case 'qa':b=r(0,0,w,h,'#8a1538')+r(0,0,w*.3,h,'#fff');break;
+  case 'tr':b=r(0,0,w,h,'#e30a17')+`<circle cx="${w*.4}" cy="${h/2}" r="${h*.25}" fill="#fff"/><circle cx="${w*.45}" cy="${h/2}" r="${h*.2}" fill="#e30a17"/>`+st(w*.6,h/2,h*.1,'#fff');break;
+  case 'pk':b=r(0,0,w,h,'#01411c')+r(0,0,w*.25,h,'#fff')+`<circle cx="${w*.62}" cy="${h/2}" r="${h*.27}" fill="#fff"/><circle cx="${w*.67}" cy="${h*.45}" r="${h*.23}" fill="#01411c"/>`;break;
+  case 'bd':b=r(0,0,w,h,'#006a4e')+`<circle cx="${w*.45}" cy="${h/2}" r="${h*.3}" fill="#f42a41"/>`;break;
+  case 'np':b=r(0,0,w,h,'#dc143c');break;
+  case 'lk':b=r(0,0,w,h,'#ffb700')+r(w*.06,h*.08,w*.88,h*.84,'#8d153a');break;
+  case 'af':b=vt(['#000','#d32011','#007a36']);break;
+  case 'mx':b=vt(['#006847','#fff','#ce1126'])+`<circle cx="${w/2}" cy="${h/2}" r="${h*.12}" fill="#8c6c3a"/>`;break;
+  case 'ar':b=hz(['#74acdf','#fff','#74acdf'])+`<circle cx="${w/2}" cy="${h/2}" r="${h*.09}" fill="#f6b40e"/>`;break;
+  case 'au':b=r(0,0,w,h,'#012169')+st(w*.25,h*.75,h*.12,'#fff')+st(w*.75,h*.3,h*.07,'#fff')+st(w*.68,h*.65,h*.07,'#fff')+st(w*.85,h*.55,h*.07,'#fff');break;
+  case 'nz':b=r(0,0,w,h,'#012169')+st(w*.72,h*.3,h*.08,'#c8102e')+st(w*.82,h*.55,h*.08,'#c8102e')+st(w*.68,h*.72,h*.08,'#c8102e');break;
+  case 'id':b=hz(['#ce1126','#fff']);break;
+  case 'pl':b=hz(['#fff','#dc143c']);break;
+  case 'nl':b=hz(['#ae1c28','#fff','#21468b']);break;
+  case 'at':b=hz(['#ed2939','#fff','#ed2939']);break;
+  case 'hu':b=hz(['#ce2939','#fff','#477050']);break;
+  case 'bg':b=hz(['#fff','#00966e','#d62612']);break;
+  case 'ee':b=hz(['#0072ce','#000','#fff']);break;
+  case 'lt':b=hz(['#fdb913','#006a44','#c1272d']);break;
+  case 'lv':b=hz(['#9e3039','#fff','#9e3039']);break;
+  case 'th':b=hz(['#a51931','#f4f5f8','#2d2a4a','#2d2a4a','#f4f5f8','#a51931']);break;
+  case 'ie':b=vt(['#169b62','#fff','#ff883e']);break;
+  case 'ro':b=vt(['#002b7f','#fcd116','#ce1126']);break;
+  case 'ng':b=vt(['#008751','#fff','#008751']);break;
+  case 'ml':b=vt(['#14b53a','#fcd116','#ce1126']);break;
+  case 'td':b=vt(['#002664','#fecb00','#c60c30']);break;
+  case 'ci':b=vt(['#f77f00','#fff','#009e60']);break;
+  case 'pe':b=vt(['#d91023','#fff','#d91023']);break;
+  case 'es':b=hz(['#aa151b','#f1bf00','#f1bf00','#aa151b']);break;
+  case 'pt':b=r(0,0,w,h,'#da291c')+r(0,0,w*.4,h,'#046a38')+`<circle cx="${w*.4}" cy="${h/2}" r="${h*.16}" fill="#ffe900"/>`;break;
+  case 'ch':b=r(0,0,w,h,'#da291c')+`<path d="M${w/2} ${h*.22}V${h*.78}M${w/2-h*.28} ${h/2}H${w/2+h*.28}" stroke="#fff" stroke-width="${h*.16}"/>`;break;
+  case 'se':b=r(0,0,w,h,'#006aa7')+`<path d="M${w*.36} 0V${h}M0 ${h/2}H${w}" stroke="#fecc00" stroke-width="${h*.2}"/>`;break;
+  case 'no':b=r(0,0,w,h,'#ba0c2f')+`<path d="M${w*.36} 0V${h}M0 ${h/2}H${w}" stroke="#fff" stroke-width="${h*.28}"/><path d="M${w*.36} 0V${h}M0 ${h/2}H${w}" stroke="#00205b" stroke-width="${h*.14}"/>`;break;
+  case 'dk':b=r(0,0,w,h,'#c8102e')+`<path d="M${w*.36} 0V${h}M0 ${h/2}H${w}" stroke="#fff" stroke-width="${h*.16}"/>`;break;
+  case 'fi':b=r(0,0,w,h,'#fff')+`<path d="M${w*.36} 0V${h}M0 ${h/2}H${w}" stroke="#002f6c" stroke-width="${h*.22}"/>`;break;
+  case 'gr':b=Array.from({length:9},(_,i)=>r(0,i*h/9,w,h/9+.1,i%2?'#fff':'#0d5eaf')).join('')+r(0,0,w*.38,h*5/9,'#0d5eaf')+`<path d="M${w*.19} 0V${h*5/9}M0 ${h*5/18}H${w*.38}" stroke="#fff" stroke-width="${h/9}"/>`;break;
+  case 'vn':b=r(0,0,w,h,'#da251d')+st(w/2,h/2,h*.3,'#ffcd00');break;
+  case 'ph':b=hz(['#0038a8','#ce1126'])+`<path d="M0 0L${w*.43} ${h/2}L0 ${h}z" fill="#fff"/><circle cx="${w*.14}" cy="${h/2}" r="${h*.09}" fill="#fcd116"/>`;break;
+  case 'my':b=Array.from({length:8},(_,i)=>r(0,i*h/8,w,h/8+.1,i%2?'#fff':'#cc0001')).join('')+r(0,0,w/2,h/2,'#010066')+st(w*.32,h/4,h*.12,'#fc0');break;
+  case 'sg':b=hz(['#ef3340','#fff'])+`<circle cx="${w*.2}" cy="${h/4}" r="${h*.15}" fill="#fff"/><circle cx="${w*.24}" cy="${h/4}" r="${h*.14}" fill="#ef3340"/>`;break;
+  case 'tw':b=r(0,0,w,h,'#fe0000')+r(0,0,w/2,h/2,'#000095')+`<circle cx="${w/4}" cy="${h/4}" r="${h*.1}" fill="#fff"/>`;break;
+  case 'kp':b=hz(['#024fa2','#ed1c27','#ed1c27','#ed1c27','#024fa2'])+`<circle cx="${w*.35}" cy="${h/2}" r="${h*.16}" fill="#fff"/>`+st(w*.35,h/2,h*.14,'#ed1c27');break;
+  case 'cl':b=hz(['#fff','#d52b1e'])+r(0,0,w/3,h/2,'#0039a6')+st(w/6,h/4,h*.1,'#fff');break;
+  case 'co':b=r(0,0,w,h/2,'#fcd116')+r(0,h/2,w,h/4,'#003893')+r(0,h*.75,w,h/4,'#ce1126');break;
+  case 've':b=hz(['#fcd116','#00247d','#cf142b']);break;
+  case 'cu':b=Array.from({length:5},(_,i)=>r(0,i*h/5,w,h/5+.1,i%2?'#fff':'#002a8f')).join('')+`<path d="M0 0L${w*.43} ${h/2}L0 ${h}z" fill="#cb1515"/>`+st(w*.14,h/2,h*.12,'#fff');break;
+  case 'ke':b=hz(['#000','#bb0000','#006600'])+`<ellipse cx="${w/2}" cy="${h/2}" rx="${w*.08}" ry="${h*.32}" fill="#bb0000" stroke="#fff" stroke-width="${w*.015}"/>`;break;
+  case 'et':b=hz(['#078930','#fcdd09','#da121a'])+`<circle cx="${w/2}" cy="${h/2}" r="${h*.2}" fill="#0f47af"/>`+st(w/2,h/2,h*.14,'#fcdd09');break;
+  case 'sd':b=hz(['#d21034','#fff','#000'])+`<path d="M0 0L${w*.36} ${h/2}L0 ${h}z" fill="#007229"/>`;break;
+  case 'ly':b=hz(['#e70013','#000','#000','#239e46'])+`<circle cx="${w/2}" cy="${h/2}" r="${h*.13}" fill="#fff"/><circle cx="${w*.53}" cy="${h/2}" r="${h*.11}" fill="#000"/>`;break;
+  case 'ma':b=r(0,0,w,h,'#c1272d')+st(w/2,h/2,h*.22,'none').replace('fill="none"','fill="none" stroke="#006233" stroke-width="'+(h*.04)+'"');break;
+  case 'dz':b=vt(['#006233','#fff'])+`<circle cx="${w/2}" cy="${h/2}" r="${h*.22}" fill="#d21034"/><circle cx="${w*.55}" cy="${h/2}" r="${h*.18}" fill="#fff"/>`;break;
+  case 'gh':b=hz(['#ce1126','#fcd116','#006b3f'])+st(w/2,h/2,h*.14,'#000');break;
+  case 'ps':b=hz(['#000','#fff','#007a3d'])+`<path d="M0 0L${w*.36} ${h/2}L0 ${h}z" fill="#ce1126"/>`;break;
+  case 'jo':b=hz(['#000','#fff','#007a3d'])+`<path d="M0 0L${w*.45} ${h/2}L0 ${h}z" fill="#ce1126"/>`+st(w*.15,h/2,h*.07,'#fff');break;
+  case 'lb':b=hz(['#ee161f','#fff','#fff','#ee161f'])+`<path d="M${w/2} ${h*.3}l${w*.1} ${h*.38}h-${w*.2}z" fill="#00a850"/>`;break;
+  case 'kw':b=hz(['#007a3d','#fff','#ce1126'])+`<path d="M0 0L${w*.25} ${h/3}V${h*2/3}L0 ${h}z" fill="#000"/>`;break;
+  case 'om':b=hz(['#fff','#db161b','#008000'])+r(0,0,w*.26,h,'#db161b');break;
+  case 'bh':b=r(0,0,w,h,'#ce1126')+r(0,0,w*.28,h,'#fff');break;
+  case 'az':b=hz(['#0092bc','#e4002b','#00af66']);break;
+  case 'am':b=hz(['#d90012','#0033a0','#f2a800']);break;
+  case 'ge':b=r(0,0,w,h,'#fff')+`<path d="M${w/2} 0V${h}M0 ${h/2}H${w}" stroke="#ff0000" stroke-width="${h*.18}"/>`;break;
+  case 'by':b=hz(['#c8313e','#c8313e','#4aa657'])+r(0,0,w*.1,h,'#fff');break;
+  case 'kz':b=r(0,0,w,h,'#00afca')+`<circle cx="${w/2}" cy="${h*.45}" r="${h*.17}" fill="#fec50c"/>`;break;
+  case 'mm':b=hz(['#fecb00','#34b233','#ea2839'])+st(w/2,h*.55,h*.3,'#fff');break;
+  case 'ht':b=hz(['#00209f','#d21034']);break;
+  default:return '';
  }
  const p=pole?`<path d="M${x} ${y}V${y+pole}" stroke="#9aa3b2" stroke-width="2.2" stroke-linecap="round"/><circle cx="${x}" cy="${y-1.5}" r="2.4" fill="#d7dbe3"/>`:'';
  return `${p}<g transform="translate(${pole?x+1:x} ${y})"><clipPath id="${u}"><rect width="${w}" height="${h}" rx="${w*.06}"/></clipPath><g clip-path="url(#${u})">${b}<rect width="${w}" height="${h}" fill="url(#aSh)"/></g><rect width="${w}" height="${h}" rx="${w*.06}" fill="none" stroke="#000" stroke-opacity=".18"/></g>`}
@@ -1306,8 +1382,11 @@ function aPer(x,y,o){o=o||{};const sad=ATONE=='grim',tight=ATONE=='tense';if((sa
  ${body}${A}<rect x="-4" y="-79" width="8" height="7" fill="${sk}"/><circle cx="0" cy="-89" r="12.4" fill="${sk}"/><circle cx="-12.2" cy="-88" r="2.6" fill="${sk}"/><circle cx="12.2" cy="-88" r="2.6" fill="${sk}"/>
  ${H}${bd}<g class="ab"><circle cx="-4.4" cy="-89" r="1.35" fill="#2b2420"/><circle cx="4.4" cy="-89" r="1.35" fill="#2b2420"/></g>${o.bd?'':`<path d="${sad?'M-3.4 -80.8Q0 -83 3.4 -80.8':tight?'M-3.2 -81.6H3.2':'M-3.6 -82.6Q0 -80 3.6 -82.6'}" stroke="#7a3b2a" stroke-width="1.3" fill="none" stroke-linecap="round"/>`}${gl}${fp}</g>${nm}</g>`}
 /* ---- shared bits ---- */
-const aT=(x,y,t,o)=>{o=o||{};return `<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.fs||11}" font-weight="${o.fw||700}" fill="${o.f||'var(--fg)'}" fill-opacity="${o.op||1}" font-family="${o.ff||"'DR Inter',Inter,sans-serif"}"${o.ls?` letter-spacing="${o.ls}"`:''}>${ae(t)}</text>`};
-const aPill=(x,y,t,o)=>{o=o||{};const w=String(t).length*(o.fs||10.5)*.6+18;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10" fill="${o.bg||'var(--ac)'}" fill-opacity="${o.bo??1}"/>${aT(0,3.8,t,{fs:o.fs||10.5,f:o.f||'var(--bg3)',fw:800})}</g>`};
+/* rough width of a line of text, so labels can shrink to fit their space instead of running off it */
+const aEm=ff=>/Caveat/.test(ff||'')?.47:.6;const aW=(t,fs,ff)=>String(t).replace(/&[#a-z0-9]+;/gi,'x').length*fs*aEm(ff);
+const aFs=(t,fs,mw,ff,min)=>mw?Math.max(min||7,Math.min(fs,+(mw/(aW(t,1,ff))).toFixed(2))):fs;
+const aT=(x,y,t,o)=>{o=o||{};const fs=aFs(t,o.fs||11,o.mw,o.ff);return `<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${fs}" font-weight="${o.fw||700}" fill="${o.f||'var(--fg)'}" fill-opacity="${o.op||1}" font-family="${o.ff||"'DR Inter',Inter,sans-serif"}"${o.ls?` letter-spacing="${o.ls}"`:''}>${ae(t)}</text>`};
+const aPill=(x,y,t,o)=>{o=o||{};const mw=Math.min(o.mw||330,2*Math.min(x,360-x)-24),fs=aFs(t,o.fs||10.5,mw),w=aW(t,fs)+18;return `<g transform="translate(${x} ${y})"><rect x="${(-w/2).toFixed(1)}" y="-10" width="${w.toFixed(1)}" height="20" rx="10" fill="${o.bg||'var(--ac)'}" fill-opacity="${o.bo??1}"/>${aT(0,3.8,t,{fs,f:o.f||'var(--bg3)',fw:800})}</g>`};
 let NOTAG=false;const aTag=(t)=>t&&!NOTAG?aPill(180,34,t,{bg:'var(--bg3)',bo:.78,f:'var(--fg)'}):'';
 const aSky=(o)=>{o=o||{};return `<rect width="360" height="200" fill="url(#aBg)"/><circle cx="${o.gx??280}" cy="${o.gy??46}" r="${o.gr??90}" fill="url(#aGl)" class="ag"/>${o.stars?Array.from({length:22},(_,i)=>`<circle cx="${(i*67+13)%360}" cy="${(i*37+9)%120}" r="${i%4?0.9:1.5}" fill="#fff" opacity="${.35+(i%3)*.2}" class="${i%5?'':'atw'}"/>`).join(''):''}`};
 const aFloor=(y,c)=>`<path d="M0 ${y}H360V200H0z" fill="${c||'color-mix(in srgb,var(--bg3) 70%,#000)'}"/><path d="M0 ${y}H360" stroke="var(--fg)" stroke-opacity=".12"/>`;
@@ -1331,7 +1410,9 @@ const aCand=(x,y,n,dir)=>Array.from({length:n},(_,i)=>{const up=dir=='up'?i%4!=1
 const aArrow=(x1,y1,x2,y2,c,w)=>`<path class="adr" pathLength="1" d="M${x1} ${y1}L${x2} ${y2}" stroke="${c||'var(--ac)'}" stroke-width="${w||4}" stroke-linecap="round"/>`+(()=>{const a=Math.atan2(y2-y1,x2-x1),L=10,p1=[x2-L*Math.cos(a-.5),y2-L*Math.sin(a-.5)],p2=[x2-L*Math.cos(a+.5),y2-L*Math.sin(a+.5)];return `<path d="M${p1[0].toFixed(1)} ${p1[1].toFixed(1)}L${x2} ${y2}L${p2[0].toFixed(1)} ${p2[1].toFixed(1)}" fill="none" stroke="${c||'var(--ac)'}" stroke-width="${w||4}" stroke-linecap="round" stroke-linejoin="round"/>`})();
 const aBarrel=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><rect x="-11" y="-30" width="22" height="30" rx="4" fill="#2f3b52"/><path d="M-11 -21H11M-11 -9H11" stroke="#8a94a6" stroke-width="2"/><ellipse cx="0" cy="-30" rx="11" ry="3" fill="#465472"/><path d="M0 -24c2 3 3 4.4 3 5.6a3 3 0 0 1-6 0c0-1.2 1-2.6 3-5.6z" fill="var(--ac)"/></g>`;
 const aDerrick=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><path d="M-18 0L0 -70L18 0M-12 -24H12M-7 -44H7" stroke="#9aa3b2" stroke-width="3" fill="none" stroke-linejoin="round"/><g class="apump"><path d="M-46 -30L-6 -46" stroke="#55606f" stroke-width="5" stroke-linecap="round"/><path d="M-46 -34q-6 4 0 10" stroke="#55606f" stroke-width="4" fill="none"/></g><rect x="-30" y="-6" width="12" height="6" fill="#55606f"/></g>`;
-const aChip=(x,y,s,l)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><rect x="-34" y="-34" width="68" height="68" rx="10" fill="#1a2233" stroke="var(--ac)" stroke-width="2"/>${[-22,-11,0,11,22].map(c=>`<path d="M${c} -34v-9M${c} 34v9M-34 ${c}h-9M34 ${c}h9" stroke="var(--ac)" stroke-width="2.4" stroke-linecap="round"/>`).join('')}<rect x="-20" y="-20" width="40" height="40" rx="5" fill="url(#aAc)" class="ag"/>${l?aT(0,4,l,{fs:10,f:'var(--bg3)',fw:900}):''}</g>`;
+/* the chip's own label: one or two short lines that fit inside its face */
+const aChipL=l=>{const w=String(l).split(' '),L=w.length>1&&aW(l,10)>36?[w.slice(0,Math.ceil(w.length/2)).join(' '),w.slice(Math.ceil(w.length/2)).join(' ')]:[l];return L.map((t,i)=>aT(0,L.length>1?(i?11:-3):4,t,{fs:L.length>1?9:10,mw:36,f:'var(--bg3)',fw:900})).join('')};
+const aChip=(x,y,s,l)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><rect x="-34" y="-34" width="68" height="68" rx="10" fill="#1a2233" stroke="var(--ac)" stroke-width="2"/>${[-22,-11,0,11,22].map(c=>`<path d="M${c} -34v-9M${c} 34v9M-34 ${c}h-9M34 ${c}h9" stroke="var(--ac)" stroke-width="2.4" stroke-linecap="round"/>`).join('')}<rect x="-20" y="-20" width="40" height="40" rx="5" fill="url(#aAc)" class="ag"/>${l?aChipL(l):''}</g>`;
 const aGauge=(x,y,r,v,l,col)=>{const a=Math.PI*(1-Math.max(0,Math.min(1,v))),nx=x+Math.cos(a)*r*.82,ny=y-Math.sin(a)*r*.82;return `<path d="M${x-r} ${y}A${r} ${r} 0 0 1 ${x+r} ${y}" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="10" stroke-linecap="round"/><path class="adr" pathLength="1" d="M${x-r} ${y}A${r} ${r} 0 0 1 ${(x+Math.cos(a)*r).toFixed(1)} ${(y-Math.sin(a)*r).toFixed(1)}" fill="none" stroke="${col||'var(--ac)'}" stroke-width="10" stroke-linecap="round"/><path d="M${x} ${y}L${nx.toFixed(1)} ${ny.toFixed(1)}" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="5" fill="var(--fg)"/>${l?aT(x,y+20,l,{fs:12,fw:800}):''}`};
 /* a board in one of six styles, so lessons on the same day never share a look */
 const aBoard=(x,y,w,h,inner)=>{const v=ABV%6;let f;
@@ -1343,7 +1424,7 @@ const aBoard=(x,y,w,h,inner)=>{const v=ABV%6;let f;
  else f=`<rect x="${x-6}" y="${y-6}" width="${w+12}" height="${h+12}" rx="8" fill="#6b4a2e"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#1f3b33"/>`;
  return f+`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="url(#aSh)" opacity=".5"/>${inner}`};
 const aChalk=(d,o)=>`<path class="adr" pathLength="1" d="${d}" fill="none" stroke="${(o&&o.c)||'#f3efe2'}" stroke-width="${(o&&o.w)||2.2}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const aCT=(x,y,t,fs,c,a)=>aT(x,y,t,{fs:fs||12,f:c||'#f3efe2',fw:600,ff:"'DR Caveat','Segoe Print',cursive",a});
+const aCT=(x,y,t,fs,c,a,mw)=>aT(x,y,t,{fs:fs||12,f:c||'#f3efe2',fw:600,ff:"'DR Caveat','Segoe Print',cursive",a,mw});
 const aLaptop=(x,y,s,inner)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><rect x="-70" y="-92" width="140" height="88" rx="8" fill="#20283a" stroke="#4b5872" stroke-width="2"/><rect x="-62" y="-84" width="124" height="72" rx="3" fill="#0c1220"/>${inner||''}<path d="M-84 -4H84L76 6H-76z" fill="#5d6a84"/></g>`;
 const aBubble=(x,y,w,h,t,o)=>{o=o||{};return `<g transform="translate(${x} ${y})" class="${o.c||'afl'}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${Math.min(14,h/2)}" fill="${o.bg||'#fff'}" fill-opacity="${o.op||.95}"/><path d="M${o.tx||-8} ${h/2-1}l${o.tl||-6} 10 14-10" fill="${o.bg||'#fff'}" fill-opacity="${o.op||.95}"/>${t?aT(0,4,t,{fs:o.fs||11,f:o.f||'#1f2633',fw:800}):''}${o.in||''}</g>`};
 const aHeart=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s||1})" d="M0 6C-10 -2 -12 -10 -6 -13C-2 -15 0 -12 0 -10C0 -12 2 -15 6 -13C12 -10 10 -2 0 6z" fill="${c||'#ff6b8a'}"/>`;
@@ -1374,9 +1455,9 @@ const SC={
  bank:o=>{const F=o.flags||[];const n=F.length||1;return aSky()+aFloor(160)+F.map((f,i)=>{const x=n==1?180:70+i*(220/(n-1||1));return aBuild('bank',x,160,n==1?1.3:.86,{l:(o.ls||[])[i]||''})+aFlag(f,x-14,n==1?40:58,28,0)+(o.dir?`<g transform="translate(${x+(n==1?70:38)} ${n==1?80:92})">${aArrow(0,o.dir=='up'?16:-16,0,o.dir=='up'?-16:16,o.dir=='up'?'#ff6b6b':'#4fd18b',3.4)}</g>`:'')}).join('')+aTag(o.tag)},
  market:o=>{const dir=o.dir||'mixed';return aSky({gx:90,gy:40})+`<rect x="0" y="156" width="360" height="44" fill="#0d1422"/>`+aChart(36,52,170,84,dir,{l:o.l||''})+
   `<g transform="translate(222 44)"><rect width="112" height="100" rx="10" fill="#0d1422" stroke="#fff" stroke-opacity=".12"/>${aCand(14,56,9,dir)}</g>`+
-  `<g class="atk">${(o.tick||[]).concat(o.tick||[]).map((t,i)=>{const up=String(t[1]).trim()[0]!='-'&&String(t[1]).trim()[0]!='−';return `<text x="${20+i*120}" y="183" font-size="11" font-weight="700" font-family="'DR Inter',Inter,sans-serif" fill="var(--fg)">${ae(t[0])} <tspan fill="${up?'#4fd18b':'#ff6b6b'}">${ae(t[1])}</tspan></text>`}).join('')}</g>`+aTag(o.tag)},
+  (()=>{const T=(o.tick||[]).slice(0,3),sw=336/Math.max(1,T.length);return T.map((t,i)=>{const up=String(t[1]).trim()[0]!='-'&&String(t[1]).trim()[0]!='−',fs=aFs(t[0]+' '+t[1],11,sw-10);return `<text x="${(12+sw*i+sw/2).toFixed(1)}" y="183" text-anchor="middle" font-size="${fs}" font-weight="700" font-family="'DR Inter',Inter,sans-serif" fill="var(--fg)">${ae(t[0])} <tspan fill="${up?'#4fd18b':'#ff6b6b'}">${ae(t[1])}</tspan></text>`}).join('')})()+aTag(o.tag)},
  oil:o=>aSky({gx:300,gy:60})+aFloor(160,'#4b3a2a')+aDerrick(90,160,1.2)+aBarrel(176,160,1)+aBarrel(200,160,1)+aBarrel(188,134,1)+aWave(172,'#174a72')+aShip(290,168,.62,{oil:1})+
-  (()=>{const t=o.price||'',w=Math.max(56,t.length*8.4+26),L=-w/2-6;return `<g transform="translate(246 78)" class="afl"><path d="M${L} -18H${w/2-8}L${w/2+6} 0L${w/2-8} 18H${L}z" fill="#fff"/><circle cx="${L+9}" cy="0" r="3.5" fill="var(--bg3)"/>${aT(4,5,t,{fs:14,f:'#1f2633',fw:900})}</g>`})()+(o.dir?`<g transform="translate(320 70)">${aArrow(0,o.dir=='down'?-18:18,0,o.dir=='down'?18:-18,o.dir=='down'?'#ff6b6b':'#4fd18b',3.4)}</g>`:'')+(o.flag?aFlag(o.flag,26,26,38,0):'')+aTag(o.tag),
+  (()=>{const t=o.price||'',w=Math.max(56,t.length*8.4+26),L=-w/2-6;return `<g transform="translate(246 78)" class="afl lb"><path d="M${L} -18H${w/2-8}L${w/2+6} 0L${w/2-8} 18H${L}z" fill="#fff"/><circle cx="${L+9}" cy="0" r="3.5" fill="var(--bg3)"/>${aT(4,5,t,{fs:14,f:'#1f2633',fw:900})}</g>`})()+(o.dir?`<g transform="translate(320 70)">${aArrow(0,o.dir=='down'?-18:18,0,o.dir=='down'?18:-18,o.dir=='down'?'#ff6b6b':'#4fd18b',3.4)}</g>`:'')+(o.flag?aFlag(o.flag,26,26,38,0):'')+aTag(o.tag),
  factory:o=>aSky({gx:250,gy:70})+aFloor(160)+aBuild('factory',120,160,1.2,{lit:1})+aSmoke(146,74)+`<g transform="translate(272 120)"><rect x="-56" y="-60" width="112" height="78" rx="14" fill="#0d1422" stroke="#fff" stroke-opacity=".12"/>${aGauge(0,0,40,o.g??.7,o.gl||'',o.gc)}</g>`+(o.flag?aFlag(o.flag,22,24,40,0):'')+aTag(o.tag),
  flows:o=>aSky()+aFloor(166)+aBuild('tower',70,166,1)+aBuild('tower',290,166,1)+aT(70,186,o.a||'',{fs:10.5,fw:800})+aT(290,186,o.b||'',{fs:10.5,fw:800})+
   `<path d="M90 96Q180 40 270 96" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-dasharray="6 6" class="adash"/><path d="M270 120Q180 170 90 120" fill="none" stroke="#4fd18b" stroke-width="5" stroke-dasharray="8 6" class="adash r"/>`+
@@ -1391,9 +1472,9 @@ const SC={
  bond:o=>aSky()+aFloor(166)+`<g transform="translate(110 110) rotate(-6)" class="afl"><rect x="-70" y="-46" width="140" height="92" rx="6" fill="#f6f1e2"/><rect x="-62" y="-38" width="124" height="76" rx="4" fill="none" stroke="#b7a06a" stroke-width="2"/>${aT(0,-14,o.l||'US TREASURY',{fs:10,f:'#5b4a24',fw:900,ls:'.1em'})}${aT(0,10,'10-YEAR NOTE',{fs:9,f:'#5b4a24',fw:700})}<circle cx="44" cy="22" r="11" fill="#d4af37"/></g>`+
   `<g transform="translate(270 100)"><rect x="-62" y="-56" width="124" height="112" rx="12" fill="#0d1422" stroke="#fff" stroke-opacity=".12"/>${aT(0,-30,'yield',{fs:10,op:.7})}${aT(0,-6,o.from||'',{fs:15,f:'#aab3c5',fw:800})}${aArrow(0,4,0,24,'#4fd18b',3)}${aT(0,46,o.to||'',{fs:20,f:'var(--ac)',fw:900})}</g>`+aTag(o.tag),
  bubbles:o=>{const I=o.items||[],mx=Math.max(...I.map(x=>x[1]||1));return aSky()+I.map((x,i)=>{const r=10+Math.sqrt((x[1]||1)/mx)*52,cx=[96,214,300,310,244,168][i],cy=[104,92,50,120,172,172][i];return `<g class="afl" style="animation-delay:${i*.3}s"><circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="${i?'#ffffff':'var(--ac)'}" fill-opacity="${i?.12:.9}" stroke="var(--fg)" stroke-opacity=".3"/>${x[2]?aFlag(x[2],cx-11,cy-(r>30?24:20),22,0):''}${aT(cx,cy+(r>30?10:12),x[0],{fs:r>30?13:9,fw:800,f:i?'var(--fg)':'var(--bg3)'})}</g>`}).join('')+aTag(o.tag)},
- council:o=>aSky()+aFloor(160)+`<path d="M60 160A120 60 0 0 1 300 160" fill="none" stroke="#e9e4d8" stroke-width="16" stroke-opacity=".9"/>`+(o.flags||[]).map((f,i,a)=>{const ang=Math.PI*(1-(i+.5)/a.length),x=180+Math.cos(ang)*120,y=158-Math.sin(ang)*60;return aFlag(f,x-14,y-46,28,0)+`<circle cx="${x}" cy="${y-6}" r="6" fill="${AK.skin[(i*2)%5]}"/>`}).join('')+`<g transform="translate(180 128)" class="apop"><rect x="-38" y="-16" width="76" height="32" rx="6" fill="none" stroke="#e74c3c" stroke-width="3" transform="rotate(-8)"/>${aT(0,6,o.stamp||'VETO',{fs:16,f:'#e74c3c',fw:900})}</g>`+aFlag('un',164,34,32,0)+aTag(o.tag),
+ council:o=>aSky()+aFloor(160)+`<path d="M60 160A120 60 0 0 1 300 160" fill="none" stroke="#e9e4d8" stroke-width="16" stroke-opacity=".9"/>`+(o.flags||[]).map((f,i,a)=>{const ang=Math.PI*(1-(i+.5)/a.length),x=180+Math.cos(ang)*120,y=158-Math.sin(ang)*60;return aFlag(f,x-14,y-46,28,0)+`<circle cx="${x}" cy="${y-6}" r="6" fill="${AK.skin[(i*2)%5]}"/>`}).join('')+`<g transform="translate(180 128)" class="apop lb"><rect x="-38" y="-16" width="76" height="32" rx="6" fill="none" stroke="#e74c3c" stroke-width="3" transform="rotate(-8)"/>${aT(0,6,o.stamp||'VETO',{fs:16,f:'#e74c3c',fw:900})}</g>`+aFlag('un',164,34,32,0)+aTag(o.tag),
  levers:o=>aSky()+[['gov','Military'],['coin','Money'],['oil','Energy'],['people','Alliances']].map(([k,l],i)=>{const x=56+i*82;return `<g transform="translate(${x} 104)" class="afl" style="animation-delay:${i*.25}s"><circle r="30" fill="var(--ac)" fill-opacity="${.85-i*.12}"/>${aIcon(k,0,0,1.6,'var(--bg3)')}${aT(0,50,(o.ls||[])[i]||l,{fs:10.5,fw:800})}</g>`}).join('')+`<path d="M56 60H302" stroke="var(--fg)" stroke-opacity=".25" stroke-width="2"/>`+aTag(o.tag),
- peace:o=>aSky({gx:180,gy:70})+aFloor(160)+aFlag(o.fa||'eu',40,30,42,120)+aFlag(o.fb||'ua',280,30,42,120)+aDove(170,70,1.6)+(o.strikes?aMissile(250,120,-20)+aMissile(300,140,-24):'')+`<g transform="translate(180 150)"><rect x="-44" y="-18" width="88" height="22" rx="6" fill="#fff" fill-opacity=".9"/>${aT(0,-3,o.sign||'',{fs:10,f:'#1f2633',fw:800})}</g>`+aTag(o.tag),
+ peace:o=>aSky({gx:180,gy:70})+aFloor(160)+aFlag(o.fa||'eu',40,30,42,120)+aFlag(o.fb||'ua',280,30,42,120)+aDove(170,70,1.6)+(o.strikes?aMissile(250,120,-20)+aMissile(300,140,-24):'')+`<g transform="translate(180 150)" class="lb"><rect x="-44" y="-18" width="88" height="22" rx="6" fill="#fff" fill-opacity=".9"/>${aT(0,-3,o.sign||'',{fs:10,f:'#1f2633',fw:800})}</g>`+aTag(o.tag),
  /* lessons */
  board:o=>aSky()+aFloor(176,'#3a2a1e')+(o.who!==false?`<g transform="translate(-12 4) scale(.92)">${aBoard(40,32,280,130,o.draw||'')}</g>`:aBoard(40,32,280,130,o.draw||''))+(o.who!==false?aPer(318,176,{s:.7,p:'point',su:o.su||AK.suit.blue,hs:o.hs||'short',sk:o.sk??2,hr:o.hr||'#2a2320',w:o.w}):''),
  duo:o=>aSky()+aFloor(166)+aPer(110,166,{s:.95,p:o.pa||'think',su:AK.suit.blue,sk:1,hs:'short',n:o.na,w:o.wa,hr:o.wa?'#5a3825':undefined})+aPer(250,166,{s:.95,p:o.pb||'think',su:AK.suit.char,sk:3,hs:o.wb?'long':'side',n:o.nb,w:o.wb,hr:'#2a2320'})+(o.mid||'')+aBubble(70,40,o.ba?Math.max(54,o.ba.length*6.2+16):54,26,o.ba||'?',{tx:10,tl:8})+aBubble(290,40,o.bb?Math.max(54,o.bb.length*6.2+16):54,26,o.bb||'?',{tx:-8,tl:-6})+aTag(o.tag),
@@ -1438,7 +1519,10 @@ const aKey=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><circl
 const aCoins=(x,y,n,c,l)=>{let g='';for(let i=0;i<n;i++)g+=`<ellipse cx="${x}" cy="${y-i*7}" rx="20" ry="6" fill="${c}"/><ellipse cx="${x}" cy="${y-i*7-1.6}" rx="20" ry="6" fill="${c}" stroke="#000" stroke-opacity=".2"/>`;return `<g class="agrowy" style="transform-origin:${x}px ${y}px">${g}</g>`+(l?aT(x,y+22,l,{fs:10.5,fw:800}):'')};
 Object.assign(SC,{
  deal:o=>aSky({gx:180,gy:80})+aFloor(168)+aFlag(o.fa,44,36,50,132)+aFlag(o.fb,266,36,50,132)+`<g transform="translate(180 104) rotate(-3)" class="afl"><rect x="-50" y="-58" width="100" height="116" rx="6" fill="#fbf8f0"/>${[-34,-24,-14,-4].map(y=>`<path d="M-36 ${y}H36" stroke="#c9bfa8" stroke-width="3" stroke-linecap="round"/>`).join('')}${aT(0,-44,o.doc||'AGREEMENT',{fs:8.5,f:'#5b4a24',fw:900,ls:'.12em'})}<path d="M-30 24q8-12 16 0t16 0" stroke="#2f4f86" stroke-width="2.2" fill="none"/><path d="M8 24q8-12 16 0" stroke="#b23a48" stroke-width="2.2" fill="none"/><circle cx="30" cy="42" r="12" fill="#4fd18b" class="apop"/><path d="M24 42l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`+aT(70,186,o.la||'',{fs:10.5,fw:800})+aT(290,186,o.lb||'',{fs:10.5,fw:800})+(o.goal?aPill(180,182,o.goal,{}):'')+aTag(o.tag),
- dial:o=>aSky({gx:180,gy:150})+`<g transform="translate(180 140)"><rect x="-120" y="-104" width="240" height="140" rx="22" fill="#0d1422" stroke="#fff" stroke-opacity=".12"/>${aGauge(0,0,80,o.g,'',o.gc)}${aT(0,-30,o.v||'',{fs:22,fw:900})}${aT(-80,24,o.lo||'calm',{fs:9.5,op:.7})}${aT(80,24,o.hi||'panic',{fs:9.5,op:.7})}</g>`+aTag(o.tag),
+ /* a dial: g is where the needle points (0 to 1), or a short name like VIX, in which case v sets the needle on a min..max scale */
+ dial:o=>{const lab=typeof o.g=='string'?o.g:'',n=typeof o.v=='number'?o.v:(String(o.v||'').match(/-?\d+(?:\.\d+)?/)||[])[0],vix=/vix/i.test(lab+' '+o.v),
+  lo=o.min??(vix?10:0),hi=o.max??(vix?45:100),g=typeof o.g=='number'?o.g:n!=null?(+n-lo)/(hi-lo):.5;
+  return aSky({gx:180,gy:150})+`<g transform="translate(180 128)"><rect x="-120" y="-92" width="240" height="140" rx="22" fill="#0d1422" stroke="#fff" stroke-opacity=".12"/>${aGauge(0,0,74,Math.max(0,Math.min(1,g)),'',o.gc)}${aT(0,34,(lab&&!String(o.v).includes(lab)?lab+' ':'')+(o.v??''),{fs:20,fw:900,mw:120})}${aT(-74,22,o.lo||'calm',{fs:9.5,op:.7})}${aT(74,22,o.hi||'panic',{fs:9.5,op:.7})}</g>`+aTag(o.tag)},
  piles:o=>aSky()+aFloor(160)+(o.items||[]).map((x,i,a)=>{const X=a.length==2?[110,250][i]:60+i*120;return aCoins(X,150,Math.max(1,Math.round(x[1])),x[2]||'#ffd166',x[0])+(x[3]?aT(X,150-Math.max(1,Math.round(x[1]))*7-14,x[3],{fs:12,fw:900,f:x[2]}):'')}).join('')+(o.flag?aFlag(o.flag,22,22,40,0):'')+aTag(o.tag),
  road:o=>aSky({gx:180,gy:110})+`<path d="M0 150H360V200H0z" fill="#3b404c"/><path d="M0 172H360" stroke="#ffd166" stroke-width="3" stroke-dasharray="16 12"/>`+`<g class="adriveR">${aCar(80,168,1,'#e74c3c')}</g><g class="adriveL">${aCar(280,168,1,'#3fa9f5',1)}</g>`+`<g class="atw">${aT(180,128,'!',{fs:34,fw:900,f:'var(--ac)'})}</g>`+aTag(o.tag),
  lock:o=>aSky({stars:1})+aFloor(166)+aLock(180,120,1.6)+aKey(60,140,1.1,'#4fd18b')+aT(70,170,'public key: locks',{fs:10,fw:800})+aKey(260,140,1.1,'#ff9f43')+aT(286,170,'private key: opens',{fs:10,fw:800})+aTag(o.tag),
@@ -1493,7 +1577,7 @@ const CODE={
 
 /* a chalkboard with a drawn icon and short handwritten lines: any lesson can have its own */
 SC.chalk=o=>{const L=(o.lines||[]).slice(0,3),ic=o.i&&typeof IIC!=='undefined'&&IIC[o.i]?`<g transform="translate(70 62) scale(3)" fill="none" stroke="#ffd166" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="afl">${IIC[o.i]}</g>`:'';
- return SC.board({...o,draw:ic+L.map((t,k)=>aCT(ic?232:180,(L.length==1?102:L.length==2?86:72)+k*30,t,k?13:16,k?'#f3efe2':'#9fe3c0')).join('')+aChalk(`M${ic?160:90} ${L.length==1?114:150}H${ic?300:270}`,{c:'#f3efe2',w:1.2})})};
+ return SC.board({...o,draw:ic+L.map((t,k)=>aCT(ic?226:180,(L.length==1?102:L.length==2?86:72)+k*30,t,k?13:16,k?'#f3efe2':'#9fe3c0',0,ic?176:250)).join('')+aChalk(`M${ic?160:90} ${L.length==1?114:150}H${ic?300:270}`,{c:'#f3efe2',w:1.2})})};
 const _bd=SC.board;SC.board=o=>_bd(o.sk&&CH[o.sk]?{...o,draw:CH[o.sk]()}:o);
 const LS=(d,o)=>({s:'board',draw:CH[d](),...(o||{})}),LC=(d,o)=>({s:'code',inner:CODE[d](),...(o||{})});
 const MAN={sk:1,hs:'short',su:AK.suit.blue};
@@ -1556,7 +1640,7 @@ const ARTD={
  "Anchoring: the first number sticks":LS('anchor',{cap:'An anchor on the first number'}),
  "Spaced reviews beat cramming":LS('spaced',{cap:'Memory curves topped up by reviews'}),
  "We remember the peak and the end, not the whole":LS('peak',{cap:'A line with its peak and end marked'}),
- "Availability: what is easy to recall feels more likely":{s:'mind',inner:aBubble(250,70,120,60,'',{in:`<rect x="-34" y="-20" width="68" height="40" rx="6" fill="#1f2633"/><rect x="-28" y="-15" width="56" height="28" fill="#ff6b6b" class="ag"/>${aT(0,4,'BREAKING',{fs:9,f:'#fff',fw:900})}`})+aT(250,150,'vivid feels common',{fs:11,fw:800}),cap:'A head filled with a vivid news clip'},
+ "Availability: what is easy to recall feels more likely":{s:'mind',inner:aBubble(250,70,120,60,'',{in:`<rect x="-34" y="-20" width="68" height="40" rx="6" fill="#1f2633"/><rect x="-28" y="-15" width="56" height="28" fill="#ff6b6b" class="ag"/>${aT(0,4,'BREAKING',{fs:9,f:'#fff',fw:900})}`})+aT(268,150,'vivid feels common',{fs:11,fw:800}),cap:'A head filled with a vivid news clip'},
  "Six levers of persuasion":LS('six',{cap:'Six ways people are persuaded'}),
  "The same facts, framed two ways":LS('frame',{cap:'The same fact on two labels'}),
  "Foot in the door":{s:'scene',inner:`<rect x="130" y="40" width="100" height="126" rx="4" fill="#6b4a2e"/><path d="M230 40L270 52V158L230 166z" fill="#8b6240"/><circle cx="258" cy="104" r="4" fill="#ffd166"/><path d="M226 152h30q8 0 8 8v6h-38z" fill="#1b1f29"/>`+aT(130,30,'a small yes first',{fs:11,fw:800,a:'start'}),cap:'A foot keeping a door open'},
@@ -1595,7 +1679,7 @@ const ARTD={
  "Tears for the sun":{s:'poem',m:'stars'},"A bridge made of phone calls":{s:'poem',m:'phone'},"My share of sunlight":{s:'poem',m:'sunlight'}
 };
 /* new cards each day: the art spec the daily run writes (p.art), else a scene picked from the title */
-const AFL={rbi:'in',repo:'in',india:'in','indian':'in',modi:'in',sensex:'in',nifty:'in',rupee:'in',us:'us','u.s':'us',american:'us',america:'us',trump:'us',fed:'us','wall street':'us',china:'cn',chinese:'cn',xi:'cn',japan:'jp',japanese:'jp',nikkei:'jp',israel:'il',israeli:'il',iran:'ir',iranian:'ir',russia:'ru',russian:'ru',putin:'ru',ukraine:'ua',ukrainian:'ua',uk:'gb',britain:'gb',british:'gb',eu:'eu',europe:'eu',european:'eu',ecb:'eu',serbia:'rs',serbian:'rs','south africa':'za',belgium:'be',canada:'ca',canadian:'ca',france:'fr',french:'fr',germany:'de',german:'de',italy:'it',brazil:'br',egypt:'eg',korea:'kr',korean:'kr',un:'un'};
+const AFL={rbi:'in',repo:'in',india:'in','indian':'in',modi:'in',sensex:'in',nifty:'in',rupee:'in',us:'us','u.s':'us',american:'us',america:'us',trump:'us',fed:'us','wall street':'us',china:'cn',chinese:'cn',xi:'cn',japan:'jp',japanese:'jp',nikkei:'jp',israel:'il',israeli:'il',iran:'ir',iranian:'ir',russia:'ru',russian:'ru',putin:'ru',ukraine:'ua',ukrainian:'ua',uk:'gb',britain:'gb',british:'gb',eu:'eu',europe:'eu',european:'eu',ecb:'eu',serbia:'rs',serbian:'rs','south africa':'za',belgium:'be',canada:'ca',canadian:'ca',france:'fr',french:'fr',germany:'de',german:'de',italy:'it',brazil:'br',egypt:'eg',korea:'kr',korean:'kr',un:'un',saudi:'sa',riyadh:'sa',somalia:'so',somali:'so',mogadishu:'so','south sudan':'ss',yemen:'ye',houthi:'ye',houthis:'ye',syria:'sy',iraq:'iq',uae:'ae',qatar:'qa',turkey:'tr','türkiye':'tr',pakistan:'pk',bangladesh:'bd',mexico:'mx',argentina:'ar',australia:'au',indonesia:'id',poland:'pl',netherlands:'nl',dutch:'nl',spain:'es',spanish:'es',switzerland:'ch',swiss:'ch',sweden:'se',norway:'no',denmark:'dk',finland:'fi',greece:'gr',vietnam:'vn',philippines:'ph',malaysia:'my',singapore:'sg',taiwan:'tw','north korea':'kp',nigeria:'ng',kenya:'ke',ethiopia:'et',ghana:'gh',venezuela:'ve',colombia:'co',chile:'cl',cuba:'cu',hungary:'hu',romania:'ro',ireland:'ie',irish:'ie',portugal:'pt',austria:'at',thailand:'th',afghanistan:'af',lebanon:'lb',jordan:'jo',kuwait:'kw',oman:'om',libya:'ly',morocco:'ma',algeria:'dz',armenia:'am',azerbaijan:'az',belarus:'by',kazakhstan:'kz',myanmar:'mm',haiti:'ht',palestinian:'ps',gaza:'ps'};
 function flagsIn(t){const s=' '+String(t).toLowerCase().replace(/[’']s\b/g,'').replace(/[^a-z. ]/g,' ')+' ',out=[];for(const k in AFL)if(s.includes(' '+k+' ')&&!out.includes(AFL[k]))out.push(AFL[k]);return out}
 function artFor(p){if(!p)return null;let a=p.art&&SC[p.art.s]?p.art:ARTD[p.t];
  if(a&&a.fromv&&p.v&&p.v.items){const NF={'united states':'us',china:'cn',germany:'de',japan:'jp','united kingdom':'gb',india:'in',france:'fr',italy:'it',canada:'ca',brazil:'br',russia:'ru'};a={...a,items:p.v.items.slice(0,6).map(x=>[String(x.l).replace('United States','US').replace('United Kingdom','UK'),+x.v||1,NF[String(x.l).toLowerCase()]])}}
@@ -1796,6 +1880,14 @@ const BACK={
  plain:()=>''};
 const BACK_TONE={grim:['plain','skyline','clouds','grid','arches','water'],tense:['skyline','grid','clouds','arches','mesh','water','plain'],
  steady:['window','shelf','grid','hills','mesh','skyline','clouds','arches','water','plain'],hopeful:['rays','hills','clouds','window','water','mesh','plain'],upbeat:['rays','hills','stars','clouds','mesh','window','plain']};
+/* where each scene happens, so a backdrop never puts a bookshelf in space or a window on a beach */
+const SETTING={board:'in',chalk:'in',code:'in',mind:'in',duo:'in',dial:'in',council:'in',lock:'in',chip:'in',fbook:'in',fdesk:'in',
+ bank:'land',blast:'land',capitol:'land',factory:'land',meet:'land',peace:'land',road:'land',summit:'land',vote:'land',deal:'land',garden:'land',poem:'land',sunlight:'land',seasons:'land',
+ dig:'desert',ship:'sea',strait:'sea',oil:'sea',climate:'sea',space:'space',stars:'space',moon:'space'};
+const BACK_SET={in:['window','shelf','grid','mesh','plain'],land:['skyline','hills','clouds','rays','arches','grid','plain'],desert:['hills','clouds','rays','plain'],
+ sea:['water','clouds','rays','hills','plain'],space:['stars','mesh','plain'],any:['grid','mesh','rays','clouds','skyline','hills','plain']};
+const backOpts=(scene,tone)=>{const set=BACK_SET[SETTING[scene]||'any'].filter(b=>!(scene=='code'&&b=='window')),t=BACK_TONE[tone]||BACK_TONE.steady,both=t.filter(b=>set.includes(b));
+ return both.length>1?both:set.filter(b=>!((tone=='grim'||tone=='tense')&&b=='rays'))};
 const CROPS=['','0 0 252 140','108 0 252 140','54 30 252 140','0 54 252 140','108 60 252 140'];
 /* framings for the full page: each section looks at a different part of the card's own scene */
 const SECCROP=['0 0 230 128','130 0 230 128','64 34 230 128','0 70 230 128','130 72 230 128','24 14 300 167','60 0 240 133'];
@@ -1898,21 +1990,23 @@ function canForm(f,v){const it=v.items||[],n=it.length;
 
 /* ---------- the day's allocation ---------- */
 let LOOKS=new Map(),LOOKKEY='';
+/* scenes built round one big panel (a board, a screen, a dial): a crop would cut the panel, so they are always shown whole */
+const NOCROP=new Set(['board','chalk','code','dial','market','council','bubbles','deal','levers','piles','bond','flows']);
 function assignLooks(td,dayKey){if(LOOKKEY===dayKey&&LOOKS.size)return;LOOKS=new Map();LOOKKEY=dayKey;
  const sceneN={},sceneBacks={},usedForm={},recent=[],dh=hsh(dayKey);
  for(const p of td){const a=artFor(p)||{},s=a.s||'none',tn=toneOf(p),k=sceneN[s]=(sceneN[s]||0)+1;const L={};
-  const opts=BACK_TONE[tn]||BACK_TONE.steady,taken=sceneBacks[s]||(sceneBacks[s]=new Set());const st=hsh(p.id)%opts.length;
+  const opts=backOpts(s,tn),taken=sceneBacks[s]||(sceneBacks[s]=new Set());const st=hsh(p.id)%opts.length;
   let pick=null;for(let i=0;i<opts.length&&!pick;i++){const b=opts[(st+i)%opts.length];if(!taken.has(b)&&!recent.includes(b))pick=b}
   if(!pick)for(let i=0;i<opts.length&&!pick;i++){const b=opts[(st+i)%opts.length];if(!taken.has(b))pick=b}
   pick=pick||opts[st];taken.add(pick);recent.push(pick);if(recent.length>2)recent.shift();L.back=pick;
-  L.bv=(k-1+dh)%6;L.vb=k>1?CROPS[1+((k-2+(hsh(p.id)%5))%5)]:'';
+  L.bv=(k-1+dh)%6;L.vb=k>1&&!NOCROP.has(s)?CROPS[1+((k-2+(hsh(p.id)%5))%5)]:'';
   L.scene=s;LOOKS.set(p.id,L)}
  /* charts: the cards with the fewest possible forms choose first, so every card in a family gets its own form */
  const byFam={};for(const p of td){const fam=FAM(p.v);if(fam)(byFam[fam]=byFam[fam]||[]).push({p,F:FORMS[fam].filter(f=>canForm(f,p.v))})}
  for(const fam in byFam){const u=usedForm[fam]={},list=byFam[fam].sort((a,b)=>a.F.length-b.F.length||hsh(a.p.id)-hsh(b.p.id));
   for(const {p,F} of list){if(!F.length)continue;const o=(dh+hsh(p.id))%F.length;let best=null,bn=1e9;
    for(let i=0;i<F.length;i++){const f=F[(o+i)%F.length],c=u[f]||0;if(c<bn){bn=c;best=f}}u[best]=(u[best]||0)+1;LOOKS.get(p.id).chart=best}}}
-const lookOf=p=>LOOKS.get(p&&p.id)||{back:(BACK_TONE[toneOf(p)]||BACK_TONE.steady)[hsh(p&&p.id)%5],bv:hsh(p&&p.id)%6,vb:''};
+const lookOf=p=>LOOKS.get(p&&p.id)||{back:(o=>o[hsh(p&&p.id)%o.length])(backOpts((artFor(p)||{}).s,toneOf(p))),bv:hsh(p&&p.id)%6,vb:''};
 function chartFor(p){const L=lookOf(p),f=L.chart;if(f&&CF[f]){try{return CF[f](p.v)}catch(e){}}return viz(p.v)}
 
 /* ---------- overlays for the full page, drawn over a framing of the card's own scene ---------- */
@@ -1954,13 +2048,14 @@ function linkOv(vb,me,ls,lay){const [X,Y,W,H]=vb.split(' ').map(Number),u=W/240;
 function useOv(vb,lay,k){const [X,Y,W,H]=vb.split(' ').map(Number),u=W/240;const x=lay?X+W*.56:X+W*.06,y=Y+H*.12,w=W*.38,h=H*.76;
  return OV.dim(lay?X+W*.4:X,Y,W*.6,H,lay?'r':'l')+`<g class="pop" ${D(.15)}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${6*u}" fill="#f4efe2"/><path d="M${x} ${y+14*u}H${x+w}" stroke="var(--ac)" stroke-width="${2*u}"/>${[0,1,2].map(i=>`<rect x="${x+8*u}" y="${y+(24+i*22)*u}" width="${10*u}" height="${10*u}" rx="${2*u}" fill="none" stroke="#333" stroke-width="${1.2*u}"/>${i==0?`<path class="draw" ${D(.6)} pathLength="1" d="M${x+10*u} ${y+29*u}l${3*u} ${3*u}l${6*u} ${-7*u}" stroke="var(--ac)" stroke-width="${2*u}" fill="none" stroke-dasharray="1"/>`:''}<rect x="${x+24*u}" y="${y+(27+i*22)*u}" width="${w-34*u-i*10*u}" height="${3.4*u}" rx="${1.7*u}" fill="#333" fill-opacity="${i?.35:.6}"/>`).join('')}</g>`}
 function sbArt(p,kind,cap){const base=artFor(p);if(!base)return '';const L=lookOf(p),ks={bg:0,num:1,watch:2,use:3,links:4}[kind]||0,h=hsh(p.id+kind);
- OVID++;const vb=kind=='bg'?(L.vb||''):SECCROP[(hsh(p.id)+ks*2)%SECCROP.length];const box=vb||'0 0 360 200';let ov='';const dt=p.dt||{};
+ OVID++;let vb=kind=='bg'?(L.vb||''):SECCROP[(hsh(p.id)+ks*2)%SECCROP.length];
+ if(vb&&!base.vb){NOTAG=kind!='bg'||p._k=='poems';try{vb=fitCrop(artT(base,cap,p),vb,kind=='bg'?CROPS:SECCROP)}finally{NOTAG=false}}const box=vb||'0 0 360 200';let ov='';const dt=p.dt||{};
  if(kind=='num')ov=facts(p,(dt.n&&dt.n.f)||p.facts||[],box,h%6);
  else if(kind=='watch'){const pts=(dt.w&&dt.w.pts)||[p.why||p.take||p.t],icn=[];pts.slice(0,3).forEach(t=>{let k=pico(t);if(icn.includes(k))k=['eye','clock','globe','target','flag','bulb'].find(x=>!icn.includes(x));icn.push(k)});ov=marks(box,icn,h%4)}
  else if(kind=='use')ov=useOv(box,h%2,pico(p.try||p.t));
  else if(kind=='links'){const ls=LINKS(p).slice(0,3).map(l=>{const t=byKey[l.to];return t.sh||t.t});ov=linkOv(box,p.sh||p.t,ls,h%3)}
  else if(kind=='bg'&&p._k=='poems'){const by=String(p.by||''),nm=by.split('(')[0].split(',')[0].trim();ov=facts(p,[[/^original/i.test(nm)?'An original poem':'Poet',/^original/i.test(nm)?'Daily reels':nm]],box,h%2?2:1)}
- NOTAG=!!ov;try{return artT({...base,vb:box=='0 0 360 200'?'':box,ov:OV.grad()+ov},cap,p)}finally{NOTAG=false}}
+ NOTAG=!!ov;try{return artT({...base,vb:box=='0 0 360 200'?'':box,ov:OV.grad()+ov,bare:!!ov},cap,p)}finally{NOTAG=false}}
 
 /* ===== Daily reels: a timeline of posts, one full page per post ===== */
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -2102,9 +2197,25 @@ const byId=id=>KN.get(id)||state.posts.find(p=>p.id===id);
 const artT=(spec,cap,p)=>{if(!spec)return '';const tn=p?toneOf(p):'steady',pal=TPAL[tn];
  const L=p?lookOf(p):{};ATONE=tn;ABV=L.bv||0;let svg='';try{svg=ART(spec,{},spec.vb||'',cap||spec.cap||'')}finally{ATONE='steady';ABV=0}
  const bk=BACK[spec.back||L.back];if(bk&&svg){const m=svg.match(/<circle[^>]*fill="url\(#aGl[^"]*\)"[^>]*\/>/);if(m){const i=svg.indexOf(m[0])+m[0].length;svg=svg.slice(0,i)+bk()+svg.slice(i)}}
+ /* under an overlay of facts or links, the scene's own words would collide with it, so the scene goes without them */
+ if(spec.ov&&spec.bare&&svg)svg=svg.replace(/<g [^>]*class="[^"]*\blb\b[^"]*"[^>]*>[\s\S]*?<\/g>/g,'').replace(/<g transform="translate\([^)]*\)"><rect [^>]*height="20" rx="10"[^>]*\/>\s*<text[\s\S]*?<\/text><\/g>/g,'').replace(/<text\b[\s\S]*?<\/text>/g,'');
  if(spec.ov&&svg)svg=svg.slice(0,svg.lastIndexOf('</svg>'))+spec.ov+'</svg>';
  return `<figure class="md t-${tn}"${pal?` style="--ac:${pal.ac};--bg2:${pal.bg2};--bg3:${pal.bg3};--fg:${pal.fg}"`:''}>${svg}<i class="fx" aria-hidden="true"></i></figure>`};
-const mainArt=p=>{try{const a=artFor(p),L=lookOf(p);return artT(a&&L.vb?{...a,vb:L.vb}:a,p.t,p)}catch(e){return ''}};
+/* where the words sit in a drawn scene (in 360x200 units), so a crop never cuts a label in half */
+const aBoxes=svg=>{const out=[],st=[[0,0,1,0]],re=/<(\/?)(g|text)\b([^>]*)>/g;let m;
+ while((m=re.exec(svg))){const [,cl,tag,at]=m,t=st[st.length-1];
+  if(tag=='g'){if(cl){if(st.length>1)st.pop()}else if(!/\/\s*$/.test(at)){const tr=(at.match(/transform="([^"]*)"/)||[])[1]||'',tm=tr.match(/translate\(\s*([-\d.]+)[\s,]*([-\d.]*)/),sm=tr.match(/scale\(\s*([-\d.]+)/);
+   st.push([tm?t[0]+t[2]*+tm[1]:t[0],tm?t[1]+t[2]*(+tm[2]||0):t[1],sm?t[2]*+sm[1]:t[2],t[3]||/rotate|matrix|skew/.test(tr)])}continue}
+  if(cl)continue;const e=svg.indexOf('</text>',re.lastIndex),txt=svg.slice(re.lastIndex,e<0?re.lastIndex:e).replace(/<[^>]*>/g,'');if(e>0)re.lastIndex=e+7;
+  const g=k=>{const v=at.match(new RegExp('\\s'+k+'="([^"]*)"'));return v?v[1]:''},x=+g('x')||0,y=+g('y')||0,fs=+g('font-size')||11,a=g('text-anchor'),w=aW(txt,fs,g('font-family'));
+  const x0=a=='middle'?x-w/2:a=='end'?x-w:x,q=t[3]||/rotate|matrix/.test(g('transform'))?[x-fs,y-fs,x+fs,y+fs]:[x0,y-fs*.85,x0+w,y+fs*.25];
+  out.push([t[0]+t[2]*q[0],t[1]+t[2]*q[1],t[0]+t[2]*q[2],t[1]+t[2]*q[3]])}
+ return out};
+/* keep the crop the day picked if every label fits inside it, else the first other framing that fits, else the whole scene */
+const fitCrop=(svg,want,list)=>{if(!want)return '';const B=aBoxes(svg),ok=vb=>{const [x,y,w,h]=vb.split(' ').map(Number);return B.every(b=>b[0]>=x+2&&b[2]<=x+w-2&&b[1]>=y+2&&b[3]<=y+h-2)};
+ if(ok(want))return want;const L=list||CROPS,o=Math.max(0,L.indexOf(want));for(let i=1;i<L.length;i++){const c=L[(o+i)%L.length];if(c&&ok(c))return c}return ''};
+const mainArt=p=>{try{const a=artFor(p),L=lookOf(p);let h=artT(a,p.t,p);
+ if(a&&!a.vb&&L.vb){const vb=fitCrop(h,L.vb);if(vb)h=h.replace('viewBox="0 0 360 200"',`viewBox="${vb}"`)}return h}catch(e){return ''}};
 const pnum=v=>{const m=String(v).replace(/,/g,'').match(/([-−+]?)\s*[$€£₹]?\s*(\d+(?:\.\d+)?)\s*(.*)/);if(!m)return null;return {n:+m[2]*(m[1]=='-'||m[1]=='−'?-1:1),u:m[3].trim().toLowerCase(),s:m[1]=='+'?1:m[1]?-1:0}};
 const tiles=(f,poem)=>f&&f.length?`<div class="fts" style="--n:${Math.min(f.length,poem?2:3)}">${f.slice(0,poem?4:3).map(x=>{const q=poem?null:pnum(x[1]),c=q&&q.s?(q.s>0?' up':' dn'):'';return `<div class="ft${c}"><span>${esc(x[0])}</span><b>${q&&q.s?(q.s>0?'▲ ':'▼ '):''}${esc(x[1])}</b></div>`}).join('')}</div>`:'';
 const bars=f=>{const q=(f||[]).map(x=>[x,pnum(x[1])]).filter(z=>z[1]&&!z[1].s);if(q.length<2)return '';const u=q[0][1].u,same=q.filter(z=>z[1].u==u);if(same.length<2)return '';

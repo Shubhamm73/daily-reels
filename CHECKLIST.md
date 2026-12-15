@@ -9,7 +9,6 @@ Testing limits: cloud Chrome only, 60 Hz. Real Samsung S23 Ultra, real Safari an
 - [x] 8. Missing day: when today's file isn't out, show the newest day and say clearly which day it is.
 - [x] 15 Dec feed: a real feed for 15 Dec (data files only).
 - [x] 6a. New day-data format: written up in docs/DATA-SPEC.md (format 2). Every card carries its own tone, mood, art, prop and motion; lettering (`ty`), composed pictures (`art.s = kit`) and hero cards are filled in by items 1 and 3.
-
 - [x] 1. Fonts: 9 free fonts stored in fonts/ (no Google Fonts call), 11 lettering styles chosen per card by topic and tone (`ty` in DATA-SPEC section 5), headlines animate word by word and stay still with reduce-motion. Checked at phone, tablet and laptop sizes in cloud Chrome; real S23, Safari and 120 Hz are Shubham's checks.
 
 ## To do (in this order)
