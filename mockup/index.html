@@ -149,7 +149,7 @@ details.map[open] summary::after{content:'Hide'}
 .q b{display:block;margin-bottom:6px}
 .q .opt{display:block;color:var(--xg);font-size:14px;line-height:19px;padding-left:14px;position:relative}
 .q .opt::before{content:'';position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--xg)}
-.q .opt.pick{color:var(--xt)}
+.q .opt.pick,.q .opt.ans{color:var(--xt)}
 .q .opt.pick::after{content:'my pick';margin-left:6px;font-size:11px;font-weight:700;color:var(--xb);border:1px solid #1d9bf088;border-radius:999px;padding:0 6px}
 .items{margin:0;padding:0;list-style:none}
 .items li{border:1px solid var(--xl);border-radius:14px;padding:9px 12px;margin-bottom:8px;font-size:14px;line-height:19px}
@@ -224,9 +224,9 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
   <h2>The rule: every part has one job</h2>
   <p class="lead">A fact lives in one place. The next part adds something new or stays out.</p>
   <div class="jobs">
-    <div class="k">Headline</div><div>What happened, with the one number that matters most.</div>
-    <div class="k">Hook</div><div>The scene or the surprise. No number from the headline.</div>
-    <div class="k">Picture</div><div>What words can't show: a split, a change over time, a comparison, a gap. Never the headline number on its own.</div>
+    <div class="k">Headline</div><div>What happened, in words. No numbers; they go where they can be shown.</div>
+    <div class="k">Hook</div><div>The scene or the surprise.</div>
+    <div class="k">Picture</div><div>What words can't show: a split, a change over time, a comparison, a gap. Never a number on its own.</div>
     <div class="k">Text</div><div>Who, how and what next. Only facts not said above.</div>
     <div class="k">Number strip</div><div>Only numbers said nowhere else. If there are none, no strip.</div>
     <div class="k">Why it matters</div><div>The consequence, never a recap.</div>
@@ -273,19 +273,19 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
   <h2>Gansu earthquake, redone</h2>
   <ul class="rules">
     <li>Quiet: grey lines, one muted red, no big numbers, nothing playful.</li>
-    <li>The toll is said once, in the headline. An <span class="tag" style="font-size:11px">Early count</span> tag says it may rise.</li>
-    <li>The picture shows where the dead were, not the total again.</li>
+    <li>The toll is said once, in the picture. An <span class="tag" style="font-size:11px">Early count</span> tag says it may rise.</li>
+    <li>The picture shows the toll and where the dead were, in one place.</li>
   </ul>
   <article class="post">
     <div class="av"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M2 12h4l2-6 3 11 3-8 2 3h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="body">
       <div class="meta"><b>World news</b>· Mon · Gansu quake <span class="tag" style="margin-left:4px">Early count</span></div>
-      <h3>Quake in China’s Gansu province kills at least 61 people in freezing cold</h3>
+      <h3>Deadly quake hits China’s Gansu province in freezing cold</h3>
       <p class="hook">It struck at 5:13 in the morning, while most people were asleep, in hill villages under snow.</p>
       <figure class="anim">
-        <svg viewBox="0 0 480 196" role="img" aria-label="Where the dead were: 59 in Gansu, 2 in Ningxia">
+        <svg viewBox="0 0 480 196" role="img" aria-label="At least 61 dead: 59 in Gansu, 2 in Ningxia">
           <polyline class="soft ln" pathLength="1" points="16,40 120,40 140,40 150,22 160,60 170,14 182,66 194,30 204,48 214,40 464,40"/>
-          <text x="16" y="94" class="md">Where the dead were</text>
+          <text x="16" y="94" class="md">At least 61 dead, and where</text>
           <rect x="16" y="108" width="448" height="26" rx="6" fill="none" stroke="#2f3336"/>
           <rect class="gr" x="16" y="108" width="439" height="26" rx="6" fill="#8b98a5" fill-opacity=".55"/>
           <rect class="gr" style="--d:.5s" x="455" y="108" width="9" height="26" rx="3" fill="#c4534a"/>
@@ -317,7 +317,7 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
   </div>
   <details class="map"><summary>Where each fact lives now</summary>
     <div class="maptab">
-      <b>61</b><span>headline only</span><b>5:13</b><span>hook only</span><b>59 / 2</b><span>picture only</span><b>900, 121</b><span>text only</span>
+      <b>61</b><span>picture only</span><b>5:13</b><span>hook only</span><b>59 / 2</b><span>picture only</span><b>900, 121</b><span>text only</span>
       <b>10 km, Lanzhou, Dec 12</b><span>number strip only</span><b>Xi at G20</b><span>Why it matters only</span><b>5.8 vs 5.4</b><span>By the numbers only</span><b>39</b><span>By the numbers only</span><b>Mud brick</b><span>Remember only</span>
     </div></details>
 </section>
@@ -335,7 +335,7 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
     <div class="av"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 17l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="body">
       <div class="meta"><b>Markets</b>· Mon close · ORCL <span class="tick">▲ 1.46%</span> $98.60</div>
-      <h3>Oracle’s cloud sales jump 80% and beat forecasts, but its order backlog shrinks</h3>
+      <h3>Oracle beats forecasts on cloud demand, but its order backlog shrinks</h3>
       <div class="score">
         <div><div class="l">Revenue</div><div class="v">$22.1B</div><div class="e"><span class="beat">Beat</span> $21.3B expected · up 38%</div></div>
         <div><div class="l">Earnings a share</div><div class="v">$2.04</div><div class="e"><span class="beat">Beat</span> $1.89 expected</div></div>
@@ -355,14 +355,14 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
           <text class="md fd" style="--d:1.2s;fill:#f4212e" x="130" y="150" text-anchor="middle">638 now</text>
         </svg>
       </figure>
-      <p>Cloud infrastructure grew 146%, yet free cash flow was −$24.4B as Oracle pours money into <mark class="ky">AI data centres</mark>.</p>
+      <p>Cloud sales rose 80% to $14.3B and cloud infrastructure 146%, yet free cash flow was −$24.4B as Oracle pours money into <mark class="ky">AI data centres</mark>.</p>
       <div class="why"><div class="wh">Why it matters</div>Oracle builds for the AI boom, so its orders are read as a gauge of the whole boom.</div>
       <div class="rem"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 2h8v14l-4-3-4 3z" fill="none" stroke="#00ba7c" stroke-width="1.6" stroke-linejoin="round"/></svg><div><span class="term">Backlog (RPO)</span>: contracts signed but not yet delivered.</div></div>
       <div class="acts"><span>5 parts</span><span>Numbers</span><span>Save</span><span>Share</span></div>
     </div>
   </article>
   <details class="map"><summary>Where each fact lives now</summary>
-    <div class="maptab"><b>80%</b><span>headline only</span><b>+1.46%, $98.60</b><span>top line only</span><b>$22.1B, 38%, $2.04</b><span>scoreboard only</span><b>664, 692, 638</b><span>picture only</span><b>146%, −$24.4B</b><span>text only</span></div></details>
+    <div class="maptab"><b>80%, $14.3B</b><span>text only</span><b>+1.46%, $98.60</b><span>top line only</span><b>$22.1B, 38%, $2.04</b><span>scoreboard only</span><b>664, 692, 638</b><span>picture only</span><b>146%, −$24.4B</b><span>text only</span></div></details>
 </section>
 
 <!-- ===================== WORLD AFFAIRS ===================== -->
@@ -378,7 +378,7 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
     <div class="av"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 11h16M11 3c3 3 3 13 0 16M11 3c-3 3-3 13 0 16" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div>
     <div class="body">
       <div class="meta"><b>World news</b>· Mon · India–US deal <span class="tag" style="margin-left:4px">Not signed yet</span></div>
-      <h3>India and the US wrap up talks on a first trade deal, with a 17% tariff on Indian goods</h3>
+      <h3>India and the US wrap up talks on a first trade deal that lowers tariffs on Indian goods</h3>
       <p class="hook">Dairy and grain stay off the table.</p>
       <figure class="anim">
         <svg viewBox="0 0 480 210" role="img" aria-label="US tariff on Indian goods: 50% in 2025, 18% from February 2026, 17% in this deal">
@@ -393,6 +393,7 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
           <text class="md fd" style="--d:.7s" x="360" y="114" text-anchor="middle">18%</text>
           <text class="sm g fd" style="--d:.7s" x="300" y="182" text-anchor="middle">Feb 2026</text>
           <circle class="fd" style="--d:1s" cx="444" cy="126" r="6" fill="#1d9bf0"/>
+          <text class="md fd" style="--d:1s" x="444" y="150" text-anchor="middle">17%</text>
           <text class="sm g fd" style="--d:1s" x="456" y="182" text-anchor="end">This deal</text>
         </svg>
       </figure>
@@ -420,7 +421,7 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
     <div class="av"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M2 13l8-2 6-7c1-1 3 0 2 2l-4 7 1 6-2 1-3-5-6 1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
     <div class="body">
       <div class="meta"><b>World news</b>· Mon · Somali Airlines <span class="tag" style="margin-left:4px">No flight date yet</span></div>
-      <h3>Somalia’s national airline is back after 35 years on the ground</h3>
+      <h3>Somalia’s national airline is back in the sky after decades on the ground</h3>
       <figure class="anim">
         <svg viewBox="0 0 480 150" role="img" aria-label="Somali Airlines flew from 1964 to 1991, was grounded until 2026, and is now back">
           <line class="ac ln" pathLength="1" x1="24" y1="70" x2="170" y2="70" style="stroke-width:6"/>
@@ -525,8 +526,8 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
 <!-- ===================== QUESTIONS ===================== -->
 <section id="questions">
   <h2>Questions before I build</h2>
-  <div class="q"><b>1. Should the headline keep its one number?</b>
-    <span class="opt pick">Yes, the one number that matters most, said nowhere else</span><span class="opt">No numbers in headlines</span></div>
+  <div class="q"><b>1. Numbers in headlines</b>
+    <span class="opt ans">No numbers in headlines (your answer)</span></div>
   <div class="q"><b>2. The row of three numbers on the feed card</b>
     <span class="opt pick">Keep it only when it has numbers said nowhere else</span><span class="opt">Drop it from the feed, keep it in the full story</span></div>
   <div class="q"><b>3. The mood styles above</b>

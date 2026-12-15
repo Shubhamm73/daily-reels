@@ -46,6 +46,7 @@ Root cause, from the Gansu quake story: every part (headline, hook, text, number
 - [x] Mockup: one fact, one place, with a formatting kit and a style per mood (disaster, markets, world affairs, good news, lesson, poem), built from real 15 Dec stories.
 - [ ] 24. Rulebook: the one-job rule (each fact in one place) and the formatting kit in DATA-SPEC and QUALITY-RULES, with the mood styles.
 - [ ] 25. Day checker: fail a card when a number, name or phrase repeats across its parts; stop requiring a key number on every news card.
+  Shubham's answer (15 Dec): no numbers in headlines. The checker fails a headline with a number; each number lives in the picture, text or strip instead.
 - [ ] 26. Pictures: stop drawing the number strip into the picture; each picture shows what the text can't (a split, a change, a comparison, a timeline).
 - [ ] 27. New pieces in the app: status tag, two sources side by side, who-said-what lines, term and meaning, scoreboard, Remember line, glossary.
 - [ ] 28. A mood style for each kind of card, as approved in the mockup.
