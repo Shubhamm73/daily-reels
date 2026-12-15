@@ -256,7 +256,9 @@ for (const [W, H] of SIZES) {
     const ways = {cross: async () => page.click('.lbx.open .lbc'), back: async () => page.goBack().catch(() => {}), escape: async () => page.keyboard.press('Escape')};
     const tryClose = async (where, fig) => {
       for (const [how, close] of Object.entries(ways)) {
-        await fig.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+        /* a card coming near redraws its picture (the figure is swapped for a fresh one), so try the scroll again */
+        for (let k = 0; k < 4; k++) { try { await fig.scrollIntoViewIfNeeded({timeout: 3000}); break; } catch (e) { await page.waitForTimeout(400); } }
+        await page.waitForTimeout(400);
         const y0 = await pos(), story0 = !!(await page.$('.dp.open'));
         await fig.click({position: {x: 12, y: 12}});
         const opened = await page.waitForSelector('.lbx.open', {timeout: 3000}).then(() => true).catch(() => false);
