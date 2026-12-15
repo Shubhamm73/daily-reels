@@ -72,7 +72,7 @@ const onScreen=el=>{if(!el||!el.isConnected)return false;const r=el.getBoundingC
 /* ---- feed gestures: double-tap to like (with a heart), long-press to peek ---- */
 const NOGEST='button,a,input,textarea,select,label,[data-msel],[data-mgo],[data-mall],.vzb,.quiz,.acts,.conn,.unote,.deep,.lplay,figure.md';
 let lastTap=null,tapT=0,skipCapture=false,peekOn=false,lpT=0;
-function burstHeart(card,x,y){if(RM.matches)return;const r=card.getBoundingClientRect(),h=document.createElement('div');h.className='hburst';h.innerHTML=ic('heartf');h.style.left=(x-r.left)+'px';h.style.top=(y-r.top)+'px';card.appendChild(h);setTimeout(()=>h.remove(),900)}
+function burstHeart(card,x,y){if(RM.matches)return;const r=card.getBoundingClientRect(),h=document.createElement('div');h.className='hburst';h.innerHTML=ic('heartf');h.style.left=Math.max(46,Math.min(r.width-46,x-r.left))+'px';h.style.top=Math.max(48,Math.min(r.height-48,y-r.top))+'px';card.appendChild(h);setTimeout(()=>h.remove(),900)}
 let lastPT='mouse';addEventListener('pointerdown',e=>{lastPT=e.pointerType},{passive:true,capture:true});
 fin.addEventListener('click',e=>{if(skipCapture)return;const card=e.target.closest('.post');if(card&&e.target.closest('.act.dd,.act.qz,.act.nb')){vtFrom=card;setTimeout(()=>{vtFrom=null});return}if(!card||e.target.closest(NOGEST)||!e.isTrusted)return;if(lastPT=='mouse'&&!(peekOn||e.timeStamp-lpT<500)){vtFrom=card;setTimeout(()=>{vtFrom=null});return}
  if(peekOn||e.timeStamp-lpT<500){e.stopPropagation();e.preventDefault();return}

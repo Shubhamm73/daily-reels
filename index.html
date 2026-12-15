@@ -1375,7 +1375,8 @@ mark.sxr{background:none;color:var(--rlx);font-weight:650}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Lessons and Shastras and Vedas: two tabs under the top bar, as on X */
-.hdr.tabs{flex-wrap:wrap;padding-bottom:0!important;row-gap:0}
+.hdr.tabs{flex-wrap:wrap;padding-bottom:0!important;row-gap:0;height:auto!important}
+.vtb .hdr.tabs>h2,.vlp .hdr.tabs>h2{min-height:53px;display:flex;align-items:center}
 .htabs{position:relative;flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr;margin:2px -16px 0;height:49px}
 .vph .htabs{margin:2px -12px 0}
 .htabs[hidden]{display:none}
@@ -1467,7 +1468,8 @@ html.amb .hdr,html.amb .dhd,html.amb .bnav,html.amb .sxtop{background-color:var(
 .nwd{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1d9bf0;margin-right:6px;vertical-align:1px;box-shadow:0 0 0 3px #1d9bf033;animation:nwd 2.4s ease-in-out 3}
 @keyframes nwd{50%{box-shadow:0 0 0 6px #1d9bf000}}
 
-/* the reading ring */
+/* the reading ring; on a phone it stands in for the days-read words, so the top bar keeps room */
+.vph .hdr .stk{display:none}
 .hb.rit svg{width:22px;height:22px}
 .rt0{fill:none;stroke:#2f3336;stroke-width:2.4}
 .rt1{fill:none;stroke:var(--ac,#1d9bf0);stroke-width:2.4;stroke-linecap:round;transform:rotate(-90deg);transform-origin:11px 11px;transition:stroke-dashoffset .8s var(--spring)}
@@ -1481,7 +1483,7 @@ html.amb .hdr,html.amb .dhd,html.amb .bnav,html.amb .sxtop{background-color:var(
 .cup span{font-size:13px;color:var(--xg);margin-top:6px}
 
 /* the You page switches */
-.sets{display:grid;margin:14px -16px 0;border-top:1px solid var(--xl,#2f3336)}
+.sets{display:grid;margin:10px 0 0;border-top:1px solid var(--xl,#2f3336)}
 .setr{display:flex;align-items:center;gap:14px;padding:13px 16px;text-align:left}
 .setr>span{flex:1;display:grid;gap:2px}.setr b{font-size:15px;color:var(--xt)}.setr small{font-size:13px;color:var(--xg);line-height:1.35}
 .tg2{flex:none;position:relative;width:44px;height:26px;border-radius:999px;background:#333639;transition:background .25s}
@@ -1523,6 +1525,9 @@ html.amb .hdr,html.amb .dhd,html.amb .bnav,html.amb .sxtop{background-color:var(
  .prs{scale:1!important}.pkc,.cine{transition:opacity .15s!important;transform:none!important}
  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
+
+/* the verse of the week uses the app's own Devanagari font first, so it reads the same on every device */
+.vdv,[lang="sa"]{font-family:'DR Devanagari',"Noto Serif Devanagari","Tiro Devanagari Sanskrit",serif}
 /* measuring aid for the scroll check (?perf=...): each class switches one part off; readers never get these classes */
 .pf-nocv .post{content-visibility:visible!important}
 .pf-nobg .bgl{display:none!important}
@@ -4366,7 +4371,7 @@ const onScreen=el=>{if(!el||!el.isConnected)return false;const r=el.getBoundingC
 /* ---- feed gestures: double-tap to like (with a heart), long-press to peek ---- */
 const NOGEST='button,a,input,textarea,select,label,[data-msel],[data-mgo],[data-mall],.vzb,.quiz,.acts,.conn,.unote,.deep,.lplay,figure.md';
 let lastTap=null,tapT=0,skipCapture=false,peekOn=false,lpT=0;
-function burstHeart(card,x,y){if(RM.matches)return;const r=card.getBoundingClientRect(),h=document.createElement('div');h.className='hburst';h.innerHTML=ic('heartf');h.style.left=(x-r.left)+'px';h.style.top=(y-r.top)+'px';card.appendChild(h);setTimeout(()=>h.remove(),900)}
+function burstHeart(card,x,y){if(RM.matches)return;const r=card.getBoundingClientRect(),h=document.createElement('div');h.className='hburst';h.innerHTML=ic('heartf');h.style.left=Math.max(46,Math.min(r.width-46,x-r.left))+'px';h.style.top=Math.max(48,Math.min(r.height-48,y-r.top))+'px';card.appendChild(h);setTimeout(()=>h.remove(),900)}
 let lastPT='mouse';addEventListener('pointerdown',e=>{lastPT=e.pointerType},{passive:true,capture:true});
 fin.addEventListener('click',e=>{if(skipCapture)return;const card=e.target.closest('.post');if(card&&e.target.closest('.act.dd,.act.qz,.act.nb')){vtFrom=card;setTimeout(()=>{vtFrom=null});return}if(!card||e.target.closest(NOGEST)||!e.isTrusted)return;if(lastPT=='mouse'&&!(peekOn||e.timeStamp-lpT<500)){vtFrom=card;setTimeout(()=>{vtFrom=null});return}
  if(peekOn||e.timeStamp-lpT<500){e.stopPropagation();e.preventDefault();return}
