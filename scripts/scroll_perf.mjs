@@ -51,7 +51,15 @@ for (const [W, H, rate, name] of [[390, 844, 4, 'phone'], [1440, 900, 2, 'laptop
   await page.mouse.move(W / 2, H / 2);
   const pos = () => page.evaluate(() => { const b = document.querySelector('.dp.open .dbody'); return b ? b.scrollTop : (document.scrollingElement || document.documentElement).scrollTop; });
   const run = async (what, fn) => { const y0 = await pos(); await page.evaluate(startTiming); await fn(); const r = await page.evaluate(stopTiming); const moved = Math.abs((await pos()) - y0); results.push({size: name, cpu: `${rate}x slower`, what, moved, ...r}); };
+  /* while scrolling down, record where the main thread spends its time, so a slow run says why */
+  const ev = []; cdp.on('Tracing.dataCollected', d => ev.push(...d.value));
+  const done = new Promise(r => cdp.once('Tracing.tracingComplete', r));
+  await cdp.send('Tracing.start', {traceConfig: {includedCategories: ['devtools.timeline', 'disabled-by-default-devtools.timeline', 'blink']}, transferMode: 'ReportEvents'});
   await run('feed, down', () => wheel(page, 4000, 120));
+  await cdp.send('Tracing.end'); await done;
+  const mains = new Set(ev.filter(e => e.ph === 'M' && e.name === 'thread_name' && e.args && e.args.name === 'CrRendererMain').map(e => e.pid + ':' + e.tid));
+  const tot = {}; for (const e of ev) if (e.ph === 'X' && e.dur && mains.has(e.pid + ':' + e.tid) && !/^(RunTask|ThreadControllerImpl|ProxyMain|TimerBase)/.test(e.name)) tot[e.name] = (tot[e.name] || 0) + e.dur / 1000;
+  results.push({where: `${name} feed down, main thread ms: ` + Object.entries(tot).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, v]) => `${k} ${Math.round(v)}`).join(', ')});
   await run('feed, back up', () => wheel(page, 2500, -160));
   await cdp.send('Emulation.setCPUThrottlingRate', {rate: 1});
   const btn = await page.$('article.post .act.dd'); if (btn) { await btn.click(); await page.waitForTimeout(900); }
@@ -62,6 +70,7 @@ for (const [W, H, rate, name] of [[390, 844, 4, 'phone'], [1440, 900, 2, 'laptop
 await browser.close(); server.close();
 let miss = 0;
 for (const r of results) {
+  if (r.where) { console.log('WHERE ' + r.where); continue; }
   const still = r.moved < 300, bad = still || r.p95 > 34 || r.slow > 0.15; if (bad) miss++;
   console.log(`${still ? 'STUCK' : bad ? 'SLOW' : 'OK  '} ${r.size} (CPU ${r.cpu}) ${r.what}: moved ${Math.round(r.moved)} px, ${r.frames} frames, median ${r.p50.toFixed(1)} ms, 95% under ${r.p95.toFixed(1)} ms, ${(r.slow * 100).toFixed(0)}% over 20 ms, longest task ${Math.round(r.longest)} ms`);
 }
