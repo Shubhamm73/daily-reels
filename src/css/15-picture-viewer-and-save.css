@@ -21,4 +21,6 @@
  background:radial-gradient(circle,#f91880 0 2px,transparent 2.5px) 50% 0/6px 6px no-repeat,radial-gradient(circle,#f91880 0 2px,transparent 2.5px) 100% 50%/6px 6px no-repeat,radial-gradient(circle,#ffad1f 0 2px,transparent 2.5px) 50% 100%/6px 6px no-repeat,radial-gradient(circle,#1d9bf0 0 2px,transparent 2.5px) 0 50%/6px 6px no-repeat,radial-gradient(circle,#f91880 0 2px,transparent 2.5px) 15% 15%/6px 6px no-repeat,radial-gradient(circle,#17bf63 0 2px,transparent 2.5px) 85% 85%/6px 6px no-repeat;
  animation:svburst .5s ease-out forwards}
 @keyframes svburst{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.1);opacity:0}}
+.lbx.zm .lbin{transform:none;transition:none}
+.lbx:not(.open) .lbin{transition:transform .2s ease}
 @media (prefers-reduced-motion:reduce){.lbx,.lbin{transition:none}.act.sv.burst::after{display:none}}

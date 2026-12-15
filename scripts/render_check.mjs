@@ -248,6 +248,42 @@ for (const [W, H] of SIZES) {
     if (w2 > 1) problems.push({size, day, card: '', type: 'too-wide', detail: `page is ${w2}px wider than the screen`});
     console.log(`${size} ${day}: ${ids.length} cards`);
   }
+  /* tapping a picture opens it full screen; closing it (cross, Back or Escape) must close only the picture
+     and leave the feed or the open story exactly where it was */
+  {
+    const at = (where, detail) => problems.push({size, day: 'picture viewer', card: '', type: 'viewer', detail: `${where}: ${detail}`});
+    const pos = () => page.evaluate(() => { const b = document.querySelector('.dp.open .dbody'); return b ? Math.round(b.scrollTop) : Math.round((document.scrollingElement || document.documentElement).scrollTop); });
+    const ways = {cross: async () => page.click('.lbx.open .lbc'), back: async () => page.goBack().catch(() => {}), escape: async () => page.keyboard.press('Escape')};
+    const tryClose = async (where, fig) => {
+      for (const [how, close] of Object.entries(ways)) {
+        await fig.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+        const y0 = await pos(), story0 = !!(await page.$('.dp.open'));
+        await fig.click({position: {x: 12, y: 12}});
+        const opened = await page.waitForSelector('.lbx.open', {timeout: 3000}).then(() => true).catch(() => false);
+        if (!opened) { at(where, 'tapping a picture did not open it full screen'); return; }
+        await page.waitForTimeout(350); await close(); await page.waitForTimeout(700);
+        const still = await page.$('.lbx.open'), story1 = !!(await page.$('.dp.open')), y1 = await pos();
+        if (still) { at(where, `the ${how} did not close the picture`); await page.keyboard.press('Escape'); await page.waitForTimeout(400); continue; }
+        if (story0 && !story1) { at(where, `closing the picture with the ${how} also closed the story`); return; }
+        if (Math.abs(y1 - y0) > 2) at(where, `after closing the picture with the ${how} the page moved from ${y0} to ${y1} px`);
+      }
+    };
+    await page.evaluate(() => (document.scrollingElement || document.documentElement).scrollTop = 0);
+    const feedFigs = await page.$$('article.post figure.md');
+    const ff = feedFigs[Math.min(2, feedFigs.length - 1)];
+    if (!ff) at('feed', 'no picture found to tap'); else await tryClose('feed', ff);
+    const hosts = await page.$$('article.post .act.dd');
+    const dd = hosts[Math.min(1, hosts.length - 1)];
+    if (dd) {
+      await dd.scrollIntoViewIfNeeded(); await dd.click(); await page.waitForSelector('.dp.open', {timeout: 5000}).catch(() => {});
+      await page.waitForTimeout(500);
+      const sf = await page.$$('.dp.open figure.md');
+      const f2 = sf[Math.min(1, sf.length - 1)];
+      if (!f2) at('story', 'no picture found to tap'); else await tryClose('story', f2);
+      await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+    }
+    console.log(`${size}: picture viewer checked in the feed and in a story`);
+  }
   await ctx.close();
 }
 await browser.close(); server.close();
@@ -257,7 +293,7 @@ function CSS_escape(s) { return String(s).replace(/["\\]/g, '\\$&'); }
 fs.mkdirSync(OUT, {recursive: true});
 fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify({days: DAYS, sizes: SIZES.map(s => s.join('x')), screenshots: shots.length, problems}, null, 1));
 console.log(`screenshots: ${shots.length} in ${path.relative(process.cwd(), OUT) || OUT}`);
-if (!problems.length) { console.log('PASS no console errors, cut-off or broken text, overlaps, cut shapes, things over the tab bar or blank pictures'); process.exit(0); }
+if (!problems.length) { console.log('PASS no console errors, cut-off or broken text, overlaps, cut shapes, things over the tab bar or blank pictures; closing a full-screen picture keeps your place'); process.exit(0); }
 const by = {}; problems.forEach(p => { by[p.type] = (by[p.type] || 0) + 1; });
 console.log('FAIL ' + Object.entries(by).map(([k, v]) => `${v} ${k}`).join(', '));
 for (const p of problems.slice(0, 200)) console.log(`- ${p.size} ${p.day} [${p.type}] ${p.card ? p.card + ' — ' : ''}${p.detail}`);

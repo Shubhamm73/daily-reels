@@ -35,6 +35,8 @@ Testing limits: cloud Chrome only, 60 Hz. Real Samsung S23 Ultra, real Safari an
 - [x] 18. Motion: a picture draws its lines once when its card settles on screen, then stays still. Nothing bounces, springs or loops; headlines no longer fly in word by word; cards and story parts no longer slide in.
 - [x] 19. Look: X-style layout and type on every screen: system font at X's sizes, pure black with hairline borders, 40 px round avatars, name, handle and time on one line, plain 15 px text, grey action row, a flush icon-only bottom bar on phones, the menu beside the column on tablets and laptops (labelled from 1280 px wide), a search pill and plain boxes in the right column, tab-style section bar on a story's page. Built-in lessons keep their own charts (no figures; trolley and veil drawn as lines). Checked live at 500, 820 and 1440 px wide on 15 Dec; all CI checks pass.
 - [x] 20. Rulebook: DATA-SPEC 6.5 and QUALITY-RULES 4 describe the line-art pictures; check_day now fails a news or markets card with no key number (no facts and no numbers in v), so the 6:40 AM refresh keeps feeding the pictures. The day file's fields are unchanged.
+- [x] 21. Pictures play only on the way down: a card's picture draws the first time you reach it scrolling down; scrolling back up shows it finished and still (feed and full stories, counters included).
+- [x] 22. Tap a picture, chart or table: it zooms in from where it sits; the cross, Back, Escape or a swipe up or down closes only the picture and leaves you at the same place in the feed or the story. The screen check (render_check) now tests this at phone and laptop sizes.
 
 ## Standing rules
 - All art original: no photos, no copied artwork, no X or Twitter branding.
