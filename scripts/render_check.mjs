@@ -1,0 +1,198 @@
+#!/usr/bin/env node
+/* Render check: opens the real app in headless Chrome and looks at every card of every day.
+   Sizes: phone 390x844 and laptop 1440x900.
+   For each card (in the feed, and its full story) it reports:
+     - console errors and page errors
+     - cut-off text: text cut with an ellipsis or clipped by its box, and picture labels that run outside the picture
+     - blank pictures: a picture or chart that draws (almost) nothing
+     - a page wider than the screen
+   and saves a screenshot of every card under the output folder.
+
+   Usage:  node scripts/render_check.mjs [--day YYYY-MM-DD ...] [--out DIR] [--feed-only] [--size WxH ...]
+   Needs:  npm i --no-save playwright-core pngjs  and Google Chrome (or set CHROME_PATH)
+   Exit:   0 all clean, 1 problems found, 2 could not run */
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const opt = (k) => { const out = []; args.forEach((a, i) => { if (a === k && args[i + 1]) out.push(args[i + 1]); }); return out; };
+const OUT = path.resolve(opt('--out')[0] || path.join(ROOT, 'render-check'));
+const FEED_ONLY = args.includes('--feed-only');
+const SIZES = (opt('--size').length ? opt('--size') : ['390x844', '1440x900']).map(s => s.split('x').map(Number));
+const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/index.json'), 'utf8'));
+const allDays = [...new Set([...(index.days || []).map(d => d.date || d),
+  ...fs.readdirSync(path.join(ROOT, 'data')).map(f => (f.match(/^day-(\d{4}-\d{2}-\d{2})\.json$/) || [])[1]).filter(Boolean)])].sort();
+const DAYS = opt('--day').length ? opt('--day') : allDays;
+const NEWEST = allDays[allDays.length - 1];
+
+let chromium, PNG;
+try { ({chromium} = await import('playwright-core')); ({PNG} = await import('pngjs')); }
+catch (e) { console.error('ERROR render_check needs playwright-core and pngjs: npm i --no-save playwright-core pngjs'); process.exit(2); }
+
+/* a tiny static server for the repo */
+const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.css': 'text/css'};
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (p.endsWith('/')) p += 'index.html';
+  const f = path.join(ROOT, p);
+  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, {'content-type': MIME[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-store'});
+  fs.createReadStream(f).pipe(res);
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const BASE = `http://127.0.0.1:${server.address().port}/`;
+
+const exe = process.env.CHROME_PATH || ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find(p => fs.existsSync(p));
+let browser;
+try { browser = await chromium.launch(exe ? {executablePath: exe} : {channel: 'chrome'}); }
+catch (e) { console.error('ERROR could not start Chrome: ' + String(e.message || e).split('\n')[0]); server.close(); process.exit(2); }
+
+const problems = [], shots = [];
+const slug = s => String(s || '').normalize('NFKD').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 40).toLowerCase() || 'card';
+
+/* how much a picture shows: share of pixels that differ from its most common colour */
+function inkOf(buf) {
+  const png = PNG.sync.read(buf), d = png.data, n = png.width * png.height, count = new Map();
+  for (let i = 0; i < d.length; i += 16) { const k = (d[i] >> 3) << 10 | (d[i + 1] >> 3) << 5 | (d[i + 2] >> 3); count.set(k, (count.get(k) || 0) + 1); }
+  const top = Math.max(...count.values()), sampled = Math.ceil(n / 4);
+  return {ink: 1 - top / sampled, colours: count.size};
+}
+
+/* runs inside the page: every check that needs layout */
+const inspect = (root) => {
+  const out = [];
+  const label = (el) => (el.closest('.dsec')?.querySelector('h4')?.textContent || '').trim();
+  const txt = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  const vis = (el) => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; };
+  for (const el of root.querySelectorAll('*')) {
+    if (el instanceof SVGElement || !vis(el) || !el.textContent.trim()) continue;
+    const cs = getComputedStyle(el);
+    const clipsX = cs.overflowX !== 'visible' || cs.textOverflow === 'ellipsis';
+    if (clipsX && el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0 && (cs.whiteSpace.startsWith('nowrap') || cs.textOverflow === 'ellipsis') && !/auto|scroll/.test(cs.overflowX))
+      out.push({type: 'cut-text', where: label(el), text: txt(el), detail: `${el.scrollWidth}px of text in ${el.clientWidth}px`});
+    else if ((cs.webkitLineClamp && cs.webkitLineClamp !== 'none' || cs.overflowY === 'hidden') && el.scrollHeight > el.clientHeight + 2 && el.clientHeight > 0 && !/auto|scroll/.test(cs.overflowY) && el.children.length === 0)
+      out.push({type: 'cut-text', where: label(el), text: txt(el), detail: `${el.scrollHeight}px tall in ${el.clientHeight}px`});
+  }
+  for (const svg of root.querySelectorAll('svg')) {
+    if (!vis(svg) || svg.closest('button') || svg.getBoundingClientRect().width < 60) continue;
+    const box = svg.getBoundingClientRect();
+    for (const t of svg.querySelectorAll('text')) {
+      if (!t.textContent.trim()) continue;
+      const cs = getComputedStyle(t);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+      const r = t.getBoundingClientRect();
+      if (r.width === 0) continue;
+      const over = Math.max(box.left - r.left, r.right - box.right, box.top - r.top, r.bottom - box.bottom);
+      if (over > 3) out.push({type: 'cut-text', where: label(svg) || 'picture', text: t.textContent.trim().slice(0, 60), detail: `runs ${Math.round(over)}px outside the picture`});
+    }
+  }
+  const pics = [...root.querySelectorAll('.mdh, figure.md, .dsec figure, .dsec .ch, .dsec svg.chart')].filter(vis);
+  return {out, pics: pics.length};
+};
+
+const tagPics = (root) => {
+  const pics = [...root.querySelectorAll('.mdh, .dsec figure')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 60 && r.height > 30; });
+  pics.forEach((el, i) => el.setAttribute('data-rc', String(i)));
+  return pics.map((el, i) => ({i, where: (el.closest('.dsec')?.querySelector('h4')?.textContent || 'feed picture').trim(), shapes: el.querySelectorAll('path,rect,circle,ellipse,polygon,polyline,line,text,use,image').length}));
+};
+
+for (const [W, H] of SIZES) {
+  const size = `${W}x${H}`;
+  const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block', timezoneId: 'Asia/Kolkata', locale: 'en-GB'});
+  /* the app thinks it is 8 AM on the newest day, so it opens there and nothing reads as stale */
+  await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();
+    class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D})()`);
+  const page = await ctx.newPage();
+  const errs = [];
+  page.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+  page.on('pageerror', e => errs.push(String(e.message || e).slice(0, 200)));
+  await page.goto(BASE, {waitUntil: 'networkidle'});
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForSelector('article.post', {timeout: 15000});
+  if (errs.length) { errs.splice(0).forEach(e => problems.push({size, day: 'start', card: '', type: 'console-error', detail: e})); }
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  if (wide > 1) problems.push({size, day: 'start', card: '', type: 'too-wide', detail: `page is ${wide}px wider than the screen`});
+  await page.click('button[data-f="archive"]');
+
+  for (const day of DAYS) {
+    const chip = await page.$(`button[data-lib="${day}"]`);
+    if (!chip) { problems.push({size, day, card: '', type: 'missing-day', detail: 'no archive button for this day'}); continue; }
+    await chip.click();
+    await page.waitForTimeout(600);
+    await page.waitForFunction(d => document.querySelector(`button[data-lib="${d}"]`)?.classList.contains('on') && document.querySelectorAll('article.post').length > 0, day, {timeout: 15000}).catch(() => {});
+    const ids = await page.$$eval('article.post', a => a.map(x => x.dataset.id));
+    if (!ids.length) { problems.push({size, day, card: '', type: 'empty-day', detail: 'the archive shows no cards for this day'}); continue; }
+    const dir = path.join(OUT, size, day); fs.mkdirSync(dir, {recursive: true});
+    let n = 0;
+    for (const id of ids) {
+      n++;
+      const sel = `article.post[data-id="${CSS_escape(id)}"]`;
+      const card = await page.$(sel);
+      if (!card) continue;
+      await card.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(250);
+      const name = await card.evaluate(a => (a.querySelector('.ph1 .tg')?.textContent || a.querySelector('.pt')?.textContent || a.dataset.id).trim());
+      const tag = `${String(n).padStart(2, '0')}-${slug(name)}`;
+      const at = (type, detail, where = '') => problems.push({size, day, card: name, type, detail: where ? `${where}: ${detail}` : detail});
+      /* feed card */
+      const res = await card.evaluate(inspect);
+      res.out.forEach(p => at(p.type, `"${p.text}" ${p.detail}`, p.where));
+      const pics = await card.evaluate(tagPics);
+      for (const p of pics) {
+        const el = await card.$(`[data-rc="${p.i}"]`); if (!el) continue;
+        const ink = inkOf(await el.screenshot());
+        if (p.shapes < 4 || ink.ink < 0.02 || ink.colours < 4) at('blank-picture', `draws almost nothing (${p.shapes} shapes, ${Math.round(ink.ink * 100)}% ink)`, p.where);
+      }
+      const shot = path.join(dir, `${tag}.png`);
+      await card.screenshot({path: shot}); shots.push(shot);
+      /* full story */
+      if (!FEED_ONLY) {
+        const btn = await card.$('.act.dd');
+        if (btn) {
+          await btn.click();
+          await page.waitForSelector('.dp.open', {timeout: 5000}).catch(() => {});
+          const secs = await page.$$('.dp.open .dsec');
+          for (const s of secs) { await s.scrollIntoViewIfNeeded(); await page.waitForTimeout(120); }
+          const dp = await page.$('.dp.open');
+          if (dp) {
+            const r2 = await dp.evaluate(inspect);
+            r2.out.forEach(p => at(p.type, `"${p.text}" ${p.detail}`, `story, ${p.where || 'top'}`));
+            const pics2 = await dp.evaluate(tagPics);
+            for (const p of pics2) {
+              const el = await dp.$(`[data-rc="${p.i}"]`); if (!el) continue;
+              await el.scrollIntoViewIfNeeded(); await page.waitForTimeout(80);
+              const ink = inkOf(await el.screenshot());
+              if (p.shapes < 4 || ink.ink < 0.02 || ink.colours < 4) at('blank-picture', `draws almost nothing (${p.shapes} shapes, ${Math.round(ink.ink * 100)}% ink)`, `story, ${p.where}`);
+            }
+            await dp.evaluate(d => d.scrollTop = 0);
+            const s2 = path.join(dir, `${tag}-story.png`);
+            await page.screenshot({path: s2}); shots.push(s2);
+          }
+          await page.keyboard.press('Escape');
+          await page.waitForFunction(() => !document.querySelector('.dp.open'), null, {timeout: 5000}).catch(() => {});
+        }
+      }
+      if (errs.length) errs.splice(0).forEach(e => at('console-error', e));
+    }
+    const w2 = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    if (w2 > 1) problems.push({size, day, card: '', type: 'too-wide', detail: `page is ${w2}px wider than the screen`});
+    console.log(`${size} ${day}: ${ids.length} cards`);
+  }
+  await ctx.close();
+}
+await browser.close(); server.close();
+
+function CSS_escape(s) { return String(s).replace(/["\\]/g, '\\$&'); }
+
+fs.mkdirSync(OUT, {recursive: true});
+fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify({days: DAYS, sizes: SIZES.map(s => s.join('x')), screenshots: shots.length, problems}, null, 1));
+console.log(`screenshots: ${shots.length} in ${path.relative(process.cwd(), OUT) || OUT}`);
+if (!problems.length) { console.log('PASS no console errors, cut-off text or blank pictures'); process.exit(0); }
+const by = {}; problems.forEach(p => { by[p.type] = (by[p.type] || 0) + 1; });
+console.log('FAIL ' + Object.entries(by).map(([k, v]) => `${v} ${k}`).join(', '));
+for (const p of problems.slice(0, 200)) console.log(`- ${p.size} ${p.day} [${p.type}] ${p.card ? p.card + ' — ' : ''}${p.detail}`);
+process.exit(1);

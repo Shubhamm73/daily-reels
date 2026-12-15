@@ -1,0 +1,44 @@
+name: Checks
+# Runs on every push to main and on demand: the build is current, the vocabulary list is current,
+# every day file passes the day checker, and every card renders cleanly in Chrome at phone and laptop size.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      day:
+        description: Only this day (YYYY-MM-DD); empty means every day
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: npm i --no-save --no-audit --no-fund jsdom playwright-core pngjs
+      - name: Build is current
+        run: node tools/build.mjs --check
+      - name: Vocabulary is current
+        run: node scripts/vocab.cjs --check
+      - name: Every day passes the day checker
+        run: python3 scripts/check_day.py --all
+      - name: Every card renders cleanly
+        env:
+          DAY: ${{ github.event.inputs.day }}
+        run: |
+          if [ -n "$DAY" ]; then node scripts/render_check.mjs --day "$DAY" --out render-check
+          else node scripts/render_check.mjs --out render-check; fi
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-check
+          path: render-check/
+          retention-days: 14
