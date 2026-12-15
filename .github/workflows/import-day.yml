@@ -1,0 +1,93 @@
+# Publishes the day's feed: fetches it from the Drive inbox, checks it, and adds it to data/.
+# The daily routine writes the feed to Drive at about 6:40 AM IST; this runs after it, with two retries.
+# It changes only files under data/, never overwrites a past day, and publishes nothing that fails the checker.
+name: Import today's feed
+
+on:
+  schedule:
+    - cron: '35 1 * * *'   # 7:05 AM IST
+    - cron: '5 2 * * *'    # 7:35 AM IST
+    - cron: '5 3 * * *'    # 8:35 AM IST, last try: fails loudly if no feed arrived
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Day to import (YYYY-MM-DD). Empty means today in India.'
+        required: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: import-day
+  cancel-in-progress: false
+
+jobs:
+  import:
+    # Scheduled runs start only once the daily routine is live (repository variable DAILY_FEED_LIVE = yes).
+    if: github.event_name == 'workflow_dispatch' || vars.DAILY_FEED_LIVE == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick the day
+        id: day
+        run: |
+          D="${{ github.event.inputs.date }}"
+          [ -z "$D" ] && D=$(TZ=Asia/Kolkata date +%F)
+          echo "date=$D" >> "$GITHUB_OUTPUT"
+          LAST=no
+          if [ "${{ github.event.schedule }}" = '5 3 * * *' ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then LAST=yes; fi
+          echo "last=$LAST" >> "$GITHUB_OUTPUT"
+          if [ -f "data/day-$D.json" ]; then echo "done=yes" >> "$GITHUB_OUTPUT"; echo "$D is already published."; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Fetch it from the Drive inbox
+        if: steps.day.outputs.done == 'no'
+        id: fetch
+        env:
+          INBOX: ${{ secrets.DAILY_REELS_INBOX_URL }}
+          D: ${{ steps.day.outputs.date }}
+        run: |
+          if [ -z "$INBOX" ]; then echo "::error::The secret DAILY_REELS_INBOX_URL is not set."; exit 1; fi
+          curl -fsSL --retry 3 --max-time 60 "$INBOX&date=$D" -o /tmp/incoming.json || { echo "::error::Could not reach the Drive inbox bridge."; exit 1; }
+          HEAD=$(head -c 200 /tmp/incoming.json)
+          case "$HEAD" in
+            none*)
+              if [ "${{ steps.day.outputs.last }}" = yes ]; then echo "::error::No feed for $D arrived in the Drive inbox."; exit 1; fi
+              echo "No feed for $D in the inbox yet; a later run will try again."; echo "got=no" >> "$GITHUB_OUTPUT"; exit 0;;
+            denied*) echo "::error::The Drive inbox bridge refused the key."; exit 1;;
+            '{'*) echo "got=yes" >> "$GITHUB_OUTPUT";;
+            *) echo "::error::The bridge did not answer with a feed (is the secret the /exec web app address?)."; exit 1;;
+          esac
+
+      - name: Check and add the day
+        if: steps.fetch.outputs.got == 'yes'
+        run: python3 scripts/import_day.py /tmp/incoming.json
+
+      - name: Commit and push
+        if: steps.fetch.outputs.got == 'yes'
+        env:
+          D: ${{ steps.day.outputs.date }}
+        run: |
+          git config user.name "daily-reels-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --name-only | grep -qv '^data/'; then echo "::error::Refusing to commit anything outside data/."; exit 1; fi
+          git commit -m "Feed for $D"
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
+
+      - name: Confirm the live site shows the day
+        if: steps.fetch.outputs.got == 'yes'
+        env:
+          D: ${{ steps.day.outputs.date }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/data/latest.json"
+          for i in $(seq 1 20); do
+            sleep 30
+            if curl -fsSL "$URL?t=$(date +%s)" | python3 -c "import json,sys;sys.exit(0 if json.load(sys.stdin).get('date')=='$D' else 1)"; then echo "Live: latest.json shows $D"; exit 0; fi
+            # Pushes made by this workflow may not start a Pages build by themselves: ask for one once.
+            if [ "$i" = 4 ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || true; fi
+          done
+          echo "::error::latest.json on the live site still does not show $D after 10 minutes."; exit 1

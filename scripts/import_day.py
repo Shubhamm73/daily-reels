@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Add one new day to data/ after it passes scripts/check_day.py.
+
+Usage: python3 scripts/import_day.py <incoming-day.json> [--today YYYY-MM-DD]
+
+It refuses, and changes nothing, when:
+- the incoming day fails the checker;
+- a file for that date already exists (a past day is never overwritten);
+- the date is not newer than the newest day already published;
+- the date is not today or yesterday in India (IST), so a stale or future file never goes out.
+On success it writes data/day-DATE.json and data/latest.json (byte-identical), appends the day to
+data/index.json and every non-world card to data/history-YYYY-MM.json, and prints "IMPORTED DATE".
+Standard library only.
+"""
+import json, os, sys, glob
+from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_day  # noqa: E402
+
+DATA = check_day.DATA
+IST = timezone(timedelta(hours=5, minutes=30))
+HIST_KIND = {'news': 'news', 'markets': 'markets', 'lessons': 'lesson', 'poems': 'poem'}
+
+
+def fail(msg):
+    print('REFUSED: ' + msg)
+    sys.exit(1)
+
+
+def compact(d):
+    return json.dumps(d, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+
+
+def write(path, text):
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        f.write(text)
+    os.replace(tmp, path)
+
+
+def main(argv):
+    if not argv:
+        print(__doc__)
+        return 2
+    src = argv[0]
+    today = datetime.now(IST).date()
+    if '--today' in argv:
+        today = datetime.strptime(argv[argv.index('--today') + 1], '%Y-%m-%d').date()
+    try:
+        raw = open(src, encoding='utf-8').read().strip()
+        d = json.loads(raw)
+    except Exception as ex:
+        fail(f'the incoming file is not valid JSON ({ex})')
+    ds = d.get('date') if isinstance(d, dict) else None
+    if not isinstance(ds, str):
+        fail('the incoming day has no date')
+    out = os.path.join(DATA, f'day-{ds}.json')
+    if os.path.exists(out):
+        fail(f'{ds} is already published; a past day is never overwritten')
+    days = sorted(glob.glob(os.path.join(DATA, 'day-*.json')))
+    newest = os.path.basename(days[-1])[4:14] if days else '0000-00-00'
+    if ds <= newest:
+        fail(f'{ds} is not newer than the newest published day {newest}')
+    try:
+        dd = datetime.strptime(ds, '%Y-%m-%d').date()
+    except ValueError:
+        fail(f'date {ds!r} is not YYYY-MM-DD')
+    if not (today - timedelta(days=1) <= dd <= today):
+        fail(f'{ds} is not today or yesterday in India ({today})')
+    text = compact(d)
+    D = check_day.check(out, text)
+    if not check_day.report(D):
+        fail('the day did not pass the checker; nothing was written')
+
+    # index.json
+    ip = os.path.join(DATA, 'index.json')
+    idx = json.load(open(ip, encoding='utf-8'))
+    if any(e.get('date') == ds for e in idx.get('days', [])):
+        fail(f'index.json already lists {ds}')
+    idx.setdefault('days', []).append(dict(sorted({'date': ds, **{k: len(d.get(k) or []) for k in check_day.KINDS}}.items())))
+    # history
+    hp = os.path.join(DATA, f'history-{ds[:7]}.json')
+    hist = json.load(open(hp, encoding='utf-8')) if os.path.exists(hp) else {'month': ds[:7], 'entries': []}
+    for kind, i, c in check_day.cards(d):
+        if kind == 'world':
+            continue
+        e = {'k': c['key'], 'kind': HIST_KIND[kind], 'tp': c['tp'], 't': c['t'],
+             'fp': check_day.fingerprint(c['t']), 'c': str(c.get('b', ''))[:160], 'd': ds,
+             'lv': c.get('lv', 1), 'fx': c.get('fx', '')}
+        if c.get('by'):
+            e['by'] = c['by']
+        hist['entries'].append(e)
+
+    write(out, text)
+    write(os.path.join(DATA, 'latest.json'), text)
+    write(ip, json.dumps(idx, ensure_ascii=False))
+    write(hp, json.dumps(hist, ensure_ascii=False))
+    print(f'IMPORTED {ds}')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

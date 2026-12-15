@@ -1,0 +1,598 @@
+#!/usr/bin/env python3
+"""Check one Daily reels day file against docs/DATA-SPEC.md and docs/QUALITY-RULES.md.
+
+Usage:
+  python3 scripts/check_day.py data/day-2026-12-15.json      # a day already in the repo
+  python3 scripts/check_day.py --incoming /tmp/new-day.json  # a day about to be added
+  python3 scripts/check_day.py --all                         # every day in data/
+
+Exits 0 when the day passes, 1 with a numbered list of problems otherwise.
+What the app can draw is read from scripts/vocab.json, which scripts/vocab.cjs writes from the built app,
+so the checker never accepts a name the app cannot draw.
+Standard library only.
+"""
+import json, os, re, sys, glob, unicodedata
+from datetime import date, timedelta
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, 'data')
+VOCAB = json.load(open(os.path.join(ROOT, 'scripts', 'vocab.json'), encoding='utf-8'))
+
+KINDS = ['news', 'markets', 'world', 'lessons', 'poems']
+COUNTS = {'news': (8, 10), 'markets': (5, 7), 'world': (5, 12), 'lessons': (13, 17), 'poems': (2, 3)}
+LESSON_TOPICS = 'micro game psych pers ethics math cs ai ml philo'.split()
+TP_OF = {'news': {'news'}, 'markets': {'markets'}, 'world': {'world'}, 'poems': {'poem'}, 'lessons': set(LESSON_TOPICS)}
+TONES = set(VOCAB['tones']) | {'steady'}
+MOODS = {'markets': {'up', 'down', 'flat'}, 'news': {'good', 'bad', 'tense', 'neutral'}, 'world': {'good', 'bad', 'tense', 'neutral'},
+         'lessons': {'curious', 'thinking', 'playful', 'tender', 'proud', 'calm'}, 'poems': {'curious', 'thinking', 'playful', 'tender', 'proud', 'calm'}}
+# Which moods fit each tone (news and world). Markets: grim never goes with "up", upbeat never with "down"
+# (a tense card can be "up": the fear gauge rising).
+TONE_MOOD = {'grim': {'bad'}, 'tense': {'bad', 'tense', 'neutral'}, 'steady': {'good', 'bad', 'tense', 'neutral'},
+             'hopeful': {'good', 'neutral'}, 'upbeat': {'good', 'neutral'}}
+CHEERFUL_SCENES = {'deal', 'summit', 'peace', 'duo', 'meet', 'space', 'bubbles'}
+CHEERFUL_PARTS = {'dove'}
+CHEERFUL_POSES = {'cheer', 'wave'}
+CALM_HEADLINES = {'rise', 'blur', 'slide'}
+ENTRANCES = 'rise zoom iris tilt slide flip curtain drop swirl unfold'.split()
+BACKGROUNDS = 'orbs aurora grid rays dots waves stars silk'.split()
+PLACEHOLDER = re.compile(r'\b(TODO|TBD|FIXME|XXX)\b|lorem ipsum|\{\{|\}\}|\[insert|\?\?\?')
+NOT_TEXT = {'none', 'null', 'nan', 'undefined', 'n/a', '-', '—', '...', '…'}
+BAD_CHARS = re.compile(r'[<>"`\\]')
+STOP = set('a an the who how why of to in on for and or but is are was were be been at by with from as it its this that these those after over into than then new says said will would can could may might has have had not no'.split())
+
+# Length limits: (path inside a card, max length) - "<n" in the spec means at most n-1 characters.
+LIMITS = {'t': 89, 'hook': 109, 'b': 379, 'why': 259, 'take': 199, 'try': 159}
+POEM_B = 299
+
+
+class Day:
+    def __init__(self, path, d):
+        self.path, self.d, self.problems = path, d, []
+
+    def bad(self, where, msg):
+        self.problems.append(f'{where}: {msg}')
+
+
+def load(path):
+    with open(path, encoding='utf-8') as f:
+        raw = f.read()
+    return raw, json.loads(raw)
+
+
+def cards(d):
+    for kind in KINDS:
+        for i, c in enumerate(d.get(kind) or []):
+            if isinstance(c, dict):
+                yield kind, i, c
+
+
+def where(kind, i, c):
+    return f'{kind}[{i}] {c.get("key", "?")}'
+
+
+def walk_strings(x, path=''):
+    if isinstance(x, str):
+        yield path, x
+    elif isinstance(x, dict):
+        for k, v in x.items():
+            yield from walk_strings(v, f'{path}.{k}' if path else k)
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            yield from walk_strings(v, f'{path}[{i}]')
+
+
+def walk_numbers(x, path=''):
+    if isinstance(x, bool):
+        return
+    if isinstance(x, (int, float)):
+        yield path, x
+    elif isinstance(x, dict):
+        for k, v in x.items():
+            yield from walk_numbers(v, f'{path}.{k}' if path else k)
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            yield from walk_numbers(v, f'{path}[{i}]')
+
+
+def fingerprint(t):
+    t = re.sub(r"[’']s\b", '', t.lower())
+    out = []
+    for x in re.findall(r"[a-z0-9]+", unicodedata.normalize('NFKD', t)):
+        if len(x) > 1 and x not in STOP and x not in out:
+            out.append(x)
+    return out[:8]
+
+
+def canon(x):
+    return json.dumps(x, sort_keys=True, ensure_ascii=False) if x is not None else None
+
+
+def history_entries(before=None, exclude_date=None):
+    out = []
+    for f in sorted(glob.glob(os.path.join(DATA, 'history-*.json'))):
+        try:
+            for e in json.load(open(f, encoding='utf-8')).get('entries', []):
+                if exclude_date and e.get('d') == exclude_date:
+                    continue
+                if before and e.get('d', '') >= before:
+                    continue
+                out.append(e)
+        except Exception as ex:
+            print(f'warning: could not read {f}: {ex}', file=sys.stderr)
+    return out
+
+
+def past_days(day_str, n):
+    out = []
+    y = date.fromisoformat(day_str)
+    for k in range(1, n + 1):
+        f = os.path.join(DATA, f'day-{(y - timedelta(days=k)).isoformat()}.json')
+        if os.path.exists(f):
+            try:
+                out.append(json.load(open(f, encoding='utf-8')))
+            except Exception:
+                pass
+    return out
+
+
+# ---------------------------------------------------------------- checks
+
+def check_day_fields(D):
+    d = D.d
+    if d.get('fmt') != 2:
+        D.bad('day', 'fmt must be 2')
+    ds = d.get('date')
+    try:
+        date.fromisoformat(ds)
+    except Exception:
+        D.bad('day', f'date {ds!r} is not YYYY-MM-DD')
+        return
+    name = os.path.basename(D.path)
+    if name.startswith('day-') and name != f'day-{ds}.json':
+        D.bad('day', f'file name {name} does not match date {ds}')
+    up = d.get('updated', '')
+    if not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?\+05:30', str(up)):
+        D.bad('day', f'updated {up!r} must be an IST time ending +05:30')
+    elif not str(up).startswith(ds):
+        D.bad('day', f'updated {up} is not on {ds}')
+    note = d.get('note')
+    if not isinstance(note, str) or not note.strip() or len(note) >= 200:
+        D.bad('day', 'note must be one line under 200 characters')
+    for kind, (lo, hi) in COUNTS.items():
+        n = len(d.get(kind) or [])
+        if not lo <= n <= hi:
+            D.bad('day', f'{kind} has {n} cards; allowed {lo}-{hi}')
+    extra = set(d) - {'fmt', 'date', 'updated', 'note', *KINDS}
+    if extra:
+        D.bad('day', f'unknown top-level fields: {", ".join(sorted(extra))}')
+
+
+def check_text(D):
+    for p, s in walk_strings(D.d):
+        if not s.strip():
+            D.bad(p, 'empty string')
+        if BAD_CHARS.search(s) and not p.endswith(('.s', ']')) and 'http' not in s:
+            D.bad(p, f'forbidden character {BAD_CHARS.search(s).group()!r} (plain text only)')
+        if PLACEHOLDER.search(s) and not s.startswith('https://'):
+            D.bad(p, f'placeholder-looking text {PLACEHOLDER.search(s).group()!r}')
+        if s.strip().lower() in NOT_TEXT:
+            D.bad(p, f'{s!r} is not real text')
+    for p, x in walk_numbers(D.d):
+        if x != x or x in (float('inf'), float('-inf')):
+            D.bad(p, 'NaN or infinite number')
+
+
+def check_sources(D, w, lst, need):
+    if not lst:
+        if need:
+            D.bad(w, 'no sources')
+        return
+    if not isinstance(lst, list):
+        D.bad(w, 'sources must be a list of [name, url]')
+        return
+    for s in lst:
+        if not (isinstance(s, list) and len(s) == 2 and isinstance(s[0], str) and isinstance(s[1], str)):
+            D.bad(w, f'bad source entry {s!r}')
+        elif not re.fullmatch(r'https://[^\s/]+\.[^\s]+', s[1]):
+            D.bad(w, f'source is not an https link: {s[1]}')
+
+
+def check_art(D, kind, w, c):
+    a = c.get('art')
+    need = kind in ('news', 'markets', 'poems')
+    if a is None:
+        if need:
+            D.bad(w, 'art is required')
+        return
+    if not isinstance(a, dict):
+        D.bad(w, 'art must be an object')
+        return
+    s = a.get('s')
+    if s not in VOCAB['scenes']:
+        D.bad(w, f'art scene {s!r} is not one the app draws')
+        return
+    if s == 'scene':
+        D.bad(w, 'the raw "scene" drawing is never written by the daily run')
+    if s == 'poem' and a.get('m') not in VOCAB['poemScenes']:
+        D.bad(w, f'poem picture m {a.get("m")!r} is not one of {", ".join(VOCAB["poemScenes"])}')
+    for f in a.get('flags') or []:
+        if f not in VOCAB['flags']:
+            D.bad(w, f'flag {f!r} cannot be drawn')
+    tone = c.get('tone')
+    if tone in ('grim', 'tense') and s in CHEERFUL_SCENES:
+        D.bad(w, f'{tone} card uses the cheerful scene {s!r}')
+    if s == 'kit':
+        if a.get('set') not in VOCAB['kitSets']:
+            D.bad(w, f'kit set {a.get("set")!r} unknown')
+        if a.get('sky') not in VOCAB['kitSkies']:
+            D.bad(w, f'kit sky {a.get("sky")!r} unknown')
+        if tone == 'grim' and a.get('sky') in ('day', 'dawn'):
+            D.bad(w, f'grim card with a {a.get("sky")} sky')
+        if tone == 'tense' and a.get('sky') == 'day':
+            D.bad(w, 'tense card with a day sky')
+        if tone in ('hopeful', 'upbeat') and a.get('sky') == 'storm':
+            D.bad(w, f'{tone} card with a storm sky')
+        parts = a.get('parts')
+        if not isinstance(parts, list) or not 1 <= len(parts) <= 8:
+            D.bad(w, 'kit needs 1-8 parts')
+            parts = []
+        for j, p in enumerate(parts):
+            pn = p.get('p') if isinstance(p, dict) else None
+            if pn not in VOCAB['kitParts']:
+                D.bad(w, f'kit part {pn!r} unknown')
+                continue
+            x, y, z = p.get('x'), p.get('y'), p.get('z', 1)
+            if not (isinstance(x, (int, float)) and 0 <= x <= 360 and isinstance(y, (int, float)) and -40 <= y <= 200):
+                D.bad(w, f'part {j} {pn} sits outside the 360x200 frame')
+            if not (isinstance(z, (int, float)) and 0.3 <= z <= 2.4):
+                D.bad(w, f'part {j} {pn} scale z={z} outside 0.3-2.4')
+            if p.get('f') and p['f'] not in VOCAB['flags']:
+                D.bad(w, f'part {j} flag {p["f"]!r} cannot be drawn')
+            if p.get('l') and len(p['l']) > 22:
+                D.bad(w, f'part {j} label longer than 22 characters')
+            if p.get('c') and not re.fullmatch(r'#[0-9a-fA-F]{6}', str(p['c'])):
+                D.bad(w, f'part {j} colour {p["c"]!r} is not #rrggbb')
+            if tone in ('grim', 'tense') and (pn in CHEERFUL_PARTS or p.get('pose') in CHEERFUL_POSES):
+                D.bad(w, f'{tone} card has a cheerful part ({pn} {p.get("pose", "")})'.strip())
+    if c.get('hero') and s != 'kit':
+        D.bad(w, 'a hero card must use a composed (kit) picture')
+    if need and not a.get('cap') and s not in ('poem',):
+        D.bad(w, 'art needs cap (the picture described in words)')
+
+
+def check_chart(D, w, v, where_):
+    if v is None:
+        return None
+    if not isinstance(v, dict) or v.get('k') not in VOCAB['charts']:
+        D.bad(w, f'{where_} chart kind {v.get("k") if isinstance(v, dict) else v!r} is not one the app draws')
+        return None
+    k = v['k']
+    if v.get('chart') and v['chart'] not in VOCAB['chartForms'] and v['chart'] not in VOCAB['charts']:
+        D.bad(w, f'{where_} chart shape {v["chart"]!r} unknown')
+    if v.get('cap') and len(v['cap']) > 60:
+        D.bad(w, f'{where_} chart caption over 60 characters')
+    items = v.get('items')
+    rng = {'bars': (2, 6), 'hbars': (2, 6), 'dbars': (2, 6), 'donut': (2, 5), 'steps': (2, 5), 'quad': (4, 4)}
+    if k in rng:
+        lo, hi = rng[k]
+        if not isinstance(items, list) or not lo <= len(items) <= hi:
+            D.bad(w, f'{where_} {k} chart needs {lo}-{hi} items')
+        elif k in ('bars', 'hbars', 'dbars', 'donut'):
+            for it in items:
+                if not isinstance(it, dict) or not isinstance(it.get('v'), (int, float)) or isinstance(it.get('v'), bool):
+                    D.bad(w, f'{where_} {k} item without a number: {it!r}')
+                lim = {'bars': 12, 'hbars': 22}.get(k, 40)
+                if isinstance(it, dict) and len(str(it.get('l', ''))) > lim:
+                    D.bad(w, f'{where_} {k} label {it.get("l")!r} over {lim} characters')
+    if k == 'line' and (not isinstance(v.get('pts'), list) or not 3 <= len(v['pts']) <= 12):
+        D.bad(w, f'{where_} line chart needs 3-12 points')
+    if k == 'gauge' and not isinstance(v.get('v'), (int, float)):
+        D.bad(w, f'{where_} gauge needs a number v')
+    if k == 'stat' and v.get('v') in (None, ''):
+        D.bad(w, f'{where_} stat needs v')
+    if k == 'snapshot' and (not isinstance(v.get('tiles'), list) or len(v['tiles']) != 8):
+        D.bad(w, f'{where_} snapshot needs 8 tiles')
+    return k
+
+
+def check_cards(D):
+    d = D.d
+    keys = {}
+    for kind, i, c in cards(d):
+        w = where(kind, i, c)
+        key = c.get('key')
+        if not isinstance(key, str) or not re.fullmatch(r'[a-z0-9][a-z0-9-]{1,40}', key):
+            D.bad(w, 'key must be a lower-case slug')
+        elif key in keys:
+            D.bad(w, f'key repeats {keys[key]}')
+        else:
+            keys[key] = w
+    D.keys = keys
+    counts = {'stat': 0, 'steps': 0, 'barsish': 0}
+    scenes = {}
+    entr, back = set(), set()
+    topics_seen = set()
+    heroes = 0
+    for kind, i, c in cards(d):
+        w = where(kind, i, c)
+        tp = c.get('tp')
+        if tp not in TP_OF[kind]:
+            D.bad(w, f'tp {tp!r} does not belong in {kind}')
+        if kind == 'lessons':
+            topics_seen.add(tp)
+        for f, lim in LIMITS.items():
+            if f in c and isinstance(c[f], str) and len(c[f]) > lim:
+                D.bad(w, f'{f} is {len(c[f])} characters; limit {lim}')
+        if kind == 'poems' and isinstance(c.get('b'), str) and len(c['b']) > POEM_B:
+            D.bad(w, f'b is {len(c["b"])} characters; limit {POEM_B}')
+        if not c.get('t'):
+            D.bad(w, 'missing headline t')
+        sh = c.get('sh')
+        if not isinstance(sh, str) or not 1 <= len(sh.split()) <= 3:
+            D.bad(w, 'sh must be a 1-3 word short name')
+        tone, mood = c.get('tone'), c.get('mood')
+        if tone not in TONES:
+            D.bad(w, f'tone {tone!r} not one of {", ".join(sorted(TONES))}')
+        if mood not in MOODS[kind]:
+            D.bad(w, f'mood {mood!r} not allowed for {kind}')
+        if kind in ('news', 'world') and tone in TONE_MOOD and mood in MOODS[kind] and mood not in TONE_MOOD[tone]:
+            D.bad(w, f'tone {tone} disagrees with mood {mood}')
+        if kind == 'markets' and ((tone == 'grim' and mood == 'up') or (tone == 'upbeat' and mood == 'down')):
+            D.bad(w, f'tone {tone} disagrees with mood {mood}')
+        if c.get('ty') is not None and c['ty'] not in VOCAB['ty']:
+            D.bad(w, f'ty {c["ty"]!r} is not a lettering style')
+        fx = str(c.get('fx', ''))
+        parts = fx.split('/')
+        if len(parts) != 3:
+            D.bad(w, f'fx {fx!r} must be entrance/background/headline')
+        else:
+            e, b, h = parts
+            if e not in ENTRANCES:
+                D.bad(w, f'fx entrance {e!r} unknown')
+            if b not in BACKGROUNDS:
+                D.bad(w, f'fx background {b!r} unknown')
+            if h not in VOCAB['headlineFx']:
+                D.bad(w, f'fx headline {h!r} is not one the app draws')
+            calm = kind == 'poems' or tone == 'grim' or c.get('ty') in ('elegy', 'ink', 'essay')
+            if calm and h not in CALM_HEADLINES:
+                D.bad(w, f'grief, poems and reflective lettering use calm headline motion ({", ".join(sorted(CALM_HEADLINES))}), not {h!r}')
+            entr.add(e)
+            back.add(b)
+        prop = c.get('prop')
+        if prop is not None and prop not in VOCAB['props'] and not (
+                isinstance(prop, str) and re.fullmatch(r'flags:[a-z]{2}(,[a-z]{2})?', prop)
+                and all(x in VOCAB['flags'] for x in prop[6:].split(','))):
+            D.bad(w, f'prop {prop!r} cannot be drawn')
+        if c.get('ic') is not None and c['ic'] not in VOCAB['icons']:
+            D.bad(w, f'lesson icon {c["ic"]!r} unknown')
+        check_art(D, kind, w, c)
+        a = c.get('art') or {}
+        if a.get('s') and a.get('s') not in ('kit', 'poem', 'chalk'):
+            scenes.setdefault(a['s'], []).append(w)
+        if c.get('hero'):
+            heroes += 1
+            if kind != 'news':
+                D.bad(w, 'hero is only for news cards')
+        for where_, v in (('card', c.get('v')), ('numbers page', ((c.get('dt') or {}).get('n') or {}).get('v'))):
+            k = check_chart(D, w, v, where_)
+            if k == 'stat':
+                counts['stat'] += 1
+            if k == 'steps':
+                counts['steps'] += 1
+            if k in ('bars', 'hbars'):
+                counts['barsish'] += 1
+            if k == 'quad':
+                for it in (v.get('items') or []):
+                    if isinstance(it, dict) and it.get('go') and it['go'] not in keys:
+                        D.bad(w, f'quad points at {it["go"]!r}, which is not a card today')
+        need_src = kind in ('news', 'markets', 'world')
+        check_sources(D, w, c.get('s'), need_src)
+        check_sources(D, w + ' dt.s', (c.get('dt') or {}).get('s'), False)
+        links = c.get('links') or []
+        if not isinstance(links, list):
+            D.bad(w, 'links must be a list')
+            links = []
+        for L in links:
+            to = L.get('to') if isinstance(L, dict) else None
+            if to not in keys:
+                D.bad(w, f'link to {to!r}, which is not a card today')
+            elif to == c.get('key'):
+                D.bad(w, 'links to itself')
+            if isinstance(L, dict) and len(str(L.get('r', ''))) >= 90:
+                D.bad(w, 'link reason r must be under 90 characters')
+        if kind == 'news' and not links:
+            D.bad(w, 'every news card links to at least one card')
+        if kind in ('news', 'markets'):
+            facts = c.get('facts') or []
+            if len(facts) > 3:
+                D.bad(w, 'at most 3 facts')
+            for f in facts:
+                if not (isinstance(f, list) and len(f) == 2):
+                    D.bad(w, f'fact {f!r} must be [label, value]')
+                elif len(str(f[0])) > 14 or len(str(f[1])) > 12:
+                    D.bad(w, f'fact {f!r} too long (label 14, value 12)')
+            dt = c.get('dt') or {}
+            dd = dt.get('d') or {}
+            if dd:
+                if not 300 <= len(dd.get('p', '')) <= 460:
+                    D.bad(w, f'dt.d.p is {len(dd.get("p", ""))} characters; allowed 300-460')
+                if not 3 <= len(dd.get('pts') or []) <= 4:
+                    D.bad(w, 'dt.d.pts needs 3-4 points')
+        if kind == 'lessons':
+            q = c.get('q')
+            if not (isinstance(q, dict) and isinstance(q.get('o'), list) and 3 <= len(q['o']) <= 4
+                    and isinstance(q.get('a'), int) and 0 <= q['a'] < len(q['o']) and q.get('q') and q.get('w')):
+                D.bad(w, 'lesson quiz q needs q, 3-4 options o, a valid answer index a and why w')
+            if c.get('lv') not in (1, 2, 3):
+                D.bad(w, 'lesson lv must be 1, 2 or 3')
+            for f in ('hook', 'b', 'take', 'try'):
+                if not c.get(f):
+                    D.bad(w, f'lesson missing {f}')
+        if kind == 'poems':
+            lines = c.get('lines')
+            if not isinstance(lines, list) or not 2 <= len(lines) <= 6:
+                D.bad(w, 'poem needs 2-6 lines')
+            else:
+                for ln in lines:
+                    if re.search(r'[\u0900-\u0DFF\u0600-\u06FF]', str(ln)):
+                        D.bad(w, 'poem lines must be in Roman script')
+            if not c.get('by'):
+                D.bad(w, 'poem must be attributed (by)')
+    for s, ws in scenes.items():
+        if len(ws) > 2:
+            D.bad('day', f'scene {s!r} used by {len(ws)} cards (at most 2): {", ".join(ws)}')
+    if counts['stat'] > 8:
+        D.bad('day', f'{counts["stat"]} stat charts (at most 8)')
+    if counts['steps'] > 10:
+        D.bad('day', f'{counts["steps"]} steps charts (at most 10)')
+    if counts['barsish'] > 10:
+        D.bad('day', f'{counts["barsish"]} bars + hbars charts (at most 10)')
+    if heroes > 5:
+        D.bad('day', f'{heroes} hero cards (at most 5)')
+    missing = set(LESSON_TOPICS) - topics_seen
+    if missing:
+        D.bad('day', f'lesson topics with no card today: {", ".join(sorted(missing))}')
+    if len(entr) < 7:
+        D.bad('day', f'only {len(entr)} different entrances (at least 7)')
+    if len(back) < 6:
+        D.bad('day', f'only {len(back)} different backgrounds (at least 6)')
+    # no card shares its whole motion with the card before it in the same list
+    for kind in KINDS:
+        prev = None
+        for i, c in enumerate(d.get(kind) or []):
+            fx = c.get('fx')
+            if prev and fx and fx == prev:
+                D.bad(where(kind, i, c), f'same motion {fx} as the card before it')
+            prev = fx
+
+
+def check_against_past(D):
+    d = D.d
+    ds = d.get('date')
+    if not isinstance(ds, str):
+        return
+    hist = history_entries(before=ds)
+    hkeys = {e.get('k') for e in hist}
+    hfp = [(set(e.get('fp') or []), e) for e in hist]
+    week = past_days(ds, 7)
+    yday = past_days(ds, 1)
+    seen_t, seen_art, seen_v, seen_kit = set(), set(), set(), set()
+    for p in week:
+        for kind, i, c in cards(p):
+            if kind == 'world':
+                continue
+            seen_t.add(str(c.get('t', '')).strip().lower())
+            a = c.get('art')
+            if a and a.get('s') not in ('poem', 'chalk'):
+                seen_art.add(canon(a))
+            if a and a.get('s') == 'kit':
+                seen_kit.add((a.get('set'), tuple(sorted(x.get('p', '') for x in a.get('parts') or []))))
+            if c.get('v'):
+                seen_v.add(canon(c['v']))
+    yfx = {}
+    for p in yday:
+        for kind, i, c in cards(p):
+            yfx.setdefault(c.get('tp'), set()).add(c.get('fx'))
+    for kind, i, c in cards(d):
+        w = where(kind, i, c)
+        if kind == 'world':
+            continue  # world cards keep their keys and are copied forward
+        if c.get('key') in hkeys:
+            D.bad(w, 'key was already used on an earlier day')
+        fp = set(fingerprint(str(c.get('t', ''))))
+        for hf, e in hfp:
+            if len(fp & hf) > 4:
+                D.bad(w, f'headline is a near-duplicate of {e.get("k")} ({e.get("d")})')
+                break
+        if str(c.get('t', '')).strip().lower() in seen_t:
+            D.bad(w, 'same headline as a card in the last 7 days')
+        a = c.get('art')
+        if a and a.get('s') not in ('poem', 'chalk') and canon(a) in seen_art:
+            D.bad(w, 'picture identical to one in the last 7 days')
+        if a and a.get('s') == 'kit':
+            sig = (a.get('set'), tuple(sorted(x.get('p', '') for x in a.get('parts') or [])))
+            if sig in seen_kit:
+                D.bad(w, 'composed picture uses the same place and parts as one in the last 7 days')
+        if c.get('v') and canon(c['v']) in seen_v:
+            D.bad(w, 'chart identical to one in the last 7 days')
+        if c.get('fx') and c.get('fx') in yfx.get(c.get('tp'), set()):
+            D.bad(w, f'motion {c["fx"]} reuses yesterday’s for topic {c.get("tp")}')
+    for kind, i, c in cards(d):
+        if kind == 'lessons' and c.get('ref'):
+            if c['ref'] not in hkeys:
+                D.bad(where(kind, i, c), f'ref {c["ref"]!r} is not an earlier lesson')
+
+
+def check_format1(D):
+    d = D.d
+    for kind in KINDS:
+        if kind in d and not isinstance(d[kind], list):
+            D.bad('day', f'{kind} must be a list')
+    for kind, i, c in cards(d):
+        if not c.get('t'):
+            D.bad(where(kind, i, c), 'missing headline')
+        if kind in ('news', 'markets', 'world'):
+            check_sources(D, where(kind, i, c), c.get('s'), True)
+    check_text(D)
+
+
+def check(path, raw=None):
+    try:
+        if raw is None:
+            raw, d = load(path)
+        else:
+            d = json.loads(raw)
+    except Exception as ex:
+        D = Day(path, {})
+        D.bad('file', f'not valid JSON: {ex}')
+        return D
+    D = Day(path, d)
+    if not isinstance(d, dict):
+        D.bad('file', 'top level must be an object')
+        return D
+    if d.get('fmt') != 2:
+        D.note = 'format 1 (old day): basic checks only'
+        check_format1(D)
+        return D
+    if raw.endswith('\n'):
+        D.bad('file', 'must not end with a newline (compact JSON)')
+    check_day_fields(D)
+    check_text(D)
+    check_cards(D)
+    check_against_past(D)
+    return D
+
+
+def report(D):
+    name = os.path.relpath(D.path, ROOT) if D.path.startswith(ROOT) else D.path
+    note = getattr(D, 'note', '')
+    if not D.problems:
+        print(f'PASS {name}' + (f' ({note})' if note else ''))
+        return True
+    print(f'FAIL {name}: {len(D.problems)} problem(s)' + (f' ({note})' if note else ''))
+    for n, p in enumerate(D.problems[:80], 1):
+        print(f'  {n}. {p}')
+    if len(D.problems) > 80:
+        print(f'  ... and {len(D.problems) - 80} more')
+    return False
+
+
+def main(argv):
+    if not argv or argv[0] in ('-h', '--help'):
+        print(__doc__)
+        return 2
+    if argv[0] == '--all':
+        paths = sorted(glob.glob(os.path.join(DATA, 'day-*.json')))
+        ok = all([report(check(p)) for p in paths])
+        lat = os.path.join(DATA, 'latest.json')
+        if paths and os.path.exists(lat) and open(lat, 'rb').read() != open(paths[-1], 'rb').read():
+            print('FAIL data/latest.json is not byte-identical to the newest day')
+            ok = False
+        return 0 if ok else 1
+    if argv[0] == '--incoming':
+        return 0 if report(check(argv[1])) else 1
+    return 0 if all([report(check(p)) for p in argv]) else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

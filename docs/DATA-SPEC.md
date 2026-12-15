@@ -15,7 +15,7 @@ The app holds no per-day tables. Anything the app guesses from words is only a f
 | `data/day-YYYY-MM-DD.json` | one day | compact JSON (`,` `:` separators, keys sorted, UTF-8, no trailing newline) |
 | `data/latest.json` | byte-identical copy of the newest day | same |
 | `data/index.json` | `{"days":[{date,news,markets,world,lessons,poems}]}`, one entry per day, oldest first | appended, never rewritten |
-| `data/history-YYYY-MM.json` | `{"entries":[{k,kind,tp,t,fp,c,d,lv,fx,by?}]}` for every non-world card ever published | appended, never rewritten |
+| `data/history-YYYY-MM.json` | `{"month","entries":[{k,kind,tp,t,fp,c,d,lv,fx,by?}]}` for every non-world card ever published; `kind` is `news markets lesson poem`, `fp` the headline fingerprint (section 9), `c` the first 160 characters of `b` | appended, never rewritten |
 
 A past day's file is never deleted or overwritten by the daily run. Plain text only inside strings: no
 `< > " \` \\` (curly quotes are fine), no HTML, no empty strings, no NaN.
@@ -43,7 +43,7 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 | `mood` | markets `up down flat`; news and world `good bad tense neutral`; lessons and poems `curious thinking playful tender proud calm` |
 | `fx` | `entrance/background/headline` — see section 7 |
 | `ty` | lettering style, optional — section 5 |
-| `art` | picture plan — section 6. Required on news, markets, world, poems. Optional on lessons (chalkboard fallback) |
+| `art` | picture plan — section 6. Required on news, markets and poems. Optional on World now (it draws its own panel) and lessons (chalkboard fallback) |
 | `prop` | the story's subject, drawn small on its section pages: one of `oil chip coins bank capitol parl factory ship blast storm tree globe dish house wheat car`, or `flags:xx` / `flags:xx,yy` (2 flags max) |
 | `links` | `[{to, r <90, an:1 if it is our analysis}]`; every `to` is a key in this day; each news card links to at least one card |
 | `s` | sources `[[name, https url], ...]` from pages actually read that day |
@@ -64,7 +64,7 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 **World**: keys persist across days and are copied forward; `rev` goes up by 1 whenever a fact changes.
 `w-levers` carries a `quad` chart pointing at 4 of today's cards (`go` = key).
 
-**Lessons**: `hook`, `b`, `take` <200, `try` <160, `q` `{q, o:[4], a:index, w:why}`, `lv` 1–3,
+**Lessons**: `hook`, `b`, `take` <200, `try` <160, `q` `{q, o:[3–4 options], a:index of the right one, w:why}`, `lv` 1–3,
 `ref` (key of an earlier lesson it builds on, must exist in history). Every topic appears at least once a day.
 
 **Poems**: `lines` 2–6, `by` (poet, or `Original for Daily reels`), `b` <300. Roman script. Original or truly
@@ -156,7 +156,10 @@ clock globe person people gear shield chat heart bolt coin chip gov deal leaf fa
 
 ## 7. Motion: `fx`
 
-`entrance/background/headline`, for example `drop/stars/rise`.
+`entrance/background/headline`, for example `drop/stars/rise`. **Today the app draws only the headline part**
+(and a gentle tone effect chosen from `tone`); the entrance and background parts are checked and stored so
+cards stay varied, and start to show when the app learns them. Grim cards and anything in `elegy`, `ink` or
+`essay` lettering use only `rise blur slide` for the headline.
 - entrance: `rise zoom iris tilt slide flip curtain drop swirl unfold`
 - background: `orbs aurora grid rays dots waves stars silk`
 - headline: `rise blur slide scale drop skew flip`
@@ -208,7 +211,26 @@ plain amounts as areas or in 3D.
 
 ## 9. Uniqueness
 
-- A `key` never repeats history.
-- A headline's fingerprint (its first 8 content words) shares at most 4 words with any earlier one.
+- A `key` never repeats history (World now keys excepted: they are kept and copied forward).
+- A headline's fingerprint (its first 8 different content words, lower case, without possessive 's, one-letter
+  words and small words such as the, of, who, how) shares at most 4 words with any earlier one.
 - A preset scene is shared by at most 2 cards a day; grim or tense cards get no cheerful scene.
 - No picture, chart or composed scene identical to one from the last 7 days.
+
+## 10. How a new day is published
+
+1. The daily routine writes the day as `daily-reels-YYYY-MM-DD.json` (this format, compact JSON) into the
+   private Drive folder **Daily reels inbox**. Routines cannot push to GitHub, so they never touch the repo.
+2. The GitHub Action `.github/workflows/import-day.yml` runs at 7:05, 7:35 and 8:35 AM IST. It asks the
+   read-only Google Apps Script bridge (`apps-script/InboxBridge.gs`, reached through the secret
+   `DAILY_REELS_INBOX_URL`) for today's file.
+3. `scripts/import_day.py` refuses the day unless it passes `scripts/check_day.py`, is today or yesterday in
+   India, is newer than the newest published day and has no file yet. It then writes `day-DATE.json`,
+   `latest.json`, and appends to `index.json` and `history-YYYY-MM.json`. Nothing else in the repo changes.
+4. The Action commits "Feed for DATE", pushes to main and waits until the live `latest.json` shows the date.
+   A failure shows as a failed run, which GitHub emails to the repo owner.
+
+**Checker and app stay in step.** `scripts/vocab.json` lists every name the app can draw (scenes, kit parts,
+places, skies, charts, chart shapes, lettering, headline motions, props, icons, flags). `node scripts/vocab.cjs`
+writes it from the built app, so a change to what the app can draw updates this file, the checker and
+QUALITY-RULES.md in the same commit.
