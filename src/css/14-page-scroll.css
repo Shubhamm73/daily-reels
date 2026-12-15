@@ -22,5 +22,5 @@ body{min-height:100dvh}
 .newp{position:fixed;left:calc(var(--cl,0px) + var(--cw,100vw) / 2)}
 .toast{position:fixed;left:calc(var(--cl,0px) + var(--cw,100vw) / 2)}
 /* while a finger or wheel is scrolling, cards ignore the pointer, so no hover colour repaints a picture mid-scroll */
-.feed.scr .post{pointer-events:none}
+/* no pointer-events switch while scrolling: changing an inherited property on every card restyled every drawing at the start and end of each scroll */
 .col.dim .feed{transform:none;opacity:1;transition:none}

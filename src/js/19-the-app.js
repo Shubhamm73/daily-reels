@@ -43,7 +43,7 @@ function flushArt(){if(artBusy||!artQ.length)return;artBusy=true;idleRun(dl=>{ar
  if(artQ.length)flushArt()})}
 /* a meta row too long for the card (a long topic on a phone) moves its topic to a second line instead of cutting it: all reads first, then the writes */
 function fitMeta(els){const two=els.map(el=>{const m=el.querySelector('.ph1');const g=m&&m.querySelector('.tg');return m&&g&&!m.classList.contains('two')&&(g.scrollWidth>g.clientWidth+1||m.scrollWidth>m.clientWidth+1)?m:null});for(const m of two)if(m)m.classList.add('two')}
-const nearIO=new IntersectionObserver(es=>{fitMeta(es.filter(e=>e.isIntersecting).map(e=>e.target));for(const e of es)if(e.isIntersecting){const el=e.target;nearIO.unobserve(el);
+const nearIO=new IntersectionObserver(es=>{const fm=es.filter(e=>e.isIntersecting).map(e=>e.target);if(fm.length)idleRun(()=>fitMeta(fm));for(const e of es)if(e.isIntersecting){const el=e.target;nearIO.unobserve(el);
  const b=e.boundingClientRect,r=e.rootBounds;if(r&&b.bottom>r.top-40&&b.top<r.bottom+40)fillArt(el);else artQ.push(el)}flushArt()},{rootMargin:'1400px 0px'});
 /* only the cards near the screen keep their pictures: one that scrolls far away gives its drawing back (its box stays, so nothing moves) and draws again on the way back */
 const farIO=new IntersectionObserver(es=>{for(const e of es)if(!e.isIntersecting){const el=e.target,f=el.querySelector('figure.md');if(f&&!f.dataset.r&&!el.querySelector('.mdh[data-a]')){f.dataset.r='1';f.innerHTML='';nearIO.observe(el)}}},{rootMargin:'4200px 0px'});

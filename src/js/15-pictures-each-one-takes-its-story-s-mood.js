@@ -39,7 +39,7 @@ function vzRows(v){const u=(d,x)=>`${x<0?'−':''}${esc(v.pre||'')}${num(Math.ab
  return R}
 function vzTable(p){const v=p.v||{},R=vzRows(v);if(R.length<1)return '';const src=(p.s&&p.s[0]&&p.s[0][0])||'';
  return `<button class="vzb" type="button" aria-expanded="false">${ic('chart')}<span>Show the exact figures</span></button><div class="vzt" hidden><table>${v.cap?`<caption>${esc(v.cap)}</caption>`:''}<tbody>${R.map(([a,b])=>`<tr><th scope="row">${esc(a)}</th><td>${b}</td></tr>`).join('')}</tbody></table>${src?`<p class="vzs">Source: ${esc(src)}</p>`:''}</div>`}
-const chart=p=>{if(!p.v||!p.v.k||typeof viz!='function')return '';try{const h=chartFor(p);return h?`<div class="viz vz">${h}</div>${vzTable(p)}`:''}catch(e){return ''}};
+const chart=p=>{if(!p.v||!p.v.k||typeof viz!='function')return '';try{const h=chartFor(p);return h?`<div class="viz vz">${h}</div>${cmpTable(p)||vzTable(p)}`:''}catch(e){return ''}};
 const LINKS=p=>(p.links||[]).filter(l=>l&&byKey[l.to]&&byKey[l.to].id!==p.id);
 const SCAP={bg:'The scene of this story',num:'This story’s own figures over its scene',watch:'What to watch next in this story',use:'Putting this idea to use',links:'This story and the stories it connects to'};
 const sectionArt=(kind,p)=>{try{return sbArt(p,kind,SCAP[kind]+': '+(p.sh||p.t))}catch(e){return kind=='bg'?mainArt(p):''}};
