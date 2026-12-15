@@ -11,7 +11,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;hdrS
   if(PG.scrollTop<10&&!state.det){adopt(d);render();rail()}else{pending=d;newp.hidden=false}}).catch(()=>{});
  else if(PG.scrollTop<10&&!state.det&&$('.brief .bold'))render(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(curP){logView(curP,performance.now()-t0);t0=performance.now()}ls.set('dr_prof',prof);ls.set('dr_seen',seen);flush()}});
-lay();
+r6init();lay();
 if(window.__drBoot){window.__drBoot.then(j=>{const d=j&&clean(j);if(newer(d))adopt(d)}).catch(()=>{}).finally(first)}else first();
 (async()=>{try{if(window.__drBoot)await window.__drBoot.catch(()=>{});db=await window.claude?.use?.('db');if(!db)return;
  const [snap,ix,pf]=await Promise.all([timed(db.doc('feed/latest').get()).catch(()=>null),timed(db.doc('feed/index').get()).catch(()=>null),timed(db.doc('feed/profile').get()).catch(()=>null)]);

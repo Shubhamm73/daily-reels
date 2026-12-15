@@ -107,5 +107,5 @@ function dayPosts(d){if(!d)return [];const dt=d.date||'';
 const BASE=[...LESSONS.map((p,i)=>({...p,take:p.take||p.key,key:slug(p.t),id:'l'+i})),...POEMS.map((p,i)=>({...p,tp:'poem',take:p.take||p.key,key:slug(p.t),id:'p'+i}))];
 function known(){const m=new Map(),add=p=>{if(!m.has(p.id))m.set(p.id,p)};dayPosts(state.data).forEach(add);
  Object.keys(state.days).sort().reverse().forEach(k=>dayPosts(state.days[k]).forEach(add));BASE.forEach(add);
- for(const S of [saved,liked])for(const [id,v] of Object.entries(S))if(v&&typeof v=='object'&&!m.has(id))m.set(id,{...v,id});return m}
+ for(const S of [saved,liked,notes])for(const [id,v] of Object.entries(S))if(v&&typeof v=='object'&&!m.has(id))m.set(id,{...v,id});return m}
 
