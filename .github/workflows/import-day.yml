@@ -14,7 +14,7 @@ on:
         description: 'Day to import (YYYY-MM-DD). Empty means today in India.'
         required: false
       test:
-        description: 'Only test the Drive bridge: fetch the day, publish nothing.'
+        description: 'Only test the Drive inbox: fetch the day, publish nothing.'
         type: boolean
         default: false
 
@@ -44,32 +44,28 @@ jobs:
           LAST=no
           if [ "${{ github.event.schedule }}" = '5 3 * * *' ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then LAST=yes; fi
           echo "last=$LAST" >> "$GITHUB_OUTPUT"
-          if [ "${{ github.event.inputs.test }}" = true ]; then echo "done=no" >> "$GITHUB_OUTPUT"; echo "Bridge test for $D: nothing will be published.";
+          if [ "${{ github.event.inputs.test }}" = true ]; then echo "done=no" >> "$GITHUB_OUTPUT"; echo "Inbox test for $D: nothing will be published.";
           elif [ -f "data/day-$D.json" ]; then echo "done=yes" >> "$GITHUB_OUTPUT"; echo "$D is already published."; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
 
       - name: Fetch it from the Drive inbox
         if: steps.day.outputs.done == 'no'
         id: fetch
         env:
-          INBOX: ${{ secrets.DAILY_REELS_INBOX_URL }}
           D: ${{ steps.day.outputs.date }}
         run: |
-          if [ -z "$INBOX" ]; then echo "::error::The secret DAILY_REELS_INBOX_URL is not set."; exit 1; fi
-          curl -fsSL --retry 3 --max-time 60 "$INBOX&date=$D" -o /tmp/incoming.json || { echo "::error::Could not reach the Drive inbox bridge."; exit 1; }
-          HEAD=$(head -c 200 /tmp/incoming.json)
-          case "$HEAD" in
-            none*)
-              if [ "${{ steps.day.outputs.last }}" = yes ]; then echo "::error::No feed for $D arrived in the Drive inbox."; exit 1; fi
-              echo "No feed for $D in the inbox yet; a later run will try again."; echo "got=no" >> "$GITHUB_OUTPUT"; exit 0;;
-            denied*) echo "::error::The Drive inbox bridge refused the key."; exit 1;;
-            '{'*)
-              if [ "${{ github.event.inputs.test }}" = true ]; then
-                python3 -c "import json;d=json.load(open('/tmp/incoming.json'));print('Bridge works: got a feed file dated',d.get('date'))" || { echo "::error::The bridge answered, but the file is not valid JSON."; exit 1; }
-                echo "got=test" >> "$GITHUB_OUTPUT"; exit 0
-              fi
-              echo "got=yes" >> "$GITHUB_OUTPUT";;
-            *) echo "::error::The bridge did not answer with a feed (is the secret the /exec web app address?)."; exit 1;;
-          esac
+          set +e
+          python3 scripts/fetch_inbox.py "$D" /tmp/incoming.json; RC=$?
+          set -e
+          if [ $RC = 2 ]; then echo "::error::Could not read the shared Drive inbox folder (see the line above)."; exit 1; fi
+          if [ $RC = 3 ]; then
+            if [ "${{ steps.day.outputs.last }}" = yes ]; then echo "::error::No feed for $D arrived in the Drive inbox."; exit 1; fi
+            echo "A later run will try again."; echo "got=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ "${{ github.event.inputs.test }}" = true ]; then
+            python3 -c "import json;d=json.load(open('/tmp/incoming.json'));print('Inbox works: got a feed file dated',d.get('date'))"
+            echo "got=test" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "got=yes" >> "$GITHUB_OUTPUT"
 
       - name: Check and add the day
         if: steps.fetch.outputs.got == 'yes'

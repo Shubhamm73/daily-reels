@@ -220,10 +220,13 @@ plain amounts as areas or in 3D.
 ## 10. How a new day is published
 
 1. The daily routine writes the day as `daily-reels-YYYY-MM-DD.json` (this format, compact JSON) into the
-   private Drive folder **Daily reels inbox**. Routines cannot push to GitHub, so they never touch the repo.
-2. The GitHub Action `.github/workflows/import-day.yml` runs at 7:05, 7:35 and 8:35 AM IST. It asks the
-   read-only Google Apps Script bridge (`apps-script/InboxBridge.gs`, reached through the secret
-   `DAILY_REELS_INBOX_URL`) for today's file.
+   Drive folder **Daily reels inbox**, which is shared "anyone with the link can view" (nothing in it is
+   private). Routines cannot push to GitHub, so they never touch the repo. The routine saves each day once.
+2. The GitHub Action `.github/workflows/import-day.yml` runs at 7:05, 7:35 and 8:35 AM IST. It runs
+   `scripts/fetch_inbox.py`, which reads the folder's public listing page (an unofficial Google page) and
+   downloads today's file. The folder keeps the canary file `daily-reels-2000-01-01.json`: if the listing stops
+   showing it, the run fails loudly, because the page changed or the folder lost its link sharing. Never
+   delete the canary. A manual run with "test" ticked only fetches, and publishes nothing.
 3. `scripts/import_day.py` refuses the day unless it passes `scripts/check_day.py`, is today or yesterday in
    India, is newer than the newest published day and has no file yet. It then writes `day-DATE.json`,
    `latest.json`, and appends to `index.json` and `history-YYYY-MM.json`. Nothing else in the repo changes.
