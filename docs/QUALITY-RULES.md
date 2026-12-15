@@ -46,15 +46,18 @@ under "What the checkers cannot verify".
 - All art is original: drawn from the app's own kit of shapes. No photos, no copied artwork, no logos, no X
   or Twitter branding (the feel only). The owl mascot stays retired.
 - Every news, markets and poem card has a picture planned from its own facts (`art`). A hero card (top 3 to 5
-  news stories) gets a composed kit picture in the taller frame. **[checked]**
+  news stories) gets its picture in the taller frame. **[checked]**
 - Each picture is specific to its story: the place, the people, the object, the number. A G20 picture shows
   the venue, the leaders with their flags and who was missing; it is not a generic "summit" scene.
 - Labels are short (≤ 22 characters), never overlap each other or a figure, and never run outside the frame.
   **[checked: length, frame and cut-off in Chrome; overlaps between labels are not]**
-- Since 15 Dec the app draws each picture as a cartoon in its section's own look (see DATA-SPEC 6.5). Each
-  picture shows one key fact, taken from the card's first `facts` pair: make that pair the number that
-  matters most, short enough to read on a phone (value ≤ 14 characters).
-- Pictures never show a likeness of a real person: leaders are generic cartoon figures with their flag.
+- Since 15 Dec (round 3) the app draws each picture as a line-art news graphic: lines, numbers and line
+  icons only, no figures, characters or people (see DATA-SPEC 6.5). Each picture shows one key fact, taken
+  from the card's first `facts` pair: make that pair the number that matters most, short enough to read on a
+  phone (value ≤ 14 characters), and give `v` real numbers so the chart beside it is not empty.
+- Pictures never show a person or a likeness of one.
+- Motion is calm: a picture draws once when its card settles on screen and then stays still. Nothing
+  bounces, springs or loops.
 - No picture, chart or composed scene identical to one from the last 7 days; a preset scene is used by at
   most 2 cards a day. **[checked]**
 

@@ -29,6 +29,13 @@ Testing limits: cloud Chrome only, 60 Hz. Real Samsung S23 Ultra, real Safari an
 - [x] 15. Tables: a "Side by side" table under the chart in a full story whenever it compares 3 or more things (rank, value, share of the top one, forecasts marked), with its source.
 - [x] 16. Redraw: 13, 14 and 15 Dec now draw in the new style (the art is built from each card's data, so no day file had to change), and 16 Dec onwards will too. DATA-SPEC 6.5 and 6.6 and QUALITY-RULES 4 and 5 explain the new pictures and tables; check_day and the routine prompt need no change because the day file keeps the same fields; render_check passes on every card.
 
+## Round 3 (15 Dec, by voice: no figures, line-art motion graphics, an X-like look)
+
+- [x] 17. Pictures: the cartoon kit is gone. Every card now gets a line-art news graphic built from its own data: the key fact large with a second fact under it, and its own chart beside it (bars, diverging bars, a dial, seat dots, a timeline, steps, boxes, a ring, a trend line). Each section has its own colour and background pattern, and each story's layout and chart differ. Poems get one quiet line drawing. No figures, characters or people. A story's full page draws its "In numbers", "What to watch", "Try it" and "Connects to" pictures in the same style.
+- [x] 18. Motion: a picture draws its lines once when its card settles on screen, then stays still. Nothing bounces, springs or loops; headlines no longer fly in word by word; cards and story parts no longer slide in.
+- [ ] 19. Look: X-style layout and type on every screen: system font at X's sizes, pure black with hairline borders, 40 px round avatars, name, handle and time on one line, plain 15 px text, grey action row, a flush icon-only bottom bar on phones, the menu beside the column on tablets and laptops (labelled from 1280 px wide), a search pill and plain boxes in the right column, tab-style section bar on a story's page.
+- [x] 20. Rulebook: DATA-SPEC 6.5 and QUALITY-RULES 4 describe the line-art pictures; check_day now fails a news or markets card with no key number (no facts and no numbers in v), so the 6:40 AM refresh keeps feeding the pictures. The day file's fields are unchanged.
+
 ## Standing rules
 - All art original: no photos, no copied artwork, no X or Twitter branding.
 - No owl mascot.

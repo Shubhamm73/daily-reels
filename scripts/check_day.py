@@ -427,6 +427,10 @@ def check_cards(D):
                     D.bad(w, f'fact {f!r} must be [label, value]')
                 elif len(str(f[0])) > 14 or len(str(f[1])) > 12:
                     D.bad(w, f'fact {f!r} too long (label 14, value 12)')
+            v = c.get('v') or {}
+            nums = [i for i in ((v.get('items') or []) + (v.get('tiles') or [])) if isinstance(i, dict) and re.search(r'\d', str(i.get('v', '')))]
+            if not facts and not nums and not re.search(r'\d', str(v.get('v', ''))):
+                D.bad(w, 'the picture needs a key number: give facts, or v with numbers (DATA-SPEC 6.5)')
             dt = c.get('dt') or {}
             dd = dt.get('d') or {}
             if dd:

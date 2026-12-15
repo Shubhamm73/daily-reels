@@ -1,2 +1,2 @@
 /* What the app can draw, read by scripts/vocab.cjs so the day checker always matches the app. */
-globalThis.DR_VOCAB=()=>({scenes:Object.keys(SC).filter(k=>k!='toon'),poemScenes:Object.keys(SP),kitSets:Object.keys(KSET),kitSkies:Object.keys(KSKY),kitParts:Object.keys(KP),charts:Object.keys(V),chartForms:Object.keys(CF),ty:Object.keys(TY),headlineFx:HDS.slice(),props:PROPS.slice(),icons:Object.keys(IIC),tones:Object.keys(TPAL)});
+globalThis.DR_VOCAB=()=>({scenes:Object.keys(SC).filter(k=>k!='line'),poemScenes:Object.keys(SP),kitSets:Object.keys(KSET),kitSkies:Object.keys(KSKY),kitParts:Object.keys(KP),charts:Object.keys(V),chartForms:Object.keys(CF),ty:Object.keys(TY),headlineFx:HDS.slice(),props:PROPS.slice(),icons:Object.keys(IIC),tones:Object.keys(TPAL)});

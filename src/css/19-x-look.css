@@ -1,0 +1,173 @@
+/* ---------- round 3: an X-style look ----------
+   Shubham, 15 Dec: "the whole UI, the layout needed to be that way, as well as the text, the fonts".
+   The feel only (no X or Twitter logo or name): system type at X's sizes, pure black, hairline borders,
+   a dense timeline, a flush bottom bar on phones, a labelled left menu beside the column on laptops.
+   Motion: nothing bounces or loops. Pictures draw once when their card settles on screen, then stay still. */
+:root{--xf:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--xg:#71767b;--xl:#2f3336;--xt:#e7e9ea;--xb:#1d9bf0}
+body,.tile b,.pq cite,.box .mm text{font-family:var(--xf)!important}
+body{background:#000;color:var(--xt)}
+.bgl{display:none!important}
+
+/* ---- layout: menu, column and right column sit side by side and centre together, as on X ---- */
+.col{background:#000}
+.vlp .col,.vtb .col{flex:0 1 600px}
+.vtb .side,.vlp .side{position:relative;flex:none;height:100%;background:#000;border-right:0;padding:4px 12px 12px;box-shadow:none!important;transition:none}
+.vtb .side,.vtb .side.open{width:72px}
+.vlp .side,.vlp .side.open{width:88px}
+.vtb .side .it span,.vlp .side .it span{opacity:0;transform:none;transition:none}
+.edge{display:none}
+@media (min-width:1280px){
+ .vlp .side,.vlp .side.open{width:259px}
+ .vlp .side .it span{opacity:1}
+ .vlp .side .hint{opacity:1}
+}
+.side .mark,.hdr .mark{background:none;width:52px;height:52px;border-radius:50%;margin:0;color:var(--xt)}
+.side .mark:hover{background:#e7e9ea1a}
+.side .mark svg{width:30px;height:30px}
+.side .it{gap:20px;padding:12px;font-size:20px;font-weight:400;color:var(--xt);border-radius:999px;transition:background .2s}
+.side .it:hover{background:#e7e9ea1a;color:var(--xt)}
+.side .it.on{font-weight:700;color:var(--xt)}
+.side .it.on svg{color:var(--xt)}
+.side .it svg{width:26px;height:26px}
+.side .sep{background:var(--xl)}
+.side .hint{font-size:13px;color:var(--xg)}
+
+/* ---- header ---- */
+.hdr{padding:0 16px;height:53px;gap:12px;background:#000000a6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--xl)}
+.vph .hdr{height:auto;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px}
+.hdr .mark{width:36px;height:36px}
+.hdr .mark svg{width:22px;height:22px}
+.vtb .hdr .mark,.vlp .hdr .mark{display:none}
+.hdr h2{font-size:20px;font-weight:700;letter-spacing:normal;line-height:24px}
+.hdr .sub{font-size:13px;font-weight:400;color:var(--xg);gap:4px}
+.chip{padding:0;background:none;border:0;border-radius:0;font-size:13px;font-weight:400;color:var(--xg)}
+.chip+.chip::before{content:'·';margin-right:4px}
+.chip:empty{display:none}
+.chip.dte.old{color:#ffd400}
+
+/* ---- the brief at the top: one plain post-like block ---- */
+.brief{padding:12px 16px;border-bottom:1px solid var(--xl)}
+.brief small{font-size:13px;font-weight:400;letter-spacing:normal;text-transform:none;color:var(--xg)}
+.brief h3{font-size:20px;font-weight:800;letter-spacing:normal;line-height:24px;margin:2px 0 10px}
+.brief ol{gap:10px}
+.brief li{font-size:15px;font-weight:400;line-height:20px;gap:12px}
+.brief li b{font-size:13px;font-weight:700;color:var(--xg)}
+.brief p.bold{font-size:15px;line-height:20px;border-radius:12px;background:none;border:1px solid var(--xl)}
+.bst{font-size:13px;color:var(--xg);gap:4px 16px}
+.bst b{font-weight:700;color:var(--xt)}
+
+/* ---- a post: X's sizes and spacing ---- */
+.post,.post.in,.post.kq{opacity:1!important;transform:none!important}
+.post{gap:12px;padding:12px 16px 4px;transition:background .2s}
+.post:hover{background:#ffffff08}
+.av{width:40px;height:40px;background:color-mix(in srgb,var(--ac) 22%,#000);border:0;color:var(--ac)}
+.av svg{width:20px;height:20px}
+.ph1{font-size:15px;line-height:20px;color:var(--xg);gap:4px}
+.ph1 b{font-weight:700;color:var(--xt)}
+.ph1 .sn{font-size:13px;background:none;padding:0;color:var(--xg)}
+.post .pt,.dtop h1,.box .lsn b{font-family:var(--xf)!important;font-style:normal!important;font-stretch:100%!important;font-variation-settings:normal!important;letter-spacing:normal!important;font-variant-numeric:normal}
+.post .pt{font-size:15px!important;font-weight:700!important;line-height:20px!important;margin:2px 0 2px}
+.pl,.hook{font-size:15px;line-height:20px;font-weight:400;color:var(--xt)}
+.pl .nm,.dsec .nm{color:var(--xt);font-weight:700}
+.post .pq,.dtop .pq,.pq{margin:2px 0 0;padding:0;border:0;background:none;border-radius:0;font-family:var(--xf)!important;font-style:normal!important;font-weight:400!important;font-size:15px!important;line-height:20px!important;color:var(--xt)}
+.pq cite{margin-top:4px;font-size:15px;font-weight:400;color:var(--xg)}
+.md{margin-top:12px;border-radius:16px;border:1px solid var(--xl)}
+.fts{gap:0;margin-top:12px;border:1px solid var(--xl);border-radius:16px;overflow:hidden}
+.ft{border:0;border-radius:0;background:none;padding:10px 12px}
+.ft+.ft{border-left:1px solid var(--xl)}
+.ft span{font-size:13px;font-weight:400;text-transform:none;letter-spacing:normal;color:var(--xg)}
+.ft b{font-size:15px;font-weight:700}
+.ft.up b{color:#00ba7c}.ft.dn b{color:#f4212e}
+.conn{font-size:13px;font-weight:400;margin-top:12px;color:var(--xg)}
+.conn b{font-weight:700}
+.acts{max-width:425px;margin:4px 0 4px -8px}
+.act{font-size:13px;font-weight:400;color:var(--xg);padding:8px}
+.act svg{width:18.75px;height:18.75px}
+.act.dd:hover,.act.sh:hover{color:var(--xb);background:#1d9bf01a}
+.act.qz:hover,.act.nb:hover{color:#00ba7c;background:#00ba7c1a}
+.act.sv:hover{color:#f91880;background:#f918801a}
+.act.sv.on{color:#f91880}.act.sv.on svg path{fill:#f91880}
+.act.sv.bump svg{animation:none}
+.divd{padding:16px;text-align:left}
+.divd b{font-size:20px;font-weight:800}
+.divd span{font-size:15px;color:var(--xg)}
+.empty b{font-size:31px;font-weight:800;letter-spacing:normal}
+.empty span{font-size:15px;color:var(--xg)}
+
+/* ---- phone: a flush bottom bar, icons only (names stay for screen readers) ---- */
+.bnav{left:0;right:0;bottom:0;padding:0 0 env(safe-area-inset-bottom,0px);border-radius:0;border:0;border-top:1px solid var(--xl);background:#000000e6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:none}
+.bnav button{padding:0;height:53px;justify-content:center;border-radius:0;color:var(--xg);transition:none}
+.bnav button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bnav button svg{width:26px;height:26px;transition:none}
+.bnav button.on{color:var(--xt)}
+.bnav button.on svg{transform:none}
+.bnav .pill{display:none}
+.vph .feed{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+
+/* ---- right column ---- */
+.rail{flex:0 0 350px;padding:4px 0 16px 24px;gap:16px}
+.srch{background:#202327;padding:0 16px;height:42px;font-size:15px}
+.box{border:1px solid var(--xl);border-radius:16px;background:none;padding:12px 16px}
+.box h5{font-size:20px;font-weight:800;letter-spacing:normal;line-height:24px;margin-bottom:8px}
+.mk{font-size:15px;padding:10px 0;border-top:0}
+.mk span{color:var(--xg)}
+.mk b{font-weight:700}
+.mk b.up{color:#00ba7c}.mk b.dn{color:#f4212e}
+.box p{font-size:15px;line-height:20px}
+.box .lsn .lb{border-radius:50%;width:40px;height:40px}
+.box .lsn small{font-size:13px;color:var(--xg)}
+.box .lsn b{font-size:15px!important;font-weight:700!important;line-height:20px!important}
+.box .lsn p{font-size:15px;line-height:20px;color:var(--xg)}
+.box .mmgo{font-size:15px;font-weight:400;color:var(--xb)}
+
+/* ---- a story's full page ---- */
+.col.dim .feed{transform:none;opacity:1}
+.dp{box-shadow:none}
+.dhd{height:53px;padding:0 16px;gap:24px;background:#000000d9;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--xl)}
+.vph .dhd{height:auto;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px}
+.back{width:34px;height:34px}
+.dhd b{font-size:20px;font-weight:700;line-height:24px}
+.dhd small{font-size:13px;font-weight:400;color:var(--xg)}
+.dtop{padding:12px 16px}
+.dtop h1{font-size:23px!important;font-weight:700!important;line-height:28px!important;margin:6px 0 8px}
+.dtop p{font-size:17px;line-height:24px}
+.prog{gap:0;padding:0;background:#000000e6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--xl)}
+.prog button{position:relative;padding:16px;border:0;border-radius:0;font-size:15px;font-weight:500;color:var(--xg);transition:background .2s,color .2s}
+.prog button:hover{background:#e7e9ea1a}
+.prog button.on{background:none;color:var(--xt);font-weight:700}
+.prog button.on::after{content:'';position:absolute;left:16px;right:16px;bottom:0;height:4px;border-radius:2px;background:var(--xb)}
+.dsec,.dsec.in,.dsec.kz{opacity:1!important;transform:none!important}
+.dsec{padding:16px}
+.dsec h4{font-size:20px;font-weight:800;letter-spacing:normal;text-transform:none;color:var(--xt);gap:10px}
+.dsec h4 i{width:24px;height:24px;font-size:13px;font-weight:700;background:none;border:1px solid var(--xl);color:var(--xg)}
+.dsec>p{font-size:17px;line-height:24px}
+.tln li{font-size:15px;line-height:20px}
+.tln li em{background:none;color:var(--xg)}
+.bars div{font-size:13px;font-weight:400;color:var(--xg)}
+.bars s{background:var(--ac);border-radius:4px}
+.why{border-radius:16px;background:none;border:1px solid var(--xl);font-size:15px;line-height:20px}
+.why .wh{font-size:13px;letter-spacing:normal;text-transform:none;font-weight:700;color:var(--xg)}
+.lk{border-radius:16px;background:none}
+.lk:hover{background:#ffffff08;transform:none}
+.lk small{font-size:13px;font-weight:400}
+.lk b{font-size:15px}
+.quiz p{font-size:17px;font-weight:700}
+.quiz button{border-radius:999px;font-size:15px;font-weight:400;padding:11px 16px}
+.quiz button:hover{border-color:var(--xb)}
+.quiz button.ok{background:#00ba7c22;border-color:#00ba7c}
+.quiz button.no{background:#f4212e1f;border-color:#f4212e}
+.quiz .ex{font-size:15px;color:var(--xg)}
+.srcs a{font-size:13px;font-weight:400;color:var(--xb);border:0;padding:0 8px 0 0}
+.srcs a:hover{text-decoration:underline;color:var(--xb)}
+
+/* ---- motion: no headline words flying in, no spring, no loop ---- */
+.kw{animation:none!important;opacity:1!important;transform:none!important}
+.feedin.sw{transform:none}
+.pop,.on .pop{transform:none}
+.pop{opacity:0}
+.on .pop{animation-name:x-in!important;animation-timing-function:ease!important;animation-duration:.45s}
+.on .tilt,.on .needle,.on .art .agrowy,.on .art .apop{animation-timing-function:cubic-bezier(.25,.8,.3,1)!important}
+.on .art .apop{animation-name:x-in!important}
+:is(.md,.dsec,.box,.lbx,.vwr) svg *{animation-iteration-count:1!important}
+@keyframes x-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pop{opacity:1}}

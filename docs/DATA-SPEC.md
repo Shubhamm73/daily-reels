@@ -155,21 +155,25 @@ title and never repeats one on the same day. To choose it yourself, set `ic` on 
 `dtree hourglass pen layers anchor flagp pin bell three quest gap gate split scale target brain bulb book eye
 clock globe person people gear shield chat heart bolt coin chip gov deal leaf factory up down`.
 
-### 6.5 How the app draws them (round 2, from 15 Dec)
+### 6.5 How the app draws them (round 3, from 15 Dec)
 Nothing above changes for the daily run: it keeps writing the same `art`, `facts` and `v` fields. The app now
-turns them into a hand-drawn cartoon scene, with its own look for each section, and shows one key fact on it:
+turns them into a clean line-art chart in the style of a news graphic: no figures, characters or people, only
+lines, numbers and simple line icons, each section in its own colour and background pattern.
 
-| Section | Look | What it draws from |
+| Section | What the picture shows | What it draws from |
 |---|---|---|
-| News | 3D-style cartoon figures and props | `art` (scene or `kit` parts), flags in the headline, the first `facts` pair as the key-fact pill |
-| Markets | clay toys (coins, gold bars, oil drums, bull or bear) | `art` scene and the first `facts` pair |
-| World now | a model map on a table (flag towers, derricks, tankers, a council table, levers) | `art` scene, `v.items` and `facts` |
-| Lessons | a teacher at a chalkboard | `v` (steps, bars, donut, quad) or else `take`, written on the board |
-| Poems | a soft painting of the poem's image, never the poet | `art.m` (or words in the title) |
+| News | a line icon, the key fact large, a second fact, and the story's chart | first and second `facts` pairs, `v`, words in the headline for the icon |
+| Markets | the key move large (green up, red down) beside its chart (bars, diverging bars, a dial, a trend line) | `facts`, `v` |
+| World now | the key fact beside a seat chart, timeline, link or bars | `facts`, `v` |
+| Lessons | the subject and its steps, boxes, bars, a ring or a dial | `v` (steps, quad, bars, donut, stat), else `take` |
+| Poems | one quiet line drawing of the poem's image (moon, sun, stars, heart, cloud, waves, phone) and the title | `art.m`, else words in the title and lines |
 
-The scene name `toon` is the app's own and is never written in a day file. Write facts so that the first
-`facts` pair is the one number a reader should take away; it is the one shown on the picture. A picture
-moves once when its card settles on screen, then rests.
+The picture's look name `line` is the app's own and is never written in a day file. Write facts so that the
+first `facts` pair is the one number a reader should take away; it is the largest thing on the picture, and
+the second pair sits under it. Give `v` real numbers (`items` with `v`) so the chart beside it has something
+to draw; without them the picture falls back to a large line icon. A story's full page draws its "In numbers",
+"What to watch", "Try it" and "Connects to" pictures from `dt.n.f` (or `facts`), `dt.w.pts`, `try` and
+`links` in the same style. A picture draws its lines once when its card settles on screen, then stays still.
 
 ### 6.6 Side-by-side tables
 A story's chart that compares 3 or more things (`bars`, `hbars`, `dbars`, `quad`, `spans` with 3+ `items`)

@@ -43,7 +43,7 @@ function useOv(vb,lay,k,tr){const [X,Y,W,H]=vb.split(' ').map(Number),u=W/240;co
  return OV.dim(lay?X+W*.4:X,Y,W*.6,H,lay?'r':'l')+`<g class="pop" ${D(.15)}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${6*u}" fill="#f4efe2"/><rect x="${x}" y="${y}" width="${w}" height="${24*u}" rx="${6*u}" fill="var(--ac)"/><rect x="${x}" y="${y+18*u}" width="${w}" height="${6*u}" fill="var(--ac)"/>${ico}${hand(x+26*u,y+16.5*u,'Try it today',11*u,'#1f2633')}`+
   `<rect x="${x+8*u}" y="${y+33*u}" width="${9*u}" height="${9*u}" rx="${2*u}" fill="none" stroke="#333" stroke-width="${1.2*u}"/><path class="draw" ${D(.7)} pathLength="1" d="M${x+9.6*u} ${y+37.4*u}l${2.6*u} ${2.8*u}l${5.4*u} ${-6.4*u}" stroke="var(--ac)" stroke-width="${2*u}" fill="none" stroke-dasharray="1"/>`+
   L.map((t,i)=>hand(x+21*u,y+(41+i*12.5)*u,t,fs,'#2b2b2b')).join('')+`</g>`}
-function sbArt(p,kind,cap){const base=artFor(p);if(!base)return '';const L=lookOf(p),ks={bg:0,num:1,watch:2,use:3,links:4}[kind]||0,h=hsh(p.id+kind);
+function sbArt(p,kind,cap){const base=artFor(p);if(!base)return '';if(base.s=='line'&&typeof lineSec=='function')return lineSec(p,kind,base,cap)||artT(base,cap,p);const L=lookOf(p),ks={bg:0,num:1,watch:2,use:3,links:4}[kind]||0,h=hsh(p.id+kind);
  OVID++;let vb=kind=='bg'?(L.vb||''):SECCROP[(hsh(p.id)+ks*2)%SECCROP.length];
  if(vb&&!base.vb){NOTAG=kind!='bg'||p._k=='poems';try{vb=fitCrop(artT(base,cap,p),vb,kind=='bg'?CROPS:SECCROP)}finally{NOTAG=false}}const box=vb||'0 0 360 200';let ov='';const dt=p.dt||{};
  if(kind=='num')ov=facts(p,(dt.n&&dt.n.f)||p.facts||[],box,h%6);

@@ -2,7 +2,7 @@
 /* ---------- the day's allocation ---------- */
 let LOOKS=new Map(),LOOKKEY='';
 /* scenes built round one big panel (a board, a screen, a dial): a crop would cut the panel, so they are always shown whole */
-const NOCROP=new Set(['board','chalk','code','dial','market','council','bubbles','deal','levers','piles','bond','flows','kit','toon']);
+const NOCROP=new Set(['board','chalk','code','dial','market','council','bubbles','deal','levers','piles','bond','flows','kit','line']);
 function assignLooks(td,dayKey){if(LOOKKEY===dayKey&&LOOKS.size)return;LOOKS=new Map();LOOKKEY=dayKey;
  const sceneN={},sceneBacks={},usedForm={},recent=[],dh=hsh(dayKey);
  for(const p of td){const a=artFor(p)||{},s=a.s||'none',tn=toneOf(p),k=sceneN[s]=(sceneN[s]||0)+1;const L={};
