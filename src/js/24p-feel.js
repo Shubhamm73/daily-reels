@@ -42,23 +42,9 @@ let vtFrom=null;
 const vtFig=el=>el&&el.querySelector(':scope figure.md:not([data-r])');
 const heroOf=()=>dp.querySelector('.dtop figure.md');
 const onScreen=el=>{if(!el||!el.isConnected)return false;const r=el.getBoundingClientRect();return r.bottom>40&&r.top<innerHeight-40&&r.width>0};
-{const _o=open;
- open=function(p,how){const card=vtFrom;vtFrom=null;const f=card&&vtFig(card);
-  if(!f||state.det||RM.matches||!onScreen(f)||PERF.has('novt')){_o(p,how);return}
-  if(document.startViewTransition){f.style.viewTransitionName='sxart';dp.classList.add('vt');document.documentElement.classList.add('vtx');
-   let vt;try{vt=document.startViewTransition(()=>{f.style.viewTransitionName='';_o(p,how);const h=heroOf();if(h)h.style.viewTransitionName='sxart'})}catch(e){f.style.viewTransitionName='';dp.classList.remove('vt');document.documentElement.classList.remove('vtx');_o(p,how);return}
-   dp._card=card;vt.finished.finally(()=>{const h=heroOf();if(h)h.style.viewTransitionName='';dp.classList.remove('vt');document.documentElement.classList.remove('vtx')});return}
-  /* fallback: a copy of the picture flies from the card to the top of the story while the page fades in */
-  const a=f.getBoundingClientRect();_o(p,how);dp._card=card;const h=heroOf();if(!h)return;dp.classList.add('flip');
-  requestAnimationFrame(()=>{const b=h.getBoundingClientRect();if(!b.width){dp.classList.remove('flip');return}const c=f.cloneNode(true);c.classList.add('flipc');c.style.cssText=`position:fixed;left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px;margin:0;z-index:40;pointer-events:none;transform-origin:0 0`;document.body.appendChild(c);
-   h.style.opacity='0';const an=c.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`},{transform:'none'}],{duration:420,easing:SMOOTH});
-   an.onfinish=an.oncancel=()=>{h.style.opacity='';c.remove();dp.classList.remove('flip')}})}}
-{const _c=closeP;
- closeP=function(silent){const card=dp._card;dp._card=null;const h=state.det&&heroOf(),f=card&&vtFig(card);
-  if(!state.det||!h||!f||!onScreen(f)||RM.matches||!document.startViewTransition||dp.classList.contains('drag')||PERF.has('novt')){_c(silent);return}
-  h.style.viewTransitionName='sxart';dp.classList.add('vt');document.documentElement.classList.add('vtx');
-  let vt;try{vt=document.startViewTransition(()=>{h.style.viewTransitionName='';_c(silent);f.style.viewTransitionName='sxart'})}catch(e){h.style.viewTransitionName='';dp.classList.remove('vt');document.documentElement.classList.remove('vtx');_c(silent);return}
-  vt.finished.finally(()=>{f.style.viewTransitionName='';dp.classList.remove('vt');document.documentElement.classList.remove('vtx')})}}
+/* The story page slides straight in as the tap lands. An earlier version also flew the post's picture into the story
+   with a View Transition; on phones that froze the screen for 100-190 ms while the browser photographed the page,
+   so it is gone: smoothness comes first. */
 
 /* ---- swipe back: drag a story from the left edge; it follows the finger and springs home or away ---- */
 (()=>{let s=null;
@@ -71,20 +57,15 @@ const onScreen=el=>{if(!el||!el.isConnected)return false;const r=el.getBoundingC
   else{dp.style.transition=`transform ${RM.matches?1:380}ms ${SPRING}`;dp.style.transform='';setTimeout(()=>{dp.style.transition='';dp.classList.remove('drag')},400)}};
  document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true})})();
 
-/* ---- feed gestures: double-tap to like (with a heart), long-press to peek ---- */
+/* ---- feed gestures: a tap opens the story at once, long-press to peek ---- */
 const NOGEST='button,a,input,textarea,select,label,[data-msel],[data-mgo],[data-mall],.vzb,.quiz,.acts,.conn,.unote,.deep,.lplay,figure.md';
 let lastTap=null,tapT=0,skipCapture=false,peekOn=false,lpT=0;
 function burstHeart(card,x,y){if(RM.matches)return;const r=card.getBoundingClientRect(),h=document.createElement('div');h.className='hburst';h.innerHTML=ic('heartf');h.style.left=Math.max(46,Math.min(r.width-46,x-r.left))+'px';h.style.top=Math.max(48,Math.min(r.height-48,y-r.top))+'px';card.appendChild(h);setTimeout(()=>h.remove(),900)}
 let lastPT='mouse';addEventListener('pointerdown',e=>{lastPT=e.pointerType},{passive:true,capture:true});
 fin.addEventListener('click',e=>{if(skipCapture)return;const card=e.target.closest('.post');if(card&&e.target.closest('.act.dd,.act.qz,.act.nb')){vtFrom=card;setTimeout(()=>{vtFrom=null});return}if(!card||e.target.closest(NOGEST)||!e.isTrusted)return;if(lastPT=='mouse'&&!(peekOn||e.timeStamp-lpT<500)){vtFrom=card;setTimeout(()=>{vtFrom=null});return}
  if(peekOn||e.timeStamp-lpT<500){e.stopPropagation();e.preventDefault();return}
- const now=performance.now();
- if(lastTap&&lastTap.card===card&&now-lastTap.t<300&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40){clearTimeout(tapT);lastTap=null;e.stopPropagation();
-  const p=byId(card.dataset.id),b=card.querySelector('.act.lv');if(p&&b){if(!liked[p.id])toggleLike(p,b);else{buzz(6);b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}burstHeart(card,e.clientX,e.clientY)}return}
- /* a single tap opens the story a moment later, so a second tap can still make it a like */
- e.stopPropagation();lastTap={card,t:now,x:e.clientX,y:e.clientY};const tgt=e.target,cx=e.clientX,cy=e.clientY;clearTimeout(tapT);
- card.classList.add('prs');
- tapT=setTimeout(()=>{lastTap=null;card.classList.remove('prs');if(!card.isConnected)return;vtFrom=card;skipCapture=true;try{tgt.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:cx,clientY:cy}))}finally{skipCapture=false}if(vtFrom===card)vtFrom=null},230)},true);
+ /* a tap opens the story at once; nothing waits to see whether a second tap follows */
+ vtFrom=card;setTimeout(()=>{vtFrom=null})},true);
 /* long-press: a peek at the story; let go to close it, or slide onto Open story and let go to open it */
 const peek=document.createElement('div');peek.className='peek';peek.hidden=true;peek.setAttribute('role','dialog');peek.setAttribute('aria-label','Story preview');document.body.appendChild(peek);
 function showPeek(card){const p=byId(card.dataset.id);if(!p)return;prep(p);const t=TOP[p._k]||TOP.news,f=card.querySelector('figure.md');

@@ -49,7 +49,7 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   /* one finger drag from a to b over ms, a move every 16 ms */
   const drag = async (x0, y0, x1, y1, ms = 320, hold = 0) => { await T('touchStart', [{x: x0, y: y0}]); if (hold) await wait(hold); const n = Math.max(4, Math.round(ms / 16));
     for (let i = 1; i <= n; i++) { await T('touchMove', [{x: Math.round(x0 + (x1 - x0) * i / n), y: Math.round(y0 + (y1 - y0) * i / n)}]); await wait(16); } await T('touchEnd', []); };
-  const tap = async (sel) => { const b = await page.$(sel); if (!b) { problems.push(`${name}: no ${sel}`); return false; } const r = await b.boundingBox(); if (touch) { await T('touchStart', [{x: r.x + r.width / 2, y: r.y + r.height / 2}]); await wait(40); await T('touchEnd', []); } else await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2); return true; };
+  const tap = async (sel) => { const b = await page.$(sel); if (!b) { problems.push(`${name}: no ${sel}`); return false; } await b.evaluate(el => { const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 90) el.scrollIntoView({block: 'center'}); }); await wait(350); const r = await b.boundingBox(); if (touch) { await T('touchStart', [{x: r.x + r.width / 2, y: r.y + r.height / 2}]); await wait(40); await T('touchEnd', []); } else await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2); return true; };
   const run = async (what, fn) => { await cdp.send('Emulation.setCPUThrottlingRate', {rate}); await page.evaluate(startTiming); try { await fn(); } catch (e) { problems.push(`${name} ${what}: ${e.message}`); } const r = await page.evaluate(stopTiming); await cdp.send('Emulation.setCPUThrottlingRate', {rate: 1}); results.push({size: name, cpu: rate, what, ...r}); };
   const E = (f, a) => page.evaluate(f, a);
   const pg = () => E(() => (document.scrollingElement || document.documentElement).scrollTop);
@@ -59,14 +59,15 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   await run('feed scroll', async () => { if (touch) { const t = Date.now(); while (Date.now() - t < 3500) await drag(W / 2, H * .8, W / 2, H * .3, 220); } else { const t = Date.now(); while (Date.now() - t < 3500) { await page.mouse.wheel(0, 120); await wait(16); } } });
   await shot('02-feed-scrolled-header');
   await E(() => scrollTo(0, 0)); await wait(400);
-  /* double-tap like on the first card's text */
+  /* like with the heart button (a tap on the card itself opens the story at once, so there is no double-tap) */
   const card = await page.$('article.post .ph1');
-  if (card && touch) { const r = await card.boundingBox(); const x = r.x + r.width / 2, y = r.y + Math.min(30, r.height / 2);
-    await run('double-tap like', async () => { await T('touchStart', [{x, y}]); await wait(30); await T('touchEnd', []); await wait(90); await T('touchStart', [{x, y}]); await wait(30); await T('touchEnd', []); await wait(200); await page.screenshot({path: path.join(OUT, `${name}-03-heart.jpg`), type: 'jpeg', quality: 62, scale: 'css'}); await wait(700); });
-    const liked = await E(() => Object.keys(JSON.parse(localStorage.getItem('dr_liked') || '{}')).length); if (!liked) problems.push(`${name}: double-tap did not like`);
+  if (card && touch) { let r = await card.boundingBox(); let x = r.x + r.width / 2, y = r.y + Math.min(30, r.height / 2);
+    await run('like', async () => { await tap('article.post .act.lv'); await wait(200); await page.screenshot({path: path.join(OUT, `${name}-03-like.jpg`), type: 'jpeg', quality: 62, scale: 'css'}); await wait(700); });
+    const liked = await E(() => Object.keys(JSON.parse(localStorage.getItem('dr_liked') || '{}')).length); if (!liked) problems.push(`${name}: like did not register`);
     await shot('04-toast-undo');
     await tap('.toast .tu'); await wait(300);
-    /* long-press peek */
+    /* long-press peek (measure again: the heart tap may have scrolled the page) */
+    await card.evaluate(el => { const q = el.getBoundingClientRect(); if (q.top < 70 || q.top > innerHeight - 160) el.scrollIntoView({block: 'center'}); }); await wait(350); r = await card.boundingBox(); x = r.x + r.width / 2; y = r.y + Math.min(30, r.height / 2);
     await T('touchStart', [{x, y}]); await wait(700); await page.screenshot({path: path.join(OUT, `${name}-05-peek.jpg`), type: 'jpeg', quality: 62, scale: 'css'}); if (!(await E(() => !!document.querySelector('.peek.on')))) problems.push(`${name}: long-press peek did not open`); await T('touchEnd', []); await wait(400);
     if (await E(() => !!document.querySelector('.peek.on'))) problems.push(`${name}: peek stayed open after letting go`);
     if (await E(() => !!document.querySelector('.dp.open'))) { problems.push(`${name}: letting go of peek opened the story`); await E(() => history.back()); await wait(600); }

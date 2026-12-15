@@ -153,3 +153,13 @@ Approved mockup: search across every story in the app with related topics, and L
   - Soft sounds switch beside the tint switch, off by default; on iPhone the sound follows the silent switch. Not heard on a real device.
 - [x] 77. Gentle streak: a quiet daily reading ritual on the existing days-read count, never nagging.
   - A small ring in the top bar fills over five stories read today and shows a check when done; tapping it says the days this week, with no reminders or nagging.
+
+## Round of 15 Dec, from his testing on a Samsung S23 Ultra (Chrome)
+- [x] 78. Search pictures: the round topic icons in search suggestions were stretched into ovals on phone; check every size.
+  - Fixed the rule that stretched them; round at 390x844, 1024x768 and 1280x800 in tap_lag screenshots. Also fixed: suggestion rows keep their date line, and the laptop drop-down beside the feed now shows its results (it had shrunk to a sliver).
+- [x] 79. Lessons and Shastras/Vedas: switching the two tabs must not reload.
+  - Both lists are kept; the other one is built ahead at idle and slides in beside the first, by tap or swipe, and each keeps its scroll place. tap_lag checks the first post is the same node after switching back and forth (no rebuild), 2–5% slow frames on a phone slowed 6x.
+- [x] 80. Opening and closing a post must never lag; scrolling smoother.
+  - Removed the 230 ms wait for a double tap (double-tap-to-like on cards is gone; like with the heart or long-press), removed the picture-flying View Transition that froze phones for 100–190 ms, moved bookkeeping off the tap, stopped locking the page under the story on phone and tablet, and stopped the whole-feed restyle and the forced layout at scroll start.
+  - tap_lag, phone slowed 6x: finger-up to the story moving about 500 ms before, about 100 ms after (first open about 220 ms); close about 220 ms before, about 60 ms after. Tablet and laptop well under budget. feel_check and scroll_perf pass at all three sizes.
+  - Not yet checked on his real phone, Android tablet, Safari on MacBook, or at 120 Hz.

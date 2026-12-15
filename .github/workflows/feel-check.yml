@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "feel-check" && git config user.email "actions@users.noreply.github.com"
           mkdir -p _shots && rm -f _shots/* && cp feel-check/*.jpg feel-check/report.txt _shots/ 2>/dev/null || true
-          git add _shots && git commit -q -m "Feel check screenshots (work branch only)" && git push -q origin HEAD:${GITHUB_REF#refs/heads/} || true
+          git add _shots && git commit -q -m "Feel check screenshots (work branch only)" && for i in 1 2 3; do git pull -q --rebase origin ${GITHUB_REF#refs/heads/} && git push -q origin HEAD:${GITHUB_REF#refs/heads/} && break; sleep 4; done || true
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v4

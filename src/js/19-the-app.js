@@ -17,7 +17,7 @@ const feed=$('.feed'),fin=$('.feedin'),dp=$('.dp'),colEl=$('.col'),bgl=$('.bgl')
 const PG=document.scrollingElement||document.documentElement;try{history.scrollRestoration='manual'}catch(e){}
 const touch=matchMedia('(hover:none)').matches;
 /* phone, tablet or laptop, from the screen's width */
-function lay(){const w=innerWidth,k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;if(k!='ph'){colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
+function lay(){const w=innerWidth,k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;document.documentElement.dataset.v=k;if(k!='ph'){colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
  const hh=hdr.offsetHeight;if(hh)dev.style.setProperty('--hh',hh+'px');colBox()}
 /* the full story and the pills sit over the middle column, which no longer fills the window */
 /* Android tablets can report the window's new width before the page has laid itself out again (on load,
@@ -58,9 +58,10 @@ const farIO=new IntersectionObserver(es=>{for(const e of es)if(!e.isIntersecting
 const visIO=new IntersectionObserver(es=>{if(PERF.has('noio'))return;for(const e of es){const el=e.target;if(e.isIntersecting){if(el.classList.contains('st')||MUP.f){if(!el.classList.contains('in'))el.classList.add('kq');still(el)}else if(scrolling){if(!el.classList.contains('in'))el.classList.add('kq');el.classList.add('kz')}el.classList.add('in','on');vis.set(el,e.intersectionRatio)}else{el.classList.remove('on');vis.delete(el)}}
  if(!scrolling)pickCur()},{threshold:[0,.2,.4,.6,.8,1]});
 function pickCur(){let best=null,r=-1;for(const [el,v] of vis){const b=el.getBoundingClientRect(),fr={top:0,height:innerHeight},mid=fr.top+fr.height*.42,d=Math.abs((b.top+b.bottom)/2-mid),s=v*2-d/fr.height;if(s>r){r=s;best=el}}if(best)focusOn(best)}
-let scrolling=false,scT=0,lastY=0,hidT=0;
-addEventListener('scroll',()=>{if(state.det||PERF.has('noscr'))return;if(!scrolling){scrolling=true;feed.classList.add('scr');document.documentElement.classList.add('scr')}clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;feed.classList.remove('scr');document.documentElement.classList.remove('scr');pickCur();flushArt();savePlace()},140);
- const y=PG.scrollTop,d=y-lastY;lastY=y;if(d)MUP.f=d<0;if(dev.dataset.v!='lp'&&!SX.open){if(d>6&&y>120){if(!colEl.classList.contains('hid'))colEl.classList.add('hid')}else if((d<-6||y<60)&&colEl.classList.contains('hid'))colEl.classList.remove('hid')}
+let scpEl=null,scrolling=false,scT=0,lastY=0,hidT=0;
+addEventListener('scroll',()=>{if(state.det||PERF.has('noscr'))return;const y=PG.scrollTop,d=y-lastY;/* read first, then change classes: no forced layout */
+ if(!scrolling){scrolling=true;feed.classList.add('scr');document.documentElement.classList.add('scr');scpEl=curEl;if(scpEl)scpEl.classList.add('scp')}clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;feed.classList.remove('scr');document.documentElement.classList.remove('scr');if(scpEl){scpEl.classList.remove('scp');scpEl=null}pickCur();flushArt();savePlace()},140);
+lastY=y;if(d)MUP.f=d<0;if(dev.dataset.v!='lp'&&!SX.open){if(d>6&&y>120){if(!colEl.classList.contains('hid'))colEl.classList.add('hid')}else if((d<-6||y<60)&&colEl.classList.contains('hid'))colEl.classList.remove('hid')}
  if(y<40&&pending)newp.classList.add('top')},{passive:true});
 
 let LIST=[];

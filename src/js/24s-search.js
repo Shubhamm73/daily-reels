@@ -82,7 +82,7 @@ const sxTrendHTML=()=>{const T=sxTrend();return T.length?`<h4 class="sxh">Trendi
 const sxRecentHTML=()=>SX.recent.length?`<div class="sxh2"><h4 class="sxh">Recent</h4><button class="sxclr" data-sclr="1">Clear all</button></div>${SX.recent.map((t,i)=>`<div class="sxrc" style="--i:${i}"><button class="sxrq" data-sq="${esc(t)}">${ic('clock')}<span>${esc(t)}</span></button><button class="sxrx" data-sdel="${esc(t)}" aria-label="Remove ${esc(t)}">${ic('xx')}</button></div>`).join('')}`:'';
 function sxSuggest(q){const n=sxN(q).trim();if(!n)return '';const {r}=sxRun(q);
  const tops=SG.filter(g=>sxN(g[0]).startsWith(n)||g.slice(1).some(t=>t.startsWith(n))).slice(0,3);
- return `${tops.map(g=>`<button class="sxsg" data-sq="${esc(g[0])}">${ic('search')}<span>${esc(g[0])}<small>Topic</small></span>${ic('nw','nw')}</button>`).join('')}<button class="sxsg sxall" data-sq="${esc(q.trim())}">${ic('search')}<span>Search for “${esc(q.trim())}”<small>${r.length} ${r.length==1?'post':'posts'}, related topics included</small></span></button>${r.slice(0,4).map(x=>{const t=TOP[x.p._k]||TOP.news;return `<button class="sxsg sxp" data-sid="${esc(x.p.id)}" style="${vars(t)}"><span class="av">${ic(t.ic)}</span><span>${esc(x.p.t||(x.p.lines||[])[0]||'')}<small>${esc(t.n)} · ${esc(sxDay(x.p))}</small></span></button>`}).join('')}`}
+ return `${tops.map(g=>`<button class="sxsg" data-sq="${esc(g[0])}">${ic('search')}<span>${esc(g[0])}<small>Topic</small></span>${ic('nw','nw')}</button>`).join('')}<button class="sxsg sxall" data-sq="${esc(q.trim())}">${ic('search')}<span>Search for “${esc(q.trim())}”<small>${r.length} ${r.length==1?'post':'posts'}, related topics included</small></span></button>${r.slice(0,4).map(x=>{const t=TOP[x.p._k]||TOP.news;return `<button class="sxsg sxp" data-sid="${esc(x.p.id)}" style="${vars(t)}"><span class="av">${ic(t.ic)}</span><span><b class="sxpt">${esc(x.p.t||(x.p.lines||[])[0]||'')}</b><small>${esc(t.n)} · ${esc(sxDay(x.p))}</small></span></button>`}).join('')}`}
 const sxSkel=n=>`<div class="sxsk" aria-hidden="true">${Array.from({length:n},()=>'<div class="sxk"><i class="ska"></i><div><i></i><i></i><i class="s"></i></div></div>').join('')}</div>`;
 /* the results screen: tabs, related chips and the list */
 function sxResults(){const {r,ex,rel,on}=sxRun(SX.q),f=(SXT.find(t=>t[0]==SX.tab)||SXT[0])[1];
@@ -116,7 +116,7 @@ function sxLoadAll(){if(sxLoadP)return sxLoadP;const want=state.index.map(x=>x.d
  SX.loading=true;sxLoadP=(async()=>{for(let i=0;i<want.length;i+=4)await Promise.all(want.slice(i,i+4).map(loadDay));KN=known();SX.loading=false;sxLoadP=null;if(SX.open)sxDraw();if(!railRes.hidden&&rIn.value.trim())railIn2Draw()})();return sxLoadP}
 let sxPushed=false;
 function openSearch(q,how){if(state.det)closeP(true);const was=SX.open;SX.open=true;SX.tab=how&&how.tab||'Top';SX.off={};SX.q=q||'';SX.typing=!q;KN=known();sxIndex();sxLoadAll();
- sxEl.hidden=false;sxIn.value=SX.q;dev.classList.add('sxon');document.documentElement.classList.add('lock');
+ sxEl.hidden=false;sxIn.value=SX.q;dev.classList.add('sxon');if(dev.dataset.v=='lp')document.documentElement.classList.add('lock');
  if(!was){sxEl.classList.remove('in');sxEl.offsetWidth;sxEl.classList.add('in');try{history.pushState({srch:1},'');sxPushed=true}catch(e){sxPushed=false}}
  sxDraw();sxBody.scrollTop=0;if(!q&&!wide())setTimeout(()=>{try{sxIn.focus({preventScroll:true})}catch(e){sxIn.focus()}},60);if(q)sxKeep(q)}
 function closeSearch(silent){if(!SX.open)return;SX.open=false;sxEl.classList.add('out');dev.classList.remove('sxon');if(!state.det)document.documentElement.classList.remove('lock');
@@ -142,7 +142,7 @@ sxEl.addEventListener('click',e=>{const T=e.target;e.stopPropagation();
  b.addEventListener('click',e=>{e.stopPropagation();openSearch('')})})();
 /* the back button (and Android's back gesture) steps out of a story to the results, then out of search */
 addEventListener('popstate',()=>{if(SX.open&&!state.det&&!(history.state&&history.state.srch)){sxPushed=false;closeSearch(true)}else if(SX.open&&!state.det)document.documentElement.classList.add('lock')});
-{const _cp=closeP;closeP=function(s){_cp(s);if(SX.open)document.documentElement.classList.add('lock')}}
+{const _cp=closeP;closeP=function(s){_cp(s);if(SX.open&&dev.dataset.v=='lp')document.documentElement.classList.add('lock')}}
 /* laptop: the box in the right column suggests while you type; Enter or a pick shows the results in the middle column */
 rIn.setAttribute('placeholder','Search Sutras');
 rIn.addEventListener('focus',()=>{KN=known();sxIndex();sxLoadAll();railIn2Draw()});
