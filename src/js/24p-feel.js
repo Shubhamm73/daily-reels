@@ -220,3 +220,5 @@ function caughtUp(list,sub){const r=act[today()]||0,n=list.length,w=weekDots().f
 
 /* the search index is built in a quiet moment after start, so the first search opens at once */
 setTimeout(()=>idle(()=>{try{sxIndex()}catch(e){}}),4000);
+/* warm up the story page once while the phone is idle, so even the first tap opens it at full speed */
+setTimeout(()=>idle(()=>{try{const p=LIST[0];if(p&&!state.det){prep(p);page(p)}}catch(e){}}),2500);
