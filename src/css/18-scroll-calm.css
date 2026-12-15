@@ -4,3 +4,5 @@
    when you stop on it, it draws itself in (replay() in 00m-motion.js). Looping motion holds its pose while the page moves. */
 .kz :is(.draw,.pop,.gy,.gl,.gr,.fade,.tilt,.needle),.kz .art :is(.adr,.agrow,.agrowy,.apop),.kz .cmp tbody tr,.kz .cmp td.cb i{animation-duration:1ms!important;animation-delay:0s!important}
 .feed.scr .post.cur *,.dp.scr .dsec.on *{animation-play-state:paused!important}
+/* the card itself: one that slides in mid-scroll is simply there, as on X (no fade or lift), so the page never shows a half-faded card while you move */
+.post.kq,.dsec.kz{transition:background .2s}
