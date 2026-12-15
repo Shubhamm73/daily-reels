@@ -103,7 +103,7 @@ for (const [W, H, rate, name, touch] of [[390, 844, PCPU, 'phone', true], [1024,
     await cpu(rate); await frames();
     const t0 = await E(() => performance.now());
     if (how == 'tap') { const b = await E(k => { const r = document.querySelector(`.htabs [data-lt="${k}"]`).getBoundingClientRect(); return {x: r.x + r.width / 2, y: r.y + r.height / 2}; }, k); await tapAt(b.x, b.y); }
-    else await drag(k ? W * .85 : W * .15, H * .55, k ? W * .15 : W * .85, H * .55, 260);
+    else { const f = await E(() => { const r = document.querySelector('.feedin').getBoundingClientRect(); return {l: r.left, w: r.width}; }); await drag(f.l + f.w * (k ? .85 : .15), H * .55, f.l + f.w * (k ? .15 : .85), H * .55, 260); }
     await wait(900); const r = await stop(); await cpu(1);
     const s = sum(`lessons ${how} to ${k ? 'Shastras and Vedas' : 'Lessons'}`, r);
     if (s.slow > BUDGET.slow) problems.push(`${name}: lessons ${how} ${(s.slow * 100).toFixed(0)}% slow frames`);
@@ -116,7 +116,7 @@ for (const [W, H, rate, name, touch] of [[390, 844, PCPU, 'phone', true], [1024,
   await E(() => { const b = [...document.querySelectorAll('[data-f="all"]')].find(b => b.offsetParent); b && b.click(); }); await wait(700);
   if (W >= 1100) { await page.click('.srch input'); await page.keyboard.type('g20', {delay: 60}); } else { await E(() => openSearch('', {})); await wait(500); await page.keyboard.type('g20', {delay: 60}); }
   await wait(700); await page.screenshot({path: path.join(OUT, `${name}-search-typing.jpg`), type: 'jpeg', quality: 60, scale: 'css'});
-  { const bad = await E(() => [...document.querySelectorAll('.sx .av, .sxp .av, .sxr-row .av, .srail .av')].filter(a => a.offsetWidth).map(a => [a.offsetWidth, a.offsetHeight]).filter(([w, h]) => Math.abs(w - h) > 2)); if (bad.length) problems.push(`${name}: ${bad.length} search pictures not round (${JSON.stringify(bad.slice(0, 3))})`); }
+  { const bad = await E(() => [...document.querySelectorAll('.sx .av, .sxp .av, .sxr-row .av, .srail .av')].filter(a => a.offsetWidth).map(a => [a.offsetWidth, a.offsetHeight]).filter(([w, h]) => Math.abs(w - h) > 2)); if (bad.length) problems.push(`${name}: ${bad.length} search pictures not round (${JSON.stringify(bad.slice(0, 3))})`);  const rr = await E(() => { const r = document.querySelector('.rail .sres'); return r && !r.hidden && r.offsetParent ? r.offsetHeight : -1; }); if (W >= 1100 && rr < 120) problems.push(`${name}: search drop-down under the box is ${rr}px tall`); }
   await page.keyboard.press('Enter'); await wait(900); await page.screenshot({path: path.join(OUT, `${name}-search-results.jpg`), type: 'jpeg', quality: 60, scale: 'css'});
   { const bad = await E(() => [...document.querySelectorAll('.sx .av')].filter(a => a.offsetWidth).map(a => [a.offsetWidth, a.offsetHeight]).filter(([w, h]) => Math.abs(w - h) > 2)); if (bad.length) problems.push(`${name}: ${bad.length} search result pictures not round`); }
   if (errs.length) problems.push(...errs.map(e => `${name}: ${e}`));

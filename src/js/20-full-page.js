@@ -13,7 +13,8 @@ function open(p,how){if(!p)return;prep(p);const was=state.det;state.det=p;if(!st
 function jumpTo(el){if(!el)return;const b=dp.querySelector('.dbody'),pr=dp.querySelector('.prog');b.scrollTo({top:el.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-(pr?pr.offsetHeight:0)-8,behavior:beh()})}
 function closeP(silent){if(!state.det)return;dp.classList.remove('open');colEl.classList.remove('dim');document.body.classList.remove('pg');document.documentElement.classList.remove('lock');state.det=null;secIO&&secIO.disconnect();
  if(pushed&&!silent){pushed=false;try{history.back()}catch(e){}}else if(pushed){pushed=false;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
- const el=[...vis.keys()][0];curP=null;setCur(null);if(el)focusOn(el);setTimeout(()=>{if(!state.det)dp.innerHTML=''},450)}
+ /* the feed picks its current post once the page has started to slide away, so the tap is answered first */
+ curP=null;setTimeout(()=>{if(state.det)return;const el=[...vis.keys()][0];setCur(null);if(el)focusOn(el)},80);setTimeout(()=>{if(!state.det)dp.innerHTML=''},450)}
 addEventListener('popstate',()=>{if(lbPop())return;if(state.det){pushed=false;closeP(true)}});
 function count(el,now){el.querySelectorAll('[data-c]').forEach(t=>{const v=+t.dataset.c,dec=+t.dataset.dec||0,pre=t.dataset.pre||'',suf=t.dataset.suf||'';if(!isFinite(v)||!v)return;const s0=performance.now()+120;if(RM.matches||now){t.textContent=pre+(v<0?'−':'')+num(Math.abs(v),dec)+suf;return}
  const step=n=>{const k=Math.max(0,Math.min(1,(n-s0)/1300)),e=1-(1-k)**4;t.textContent=pre+(v<0?'−':'')+num(Math.abs(v)*e,dec)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
