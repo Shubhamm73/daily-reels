@@ -62,3 +62,8 @@ Root cause, from the Gansu quake story: every part (headline, hook, text, number
 - All art original: no photos, no copied artwork, no X or Twitter branding.
 - No owl mascot.
 - Poems keep Roman script.
+
+## Rename to Sutras (15 Dec, his voice asks)
+- [x] 35. Every name a reader sees says Sutras (title, install name, install sheet, poem credit, docs). Drive inbox, day file names and saved-data keys keep the old name.
+- [x] 36. Old installed icon: when /daily-reels/ stops answering, the saved copy shows "Sutras has moved" with a Move to Sutras button (service worker serves the saved page on a 404).
+- [ ] 37. Repo rename to sutras: GitHub refused it from here (settings writes blocked); he renames it in GitHub settings.
