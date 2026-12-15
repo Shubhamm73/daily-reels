@@ -5,12 +5,14 @@ let TGR=null;
 const tHx=c=>{c=String(c||'#888888').replace('#','');if(c.length==3)c=c.replace(/./g,'$&$&');return [0,2,4].map(i=>parseInt(c.slice(i,i+2),16)||0)};
 const tMx=(c,d,k)=>{const a=tHx(c),b=tHx(d);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*k).toString(16).padStart(2,'0')).join('')};
 const tL=(c,k)=>tMx(c,'#ffffff',k),tDk=(c,k)=>tMx(c,'#000000',k);
+/* TM is the finish: '' is glossy 3D (news), 'm' is matte clay (markets): the same shapes with softer light */
+let TM='';
 const TGK={
- b:c=>`<radialGradient cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="${tL(c,.55)}"/><stop offset=".42" stop-color="${c}"/><stop offset="1" stop-color="${tDk(c,.45)}"/></radialGradient>`,
- c:c=>`<linearGradient x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${tDk(c,.32)}"/><stop offset=".3" stop-color="${tL(c,.3)}"/><stop offset=".58" stop-color="${c}"/><stop offset="1" stop-color="${tDk(c,.4)}"/></linearGradient>`,
- v:c=>`<linearGradient x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${tL(c,.24)}"/><stop offset="1" stop-color="${tDk(c,.24)}"/></linearGradient>`,
- s:c=>`<linearGradient x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${tDk(c,.1)}"/><stop offset="1" stop-color="${tDk(c,.5)}"/></linearGradient>`};
-const tg=(k,c)=>{const h=tHx(c).map(v=>v.toString(16).padStart(2,'0')).join(''),id=`aKt${k}${h}`;if(TGR&&!TGR.has(id))TGR.set(id,TGK[k](c).replace(/^<(\w+)/,`<$1 id="${id}"`));return `url(#${id})`};
+ b:(c,q)=>`<radialGradient cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="${tL(c,.55*q)}"/><stop offset=".42" stop-color="${c}"/><stop offset="1" stop-color="${tDk(c,.45*q)}"/></radialGradient>`,
+ c:(c,q)=>`<linearGradient x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${tDk(c,.32*q)}"/><stop offset=".3" stop-color="${tL(c,.3*q)}"/><stop offset=".58" stop-color="${c}"/><stop offset="1" stop-color="${tDk(c,.4*q)}"/></linearGradient>`,
+ v:(c,q)=>`<linearGradient x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${tL(c,.24*q)}"/><stop offset="1" stop-color="${tDk(c,.24*q)}"/></linearGradient>`,
+ s:(c,q)=>`<linearGradient x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${tDk(c,.1*q)}"/><stop offset="1" stop-color="${tDk(c,.5*q)}"/></linearGradient>`};
+const tg=(k,c)=>{const h=tHx(c).map(v=>v.toString(16).padStart(2,'0')).join(''),id=`aKt${TM}${k}${h}`;if(TGR&&!TGR.has(id))TGR.set(id,TGK[k](c,TM?.5:1).replace(/^<(\w+)/,`<$1 id="${id}"`));return `url(#${id})`};
 const tDefs=()=>TGR&&TGR.size?`<defs>${[...TGR.values()].join('')}</defs>`:'';
 const f1=n=>(+n).toFixed(1).replace(/\.0$/,'');
 /* soft contact shadow, a shaded ball, a shaded box (front face w x h on its base point, depth going up and right) and a cylinder */
@@ -184,9 +186,13 @@ function tFact(fx,by,label,value,side){const v=String(value||'').trim(),k=tFactK
  const ped=tCyl(fx,by+16,48,16,'#3b4458')+`<path d="M${fx-48} ${by}A48 13.4 0 0 1 ${fx+48} ${by}" stroke="${ac}" stroke-width="2.4" fill="none" opacity=".9"/>`;
  return ped+`<g class="tpop" style="--d:.25s">${vis}</g>`+(label?`<g class="lb">${aT(fx,by+11,label,{fs:10.5,mw:88,f:'#fff',fw:800})}</g>`:'')}
 
+/* part labels go on top of every part, and step aside so no two touch */
+function tLabs(L){const placed=[];return L.map(({t,x,y})=>{const w=Math.min(150,aW(t,9.5)+16);let cx=Math.max(w/2+4,Math.min(356-w/2,x)),cy=Math.max(14,y);
+ for(let k=0;k<8;k++){const hit=placed.find(b=>Math.abs(b.x-cx)<(b.w+w)/2+3&&Math.abs(b.y-cy)<19);if(!hit)break;if(hit.y-20>=12)cy=hit.y-20;else cx=hit.x+(hit.x<180?1:-1)*((hit.w+w)/2+4)}
+ placed.push({x:cx,y:cy,w});return kLab(t,cx,cy)}).join('')}
 /* ---- News: a 3D toy diorama of the story's place and people, with its key fact on a pedestal beside it ---- */
 const TWATER={ship:1};
-SC.toon=o=>{TGR=new Map();try{return (TOON[o.k]||TOON.news)(o)+''}finally{}};
+SC.toon=o=>{TGR=new Map();TM=o.k=='mkt'?'m':'';try{return (TOON[o.k]||TOON.news)(o)+''}finally{TM=''}};
 const TOON={};
 TOON.news=o=>{const tn=ATONE,sk=kSky(o.sky,tn),S=KSKY[sk]||KSKY.day,sn=sk=='snow',right=!o.left,cx=o.bare?180:right?132:228,fx=right?298:62,st=KSET[o.set]||KSET.plain,h0=st.h||150;
  const sky=`<rect y="-60" width="360" height="260" fill="url(#aKtsky)"/>${S.back?S.back():''}<ellipse cx="${cx}" cy="118" rx="170" ry="96" fill="url(#aGl)" opacity=".55"/>`;
@@ -202,11 +208,61 @@ TOON.news=o=>{const tn=ATONE,sk=kSky(o.sky,tn),S=KSKY[sk]||KSKY.day,sn=sk=='snow
  /* a handshake: the two hands meet in the middle */
  const a=P.find(q=>q.pose=='shakeR'),b=P.find(q=>q.pose=='shakeL');if(a&&b){const m=(a.X+b.X)/2,zz=Math.min(a.Z,b.Z);a.Z=b.Z=zz;a.X=m-32*zz;b.X=m+32*zz;a.Y=b.Y=Math.max(a.Y,b.Y);a.gx=1;b.gx=-1}
  for(const q of P)if(PEOPLE.has(q.p)&&q.gx==null)q.gx=q.X<cx-10?1:q.X>cx+10?-1:0;
- const body=P.sort((m,n)=>m.Y-n.Y||m.i-n.i).map((q,k)=>{const d=TP[q.p]||KP[q.p];let s='';try{s=d[1]({...q,sn,c:q.c})}catch(e){s=''}
-  const hh=d[0]||40;return `<g transform="translate(${f1(q.X)} ${f1(q.Y)}) scale(${f1(q.Z*100)/100})"><g class="tpop" style="--d:${(.05+k*.06).toFixed(2)}s">${PEOPLE.has(q.p)?`<g class="tbob">${s}</g>`:s}</g></g>`+(q.l?kLab(q.l,q.X,Math.max(14,q.Y-hh*q.Z-10)):'')}).join('');
+ const LB=[],body=P.sort((m,n)=>m.Y-n.Y||m.i-n.i).map((q,k)=>{const d=TP[q.p]||KP[q.p];let s='';try{s=d[1]({...q,sn,c:q.c})}catch(e){s=''}
+  const hh=d[0]||40;if(q.l)LB.push({t:q.l,x:q.X,y:q.Y-hh*q.Z-10});return `<g transform="translate(${f1(q.X)} ${f1(q.Y)}) scale(${f1(q.Z*100)/100})"><g class="tpop" style="--d:${(.05+k*.06).toFixed(2)}s">${PEOPLE.has(q.p)?`<g class="tbob">${s}</g>`:s}</g></g>`}).join('')+tLabs(LB);
  const f=o.fact||[],fact=f[1]&&!o.bare?tFact(fx,170,f[0],f[1]):'';
  const stage=o.set=='space'?'':tStage(o,cx,sn);return `<defs>${KG('tsky',tL(S.a,.08),S.b)}</defs>`+sky+back+stage+body+fact+(S.front?S.front():'')+tDefs()};
 const PEOPLE=new Set(['leader','person','rescuer','child','crowd','queue']);
+
+
+/* ---- Markets: soft clay toys on a table in a pastel studio, sized by the day's real numbers ---- */
+const TCLAY={grim:['#e6e2de','#bdb6b0','#d2cbc4'],tense:['#f9dfd2','#e4a690','#f1c6b2'],steady:['#d9e8f7','#a6bedb','#c6d8ee'],hopeful:['#fde8c6','#eec48d','#f7d8aa'],upbeat:['#d6f2e4','#9bd6b9','#c0e7d2']};
+const tClayRoom=()=>{const c=TCLAY[ATONE]||TCLAY.steady;return `<defs>${KG('twall',c[0],c[1])}</defs><rect y="-60" width="360" height="260" fill="url(#aKtwall)"/><ellipse cx="180" cy="60" rx="210" ry="90" fill="#fff" opacity=".25"/>`+
+ `<path d="M0 146H360V200H0z" fill="${tg('v',c[2])}"/><path d="M0 146.5H360" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>`};
+const tSgn=v=>{const t=String(v||'').replace(/−/g,'-');const n=parseFloat(t.replace(/[^\d.+-]/g,''));return isNaN(n)?0:n};
+const tArrow=(x,by,h,w,dn,c)=>{const hw=w/2,hd=Math.min(h*.5,w*.72),sw=w*.22,d=dn?`M0 0L${f1(hw)} ${f1(-hd)}H${f1(sw)}V${f1(-h)}H${f1(-sw)}V${f1(-hd)}H${f1(-hw)}z`:`M0 ${f1(-h)}L${f1(hw)} ${f1(-h+hd)}H${f1(sw)}V0H${f1(-sw)}V${f1(-h+hd)}H${f1(-hw)}z`;
+ return `<path transform="translate(${f1(x+5)} ${f1(by-3)})" d="${d}" fill="${tDk(c,.3)}"/><path transform="translate(${f1(x)} ${f1(by)})" d="${d}" fill="${tg('v',c)}"/><path transform="translate(${f1(x)} ${f1(by)})" d="M${f1(-sw*.4)} ${dn?f1(-h+4):f1(-h+hd+4)}V${dn?f1(-hd-2):'-4'}" stroke="#fff" stroke-opacity=".4" stroke-width="2.4" stroke-linecap="round"/>`};
+const tDirC=n=>Math.abs(n)<.005?'#9aa3b2':n<0?'#ef5b5b':'#34b97a';
+/* a clay price card on a little stand: the key number, coloured by its direction */
+const tCard=(x,by,label,value)=>{const n=tSgn(value),sg=/^[+−-]/.test(String(value).trim()),c=sg?tDirC(n):'#2a2f3a',w=Math.max(80,Math.min(116,aW(String(value),18)+28));
+ return tSh(x,by+2,w*.45,.2)+`<path d="M${x-10} ${by}L${x} ${by-14}L${x+10} ${by}z" fill="${tg('v','#c9a27a')}"/>`+`<rect x="${f1(x-w/2+4)}" y="${by-70}" width="${f1(w)}" height="56" rx="14" fill="#000" opacity=".12"/><rect x="${f1(x-w/2)}" y="${by-74}" width="${f1(w)}" height="56" rx="14" fill="${tg('v','#fbf8f2')}"/>`+
+  aT(x,by-42,value,{fs:18,mw:w-16,f:c,fw:900})+`<g class="lb">${aT(x,by-26,label,{fs:9.5,mw:w-14,f:'#5a6170',fw:800})}</g>`};
+const tBarrel=(x,by,c)=>tCyl(x,by,17,40,c||'#2f6aa6')+`<path d="M${x-17} ${by-13}a17 4.8 0 0 0 34 0M${x-17} ${by-27}a17 4.8 0 0 0 34 0" stroke="${tDk(c||'#2f6aa6',.3)}" stroke-width="2" fill="none"/>`;
+const tGold=(x,by,c)=>{c=c||'#f2b632';return `<path d="M${x-15} ${by}L${x-11} ${by-8}H${x+11}L${x+15} ${by}z" fill="${tg('v',c)}"/><path d="M${x-11} ${by-8}L${x-6} ${by-11}H${x+15}L${x+11} ${by-8}z" fill="${tL(c,.3)}"/><path d="M${x+15} ${by}L${x+20} ${by-3}L${x+15} ${by-11}L${x+11} ${by-8}z" fill="${tDk(c,.28)}"/>`};
+TOON.mkt=o=>{const base=o.base||'',F=o.facts||[];let body='',card=true;
+ if(base=='market'&&Array.isArray(o.tick)&&o.tick.length){card=false;
+  const T=o.tick.slice(0,5).map(([l,v])=>({l,v:String(v),n:tSgn(v)})),mx=Math.max(.01,...T.map(t=>Math.abs(t.n))),N=T.length,step=Math.min(78,330/N),x0=180-step*(N-1)/2;
+  body=T.map((t,i)=>{const x=x0+i*step,flat=Math.abs(t.n)<.005,dn=t.n<0,h=34+56*Math.abs(t.n)/mx,w=Math.min(44,step*.6),c=tDirC(t.n),by=170;
+   const shape=flat?tBox(x,by,w+4,12,7,c):tArrow(x,by,h,w,dn,c);
+   return tSh(x+3,by+1,w*.62,.16)+`<g class="tpop" style="--d:${(.08+i*.09).toFixed(2)}s">${shape}</g>`+tPill(x,flat?by-34:by-h-15,t.v,{fs:12,mw:step-4})+`<g class="lb">${aT(x,by+19,t.l,{fs:10.5,mw:step-6,f:'#2a2f3a',fw:800})}</g>`}).join('')}
+ else if(base=='oil'){const dn=o.dir=='down',up=o.dir=='up';
+  body=tSh(120,172,62,.18)+`<g class="tpop">${tBarrel(96,174)+tBarrel(144,174,'#25578c')+tBarrel(120,134,'#3a77b5')}</g>`+(o.flag?`<path d="M110 60V96" stroke="#9aa3b2" stroke-width="2"/><g transform="translate(111 60)">${aFlag(o.flag,0,0,24)}</g>`:'')+
+   `<path d="M150 104Q176 90 196 96" stroke="#8a6a48" stroke-width="1.6" fill="none"/>`+tPill(214,98,o.price||((F[0]||[])[1])||'',{fs:15,mw:110})+
+   (dn||up?`<g class="tpop" style="--d:.4s">${tArrow(296,170,dn?70:78,40,dn,dn?'#ef5b5b':'#34b97a')}</g>`:`<g class="tpop" style="--d:.4s">${tBox(296,166,62,10,8,'#9aa3b2')}</g>`+`<g class="lb">${aT(296,186,'about level',{fs:10,f:'#2a2f3a',fw:800})}</g>`);card=!(dn||up)?false:true;if(dn||up)card=false}
+ else if(base=='piles'){card=false;const it=(o.items||[]).slice(0,3),mx=Math.max(1,...it.map(x=>+x[1]||0)),N=it.length,step=N>2?100:130,x0=180-step*(N-1)/2;
+  body=it.map((x,i)=>{const X=x0+i*step,n=Math.max(1,Math.round((+x[1]||0)/mx*7));let g='';for(let k=0;k<n;k++)g+=tGold(X-16,168-k*10,x[2])+tGold(X+16,168-k*10,x[2]);
+   return tSh(X,170,40,.16)+`<g class="tpop" style="--d:${(.1+i*.12).toFixed(2)}s">${g}</g>`+(x[3]?tPill(X,168-n*10-16,x[3],{fs:13,mw:step-8}):'')+`<g class="lb">${aT(X,188,x[0],{fs:10.5,mw:step-10,f:'#2a2f3a',fw:800})}</g>`}).join('')}
+ else if(base=='dial'){card=false;const lab=typeof o.g=='string'?o.g:'',n=typeof o.v=='number'?o.v:+((String(o.v||'').match(/-?\d+(?:\.\d+)?/)||[])[0]),vix=/vix/i.test(lab+' '+o.v),lo=o.min??(vix?10:0),hi=o.max??(vix?45:100),g=Math.max(0,Math.min(1,typeof o.g=='number'?o.g:!isNaN(n)?(n-lo)/(hi-lo):.5)),cx=180,cy=150,R=78;
+  const seg=(a0,a1,c)=>{const p=a=>[cx-Math.cos(a*Math.PI)*R,cy-Math.sin(a*Math.PI)*R].map(f1).join(' ');return `<path d="M${p(a0)}A${R} ${R} 0 0 1 ${p(a1)}" stroke="${tDk(c,.25)}" stroke-width="26" fill="none" transform="translate(4 4)"/><path d="M${p(a0)}A${R} ${R} 0 0 1 ${p(a1)}" stroke="${c}" stroke-width="26" fill="none"/>`};
+  const a=g*Math.PI,nx=cx-Math.cos(a)*R*.86,ny=cy-Math.sin(a)*R*.86;
+  body=tSh(cx,cy+18,100,.16)+seg(0,.34,'#5cc58a')+seg(.34,.66,'#f2c14e')+seg(.66,1,'#ef6b5b')+`<g class="tpop" style="--d:.3s"><path d="M${cx-7} ${cy}L${f1(nx)} ${f1(ny)}L${cx+7} ${cy}z" fill="${tg('v','#3a4150')}"/>${tBall(cx,cy,12,'#3a4150')}</g>`+
+   tPill(cx,cy+28,(lab&&!String(o.v).includes(lab)?lab+' ':'')+(o.v??''),{fs:16,mw:150})+`<g class="lb">${aT(cx-R-6,cy+24,'calm',{fs:10,f:'#2a2f3a',fw:800})}${aT(cx+R+6,cy+24,'fear',{fs:10,f:'#2a2f3a',fw:800})}</g>`}
+ else if(base=='bond'){const dn=tSgn(o.to)<tSgn(o.from);
+  body=`<g class="tpop" transform="rotate(-6 110 140)">${tBox(110,170,120,80,6,'#f6f0e2',`<rect x="56" y="96" width="108" height="68" rx="3" fill="none" stroke="#c9a46b" stroke-width="2"/>`+aT(110,116,'US TREASURY',{fs:10,f:'#6b5530',fw:900,ls:'.08em'})+aT(110,136,o.l||'10-YEAR NOTE',{fs:9,f:'#8a7550',fw:800})+`<circle cx="110" cy="152" r="7" fill="#d9a84a"/>`)}</g>`+
+   tPill(250,62,o.from||'',{fs:13,mw:90,bg:'#ecebe7',f:'#8a8f99'})+`<g class="tpop" style="--d:.35s">${tArrow(250,150,58,34,dn,dn?'#ef5b5b':'#34b97a')}</g>`+tPill(300,128,o.to||'',{fs:17,mw:96});card=false}
+ else if(base=='bank'){const fl=(o.flags||[]).slice(0,3),N=Math.max(1,fl.length),step=N>2?108:140,x0=180-step*(N-1)/2;
+  body=(fl.length?fl:['us']).map((f,i)=>{const X=x0+i*step;return `<g transform="translate(${X} 172) scale(.82)"><g class="tpop" style="--d:${(.08+i*.1).toFixed(2)}s">${tCls({},0)}</g></g><g transform="translate(${X-11} 74)">${aFlag(f,0,0,22)}</g>`+(o.ls&&o.ls[i]?`<g class="lb">${aT(X,190,o.ls[i],{fs:11,f:'#2a2f3a',fw:900})}</g>`:'')}).join('')+(o.tag?tPill(180,40,o.tag,{fs:12,mw:220}):'');card=false}
+ else if(base=='factory'){body=`<g transform="translate(110 172) scale(1.35)"><g class="tpop">${TP.factory[1]({})}</g></g>`+(o.flag?`<g transform="translate(160 70)">${aFlag(o.flag,0,0,26)}</g>`:'')+`<g class="tpop" style="--d:.35s">${tArrow(250,170,80,42,false,'#34b97a')}</g>`+tPill(250,76,o.gl||((F[0]||[])[1])||'',{fs:14,mw:110})+(o.tag?`<g class="lb">${aT(250,188,o.tag,{fs:10,mw:150,f:'#2a2f3a',fw:800})}</g>`:'');card=false}
+ else if(base=='chip'){const v=o.l||'',n=tSgn(v),hasN=/[+−-]\s*\d/.test(v);
+  body=`<g transform="translate(118 172) scale(1.7)"><g class="tpop">${TP.chip[1]({l:hasN?'CHIPS':(o.l||'AI')})}</g></g>`+(o.flag?`<g transform="translate(64 70)">${aFlag(o.flag,0,0,24)}</g>`:'');
+  if(Array.isArray(o.cal)&&o.cal.length){card=false;body+=o.cal.slice(0,2).map(([d,nm],i)=>{const X=244+i*72;return `<g class="tpop" style="--d:${(.3+i*.12).toFixed(2)}s">${tBox(X,170,58,58,8,'#fbf8f2',`<rect x="${X-29}" y="112" width="58" height="15" fill="${tg('v','#e0484d')}"/>`+aT(X,123,d,{fs:9.5,f:'#fff',fw:900,ls:'.08em'})+aT(X,152,nm,{fs:12,mw:50,f:'#1f2633',fw:900}))}</g>`}).join('')}
+  else if(hasN){card=false;body+=`<g class="tpop" style="--d:.35s">${tArrow(270,172,84,46,n<0,tDirC(n))}</g>`+tPill(270,72,v,{fs:14,mw:120})}}
+ else if(base=='kit'){const P=(o.parts||[]).filter(q=>q&&(TP[q.p]||KP[q.p])).slice(0,6).map((q,i)=>({...q,i,X:24+(+q.x||180)*.62,Y:150+Math.max(0,Math.min(1,((+q.y||170)-140)/60))*32,Z:Math.max(.35,Math.min(1.8,(+q.z||1)*.78))}));
+  const LB=[];body=P.sort((a,b)=>a.Y-b.Y||a.i-b.i).map((q,k)=>{const d=TP[q.p]||KP[q.p];let sv='';try{sv=d[1]({...q,md:tMood()})}catch(e){}if(q.l)LB.push({t:q.l,x:q.X,y:q.Y-(d[0]||40)*q.Z-10});return `<g transform="translate(${f1(q.X)} ${f1(q.Y)}) scale(${f1(q.Z*100)/100})"><g class="tpop" style="--d:${(.05+k*.07).toFixed(2)}s">${sv}</g></g>`}).join('')+tLabs(LB)}
+ else body=`<g transform="translate(120 172) scale(1.6)"><g class="tpop">${TP.chip[1]({l:'$'})}</g></g>`;
+ const f=F.find(x=>x&&/\d/.test(x[1]))||F[0];
+ const fc=card&&f&&!o.bare?`<g class="tpop" style="--d:.3s">${tCard(298,176,f[0],f[1])}</g>`:'';
+ return tClayRoom()+body+fc+tDefs()};
 
 /* ---- choose the toon picture for a post ---- */
 const TSCN={capitol:{set:'city',sky:'day',parts:[{p:'parl',x:180,y:150,z:1.1}]},vote:{set:'plain',sky:'day',parts:[{p:'ballot',x:180,y:172,z:1.2},{p:'crowd',x:80,y:176,z:1},{p:'person',x:280,y:180,z:1,pose:'hold'}]},
@@ -225,6 +281,7 @@ function toonNews(p){const a=p.art&&SC[p.art.s]?p.art:null,F=flagsIn(p.t||'');le
 const artFor0=artFor;
 function toonFor(p){if(!p)return null;const g=p._k||(typeof grpOf=='function'?grpOf(p):'');
  if(g=='news')return toonNews(p);
+ if(g=='markets'){const a=p.art&&SC[p.art.s]?p.art:artFor0(p)||{};return {...a,s:'toon',k:'mkt',base:a.s,facts:p.facts||[],cap:a.cap||p.t}}
  return null}
 artFor=p=>{try{const t=toonFor(p);if(t)return t}catch(e){}return artFor0(p)};
 SETTING.toon='any';
