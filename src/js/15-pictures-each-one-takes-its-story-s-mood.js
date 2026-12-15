@@ -6,7 +6,7 @@ const artT=(spec,cap,p)=>{if(!spec)return '';const tn=p?toneOf(p):'steady',pal=T
  /* under an overlay of facts or links, the scene's own words would collide with it, so the scene goes without them */
  if(spec.ov&&spec.bare&&svg)svg=svg.replace(/<g [^>]*class="[^"]*\blb\b[^"]*"[^>]*>[\s\S]*?<\/g>/g,'').replace(/<g transform="translate\([^)]*\)"><rect [^>]*height="20" rx="10"[^>]*\/>\s*<text[\s\S]*?<\/text><\/g>/g,'').replace(/<text\b[\s\S]*?<\/text>/g,'');
  if(spec.ov&&svg)svg=svg.slice(0,svg.lastIndexOf('</svg>'))+spec.ov+'</svg>';
- return `<figure class="md t-${tn}${spec.s=='kit'?' kit':''}"${pal?` style="--ac:${pal.ac};--bg2:${pal.bg2};--bg3:${pal.bg3};--fg:${pal.fg}"`:''}>${svg}<i class="fx" aria-hidden="true"></i></figure>`};
+ return `<figure class="md t-${tn}${spec.s=='kit'||spec.s=='toon'?' kit':''}${spec.s=='toon'?' toon toon-'+(spec.k||'news'):''}"${pal?` style="--ac:${pal.ac};--bg2:${pal.bg2};--bg3:${pal.bg3};--fg:${pal.fg}"`:''}>${svg}<i class="fx" aria-hidden="true"></i></figure>`};
 /* where the words sit in a drawn scene (in 360x200 units), so a crop never cuts a label in half */
 const aBoxes=svg=>{const out=[],st=[[0,0,1,0]],re=/<(\/?)(g|text)\b([^>]*)>/g;let m;
  while((m=re.exec(svg))){const [,cl,tag,at]=m,t=st[st.length-1];
@@ -20,7 +20,7 @@ const aBoxes=svg=>{const out=[],st=[[0,0,1,0]],re=/<(\/?)(g|text)\b([^>]*)>/g;le
 /* keep the crop the day picked if every label fits inside it, else the first other framing that fits, else the whole scene */
 const fitCrop=(svg,want,list)=>{if(!want)return '';const B=aBoxes(svg),ok=vb=>{const [x,y,w,h]=vb.split(' ').map(Number);return B.every(b=>b[0]>=x+2&&b[2]<=x+w-2&&b[1]>=y+2&&b[3]<=y+h-2)};
  if(ok(want))return want;const L=list||CROPS,o=Math.max(0,L.indexOf(want));for(let i=1;i<L.length;i++){const c=L[(o+i)%L.length];if(c&&ok(c))return c}return ''};
-const mainArt=p=>{try{const a=artFor(p),L=lookOf(p);if(p.hero&&a&&a.s=='kit')return artT({...a,vb:HERO_VB},p.t,p).replace('<figure class="md ','<figure class="md hero ').replace('viewBox="0 0 360 200"',`viewBox="${HERO_VB}"`);let h=artT(a,p.t,p);
+const mainArt=p=>{try{const a=artFor(p),L=lookOf(p);if(p.hero&&a&&(a.s=='kit'||a.s=='toon'))return artT({...a,vb:HERO_VB},p.t,p).replace('<figure class="md ','<figure class="md hero ').replace('viewBox="0 0 360 200"',`viewBox="${HERO_VB}"`);let h=artT(a,p.t,p);
  if(a&&!a.vb&&L.vb){const vb=fitCrop(h,L.vb);if(vb)h=h.replace('viewBox="0 0 360 200"',`viewBox="${vb}"`)}return h}catch(e){return ''}};
 const pnum=v=>{const m=String(v).replace(/,/g,'').match(/([-−+]?)\s*[$€£₹]?\s*(\d+(?:\.\d+)?)\s*(.*)/);if(!m)return null;return {n:+m[2]*(m[1]=='-'||m[1]=='−'?-1:1),u:m[3].trim().toLowerCase(),s:m[1]=='+'?1:m[1]?-1:0}};
 const tiles=(f,poem)=>f&&f.length?`<div class="fts" style="--n:${Math.min(f.length,poem?2:3)}">${f.slice(0,poem?4:3).map(x=>{const q=poem?null:pnum(x[1]),c=q&&q.s?(q.s>0?' up':' dn'):'';const v=(q&&q.s?(q.s>0?'▲ ':'▼ '):'')+x[1],n=q&&String(v).length<=12?` class="fn" style="--l:${String(v).length}"`:'';return `<div class="ft${c}"><span>${esc(x[0])}</span><b${n}>${esc(v)}</b></div>`}).join('')}</div>`:'';

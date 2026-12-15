@@ -1,0 +1,10 @@
+/* ---------- the toon kit (round 2): each picture arrives once when its card settles on screen, then rests ---------- */
+:is(.cur,.dsec.on,.lbx) .art .tpop{transform-box:fill-box;transform-origin:50% 100%;animation:t-pop .65s var(--d,.1s) cubic-bezier(.2,.9,.25,1.3) both}
+:is(.cur,.dsec.on,.lbx) .art .tbob{transform-box:fill-box;transform-origin:50% 100%;animation:t-bob .55s .8s ease-in-out 2}
+:is(.cur,.dsec.on,.lbx) .art .tdraw{animation:t-draw 1.3s .45s cubic-bezier(.3,.7,.2,1) both}
+:is(.cur,.dsec.on,.lbx) .art .tsway{transform-box:fill-box;transform-origin:50% 100%;animation:t-sway 2.4s .6s ease-in-out 2 alternate}
+@keyframes t-pop{from{scale:.2;opacity:0}60%{opacity:1}to{scale:1;opacity:1}}
+@keyframes t-bob{50%{translate:0 -3px}}
+@keyframes t-draw{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:0}}
+@keyframes t-sway{from{rotate:-2deg}to{rotate:2deg}}
+@media (prefers-reduced-motion:reduce){.art .tpop,.art .tbob,.art .tdraw,.art .tsway{animation:none!important}}
