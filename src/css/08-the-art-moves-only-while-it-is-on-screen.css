@@ -155,6 +155,10 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .ph1 .sn{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:2px 7px;border-radius:999px;background:#16181c;color:#8b98a5;font-size:12px;font-weight:600;white-space:nowrap;flex:none}
 .ph1 .sn svg{width:12px;height:12px}
 .ph1 .wh{flex:none}
+/* on a phone the meta row keeps name, day and topic whole: the @handle goes and the Watched badge shrinks to its tick */
+.ph1 b{flex:none}
+.ph1 .tg{min-width:0}
+@media (max-width:600px){.ph1 .hd,.ph1 .hd+span{display:none}.ph1 b::after{content:'·';margin-left:4px;color:#71767b;font-weight:400}.ph1 .sn{font-size:0;gap:0;padding:3px 5px}.ph1 .sn svg{width:13px;height:13px}}
 .ft span,.ft b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 .ft b{font-size:14.5px;line-height:1.2}
 /* a figure stays on one line with its arrow: it shrinks to the tile instead of breaking */
