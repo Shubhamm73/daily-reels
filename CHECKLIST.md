@@ -10,15 +10,15 @@ Testing limits: cloud Chrome only, 60 Hz. Real Samsung S23 Ultra, real Safari an
 - [x] 15 Dec feed: a real feed for 15 Dec (data files only).
 - [x] 6a. New day-data format: written up in docs/DATA-SPEC.md (format 2). Every card carries its own tone, mood, art, prop and motion; lettering (`ty`), composed pictures (`art.s = kit`) and hero cards are filled in by items 1 and 3.
 - [x] 1. Fonts: 9 free fonts stored in fonts/ (no Google Fonts call), 11 lettering styles chosen per card by topic and tone (`ty` in DATA-SPEC section 5), headlines animate word by word and stay still with reduce-motion. Checked at phone, tablet and laptop sizes in cloud Chrome; real S23, Safari and 120 Hz are Shubham's checks.
+- [x] 2. Art quality: backdrops now match each scene; labels, chips and the market ticker fit their space; crops never cut a word; lesson boards keep every word of the title; the fear-gauge dial points at the real value; gold piles are drawn to scale; figures stay on one line with their arrow; about 70 more flags drawn (an unknown flag draws nothing instead of a grey box); the hike-odds dial shows 83% instead of NaN; charts sit centred on wide screens. Checked at phone, tablet and laptop sizes in cloud Chrome; real S23, Safari and 120 Hz are Shubham's checks. Wrong-subject pictures (Gansu quake, South Sudan, Somali Airlines, Bird and cloud) and repeated lesson icons move to item 3.
 
 ## To do (in this order)
-- [ ] 2. Art quality: find and fix every weak picture and chart, today's and in how future cards are drawn.
 - [ ] 3. Unique art: each story drawn from its own subject, place and event. Larger kit of well-drawn parts (places, landmarks, objects, maps, poses) composed from each card's facts, plus a bespoke drawing for the top 3 to 5 stories.
 - [ ] 4. Data visuals: a purpose-built, honest chart for each story's numbers, readable at a glance, with tap extras.
 - [ ] 5. Motion and interaction across the app and in each topic; heavy motion only on the card on screen; follow reduce-motion; no sound, vibration or endless loops.
 - [ ] 6. Future days: daily refresh writes the new fields; refresh runs as a Claude Duet routine writing to Drive, and a GitHub Action copies the day into the repo; updated refresh prompt.
 - [ ] 7. No regressions: 60 fps scroll (120 where supported), no cut-off text, tone-matched art, black X-style layout, install button, opens on the newest day; first load under about 1.5 MB with art loaded as you scroll.
-- [ ] Redraw 13 and 14 Dec with the new art so the Archive matches.
+- [ ] Redraw 13 and 14 Dec with the new art so the Archive matches (also put the 14 Dec poem "My sunlight" into Roman script).
 
 ## After items 1 to 8 are done (Shubham's refresh handover, 15 Dec, 7:33 AM IST)
 - [ ] 9. Rulebook and checker in the repo (his Part 1): docs/DATA-SPEC.md (every field, allowed values, limits, a full worked example card per kind), docs/QUALITY-RULES.md (creative bar, tone, respect and uniqueness rules), scripts/check_day.py (exits non-zero with a problem list), scripts/render_check (headless load at 390x844 and 1440x900, console errors, cut-off text, blank pictures, screenshots of every card). Run both on every existing day and fix what they catch. From then on, any change to what the app can draw updates all four in the same commit. Report the commit and what the checker can't verify.
