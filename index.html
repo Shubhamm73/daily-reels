@@ -1071,21 +1071,21 @@ blockquote.pq{margin-inline:0}
 /* ===== Like (heart, pink) and Save (bookmark, blue) on every post, kept on this device only.
    Tap: the outline fills with one quick pop and a ring of small dots that fade (plays once, never loops).
    Tap again to undo. ===== */
-.act.lk{--mc:#f91880;--mc2:#ff8fc4;position:relative}.act.sv{--mc:#1d9bf0;--mc2:#7cc8f8}
-.act.lk svg path,.act.sv svg path{transition:fill .15s ease}
-.act.lk:hover,.act.sv:hover{color:var(--mc);background:color-mix(in srgb,var(--mc) 10%,transparent)}
-.act.lk.on,.act.sv.on{color:var(--mc)}.act.lk.on svg path,.act.sv.on svg path{fill:var(--mc)}
-.act.lk svg,.act.sv svg{transform-origin:50% 50%}
-.act.lk.bump svg,.act.sv.bump svg{animation:svpop .32s cubic-bezier(.2,.7,.3,1)}
+.act.lv{--mc:#f91880;--mc2:#ff8fc4;position:relative}.act.sv{--mc:#1d9bf0;--mc2:#7cc8f8}
+.act.lv svg path,.act.sv svg path{transition:fill .15s ease}
+.act.lv:hover,.act.sv:hover{color:var(--mc);background:color-mix(in srgb,var(--mc) 10%,transparent)}
+.act.lv.on,.act.sv.on{color:var(--mc)}.act.lv.on svg path,.act.sv.on svg path{fill:var(--mc)}
+.act.lv svg,.act.sv svg{transform-origin:50% 50%}
+.act.lv.bump svg,.act.sv.bump svg{animation:svpop .32s cubic-bezier(.2,.7,.3,1)}
 @keyframes svpop{0%{transform:scale(1)}35%{transform:scale(.8)}70%{transform:scale(1.22)}100%{transform:scale(1)}}
-.act.lk.burst::after,.act.sv.burst::after{content:"";position:absolute;left:8px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;pointer-events:none;
+.act.lv.burst::after,.act.sv.burst::after{content:"";position:absolute;left:8px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;pointer-events:none;
  border:2px solid var(--mc);background:none;animation:svring .4s ease-out forwards}
 @keyframes svring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.9);opacity:0}}
-.act.lk.burst::before,.act.sv.burst::before{content:"";position:absolute;left:17px;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;pointer-events:none;color:var(--mc);
+.act.lv.burst::before,.act.sv.burst::before{content:"";position:absolute;left:17px;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;pointer-events:none;color:var(--mc);
  box-shadow:0 -13px 0 0 currentColor,11px -7px 0 0 var(--mc2),11px 7px 0 0 currentColor,0 13px 0 0 var(--mc2),-11px 7px 0 0 currentColor,-11px -7px 0 0 var(--mc2);
  animation:svdots .45s ease-out .08s both}
 @keyframes svdots{0%{transform:scale(.4);opacity:0}30%{opacity:1}100%{transform:scale(1.45);opacity:0}}
-@media (prefers-reduced-motion:reduce){.act.lk.bump svg,.act.sv.bump svg{animation:none}.act.lk.burst::before,.act.lk.burst::after,.act.sv.burst::before,.act.sv.burst::after{display:none}}
+@media (prefers-reduced-motion:reduce){.act.lv.bump svg,.act.sv.bump svg{animation:none}.act.lv.burst::before,.act.lv.burst::after,.act.sv.burst::before,.act.sv.burst::after{display:none}}
 /* the You page: the person icon in the top bar, then one tab per list */
 .hb.you.on{color:#e7e9ea}
 .you{border-bottom:1px solid #2f3336}
@@ -3258,7 +3258,7 @@ function post(p,i){const t=TOP[p._k]||TOP.news,nL=LINKS(p).length;
  return `<article class="post ${areaOf(p)}${nL?' thr':''}" data-id="${esc(p.id)}" style="${vars(t)};${fontVars(p)}" tabindex="0"><div class="av">${ic(t.ic)}</div><div class="pb">
  <div class="ph1"><b>${esc(t.n)}</b><span class="hd">@${t.h}</span><span>·</span><span class="wh">${esc(whenOf(p))}</span>${tag?`<span>·</span><span class="tg">${esc(tag)}</span>`:''}${stTag(p)}${sn}</div>
  ${body}${fig}${fts}${conn}
- <div class="acts"><button class="act dd" aria-label="Open the full story">${ic('book')}<span>${partsOf(p)} parts</span></button>${p.tp=='poem'?'':p.q?`<button class="act qz" aria-label="Take the quiz">${ic('target')}<span>Quiz</span></button>`:p.dt&&p.dt.n?`<button class="act nb" aria-label="See the numbers">${ic('chart')}<span>Numbers</span></button>`:''}<button class="act lk${liked[p.id]?' on':''}" aria-label="${liked[p.id]?'Unlike':'Like'}" aria-pressed="${!!liked[p.id]}">${ic('heartf')}</button><button class="act sv${saved[p.id]?' on':''}" aria-label="${saved[p.id]?'Remove from Saved':'Save'}" aria-pressed="${!!saved[p.id]}">${ic('mark')}</button><button class="act sh" aria-label="Share">${ic('share')}</button></div></div></article>`}
+ <div class="acts"><button class="act dd" aria-label="Open the full story">${ic('book')}<span>${partsOf(p)} parts</span></button>${p.tp=='poem'?'':p.q?`<button class="act qz" aria-label="Take the quiz">${ic('target')}<span>Quiz</span></button>`:p.dt&&p.dt.n?`<button class="act nb" aria-label="See the numbers">${ic('chart')}<span>Numbers</span></button>`:''}<button class="act lv${liked[p.id]?' on':''}" aria-label="${liked[p.id]?'Unlike':'Like'}" aria-pressed="${!!liked[p.id]}">${ic('heartf')}</button><button class="act sv${saved[p.id]?' on':''}" aria-label="${saved[p.id]?'Remove from Saved':'Save'}" aria-pressed="${!!saved[p.id]}">${ic('mark')}</button><button class="act sh" aria-label="Share">${ic('share')}</button></div></div></article>`}
 function briefCard(N){const g=doneToday(),st=streak();
  return `<section class="brief" data-id="cover" style="${vars(TOP.news)}">${stale()?`<small>Latest edition · ${esc(longDay(state.data.date))}</small><h3>${N.length?`Here’s ${esc(shortWk(state.data.date))}’s world.`:'You’re all caught up.'}</h3><p class="bold">Today’s edition (${esc(longDay(today()))}) isn’t out yet, so you’re reading ${esc(shortWk(state.data.date))}’s stories.</p>`:`<small>${esc(longDay(state.data.date))}</small><h3>${N.length?'Here’s your world today.':'You’re all caught up.'}</h3>`}${N.length?`<ol>${N.slice(0,3).map((p,i)=>`<li data-id="${esc(p.id)}"><b>0${i+1}</b><span>${esc(p.t)}</span></li>`).join('')}</ol>`:''}
  <div class="bst"><span><b>${st}</b> day streak</span><span><b>${Math.min(g,GOAL)}/${GOAL}</b> quiz answers right today</span><span><b>${Object.keys(seen).length}</b> watched</span></div></section>`}
@@ -3281,7 +3281,7 @@ function page(p){const t=TOP[p._k]||TOP.news,dt=p.dt||{},isL=p._k=='lessons',isP
  const tn=toneOf(p);
  return `<div class="dhd"><button class="back" aria-label="Back">${ic('back')}</button><div class="dht"><b>${esc(t.n)}</b><small>${S.length+1} parts${p.sh?' · '+esc(p.sh):''}</small></div><span class="tone t-${tn}">${TNAME[tn]}</span></div>
  <div class="dbody ${areaOf(p)}"><div class="dtop"><div class="ph1"><b>${esc(t.n)}</b><span class="hd">@${t.h}</span><span>·</span><span>${esc(whenOf(p))}</span></div>${top}
- <div class="acts dacts">${p.q?`<button class="act qz">${ic('target')}<span>Quiz</span></button>`:''}<button class="act lk${liked[p.id]?' on':''}" aria-label="${liked[p.id]?'Unlike':'Like'}" aria-pressed="${!!liked[p.id]}">${ic('heartf')}<span>${liked[p.id]?'Liked':'Like'}</span></button><button class="act sv${saved[p.id]?' on':''}" aria-label="${saved[p.id]?'Remove from Saved':'Save'}" aria-pressed="${!!saved[p.id]}">${ic('mark')}<span>${saved[p.id]?'Saved':'Save'}</span></button><button class="act sh" aria-label="Share">${ic('share')}<span>Share</span></button></div></div>
+ <div class="acts dacts">${p.q?`<button class="act qz">${ic('target')}<span>Quiz</span></button>`:''}<button class="act lv${liked[p.id]?' on':''}" aria-label="${liked[p.id]?'Unlike':'Like'}" aria-pressed="${!!liked[p.id]}">${ic('heartf')}<span>${liked[p.id]?'Liked':'Like'}</span></button><button class="act sv${saved[p.id]?' on':''}" aria-label="${saved[p.id]?'Remove from Saved':'Save'}" aria-pressed="${!!saved[p.id]}">${ic('mark')}<span>${saved[p.id]?'Saved':'Save'}</span></button><button class="act sh" aria-label="Share">${ic('share')}<span>Share</span></button></div></div>
  ${S.length?`<nav class="prog">${S.map((s,i)=>`<button data-s="${i}">${esc(s.l)}</button>`).join('')}</nav>`:''}
  ${S.map((s,i)=>`<section class="dsec" data-s="${i}"><h4><i>${i+1}</i>${esc(s.l)}</h4>${s.h}</section>`).join('')}
  ${src.length?`<div class="srcs"><small>Sources</small>${src.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])} ↗</a>`).join('')}</div>`:''}
@@ -3515,7 +3515,7 @@ function toggleSave(p,b){let add=false;if(saved[p.id])delete saved[p.id];else{co
  b.classList.remove('bump','burst');void b.offsetWidth;b.classList.add('bump');if(saved[p.id]&&!RM.matches)b.classList.add('burst');toast(saved[p.id]?'Added to Saved':'Removed from Saved')}
 function toggleLike(p,b){let add=false;if(liked[p.id])delete liked[p.id];else{const {_rev,_k,_id,_tn,...keep}=p;liked[p.id]={...keep,_at:Date.now()};add=true}
  setTimeout(()=>ls.set('dr_liked',liked),0);
- dev.querySelectorAll('.act.lk').forEach(x=>{const host=x.closest('[data-id]');if(host&&host.dataset.id===p.id||x.closest('.dp')&&state.det===p){x.classList.toggle('on',!!liked[p.id]);x.setAttribute('aria-pressed',!!liked[p.id]);x.setAttribute('aria-label',liked[p.id]?'Unlike':'Like');const s=x.querySelector('span');if(s)s.textContent=liked[p.id]?'Liked':'Like'}});
+ dev.querySelectorAll('.act.lv').forEach(x=>{const host=x.closest('[data-id]');if(host&&host.dataset.id===p.id||x.closest('.dp')&&state.det===p){x.classList.toggle('on',!!liked[p.id]);x.setAttribute('aria-pressed',!!liked[p.id]);x.setAttribute('aria-label',liked[p.id]?'Unlike':'Like');const s=x.querySelector('span');if(s)s.textContent=liked[p.id]?'Liked':'Like'}});
  b.classList.remove('bump','burst');void b.offsetWidth;b.classList.add('bump');if(add&&!RM.matches)b.classList.add('burst')}
 async function share(p){const url=location.origin+location.pathname+'#p='+encodeURIComponent(p.id),text=p.t+(p.lines?'\n\n'+p.lines.join('\n')+'\n— '+(p.by||''):'')+(p.b&&!p.lines?'\n\n'+unmk(sents(p.b)[0]):'');
  try{if(navigator.share){await navigator.share({title:p.t,text,url});return}}catch(e){if(e&&e.name=='AbortError')return}
@@ -3563,7 +3563,7 @@ dev.addEventListener('click',e=>{const T=e.target;
  const vb=T.closest('.vzb,.dp .vz');if(vb){const b=vb.classList.contains('vzb')?vb:vb.nextElementSibling;const t=b&&b.classList.contains('vzb')?b.nextElementSibling:null;if(t){const o=t.hidden;t.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('span').textContent=o?'Hide the exact figures':'Show the exact figures'}return}
  if(T.closest('.back')){closeP();return}
  const host=T.closest('[data-id]'),p=host&&host.dataset.id!=='cover'?byId(host.dataset.id):null;
- const lk=T.closest('.act.lk');if(lk){const q=T.closest('.dp')?state.det:p;if(q)toggleLike(q,lk);return}
+ const lv=T.closest('.act.lv');if(lv){const q=T.closest(".dp")?state.det:p;if(q)toggleLike(q,lv);return}
  const sv=T.closest('.act.sv');if(sv){const q=T.closest('.dp')?state.det:p;if(q)toggleSave(q,sv);return}
  const sh=T.closest('.act.sh');if(sh){const q=T.closest('.dp')?state.det:p;if(q)share(q);return}
  const qb=T.closest('.quiz button');if(qb){answer(qb);return}

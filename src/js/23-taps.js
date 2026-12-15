@@ -11,7 +11,7 @@ dev.addEventListener('click',e=>{const T=e.target;
  const vb=T.closest('.vzb,.dp .vz');if(vb){const b=vb.classList.contains('vzb')?vb:vb.nextElementSibling;const t=b&&b.classList.contains('vzb')?b.nextElementSibling:null;if(t){const o=t.hidden;t.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('span').textContent=o?'Hide the exact figures':'Show the exact figures'}return}
  if(T.closest('.back')){closeP();return}
  const host=T.closest('[data-id]'),p=host&&host.dataset.id!=='cover'?byId(host.dataset.id):null;
- const lk=T.closest('.act.lk');if(lk){const q=T.closest('.dp')?state.det:p;if(q)toggleLike(q,lk);return}
+ const lv=T.closest('.act.lv');if(lv){const q=T.closest(".dp")?state.det:p;if(q)toggleLike(q,lv);return}
  const sv=T.closest('.act.sv');if(sv){const q=T.closest('.dp')?state.det:p;if(q)toggleSave(q,sv);return}
  const sh=T.closest('.act.sh');if(sh){const q=T.closest('.dp')?state.det:p;if(q)share(q);return}
  const qb=T.closest('.quiz button');if(qb){answer(qb);return}
