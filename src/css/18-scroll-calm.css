@@ -9,3 +9,5 @@
 /* the pointer: on a laptop the cards move under a resting pointer, and each one lit up on hover, repainting the whole card and its picture every frame; while the page moves, nothing lights up */
 .feed.scr .post:hover{background:none}
 .feed.scr .post,.feed.scr .act{transition:none}
+/* the slow colour clouds behind the feed hold still while the page moves (measured: they were most of what was left), and drift on when you stop */
+html.scr .bgl i{animation-play-state:paused}

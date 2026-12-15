@@ -776,6 +776,8 @@ body{min-height:100dvh}
 /* the pointer: on a laptop the cards move under a resting pointer, and each one lit up on hover, repainting the whole card and its picture every frame; while the page moves, nothing lights up */
 .feed.scr .post:hover{background:none}
 .feed.scr .post,.feed.scr .act{transition:none}
+/* the slow colour clouds behind the feed hold still while the page moves (measured: they were most of what was left), and drift on when you stop */
+html.scr .bgl i{animation-play-state:paused}
 /* measuring aid for the scroll check (?perf=...): each class switches one part off; readers never get these classes */
 .pf-nocv .post{content-visibility:visible!important}
 .pf-nobg .bgl{display:none!important}
@@ -3174,7 +3176,7 @@ const visIO=new IntersectionObserver(es=>{if(PERF.has('noio'))return;for(const e
  if(!scrolling)pickCur()},{threshold:[0,.2,.4,.6,.8,1]});
 function pickCur(){let best=null,r=-1;for(const [el,v] of vis){const b=el.getBoundingClientRect(),fr={top:0,height:innerHeight},mid=fr.top+fr.height*.42,d=Math.abs((b.top+b.bottom)/2-mid),s=v*2-d/fr.height;if(s>r){r=s;best=el}}if(best)focusOn(best)}
 let scrolling=false,scT=0,lastY=0,hidT=0;
-addEventListener('scroll',()=>{if(state.det||PERF.has('noscr'))return;if(!scrolling){scrolling=true;feed.classList.add('scr')}clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;feed.classList.remove('scr');pickCur();flushArt();savePlace()},140);
+addEventListener('scroll',()=>{if(state.det||PERF.has('noscr'))return;if(!scrolling){scrolling=true;feed.classList.add('scr');document.documentElement.classList.add('scr')}clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;feed.classList.remove('scr');document.documentElement.classList.remove('scr');pickCur();flushArt();savePlace()},140);
  const y=PG.scrollTop,d=y-lastY;lastY=y;if(dev.dataset.v=='ph'){if(d>6&&y>120){if(!colEl.classList.contains('hid'))colEl.classList.add('hid')}else if((d<-6||y<60)&&colEl.classList.contains('hid'))colEl.classList.remove('hid')}
  if(y<40&&pending)newp.classList.add('top')},{passive:true});
 

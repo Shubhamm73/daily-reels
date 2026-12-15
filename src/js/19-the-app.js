@@ -51,7 +51,7 @@ const visIO=new IntersectionObserver(es=>{if(PERF.has('noio'))return;for(const e
  if(!scrolling)pickCur()},{threshold:[0,.2,.4,.6,.8,1]});
 function pickCur(){let best=null,r=-1;for(const [el,v] of vis){const b=el.getBoundingClientRect(),fr={top:0,height:innerHeight},mid=fr.top+fr.height*.42,d=Math.abs((b.top+b.bottom)/2-mid),s=v*2-d/fr.height;if(s>r){r=s;best=el}}if(best)focusOn(best)}
 let scrolling=false,scT=0,lastY=0,hidT=0;
-addEventListener('scroll',()=>{if(state.det||PERF.has('noscr'))return;if(!scrolling){scrolling=true;feed.classList.add('scr')}clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;feed.classList.remove('scr');pickCur();flushArt();savePlace()},140);
+addEventListener('scroll',()=>{if(state.det||PERF.has('noscr'))return;if(!scrolling){scrolling=true;feed.classList.add('scr');document.documentElement.classList.add('scr')}clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;feed.classList.remove('scr');document.documentElement.classList.remove('scr');pickCur();flushArt();savePlace()},140);
  const y=PG.scrollTop,d=y-lastY;lastY=y;if(dev.dataset.v=='ph'){if(d>6&&y>120){if(!colEl.classList.contains('hid'))colEl.classList.add('hid')}else if((d<-6||y<60)&&colEl.classList.contains('hid'))colEl.classList.remove('hid')}
  if(y<40&&pending)newp.classList.add('top')},{passive:true});
 
