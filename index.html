@@ -3111,8 +3111,8 @@ SC.line=o=>{const hero=o.vb==HERO_VB,top=hero?-40:0,H=hero?240:200,dy=hero?-20:0
   if(o.by)body+=lF(lT(tx,152,o.by,{fs:9.5,fw:600,op:.55,a:'start',mw:150}),.6)}
  else if(o.k=='lesson'){const v=o.v||{},k=v.k,kick=lKick(ic,o.subj||'Lesson',22,32,200);
   if(k=='steps'||k=='quad')body=kick+lChart(v,{x:22,y:56,w:316,h:124},ic);
-  else if(!LCH[k]&&(o.emb=lEmbed(v,{x:136,y:hero?-14:10,w:216,h:hero?208:182}))){const L=lWrap(v.cap||o.sh||'',12,104,6);
-   body=kick+L.map((t,i)=>lF(lT(22,72+i*16,t,{fs:11.5,fw:600,op:.85,a:'start',mw:108}),.15+i*.06)).join('')+lP(`M22 ${l1(72+L.length*16)}H70`,{c:'var(--ac)',w:2,d:.4,cap:'butt'})+lF(o.emb,.2)}
+  else if(!LCH[k]&&(o.emb=lEmbed(v,{x:136,y:hero?-14:10,w:216,h:hero?208:182}))){/* if the embedded chart already prints the caption, the left side carries only the short name */const cp=String(v.cap||''),L=lWrap(cp&&!o.emb.includes(cp.slice(0,18))?cp:(o.sh||''),12,104,6);
+   body=kick+L.map((t,i)=>lF(lT(22,72+i*16,t,{fs:11.5,fw:600,op:.85,a:'start',mw:108}),.15+i*.06)).join('')+(L.length?lP(`M22 ${l1(72+L.length*16)}H70`,{c:'var(--ac)',w:2,d:.4,cap:'butt'}):'')+lF(o.emb,.2)}
   else{let left='';const n=lNumOf(v.v);
    if(k=='stat'&&n!=null)left=lFacts([[v.l||'',lFmt(n,v)]],22,70,150);
    else if(k=='donut'&&v.c)left=lFacts([[v.cl||v.cap||'',v.c]],22,70,150);
