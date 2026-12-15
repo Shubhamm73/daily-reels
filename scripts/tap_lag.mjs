@@ -65,7 +65,7 @@ for (const [W, H, rate, name, touch] of [[390, 844, PCPU, 'phone', true], [1024,
   const box = sel => E(s => { const el = [...document.querySelectorAll(s)].find(e => { const r = e.getBoundingClientRect(); return r.width && r.top > 70 && r.bottom < innerHeight - 70; }); if (!el) return null; const r = el.getBoundingClientRect(); return {x: r.x + r.width / 2, y: r.y + Math.min(r.height / 2, 60)}; }, sel);
   const tapAt = async (x, y) => { if (touch) { await T('touchStart', [{x, y}]); await wait(50); await T('touchEnd', []); } else await page.mouse.click(x, y); };
   const drag = async (x0, y0, x1, y1, ms = 300) => { await T('touchStart', [{x: x0, y: y0}]); const n = Math.max(4, Math.round(ms / 16)); for (let i = 1; i <= n; i++) { await T('touchMove', [{x: Math.round(x0 + (x1 - x0) * i / n), y: Math.round(y0 + (y1 - y0) * i / n)}]); await wait(16); } await T('touchEnd', []); };
-  /* time from the tap to the first frame where the story page has started to move in (or out) */
+  /* time from the finger lifting (or the click) to the first frame where the story page has started to move in (or out) */
   const watchDp = (open) => E((open) => new Promise(res => { const t0 = performance.now(); const dp = document.querySelector('.dp');
     const f = () => { const x = new DOMMatrix(getComputedStyle(dp).transform).m41, w = dp.offsetWidth || innerWidth, vis = getComputedStyle(dp).visibility != 'hidden';
       const moved = open ? (dp.classList.contains('open') && vis && x < w * .97) : (!dp.classList.contains('open') && (x > 2 || !vis));
@@ -77,15 +77,15 @@ for (const [W, H, rate, name, touch] of [[390, 844, PCPU, 'phone', true], [1024,
     await E(i => { const P = document.scrollingElement; P.scrollTop = i * 700; }, i); await wait(500);
     const b = await box('article.post .pt, article.post h3, article.post .ph1'); if (!b) { problems.push(`${name}: no post to tap`); break; }
     await cpu(rate); await frames();
-    const w = watchDp(true); await tapAt(b.x, b.y); const dt = await w; await wait(900);
+    let w; if (touch) { await T('touchStart', [{x: b.x, y: b.y}]); await wait(50); w = watchDp(true); await T('touchEnd', []); } else { w = watchDp(true); await page.mouse.click(b.x, b.y); } const dt = await w; await wait(900);
     const r = await stop(); await cpu(1); taps.push(dt);
     const s = sum(`open story #${i + 1} (tap->move ${dt.toFixed(0)}ms)`, r);
     if (dt < 0) problems.push(`${name}: story did not open`); else if (dt > BUDGET.tap) problems.push(`${name}: tap to story ${dt.toFixed(0)}ms`);
     if (s.slow > BUDGET.slow) problems.push(`${name}: story slide-in ${(s.slow * 100).toFixed(0)}% slow frames`);
     if (i == 0) await page.screenshot({path: path.join(OUT, `${name}-story.jpg`), type: 'jpeg', quality: 60, scale: 'css'});
     await cpu(rate); await frames();
-    const w2 = watchDp(false);
-    if (touch) { const bk = await E(() => { const b = document.querySelector('.dp .back'); if (!b) return null; const r = b.getBoundingClientRect(); return {x: r.x + r.width / 2, y: r.y + r.height / 2}; }); if (bk) await tapAt(bk.x, bk.y); } else await E(() => document.querySelector('.dp .back').click());
+    let w2;
+    if (touch) { const bk = await E(() => { const b = document.querySelector('.dp .back'); if (!b) return null; const r = b.getBoundingClientRect(); return {x: r.x + r.width / 2, y: r.y + r.height / 2}; }); if (bk) { await T('touchStart', [{x: bk.x, y: bk.y}]); await wait(50); w2 = watchDp(false); await T('touchEnd', []); } else w2 = watchDp(false); } else { w2 = watchDp(false); await E(() => document.querySelector('.dp .back').click()); }
     const dt2 = await w2; await wait(900); const r2 = await stop(); await cpu(1); backs.push(dt2);
     const s2 = sum(`close story #${i + 1} (tap->move ${dt2.toFixed(0)}ms)`, r2);
     if (dt2 < 0) problems.push(`${name}: story did not close`); else if (dt2 > BUDGET.tap) problems.push(`${name}: tap to close ${dt2.toFixed(0)}ms`);

@@ -4,7 +4,7 @@
 state.lt=0;
 const htabs=$('.htabs'),hln=htabs.querySelector('.hln'),ltB=[...htabs.querySelectorAll('button')];
 function ltShow(){const on=state.f=='lessons';htabs.hidden=!on;hdr.classList.toggle('tabs',on);ltMark();if(on){requestAnimationFrame(()=>{ltLine(state.lt,false);lay()});setTimeout(()=>idle(ltPrep),900)}else ltUnstage()}
-function ltMark(){ltB.forEach((b,i)=>{b.classList.toggle('on',i==state.lt);b.setAttribute('aria-selected',i==state.lt)})}
+function ltMark(n=state.lt){ltB.forEach((b,i)=>{b.classList.toggle('on',i==n);b.setAttribute('aria-selected',i==n)})}
 /* f runs from 0 (Lessons) to 1 (Shastras and Vedas); in between while a finger drags */
 function ltLine(f,anim){const a=ltB[0].querySelector('span'),b=ltB[1].querySelector('span');if(!a.offsetWidth)return;
  const ax=ltB[0].offsetLeft+a.offsetLeft,bx=ltB[1].offsetLeft+b.offsetLeft,x=ax+(bx-ax)*f,w=a.offsetWidth+(b.offsetWidth-a.offsetWidth)*f;
@@ -39,7 +39,7 @@ function ltSwap(n){const old=state.lt,keep=document.createDocumentFragment();PLA
  fin.querySelectorAll('.post,.brief').forEach(el=>{visIO.observe(el);if(el.classList.contains('post')){nearIO.observe(el);farIO.observe(el)}});
  curEl=null;curP=null;hdrStats();try{r6after()}catch(e){}idle(()=>{try{freshMarks()}catch(e){}ltPrep()})}
 const LTE='cubic-bezier(.25,.8,.25,1)';
-function ltGo(n,from){if(n===state.lt||ltBusy)return;ltBusy=true;buzz(8);ltMark();ltLine(n,true);
+function ltGo(n,from){if(n===state.lt||ltBusy)return;ltBusy=true;buzz(8);ltMark(n);ltLine(n,true);
  const w=fin.offsetWidth||innerWidth,dir=n>state.lt?-1:1,x0=from||0;ltOwn=true;
  try{ltStage(n)}catch(e){ltOwn=false;ltBusy=false;state.lt=n;ltMark();render();return}
  const fin1=()=>{ltSwap(n);ltOwn=false;ltBusy=false};
@@ -48,7 +48,7 @@ function ltGo(n,from){if(n===state.lt||ltBusy)return;ltBusy=true;buzz(8);ltMark(
  fin.style.willChange=ltp.style.willChange='transform';
  const a=fin.animate([{transform:`translate3d(${x0}px,0,0)`},{transform:`translate3d(${dir*w}px,0,0)`}],{duration:d,easing:LTE,fill:'forwards'});
  const b=ltp.animate([{transform:`translate3d(${x0-dir*w}px,0,0)`},{transform:'translate3d(0,0,0)'}],{duration:d,easing:LTE,fill:'forwards'});
- let k=0;const both=()=>{if(++k<2)return;a.cancel();b.cancel();fin.style.willChange=ltp.style.willChange='';fin1()};a.onfinish=a.oncancel=both;b.onfinish=b.oncancel=both}
+ let k=0;const both=()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.oncancel=null;fin1();a.cancel();b.cancel();fin.style.willChange=ltp.style.willChange=''};a.onfinish=a.oncancel=both;b.onfinish=b.oncancel=both}
 htabs.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-lt]');if(!b)return;const n=+b.dataset.lt;
  if(n===state.lt){scrollTo({top:0,behavior:beh()});return}ltGo(n)});
 /* the sideways swipe */
@@ -67,6 +67,6 @@ htabs.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest(
   ltLine(state.lt,true);const side=(state.lt==0?1:-1)*w;if(RM.matches){fin.style.transform='';ltUnstage();return}
   const a=fin.animate([{transform:`translate3d(${d}px,0,0)`},{transform:'none'}],{duration:320,easing:SPRING});fin.style.transform='';
   const b=ltp.animate([{transform:`translate3d(${d+side}px,0,0)`},{transform:`translate3d(${side}px,0,0)`}],{duration:320,easing:SPRING});ltp.style.transform=`translate3d(${side}px,0,0)`;
-  b.onfinish=b.oncancel=()=>{if(!ltBusy){ltp.style.willChange='';ltUnstage()}}};
+  b.onfinish=b.oncancel=()=>{if(!ltBusy&&!fin.classList.contains('ltdrag')){ltp.style.willChange='';ltUnstage()}}};
  fin.addEventListener('touchend',end,{passive:true});fin.addEventListener('touchcancel',end,{passive:true})})();
 addEventListener('resize',()=>{if(state.f=='lessons')ltLine(state.lt,false)},{passive:true});

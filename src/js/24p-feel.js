@@ -45,6 +45,20 @@ const onScreen=el=>{if(!el||!el.isConnected)return false;const r=el.getBoundingC
 /* The story page slides straight in as the tap lands. An earlier version also flew the post's picture into the story
    with a View Transition; on phones that froze the screen for 100-190 ms while the browser photographed the page,
    so it is gone: smoothness comes first. */
+
+/* ---- swipe back: drag a story from the left edge; it follows the finger and springs home or away ---- */
+(()=>{let s=null;
+ document.addEventListener('touchstart',e=>{s=null;if(!state.det||e.touches.length>1||!cine.hidden||lbOpen())return;const t=e.touches[0],dl=dp.getBoundingClientRect().left,rx=t.clientX-dl;if(!(t.clientX<28||(rx>=-24&&rx<=32)))return;s={x:t.clientX,y:t.clientY,on:false,dx:0,v:0,lx:t.clientX,lt:performance.now()}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
+  if(!s.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){s=null;return}if(dx<8)return;s.on=true;dp.classList.add('drag');dp.style.transition='none'}
+  const now=performance.now();s.v=(t.clientX-s.lx)/Math.max(1,now-s.lt);s.lx=t.clientX;s.lt=now;s.dx=Math.max(0,dx);dp.style.transform=`translate3d(${s.dx.toFixed(1)}px,0,0)`},{passive:true});
+ const end=()=>{if(!s||!s.on){s=null;return}const w=dp.offsetWidth||innerWidth,go=s.dx>w*.33||(s.v>.5&&s.dx>30),d=s.dx;s=null;
+  if(go){dp.style.transition=`transform ${RM.matches?1:260}ms cubic-bezier(.2,.7,.3,1)`;dp.style.transform='translate3d(102%,0,0)';buzz(6);setTimeout(()=>{dp.style.transition='none';closeP();requestAnimationFrame(()=>{dp.style.transition='';dp.style.transform='';dp.classList.remove('drag')})},RM.matches?0:250)}
+  else{dp.style.transition=`transform ${RM.matches?1:380}ms ${SPRING}`;dp.style.transform='';setTimeout(()=>{dp.style.transition='';dp.classList.remove('drag')},400)}};
+ document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true})})();
+
+/* ---- feed gestures: a tap opens the story at once, long-press to peek ---- */
+const NOGEST='button,a,input,textarea,select,label,[data-msel],[data-mgo],[data-mall],.vzb,.quiz,.acts,.conn,.unote,.deep,.lplay,figure.md';
 let lastTap=null,tapT=0,skipCapture=false,peekOn=false,lpT=0;
 function burstHeart(card,x,y){if(RM.matches)return;const r=card.getBoundingClientRect(),h=document.createElement('div');h.className='hburst';h.innerHTML=ic('heartf');h.style.left=Math.max(46,Math.min(r.width-46,x-r.left))+'px';h.style.top=Math.max(48,Math.min(r.height-48,y-r.top))+'px';card.appendChild(h);setTimeout(()=>h.remove(),900)}
 let lastPT='mouse';addEventListener('pointerdown',e=>{lastPT=e.pointerType},{passive:true,capture:true});

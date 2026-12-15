@@ -4134,9 +4134,10 @@ addEventListener('pagehide',savePlace);
 /* ---------- full page ---------- */
 let pushed=false,secIO=null;
 function open(p,how){if(!p)return;prep(p);const was=state.det;state.det=p;if(!state.posts.includes(p))state.posts.push(p);
- lay();dp.style.cssText=vars(TOP[p._k]||TOP.news)+';'+fontVars(p);dp.dataset.id=p.id;dp.innerHTML=page(p);dp.scrollTop=0;MUP.p=false;dp.classList.add('open');setCur(null);dp.querySelectorAll('.dsec').forEach(x=>smil(x,0));colEl.classList.add('dim');document.body.classList.add('pg');/* the page behind is held still by the story itself (it contains its own scrolling); only the laptop, with a mouse wheel over the side columns, also locks the page, since switching the page's overflow re-lays out the whole feed */if(dev.dataset.v=='lp')document.documentElement.classList.add('lock');mood(p);
+ lay();dp.style.cssText=vars(TOP[p._k]||TOP.news)+';'+fontVars(p);dp.dataset.id=p.id;dp.innerHTML=page(p);MUP.p=false;dp.classList.add('open');setCur(null);dp.querySelectorAll('.dsec').forEach(x=>smil(x,0));colEl.classList.add('dim');document.body.classList.add('pg');/* the page behind is held still by the story itself (it contains its own scrolling); only the laptop, with a mouse wheel over the side columns, also locks the page, since switching the page's overflow re-lays out the whole feed */if(dev.dataset.v=='lp')document.documentElement.classList.add('lock');mood(p);
  if(!was){try{history.pushState({dr:1},'', '#p='+encodeURIComponent(p.id));pushed=true}catch(e){pushed=false}}else{try{history.replaceState({dr:1},'','#p='+encodeURIComponent(p.id))}catch(e){}}
- tstat(p.tp).dp++;prof.deep[p.id]=brief(p);markSeen(p);persist();
+ /* the bookkeeping waits until the page has started to move, so the tap is answered first */
+ setTimeout(()=>{tstat(p.tp).dp++;prof.deep[p.id]=brief(p);markSeen(p);persist()},60);
  const body=dp.querySelector('.dbody'),chips=[...dp.querySelectorAll('.prog button')];secIO&&secIO.disconnect();
  secIO=new IntersectionObserver(es=>{for(const e of es){const s=e.target;if(e.isIntersecting&&(s.classList.contains('st')||dscr&&MUP.p))still(s);else if(e.isIntersecting&&dscr)s.classList.add('kz');s.classList.toggle('on',e.isIntersecting);if(e.isIntersecting&&!dscr)markPl(s,'on');smil(s,e.isIntersecting);if(e.isIntersecting){s.classList.add('in');if(!s.dataset.cd){s.dataset.cd=1;count(s,s.classList.contains('st'))}const i=+s.dataset.s;chips.forEach((c,k)=>c.classList.toggle('on',k==i));const c=chips[i];if(c){const n=c.parentNode;n.scrollTo({left:c.offsetLeft-40,behavior:beh()})}}}},{root:body,threshold:.25});
  dp.querySelectorAll('.dsec').forEach(s=>secIO.observe(s));
@@ -4281,7 +4282,7 @@ function rail(){if(dev.dataset.v!=='lp')return;const {mk,news,learn}=lists(),Ls=
 state.lt=0;
 const htabs=$('.htabs'),hln=htabs.querySelector('.hln'),ltB=[...htabs.querySelectorAll('button')];
 function ltShow(){const on=state.f=='lessons';htabs.hidden=!on;hdr.classList.toggle('tabs',on);ltMark();if(on){requestAnimationFrame(()=>{ltLine(state.lt,false);lay()});setTimeout(()=>idle(ltPrep),900)}else ltUnstage()}
-function ltMark(){ltB.forEach((b,i)=>{b.classList.toggle('on',i==state.lt);b.setAttribute('aria-selected',i==state.lt)})}
+function ltMark(n=state.lt){ltB.forEach((b,i)=>{b.classList.toggle('on',i==n);b.setAttribute('aria-selected',i==n)})}
 /* f runs from 0 (Lessons) to 1 (Shastras and Vedas); in between while a finger drags */
 function ltLine(f,anim){const a=ltB[0].querySelector('span'),b=ltB[1].querySelector('span');if(!a.offsetWidth)return;
  const ax=ltB[0].offsetLeft+a.offsetLeft,bx=ltB[1].offsetLeft+b.offsetLeft,x=ax+(bx-ax)*f,w=a.offsetWidth+(b.offsetWidth-a.offsetWidth)*f;
@@ -4316,7 +4317,7 @@ function ltSwap(n){const old=state.lt,keep=document.createDocumentFragment();PLA
  fin.querySelectorAll('.post,.brief').forEach(el=>{visIO.observe(el);if(el.classList.contains('post')){nearIO.observe(el);farIO.observe(el)}});
  curEl=null;curP=null;hdrStats();try{r6after()}catch(e){}idle(()=>{try{freshMarks()}catch(e){}ltPrep()})}
 const LTE='cubic-bezier(.25,.8,.25,1)';
-function ltGo(n,from){if(n===state.lt||ltBusy)return;ltBusy=true;buzz(8);ltMark();ltLine(n,true);
+function ltGo(n,from){if(n===state.lt||ltBusy)return;ltBusy=true;buzz(8);ltMark(n);ltLine(n,true);
  const w=fin.offsetWidth||innerWidth,dir=n>state.lt?-1:1,x0=from||0;ltOwn=true;
  try{ltStage(n)}catch(e){ltOwn=false;ltBusy=false;state.lt=n;ltMark();render();return}
  const fin1=()=>{ltSwap(n);ltOwn=false;ltBusy=false};
@@ -4325,7 +4326,7 @@ function ltGo(n,from){if(n===state.lt||ltBusy)return;ltBusy=true;buzz(8);ltMark(
  fin.style.willChange=ltp.style.willChange='transform';
  const a=fin.animate([{transform:`translate3d(${x0}px,0,0)`},{transform:`translate3d(${dir*w}px,0,0)`}],{duration:d,easing:LTE,fill:'forwards'});
  const b=ltp.animate([{transform:`translate3d(${x0-dir*w}px,0,0)`},{transform:'translate3d(0,0,0)'}],{duration:d,easing:LTE,fill:'forwards'});
- let k=0;const both=()=>{if(++k<2)return;a.cancel();b.cancel();fin.style.willChange=ltp.style.willChange='';fin1()};a.onfinish=a.oncancel=both;b.onfinish=b.oncancel=both}
+ let k=0;const both=()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.oncancel=null;fin1();a.cancel();b.cancel();fin.style.willChange=ltp.style.willChange=''};a.onfinish=a.oncancel=both;b.onfinish=b.oncancel=both}
 htabs.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-lt]');if(!b)return;const n=+b.dataset.lt;
  if(n===state.lt){scrollTo({top:0,behavior:beh()});return}ltGo(n)});
 /* the sideways swipe */
@@ -4344,7 +4345,7 @@ htabs.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest(
   ltLine(state.lt,true);const side=(state.lt==0?1:-1)*w;if(RM.matches){fin.style.transform='';ltUnstage();return}
   const a=fin.animate([{transform:`translate3d(${d}px,0,0)`},{transform:'none'}],{duration:320,easing:SPRING});fin.style.transform='';
   const b=ltp.animate([{transform:`translate3d(${d+side}px,0,0)`},{transform:`translate3d(${side}px,0,0)`}],{duration:320,easing:SPRING});ltp.style.transform=`translate3d(${side}px,0,0)`;
-  b.onfinish=b.oncancel=()=>{if(!ltBusy){ltp.style.willChange='';ltUnstage()}}};
+  b.onfinish=b.oncancel=()=>{if(!ltBusy&&!fin.classList.contains('ltdrag')){ltp.style.willChange='';ltUnstage()}}};
  fin.addEventListener('touchend',end,{passive:true});fin.addEventListener('touchcancel',end,{passive:true})})();
 addEventListener('resize',()=>{if(state.f=='lessons')ltLine(state.lt,false)},{passive:true});
 
@@ -4394,6 +4395,20 @@ const onScreen=el=>{if(!el||!el.isConnected)return false;const r=el.getBoundingC
 /* The story page slides straight in as the tap lands. An earlier version also flew the post's picture into the story
    with a View Transition; on phones that froze the screen for 100-190 ms while the browser photographed the page,
    so it is gone: smoothness comes first. */
+
+/* ---- swipe back: drag a story from the left edge; it follows the finger and springs home or away ---- */
+(()=>{let s=null;
+ document.addEventListener('touchstart',e=>{s=null;if(!state.det||e.touches.length>1||!cine.hidden||lbOpen())return;const t=e.touches[0],dl=dp.getBoundingClientRect().left,rx=t.clientX-dl;if(!(t.clientX<28||(rx>=-24&&rx<=32)))return;s={x:t.clientX,y:t.clientY,on:false,dx:0,v:0,lx:t.clientX,lt:performance.now()}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
+  if(!s.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){s=null;return}if(dx<8)return;s.on=true;dp.classList.add('drag');dp.style.transition='none'}
+  const now=performance.now();s.v=(t.clientX-s.lx)/Math.max(1,now-s.lt);s.lx=t.clientX;s.lt=now;s.dx=Math.max(0,dx);dp.style.transform=`translate3d(${s.dx.toFixed(1)}px,0,0)`},{passive:true});
+ const end=()=>{if(!s||!s.on){s=null;return}const w=dp.offsetWidth||innerWidth,go=s.dx>w*.33||(s.v>.5&&s.dx>30),d=s.dx;s=null;
+  if(go){dp.style.transition=`transform ${RM.matches?1:260}ms cubic-bezier(.2,.7,.3,1)`;dp.style.transform='translate3d(102%,0,0)';buzz(6);setTimeout(()=>{dp.style.transition='none';closeP();requestAnimationFrame(()=>{dp.style.transition='';dp.style.transform='';dp.classList.remove('drag')})},RM.matches?0:250)}
+  else{dp.style.transition=`transform ${RM.matches?1:380}ms ${SPRING}`;dp.style.transform='';setTimeout(()=>{dp.style.transition='';dp.classList.remove('drag')},400)}};
+ document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true})})();
+
+/* ---- feed gestures: a tap opens the story at once, long-press to peek ---- */
+const NOGEST='button,a,input,textarea,select,label,[data-msel],[data-mgo],[data-mall],.vzb,.quiz,.acts,.conn,.unote,.deep,.lplay,figure.md';
 let lastTap=null,tapT=0,skipCapture=false,peekOn=false,lpT=0;
 function burstHeart(card,x,y){if(RM.matches)return;const r=card.getBoundingClientRect(),h=document.createElement('div');h.className='hburst';h.innerHTML=ic('heartf');h.style.left=Math.max(46,Math.min(r.width-46,x-r.left))+'px';h.style.top=Math.max(48,Math.min(r.height-48,y-r.top))+'px';card.appendChild(h);setTimeout(()=>h.remove(),900)}
 let lastPT='mouse';addEventListener('pointerdown',e=>{lastPT=e.pointerType},{passive:true,capture:true});
