@@ -177,7 +177,7 @@ const RING=2*Math.PI*108;
 function paintNow(){const p=LX.cur||LX.j.parts[0],C=chapters(),k=C.findIndex(c=>c.ch===p.ch),c=partCard(p);
  const sh=$('.lsh');if(sh&&!sh.hidden){const n=sh.querySelector('.lnow');if(n){n.innerHTML=`<small>${esc(CHN[p.ch]||'')}<i>${k+1} of ${C.length}</i></small><b>${esc(partTitle(p))}</b>`;n.style.setProperty('--ac',c?(TOP[c.tp]||TOP.news).c||'':'')}
   sh.querySelectorAll('.lchs button').forEach((b,j)=>b.classList.toggle('on',j===k));
-  const tx=sh.querySelector('.ltx');if(tx){tx.querySelectorAll('.lp').forEach(e=>e.classList.toggle('on',+e.dataset.i===LX.i));const on=tx.querySelector('.lp.on');if(on){const top=on.offsetTop-tx.clientHeight*.28;tx.scrollTo({top,behavior:RM.matches?'auto':'smooth'})}}
+  const tx=sh.querySelector('.ltx');if(tx){tx.querySelectorAll('.lp').forEach(e=>e.classList.toggle('on',+e.dataset.i===LX.i));const on=tx.querySelector('.lp.on');if(on){const top=tx.scrollTop+on.getBoundingClientRect().top-tx.getBoundingClientRect().top-tx.clientHeight*.28;tx.scrollTo({top,behavior:RM.matches?'auto':'smooth'})}}
   const chb=sh.querySelector('.lchs button.on');if(chb){const nav=chb.parentElement;nav.scrollTo({left:chb.offsetLeft-nav.clientWidth/2+chb.offsetWidth/2,behavior:RM.matches?'auto':'smooth'})}}
  const m=$('.lmini .lmt');if(m)m.innerHTML=`<small>${esc(CHN[p.ch]||'')}</small><b>${esc(partTitle(p))}</b>`}
 function sheetHTML(){const C=chapters(),j=LX.j,ticks=C.slice(1).map(c=>{const a=c.t0/j.dur*2*Math.PI-Math.PI/2;return `<line x1="${(120+100*Math.cos(a)).toFixed(1)}" y1="${(120+100*Math.sin(a)).toFixed(1)}" x2="${(120+116*Math.cos(a)).toFixed(1)}" y2="${(120+116*Math.sin(a)).toFixed(1)}"/>`}).join('');
@@ -188,7 +188,7 @@ function sheetHTML(){const C=chapters(),j=LX.j,ticks=C.slice(1).map(c=>{const a=
  <div class="lnow"></div>
  <div class="lctl"><button class="lprv" aria-label="Previous chapter">${aic('prev')}</button><button class="lbk" aria-label="Back 15 seconds">${aic('back')}</button><button class="lfw" aria-label="Forward 15 seconds">${aic('fwd')}</button><button class="lnx" aria-label="Next chapter">${aic('next')}</button></div></div>
  <nav class="lchs" aria-label="Chapters">${C.map((c,k)=>`<button data-li="${c.i}">${esc(CHN[c.ch])}</button>`).join('')}</nav>
- <div class="ltx">${P}<p class="lend">Made with an open-source voice from today’s cards. Tap any line to jump there.</p></div></div>`}
+ <div class="ltx">${P}<p class="lend">Read aloud from today’s cards. Tap any line to jump there.</p></div></div>`}
 function openSheet(play){if(!LX.j)return;const sh=$('.lsh');sh.innerHTML=sheetHTML();sh.hidden=false;LX.shown=true;document.documentElement.classList.add('lock');
  requestAnimationFrame(()=>sh.classList.add('open'));LX.i=-1;onTime();onState();if(play&&!(LX.a&&!LX.a.paused))playListen();setTimeout(()=>{const b=sh.querySelector('.lbig');b&&b.focus({preventScroll:true})},60)}
 function closeSheet(){const sh=$('.lsh');if(!sh||sh.hidden)return;sh.classList.remove('open');setTimeout(()=>{sh.hidden=true;if(!state.det)document.documentElement.classList.remove('lock');onState();LX.i=-1;onTime()},RM.matches?0:220)}
