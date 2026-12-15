@@ -139,6 +139,14 @@ under "What the checkers cannot verify".
 - No story, teaching, verse or world card repeats the last 60 days, in any topic (section 6b). **[checked]**
 - Two stories on the same event are merged into one card with the strongest facts.
 
+### 9a. Follow-ups and the spoken briefing (round 6)
+
+- A story that moves on gets a follow-up card with `fu` pointing to its last card, telling only what is new.
+  Checked: the earlier card exists within 14 days and no figure is repeated.
+- The `listen` script is Hinglish (Devanagari Hindi with English words in Roman), in chapter order, under
+  6 minutes, every figure taken from the card it reads. Checked. Not checked: that it sounds natural and kind;
+  read it aloud in your head once.
+
 ## 10. On screen
 
 - Every card renders in Chrome at 390x844 and 1440x900 with no console errors, no cut-off text and no blank

@@ -167,7 +167,7 @@ def check_day_fields(D):
         n = len(d.get(kind) or [])
         if not lo <= n <= hi:
             D.bad('day', f'{kind} has {n} cards; allowed {lo}-{hi}')
-    extra = set(d) - {'fmt', 'date', 'updated', 'note', *KINDS}
+    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', *KINDS}
     if extra:
         D.bad('day', f'unknown top-level fields: {", ".join(sorted(extra))}')
 
@@ -972,6 +972,153 @@ def check_pieces(D):
             D.bad(w, 'take (Remember line) is at most 199 characters')
 
 
+# ---------- listen mode script (DATA-SPEC 12) and story follow-ups (DATA-SPEC 9.1) ----------
+LISTEN_ORDER = ['open', 'news', 'markets', 'world', 'lessons', 'poems', 'verse', 'close']
+LISTEN_WPS = 2.55   # words a second, measured on Kokoro's Hindi voice
+LISTEN_MAX = 360    # seconds
+FU_DAYS = 14
+FU_KIND = {'news': 'news', 'markets': 'markets', 'world': 'world'}
+
+
+def _card_numbers(c, d=None):
+    out = set()
+    for _, t in walk_strings(c):
+        out |= _nums(t)
+    for _, n in walk_numbers(c):
+        out |= _nums(str(n))
+    return out
+
+
+def _rounds_to(m, n):
+    try:
+        sm, sn = re.fullmatch(r'(-?[\d.]+)([MBT]?)', m), re.fullmatch(r'(-?[\d.]+)([MBT]?)', n)
+        if not sm or not sn or sm.group(2) != sn.group(2):
+            return False
+        dec = len(sn.group(1).split('.')[1]) if '.' in sn.group(1) else 0
+        return round(float(sm.group(1)), dec) == float(sn.group(1)) or round(float(sm.group(1))) == float(sn.group(1))
+    except ValueError:
+        return False
+
+
+def check_listen(D):
+    d = D.d
+    L = d.get('listen')
+    if L is None:
+        return  # optional: the briefing script falls back to a plainer one built from the cards
+    if not isinstance(L, dict) or not isinstance(L.get('parts'), list):
+        D.bad('listen', 'must be {"parts": [...]}')
+        return
+    P = L['parts']
+    if set(L) - {'parts'}:
+        D.bad('listen', f'unknown fields: {", ".join(sorted(set(L) - {"parts"}))}')
+    if not 4 <= len(P) <= 40:
+        D.bad('listen', f'has {len(P)} parts; allowed 4-40')
+    byk = {c.get('key'): (kind, c) for kind, i, c in cards(d)}
+    last, words, used = -1, 0, set()
+    for i, p in enumerate(P):
+        w = f'listen.parts[{i}]'
+        if not isinstance(p, dict):
+            D.bad(w, 'must be an object')
+            continue
+        if set(p) - {'ch', 'to', 'say'}:
+            D.bad(w, f'unknown fields: {", ".join(sorted(set(p) - {"ch", "to", "say"}))}')
+        ch, to, say = p.get('ch'), p.get('to'), p.get('say')
+        if ch not in LISTEN_ORDER:
+            D.bad(w, f'ch {ch!r} must be one of {", ".join(LISTEN_ORDER)}')
+            continue
+        o = LISTEN_ORDER.index(ch)
+        if o < last:
+            D.bad(w, f'chapter {ch} is out of order; the order is {" > ".join(LISTEN_ORDER)}')
+        last = max(last, o)
+        if not isinstance(say, str) or not say.strip() or len(say) > 700:
+            D.bad(w, 'say must be text, 1-700 characters')
+            continue
+        if '*' in say or re.search(r'https?://', say):
+            D.bad(w, 'say is spoken: no *markup* and no links')
+        words += len(say.split())
+        if ch in ('open', 'close'):
+            if to is not None:
+                D.bad(w, f'{ch} names no card')
+            if _nums(say) - {str(int(dd)) for dd in [d.get('date', '0000-00-00')[8:]] if dd.isdigit()}:
+                D.bad(w, f'{ch} must not carry figures; numbers belong to the cards they come from')
+            continue
+        if not isinstance(to, str) or to not in byk:
+            D.bad(w, f'to {to!r} is not a card key on this day')
+            continue
+        if to in used:
+            D.bad(w, f'{to} is read twice; each card gets one part')
+        used.add(to)
+        kind, c = byk[to]
+        want = 'lessons' if ch == 'verse' else ch
+        if kind != want:
+            D.bad(w, f'{to} is a {kind} card but sits in the {ch} chapter')
+        if ch == 'verse' and not (c.get('tp') == 'veda' and isinstance(c.get('vr'), dict)):
+            D.bad(w, f'the verse chapter must point to a Shastras and Vedas card with vr; {to} has none')
+        if ch == 'verse' and DEVA.search(say) and any(str(x).strip() and str(x).strip() in say for x in (c.get('vr') or {}).get('dv') or []):
+            D.bad(w, 'the shloka itself is read from the card (vr.dv); say holds only its meaning and how to use it')
+        have = _card_numbers(c)
+        # a figure may be spoken rounded (494.33 -> 494, 1.52 -> 1.5), never changed
+        extra = [n for n in sorted(_nums(say) - have) if not any(_rounds_to(m, n) for m in have)]
+        if extra:
+            D.bad(w, f'figure {", ".join(extra[:3])} is not on card {to}; never add a number the card does not have')
+    if P and P[0].get('ch') != 'open' or P and P[-1].get('ch') != 'close':
+        D.bad('listen', 'starts with an open part and ends with a close part')
+    if not any(isinstance(p, dict) and p.get('ch') == 'verse' for p in P) and any(c.get('tp') == 'veda' for _, _, c in cards(d)):
+        D.bad('listen', 'has no verse part though the day has a Shastras and Vedas card')
+    est = words / LISTEN_WPS + 0.6 * len(P)
+    if est > LISTEN_MAX * 1.12:
+        D.bad('listen', f'about {round(est)} s when read; keep it under {LISTEN_MAX} s (about {int(LISTEN_MAX * LISTEN_WPS)} words)')
+
+
+def check_follow_ups(D):
+    d = D.d
+    ds = d.get('date')
+    if not isinstance(ds, str):
+        return
+    for kind, i, c in cards(d):
+        fu = c.get('fu')
+        if fu is None:
+            continue
+        w = where(kind, i, c)
+        if kind not in FU_KIND:
+            D.bad(w, 'only news, markets and world cards can follow up an earlier story')
+            continue
+        if not isinstance(fu, dict) or set(fu) - {'d', 'k'} or not isinstance(fu.get('d'), str) or not isinstance(fu.get('k'), str):
+            D.bad(w, 'fu must be {"d": "YYYY-MM-DD", "k": "earlier card key"}')
+            continue
+        try:
+            gap = (date.fromisoformat(ds) - date.fromisoformat(fu['d'])).days
+        except ValueError:
+            D.bad(w, f'fu.d {fu["d"]!r} is not a date')
+            continue
+        if not 1 <= gap <= FU_DAYS:
+            D.bad(w, f'fu.d must be an earlier day within {FU_DAYS} days')
+            continue
+        f = os.path.join(DATA, f'day-{fu["d"]}.json')
+        if not os.path.exists(f):
+            D.bad(w, f'fu.d {fu["d"]}: no such day file')
+            continue
+        try:
+            p = json.load(open(f, encoding='utf-8'))
+        except Exception:
+            D.bad(w, f'fu.d {fu["d"]}: day file unreadable')
+            continue
+        old = next((c2 for k2, _, c2 in cards(p) if c2.get('key') == fu['k'] and k2 == kind), None)
+        if old is None:
+            D.bad(w, f'fu.k {fu["k"]!r} is not a {kind} card on {fu["d"]}')
+            continue
+        if fu['k'] == c.get('key'):
+            D.bad(w, 'a follow-up gets its own new key')
+        new_txt = ' '.join(str(c.get(f) or '') for f in ('t', 'b', 'why'))
+        old_figs = set()
+        for _, t in walk_strings({k: old.get(k) for k in ('t', 'b', 'why', 'facts')}):
+            old_figs |= _nums(t)
+        yr = re.compile(r'(19|20)\d\d$')
+        rep = sorted(n for n in _nums(new_txt) & old_figs if not yr.match(n))
+        if rep:
+            D.bad(w, f'repeats {", ".join(rep[:3])} from {fu["k"]} on {fu["d"]}; a follow-up says only what changed (DATA-SPEC 9.1)')
+
+
 def check(path, raw=None):
     try:
         if raw is None:
@@ -999,6 +1146,8 @@ def check(path, raw=None):
     check_pieces(D)
     check_one_place(D)
     check_no_repeats(D)
+    check_listen(D)
+    check_follow_ups(D)
     check_against_past(D)
     return D
 

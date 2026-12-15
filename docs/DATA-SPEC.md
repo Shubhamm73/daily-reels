@@ -344,6 +344,21 @@ plain amounts as areas or in 3D.
 - A preset scene is shared by at most 2 cards a day; grim or tense cards get no cheerful scene.
 - No picture, chart or composed scene identical to one from the last 7 days.
 
+### 9.1 Story follow-ups: `fu` (round 6, from 16 Dec)
+
+When a story from the last 14 days has real news, the new card says so with `fu` instead of retelling it:
+
+```json
+"fu": {"d": "2026-12-14", "k": "in-us-deal"}
+```
+
+- `d` is the earlier day and `k` the earlier card's key. Only news, markets and world cards can follow up, and
+  the earlier card must be the same kind. The follow-up keeps its own new key.
+- The follow-up tells only what changed. It must not repeat any figure from the earlier card's headline, text,
+  why or facts (years aside); the checker refuses it. The app shows it as an update linked to the first card,
+  and tells readers who liked or saved the first card that it has news.
+- Link to the most recent card in the chain (if 13 Dec led to 14 Dec, the 15 Dec card follows 14 Dec).
+
 ## 10. How a new day is published
 
 1. The daily routine writes the day as `daily-reels-YYYY-MM-DD.json` (this format, compact JSON) into the
@@ -359,6 +374,10 @@ plain amounts as areas or in 3D.
    `latest.json`, and appends to `index.json` and `history-YYYY-MM.json`. Nothing else in the repo changes.
 4. The Action commits "Feed for DATE", pushes to main and waits until the live `latest.json` shows the date.
    A failure shows as a failed run, which GitHub emails to the repo owner.
+5. In the same run, `scripts/make_briefing.py DATE` reads the day's `listen` script (section 12) aloud with
+   Kokoro, an open-source voice that runs inside the Action, and commits `data/audio/brief-DATE.mp3` (mono MP3,
+   about 1.5 MB) and `brief-DATE.json` (its chapters with start and end times). Only the last 7 MP3s are kept.
+   If the briefing fails, the day is still published and the app simply shows no briefing card that day.
 
 **Before anything is published, the day must pass:** `python3 scripts/check_day.py FILE` (every rule in
 this file and the checked rules in QUALITY-RULES.md, plus the last 7 days of history). The Checks workflow
@@ -1039,3 +1058,34 @@ A Shastras and Vedas lesson: the verse in Devanagari with its transliteration an
   }
 }
 ```
+
+## 12. Listen mode script: `listen` (round 6, from 16 Dec)
+
+Optional, top level. The app's "Today's briefing" reads it aloud, under 6 minutes (about 900 words), and lights
+up each card while its part plays. Without it, `make_briefing.py` builds a plainer script from the cards.
+
+```json
+"listen": {"parts": [
+  {"ch": "open", "say": "नमस्ते, यह है Sutras की briefing, मंगलवार, पंद्रह दिसंबर। ..."},
+  {"ch": "news", "to": "gansu-quake", "say": "China के Gansu province में आए भूकंप में कम से कम 61 लोगों की जान गई है। ..."},
+  {"ch": "verse", "to": "gita-2-47", "say": "इसका मतलब: ... इसे ज़िंदगी में ऐसे उतारिए: ..."},
+  {"ch": "close", "say": "आज के लिए इतना ही। अपना ख़याल रखिए।"}
+]}
+```
+
+- **Language: Hinglish, the way Shubham talks.** Hindi in Devanagari with English words left in Roman letters,
+  in the same sentence: "India और US ने अपनी पहली trade deal पर बातचीत लगभग पूरी कर ली है।" Names, brands,
+  market and tech words stay English. Never write Hindi in Roman letters (the voice cannot read it). An English
+  poem is quoted in English, a Hindi one in Devanagari.
+- **Chapters, in this order:** `open` (greeting, weekday and date in words, what's ahead, no figures), `news`
+  (biggest first, 2-3 sentences each), `markets` (about a minute), `world` (one or two, optional), `lessons`
+  (one takeaway each), `poems` (shayari and poetry: the lines, then a line on what they mean), `verse` (the
+  meaning of the day's shloka and how to use it in daily life; the app reads the shloka itself from `vr.dv`,
+  slowly, before this part, so `say` never retypes it), `close`. A chapter may be skipped, never reordered.
+- Every part but `open` and `close` names its card in `to`; each card at most once; a `verse` part points to a
+  Shastras and Vedas card. 4-40 parts.
+- **Figures only from the card it names**, and only as the card has them (494.33 may be spoken as 494, never as
+  500). Write numbers as digits; the voice reads them in Hindi. No *markup*, no links. Each `say` is 1-700 characters.
+- Spoken, not read: short sentences, warm and calm, no "breaking", no exclamation marks in grim news. The
+  one-fact-one-place rule (section 5.2) does not apply here, since this is the cards read aloud.
+
