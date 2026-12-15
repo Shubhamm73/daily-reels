@@ -42,3 +42,13 @@ jobs:
           name: render-check
           path: render-check/
           retention-days: 14
+  scroll:
+    # how smooth scrolling is: frame times on a slowed phone and laptop (reported; does not fail the run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: npm i --no-save --no-audit --no-fund playwright-core
+      - name: Scroll smoothness
+        run: node scripts/scroll_perf.mjs
