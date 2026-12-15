@@ -472,14 +472,17 @@ def check_cards(D):
         D.bad('day', f'only {len(entr)} different entrances (at least 7)')
     if len(back) < 6:
         D.bad('day', f'only {len(back)} different backgrounds (at least 6)')
-    # no card shares its whole motion with the card before it in the same list
+    # no part of a card's motion (entrance, background or headline) equals the same part on the card before it
     for kind in KINDS:
         prev = None
         for i, c in enumerate(d.get(kind) or []):
-            fx = c.get('fx')
-            if prev and fx and fx == prev:
-                D.bad(where(kind, i, c), f'same motion {fx} as the card before it')
-            prev = fx
+            fx = str(c.get('fx') or '')
+            parts = fx.split('/')
+            if prev and fx:
+                same = [n for n, a, b in zip(('entrance', 'background', 'headline'), parts, prev) if a and a == b]
+                if same:
+                    D.bad(where(kind, i, c), f'motion {fx} repeats the card before it ({", ".join(same)})')
+            prev = parts if fx else None
 
 
 def check_against_past(D):

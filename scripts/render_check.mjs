@@ -117,10 +117,13 @@ for (const [W, H] of SIZES) {
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   if (wide > 1) problems.push({size, day: 'start', card: '', type: 'too-wide', detail: `page is ${wide}px wider than the screen`});
   await page.locator('button[data-f="archive"]:visible').first().click();
+  await page.waitForSelector('.arch button[data-lib]', {timeout: 15000}).catch(() => {});
+  const libs = await page.$$eval('button[data-lib]', b => b.map(x => x.dataset.lib));
+  console.log(`${size}: archive shows ${libs.join(', ') || 'nothing'}`);
 
   for (const day of DAYS) {
     const chip = await page.$(`button[data-lib="${day}"]`);
-    if (!chip) { problems.push({size, day, card: '', type: 'missing-day', detail: 'no archive button for this day'}); continue; }
+    if (!chip) { problems.push({size, day, card: '', type: 'missing-day', detail: `no archive button for this day (title: ${await page.title()})`}); continue; }
     await chip.click();
     await page.waitForTimeout(600);
     await page.waitForFunction(d => document.querySelector(`button[data-lib="${d}"]`)?.classList.contains('on') && document.querySelectorAll('article.post').length > 0, day, {timeout: 15000}).catch(() => {});

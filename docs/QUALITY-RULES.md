@@ -1,0 +1,113 @@
+# Daily reels quality rules
+
+The bar every day must clear. `docs/DATA-SPEC.md` says what a day file may contain; this file says what makes a
+day good. The daily refresh reads both files fresh on every run. Rules marked **[checked]** are enforced by
+`scripts/check_day.py` or `scripts/render_check.mjs`; the rest need judgement and are listed again at the end
+under "What the checkers cannot verify".
+
+## 1. The feel
+
+- The app should feel like a calm, well-made X-style timeline on black: one column, real stories, original
+  pictures, numbers you can read at a glance. Never busy, never shouty, never a slideshow.
+- Every card earns its place. If a story would not make a thoughtful friend say "oh, I didn't know that",
+  it does not go in.
+- Plain words. A 16-year-old should follow every headline and the first line of every story without
+  looking anything up. Jargon is explained the first time it appears, in the same sentence.
+- Headlines say what happened, with the number when there is one: "The Fed raised rates to 4.00–4.25%",
+  not "Fed makes a move". No clickbait, no questions as headlines on news, no exclamation marks.
+
+## 2. Facts and sources
+
+- Every news, market and world fact is real and current, from pages actually read that day, with https
+  sources. Never invent a number, quote or source. **[checked: https sources present; truth is not]**
+- A claim from one side is reported as that side's claim ("Iran says…; the US says…"), never as fact.
+- Numbers in a chart come from the card's sources. No illustrative numbers; ideas without numbers use
+  `steps` or `quad`. **[checked: shapes and counts; values are not]**
+- Times and dates in IST unless the story is about another place's local time, and then it says so.
+- Markets: the close or level, the move, and why, in that order. Say which session ("Monday close").
+
+## 3. Tone and respect
+
+- `tone` matches the story honestly: `grim` for deaths and disasters, `tense` for conflict and risk,
+  `steady` for routine, `hopeful` and `upbeat` only when the news is genuinely good.
+- Grim and tense cards get no cheerful scenes, skies, poses or parts, and soft motion only. **[checked]**
+- Deaths, disasters and violence: name the place and the number, show the response (rescuers, aid), never
+  the injured or dead. No gore, no faces of victims, no jokes.
+- People are drawn with dignity: no caricature, no mocking features, skin tones from the kit's range chosen
+  to fit the people in the story, never as a joke.
+- Religion, caste, nationality, gender and politics: describe what happened and who said what. No sides, no
+  sneering, no loaded words ("regime", "terror state") unless quoting someone and saying so.
+- Real leaders and public figures appear as generic kit figures with a label and a flag, never as a likeness.
+
+## 4. Pictures
+
+- All art is original: drawn from the app's own kit of shapes. No photos, no copied artwork, no logos, no X
+  or Twitter branding (the feel only). The owl mascot stays retired.
+- Every news, markets and poem card has a picture planned from its own facts (`art`). A hero card (top 3 to 5
+  news stories) gets a composed kit picture in the taller frame. **[checked]**
+- Each picture is specific to its story: the place, the people, the object, the number. A G20 picture shows
+  the venue, the leaders with their flags and who was missing; it is not a generic "summit" scene.
+- Labels are short (≤ 22 characters), never overlap each other or a figure, and never run outside the frame.
+  **[checked: length, frame and cut-off in Chrome; overlaps between labels are not]**
+- No picture, chart or composed scene identical to one from the last 7 days; a preset scene is used by at
+  most 2 cards a day. **[checked]**
+
+## 5. Charts and numbers
+
+- Readable at a glance on a phone: one idea per chart, 2 to 6 bars, labels that fit. **[checked]**
+- Honest shapes only: never stack amounts that don't add up, never draw plain amounts as areas or in 3D,
+  estimates and forecasts dashed, small moves on a fixed scale so they look small. **[checked where the
+  data says so]**
+- Every chart has a caption (≤ 60 characters) that says what is measured and in what unit.
+
+## 6. Lettering and motion
+
+- Lettering (`ty`) suits the story: sombre stories get the quiet styles (`elegy`, `ink`, `essay`), markets
+  the clean ones, lessons the friendly ones. No two neighbouring cards in the same style unless the day has
+  run out of fitting styles.
+- Motion is felt, not watched: the card on screen moves, the rest are still. Every loop plays a few times and
+  rests. Nothing flashes. With reduce motion on, everything lands in place at once. No sound, no vibration.
+- `fx` varies: no part equal to the card before it, at least 7 entrances and 6 backgrounds a day, and no topic
+  reuses yesterday's `fx`. **[checked]** Today the app draws only the headline part of `fx`.
+
+## 7. Lessons
+
+- One idea per lesson, tied to today's news when there is an honest link ("Today's deal sets a 17% tariff…").
+- `hook` is a question or a surprise; `b` explains with one concrete example; `take` is the one line to keep;
+  `try` is something to notice or do today. The quiz has one clearly right answer and plausible others.
+- Every lesson topic appears at least once a day; a lesson may build on an earlier one with `ref`. **[checked]**
+
+## 8. Poems
+
+- Two or three a day, in Roman script (Hindi and Urdu written in English letters), with word notes for any
+  word a casual reader may not know.
+- Original or truly public domain, and always attributed: the poet with years, or "Original for Daily reels".
+  Never copyrighted lines. **[checked: attribution present; copyright is not]**
+- Never glorify despair, self-harm or giving up. A sad poem ends on reflection, dignity or a small way
+  forward.
+
+## 9. Uniqueness
+
+- No key repeats history; no headline shares more than 4 fingerprint words with an earlier one. **[checked]**
+- Two stories on the same event are merged into one card with the strongest facts.
+
+## 10. On screen
+
+- Every card renders in Chrome at 390x844 and 1440x900 with no console errors, no cut-off text and no blank
+  pictures, in the feed and in its full story. **[checked by render_check]**
+- The newest day opens first; a missing day shows the newest one and says which day it is.
+
+## What the checkers cannot verify
+
+These need a careful read by the routine before it saves the day, and by a person when something looks off:
+
+1. Whether a fact, number, quote or date is true, current and matches its source. The checker only sees that
+   sources exist and are https links.
+2. Whether a poem is really original or public domain, and whether a quoted line is attributed correctly.
+3. Whether the tone, mood and lettering fit the story, beyond the hard rules (no cheerful parts on grim cards).
+4. Whether a picture tells this story well: right place, right people, sensible placement. render_check finds
+   blank pictures and labels outside the frame, but not labels that overlap each other or a figure, or a
+   figure placed somewhere odd. Its screenshots make this a quick look.
+5. Whether a chart's numbers are the right ones and its shape is the most honest choice.
+6. Whether the writing is plain, kind and free of loaded words.
+7. Real devices: 120 Hz scrolling, Safari, and a physical S23. The checks run in Chrome at 60 Hz.
