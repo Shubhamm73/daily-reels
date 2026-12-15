@@ -264,6 +264,107 @@ TOON.mkt=o=>{const base=o.base||'',F=o.facts||[];let body='',card=true;
  const fc=card&&f&&!o.bare?`<g class="tpop" style="--d:.3s">${tCard(298,176,f[0],f[1])}</g>`:'';
  return tClayRoom()+body+fc+tDefs()};
 
+
+/* ---- World now: a painted model on a wooden board in a study, like a museum table map ---- */
+const tBoard=(sea)=>`<defs>${KG('tstudy','#1d3a44','#0c1a22')}</defs><rect y="-60" width="360" height="260" fill="url(#aKtstudy)"/><ellipse cx="180" cy="40" rx="190" ry="80" fill="#ffd9a0" opacity=".14"/>`+
+ `<ellipse cx="180" cy="196" rx="186" ry="16" fill="#000" opacity=".35"/><path d="M8 176H352V190Q180 198 8 190z" fill="${tg('v','#8a5a36')}"/><path d="M40 96H320L352 176H8z" fill="${tg('v',sea||'#3d86b0')}"/><path d="M40 96H320L352 176H8z" fill="none" stroke="#c9945d" stroke-width="3"/>`+
+ `<g stroke="#fff" stroke-opacity=".12" fill="none">${[.25,.5,.75].map(v=>`<path d="M${f1(40-32*v)} ${f1(96+80*v)}H${f1(320+32*v)}"/>`).join('')}${[.2,.4,.6,.8].map(u=>`<path d="M${f1(40+280*u)} 96L${f1(8+344*u)} 176"/>`).join('')}</g>`;
+const tUV=(u,v)=>[40-32*v+(280+64*v)*u,96+80*v,.72+.34*v];
+const tLand=(pts,c)=>`<path d="${pts.map(([u,v],i)=>{const [x,y]=tUV(u,v);return (i?'L':'M')+f1(x)+' '+f1(y)}).join('')}z" fill="${c||'#8fbf6a'}" stroke="${tDk(c||'#8fbf6a',.3)}" stroke-width="1.4" stroke-linejoin="round"/>`;
+const tDerrick=(c)=>`<path d="M-12 0L0 -54L12 0" stroke="${c||'#4a5262'}" stroke-width="3.4" fill="none"/><path d="M-8 -16H8M-5 -32H5" stroke="${c||'#4a5262'}" stroke-width="2.4"/>`+tBox(0,0,26,6,6,'#6b4a2e')+`<path d="M0 -54L16 -46" stroke="#e8c25a" stroke-width="3" stroke-linecap="round"/>`;
+const tTanker=(s)=>`<g transform="scale(${s||1})"><path d="M-16 -4H16L12 2H-12z" fill="#c23b3b"/><path d="M-16 -8H16V-4H-16z" fill="#2c3b55"/>${tBox(11,-8,6,6,3,'#f3f1ea')}</g>`;
+TOON.world=o=>{const base=o.base||'',v=o.v||{},F=o.facts||[];let body='',sea='#3d86b0';
+ if(base=='bubbles'||v.k=='hbars'){const it=(o.items&&o.items.length?o.items.map(x=>({l:x[0],v:+x[1],f:x[2]})):(v.items||[]).map(x=>({l:x.l,v:+x.v,f:AFL[String(x.l).toLowerCase()]||''}))).slice(0,6),mx=Math.max(1,...it.map(x=>x.v||0)),N=it.length;
+  body=it.map((x,i)=>{const u=N>1?.08+.84*i/(N-1):.5,vv=i%2?.62:.42,[X,Y,sc]=tUV(u,vv),h=12+92*(x.v/mx);const lab=String(x.l).replace('United States','US').replace('United Kingdom','UK');
+   return {Y,s:`<g transform="translate(${f1(X)} ${f1(Y)}) scale(${f1(sc*100)/100})">${tSh(4,0,16,.3)}<g class="tpop" style="--d:${(.08+i*.08).toFixed(2)}s">${tBox(0,0,22,h,9,i?'#cfd6e2':'#ffc861')}${x.f?`<g transform="translate(-9 ${f1(-h-22)})">${aFlag(x.f,0,0,18)}</g><path d="M-9 ${f1(-h-22)}V${f1(-h-6)}" stroke="#d7dbe3" stroke-width="1.4"/>`:''}</g></g>`+
+    `<g class="lb">${aT(X,Y+14,lab,{fs:9.5,mw:52,f:'#fff',fw:800})}</g>`+aT(X+4*sc,Y-h*sc-(x.f?34:12)*sc,`${v.pre||'$'}${x.v}${v.unit||'T'}`,{fs:10,f:'#fff',fw:900})}}).sort((a,b)=>a.Y-b.Y).map(z=>z.s).join('');
+  body=`<g opacity=".9">${tLand([[.02,.05],[.3,.02],[.36,.4],[.2,.9],[.04,.7]],'#7fae63')+tLand([[.5,.08],[.98,.04],[.96,.5],[.7,.96],[.46,.6]],'#8fbf6a')}</g>`+body}
+ else if(base=='oil'){const it=(v.items||[]).slice(0,4),mx=Math.max(1,...it.map(x=>+x.v||0));const FL=[[/russia/,'ru'],[/saudi/,'sa'],[/iran/,'ir'],[/iraq/,'iq'],[/canada/,'ca'],[/china/,'cn'],[/\b(us|usa|u\.s\.|united states|america)\b/,'us']];
+  body=tLand([[.02,.08],[.98,.06],[.98,.96],[.02,.94]],'#c9a66b')+it.map((x,i)=>{const u=it.length>1?.16+.68*i/(it.length-1):.5,[X,Y,sc]=tUV(u,.55),k=.55+.75*(+x.v||0)/mx,f=(FL.find(([r])=>r.test(String(x.l).toLowerCase()))||[])[1];
+   return `<g transform="translate(${f1(X)} ${f1(Y)}) scale(${f1(sc*k*100)/100})"><g class="tpop" style="--d:${(.1+i*.1).toFixed(2)}s">${tSh(0,0,18,.3)+tDerrick(x.hi?'#ffb547':'#4a5262')}</g></g>`+(f?`<g transform="translate(${f1(X-9)} ${f1(Y-58*sc*k-20)})">${aFlag(f,0,0,18)}</g>`:'')+
+    tPill(X,Y+18,`${x.v}M`,{fs:11,mw:70})+`<g class="lb">${aT(X,Y-58*sc*k-28,String(x.l),{fs:9.5,mw:80,f:'#fff',fw:800})}</g>`}).join('')+aT(180,22,v.cap||'Crude oil, million barrels a day',{fs:10,mw:260,f:'#fff',fw:800,op:.85})}
+ else if(base=='council'){const P=(o.flags||['us','cn','ru','gb','fr']).slice(0,5),n=15,[cx,cy]=[180,140];
+  body=`<ellipse cx="${cx}" cy="${cy+4}" rx="118" ry="34" fill="#000" opacity=".3"/><ellipse cx="${cx}" cy="${cy}" rx="112" ry="30" fill="none" stroke="${tg('v','#e8e1d0')}" stroke-width="18"/><ellipse cx="${cx}" cy="${cy}" rx="60" ry="14" fill="#2f6fb0" opacity=".55"/>`+
+   Array.from({length:n},(_,i)=>{const a=Math.PI*2*i/n-Math.PI/2,x=cx+Math.cos(a)*112,y=cy+Math.sin(a)*30,big=i%3==0&&i/3<5,f=big?P[i/3]:null;return {y,s:big?`<g transform="translate(${f1(x)} ${f1(y)})"><g class="tpop" style="--d:${(.1+i*.04).toFixed(2)}s">${tBall(0,-6,8,'#ffc861')}<path d="M0 -12V-34" stroke="#d7dbe3" stroke-width="1.6"/><g transform="translate(0 -34)">${aFlag(f,0,0,20)}</g></g></g>`:`<g transform="translate(${f1(x)} ${f1(y)})">${tBall(0,-4,5.5,'#8a94a6')}</g>`}}).sort((a,b)=>a.y-b.y).map(z=>z.s).join('')+
+   `<g class="tpop" style="--d:.7s" transform="rotate(-8 ${cx} ${cy-8})"><rect x="${cx-40}" y="${cy-22}" width="80" height="28" rx="6" fill="none" stroke="#e2483d" stroke-width="3.4"/>${aT(cx,cy-1,o.stamp||'VETO',{fs:18,f:'#e2483d',fw:900,ls:'.12em'})}</g>`+`<g class="lb">${aT(cx,186,'5 gold seats can veto, 10 grey seats rotate',{fs:10,mw:300,f:'#fff',fw:800})}</g>`;
+  return `<defs>${KG('tstudy','#1d3a44','#0c1a22')}</defs><rect y="-60" width="360" height="260" fill="url(#aKtstudy)"/><ellipse cx="180" cy="60" rx="190" ry="80" fill="#ffd9a0" opacity=".14"/>`+body+tDefs()}
+ else if(base=='strait'){sea='#2f78ad';const land='#d8b77c';
+  body=tLand([[.0,.0],[1,.0],[1,.34],[.72,.46],[.58,.36],[.46,.42],[.3,.3],[0,.36]],land)+tLand([[0,1],[0,.62],[.34,.6],[.5,.72],[.6,.56],[.7,.66],[.62,.8],[1,.74],[1,1]],tDk(land,.06))+
+   `<g class="lb">${aT(...tUV(.2,.18).slice(0,2),'IRAN',{fs:11,f:'#5a4426',fw:900,ls:'.12em'})}${aT(...tUV(.22,.86).slice(0,2),'ARABIA',{fs:11,f:'#5a4426',fw:900,ls:'.12em'})}</g>`+
+   [[.3,.48],[.46,.53],[.62,.6],[.78,.58]].map(([u,vv],i)=>{const [X,Y,sc]=tUV(u,vv);return `<g transform="translate(${f1(X)} ${f1(Y)})"><g class="tpop" style="--d:${(.1+i*.1).toFixed(2)}s">${tTanker(sc*1.1)}</g></g>`}).join('')+
+   `<path d="${[[.12,.5],[.3,.48],[.46,.53],[.62,.6],[.78,.58],[.95,.5]].map(([u,vv],i)=>{const [X,Y]=tUV(u,vv);return (i?'L':'M')+f1(X)+' '+f1(Y)}).join('')}" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-dasharray="4 5" fill="none"/>`+
+   `<g transform="translate(${f1(tUV(.56,.47)[0])} ${f1(tUV(.56,.47)[1])})">${TP.pin[1]({c:'#e2483d'})}</g>`+tPill(tUV(.56,.47)[0],52,o.share||((F[1]||[])[1]?`${F[1][1]} of world oil`:''),{fs:13,mw:180})}
+ else if(base=='levers'){const it=(v.items&&v.items.length?v.items:(o.ls||['Trade','Energy','Tech','Money']).map(l=>({l}))).slice(0,4);
+  body=it.map((x,i)=>{const u=.14+.24*i,[X,Y]=tUV(u,.62),up=i%2==0,ang=up?-28:28;
+   return `<g transform="translate(${f1(X)} ${f1(Y)})">${tSh(0,4,22,.35)}${tBox(0,4,40,10,10,'#3a4150')}<g class="tpop" style="--d:${(.1+i*.1).toFixed(2)}s"><g transform="rotate(${ang} 0 -6)"><rect x="-2.6" y="-56" width="5.2" height="52" rx="2.6" fill="${tg('c','#cfd4dc')}"/>${tBall(0,-58,9,['#ffb547','#ef6b5b','#4aa8ff','#37c98a'][i])}</g></g></g>`+
+    `<g class="lb">${aT(X,Y+24,x.l,{fs:11,mw:76,f:'#fff',fw:900})}</g>`+(x.v?tPill(X,Y-80,x.v,{fs:12,mw:76}):'')}).join('');sea='#2f4a5c'}
+ else{const f=F[0];body=`<g transform="translate(180 150)">${tBall(0,-40,40,'#4aa8ff')}</g>`+(f?tPill(180,60,`${f[0]}: ${f[1]}`,{fs:13,mw:240}):'')}
+ return tBoard(sea)+body+tDefs()};
+
+
+/* ---- Lessons: a cartoon teacher at a real chalkboard that shows the lesson's own idea ---- */
+const tCT=(x,y,t,fs,c,a,mw)=>aCT(x,y,t,mw?Math.min(fs,aFs(t,fs,mw)):fs,c,a);
+const tChalkNum=(x,y,n,c)=>`<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="${c}" stroke-width="1.8"/>`+tCT(x,y+4.6,String(n),13,c);
+const tBoardBody=(o)=>{const v=o.v||{},k=v.k,Y=v.items||[],C='#f3efe2',Hi='#ffd166',X0=112,X1=336;let b='';const pop=(i,s)=>`<g class="tpop" style="--d:${(.25+i*.22).toFixed(2)}s">${s}</g>`;
+ if(k=='steps'&&Y.length){const L=Y.slice(0,4),n=L.length,gap=n>3?27:32,y0=86-gap*(n-1)/2;
+  b=L.map((t,i)=>{const y=y0+i*gap,last=i==n-1,c=last?Hi:C;return pop(i,tChalkNum(X0+14,y,i+1,c)+tCT(X0+30,y+5,String(t),last?15:14,c,'start',X1-X0-36)+(last?'':aChalk(`M${X0+14} ${f1(y+11)}V${f1(y+gap-11)}`,{c:'#cfd6d0',w:1.2})))}).join('')}
+ else if((k=='bars'||k=='hbars')&&Y.length){const L=Y.slice(0,4),mx=Math.max(...L.map(x=>Math.abs(+x.v)||0),1),n=L.length,gap=Math.min(30,96/n),y0=(v.cap?58:46)+(n<3?10:0);
+  if(v.cap)b+=tCT(224,40,v.cap,12,'#9fe3c0',0,220);
+  b+=L.map((x,i)=>{const y=y0+i*gap,w=6+118*Math.abs(+x.v)/mx,c=x.hi?Hi:C,val=(v.pre||'')+(v.dec!=null&&typeof x.v=='number'?(+x.v).toFixed(v.dec):x.v)+(v.unit||'');
+   return pop(i,tCT(X0+60,y+5,String(x.l),13,c,'end',64)+`<rect x="${X0+66}" y="${f1(y-7)}" width="${f1(w)}" height="13" rx="2" fill="${c}" opacity="${x.hi?.9:.55}"/>`+tCT(X0+72+w,y+5,val,14,c,'start',Math.max(30,X1-X0-80-w)))}).join('')}
+ else if(k=='donut'&&Y.length){const L=Y.slice(0,4),tot=L.reduce((a,x)=>a+(+x.v||0),0)||1,cx=160,cy=94,r=34,cols=[Hi,'#9fe3c0','#ff9bb0','#9cc9ff'];let a0=-Math.PI/2;
+  b=L.map((x,i)=>{const a1=a0+2*Math.PI*(+x.v||0)/tot,lg=a1-a0>Math.PI?1:0,P=a=>`${f1(cx+r*Math.cos(a))} ${f1(cy+r*Math.sin(a))}`,d=(+x.v||0)/tot>.999?`M${cx} ${cy-r}A${r} ${r} 0 1 1 ${cx-.01} ${cy-r}z`:`M${cx} ${cy}L${P(a0)}A${r} ${r} 0 ${lg} 1 ${P(a1)}z`;a0=a1;
+   return pop(i,`<path d="${d}" fill="${cols[i]}" opacity=".75" stroke="#2b4a3c" stroke-width="1.5"/>`+tCT(212,62+i*22,`${Math.round(100*(+x.v||0)/tot)}% ${x.l}`,13,cols[i],'start',120))}).join('')+(v.cap?tCT(224,146,v.cap,11,'#cfd6d0',0,220):'')}
+ else if(k=='quad'&&Y.length){const L=Y.slice(0,4),cw=108,ch=50;
+  b=L.map((x,i)=>{const cx=X0+6+(i%2)*(cw+8),cy=34+Math.floor(i/2)*(ch+8),c=i==0?Hi:C;return pop(i,`<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="5" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="${i==0?'0':'4 3'}"/>`+tCT(cx+cw/2,cy+20,`${x.l}${x.v&&!/^\d$/.test(x.v)?': '+x.v:''}`,14,c,0,cw-10)+tCT(cx+cw/2,cy+38,String(x.s||''),11,'#cfd6d0',0,cw-10))}).join('')}
+ else{const t=String(o.take||o.cap||''),wd=t.split(/\s+/),L=[];let cur='';for(const x of wd){if(aW(cur+' '+x,16,'Caveat')>210&&cur){L.push(cur);cur=x}else cur=cur?cur+' '+x:x}if(cur)L.push(cur);
+  b=L.slice(0,4).map((l,i)=>pop(i,tCT(224,60+i*24,l,16,i?C:Hi,0,220))).join('')}
+ return b};
+TOON.lesson=o=>{const h=hsh(String(o.id||o.take||'')),wall=['#2c4a6b','#5a3b5e','#2f5a4e','#6a4a2e','#3b3f6b'][h%5],su=['#c2553a','#2f6fb0','#3d8a5e','#7a4fa8','#d08a2a'][(h>>3)%5];
+ const room=`<defs>${KG('tclass',tL(wall,.12),tDk(wall,.25))}</defs><rect y="-60" width="360" height="260" fill="url(#aKtclass)"/><ellipse cx="200" cy="20" rx="200" ry="70" fill="#fff4d6" opacity=".1"/><rect y="172" width="360" height="40" fill="${tg('v','#8a5a36')}"/><path d="M0 172H360" stroke="#5b3a22" stroke-width="2"/>`;
+ const board=`<rect x="100" y="16" width="248" height="146" rx="6" fill="${tg('v','#a86f3e')}"/><rect x="106" y="22" width="236" height="134" rx="3" fill="#24443a"/><rect x="106" y="22" width="236" height="134" rx="3" fill="url(#aKtsmear)" opacity=".5"/><defs>${KG('tsmear','#3a5f52','#1d372f')}</defs>`+
+  `<rect x="98" y="160" width="252" height="7" rx="2" fill="${tg('v','#8a5a36')}"/><rect x="290" y="155" width="22" height="6" rx="1.5" fill="#c9cdd6"/><rect x="318" y="156" width="12" height="4" rx="2" fill="#f3efe2"/><path d="M132 167L124 188M316 167L324 188" stroke="#6b4a2e" stroke-width="4" stroke-linecap="round"/>`;
+ const body=o.bare?(typeof ilIcon=='function'&&true?`<g style="color:#ffd166">${ilIcon(({micro:'coin',game:'target',psych:'brain',pers:'chat',ethics:'scale',math:'target',cs:'server',ai:'chip',ml:'gear',philo:'book'})[o.tp]||'bulb',224,88,72)}</g>`:''):tBoardBody(o);
+ const teach=`<g transform="translate(52 186) scale(1.02)">${tSh(0,0,26,.3)}<g class="tpop"><g class="tbob">${tPer({su,sk:h%5,hs:['short','long','bun','side','swept','bald'][(h>>5)%6],w:(h>>7)%2,p:'point',gx:1.6,md:o.md||'smile'})}</g></g></g>`;
+ return room+board+body+teach+tDefs()};
+
+
+/* ---- Poems: soft painted washes, a quiet figure seen from behind (never a likeness of the poet) ---- */
+const tWob=(y0,amp,seed,top)=>{let d=`M-10 ${y0}`;for(let x=-10;x<=370;x+=20){const y=y0+amp*Math.sin((x+seed*37)/53)+amp*.5*Math.sin((x+seed*91)/23);d+=`L${x} ${f1(y)}`}return d+(top?'V-60H-10z':'V210H-10z')};
+const tWash=(d,c,o)=>`<path d="${d}" fill="${c}" opacity="${o}"/><path d="${d}" fill="none" stroke="${tDk(c,.2)}" stroke-width="2.4" opacity="${(o*.5).toFixed(2)}" stroke-linejoin="round"/>`;
+const tBlob=(x,y,r,c,o)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#aKtpb${c.slice(1)})" opacity="${o}"/><defs><radialGradient id="aKtpb${c.slice(1)}"><stop offset="0" stop-color="${c}"/><stop offset=".7" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>`;
+/* a small figure from behind: sitting (s) or standing; scale 1 = about 46 tall */
+const tSit=(c,hair,stand)=>stand?`<path d="M-9 0L-7 -24H7L9 0z" fill="${tDk(c,.25)}"/><path d="M-11 -22Q-12 -40 0 -42Q12 -40 11 -22z" fill="${c}"/><circle cx="0" cy="-48" r="7.5" fill="${hair}"/>`:
+ `<path d="M-16 0Q-16 -8 -4 -8H12Q14 -2 12 0z" fill="${tDk(c,.25)}"/><path d="M-12 -4Q-14 -26 0 -28Q12 -26 10 -4z" fill="${c}"/><circle cx="-1" cy="-34" r="7.5" fill="${hair}"/>`;
+const PAL={moon:['#1d2547','#3a3f78','#6b5a9a','#e9b872'],stars:['#141a38','#2c2f63','#56437e','#f2d98a'],heart:['#4a1f33','#8a3a54','#d4787e','#ffd1a8'],sunlight:['#f2b36b','#e78c5a','#a8605a','#fff0c2'],
+ phone:['#1a2440','#34406e','#5e5f95','#ffd27a'],garden:['#cfe6c4','#8cc0a0','#5c8f78','#ffd1dc'],weight:['#3c3a4e','#6b6578','#a89880','#f0d6a8'],mirror:['#22405a','#3f6f8a','#86b2c2','#f3efe2'],seasons:['#e9c79a','#c98b5a','#8a5a3e','#fff3dc'],sky:['#bcd7ea','#8fb6cf','#6b8f6b','#ffffff']};
+TOON.poem=o=>{const m=PAL[o.m]?o.m:'moon',[a,b,c,hi]=PAL[m],h=hsh(String(o.id||m)),light=['garden','sunlight','seasons','sky'].includes(m);
+ let bg=`<defs>${KG('tpsky',a,tL(b,.05))}</defs><rect y="-60" width="360" height="270" fill="url(#aKtpsky)"/>`+tBlob(80+h%60,40,110,b,.6)+tBlob(280-(h>>4)%50,70,120,c,.35);
+ let mid='',fg='',fig='';
+ const hills=(y,k)=>tWash(tWob(y,7,h%7+k),k?tDk(c,.25):c,.85)+tWash(tWob(y+18,5,h%5+k+3),tDk(b,.35),.9);
+ if(m=='moon'||m=='stars'){mid=(m=='moon'?`<g class="tpop" style="--d:.2s">${tBlob(250,58,62,hi,.35)}<circle cx="250" cy="58" r="26" fill="${hi}"/><circle cx="242" cy="52" r="5" fill="${tDk(hi,.1)}" opacity=".35"/><circle cx="258" cy="66" r="3.4" fill="${tDk(hi,.1)}" opacity=".3"/></g>`:'')+
+   Array.from({length:m=='stars'?26:12},(_,i)=>{const q=hsh(h+':'+i),x=q%360,y=8+(q>>>9)%110,r=.8+((i*7)%3)*.6;return `<circle class="tpop" style="--d:${(.1+(i%8)*.08).toFixed(2)}s" cx="${x}" cy="${y}" r="${f1(r)}" fill="${hi}" opacity=".85"/>`}).join('');
+  fg=hills(150,0)+`<path d="M60 176V140L92 122L124 140V176z" fill="${tDk(a,.2)}"/><rect x="56" y="136" width="72" height="5" fill="${tDk(a,.35)}"/><rect x="80" y="150" width="12" height="14" fill="${hi}" opacity=".7"/>`;
+  fig=`<g transform="translate(${m=='moon'?108:180} ${m=='moon'?136:168}) scale(.9)"><g class="tpop" style="--d:.5s">${tSit('#2a2440','#1a1626')}</g></g>`}
+ else if(m=='heart'){mid=`<g class="tpop" style="--d:.2s">${tBlob(180,74,70,hi,.45)}</g><g class="tsway"><path d="M180 98C150 76 152 48 170 48C178 48 180 56 180 60C180 56 182 48 190 48C208 48 210 76 180 98z" fill="${tL('#e2485e',.08)}" opacity=".9"/></g>`;
+  fg=hills(156,0)+`<g transform="translate(180 168)"><path d="M-46 0Q-24 -12 0 -4Q24 -12 46 0V8Q24 -4 0 4Q-24 -4 -46 8z" fill="#f3efe2"/><path d="M0 -4V4" stroke="#c9bfa8" stroke-width="1.4"/></g>`+
+   [[-30,0],[-26,1],[30,0],[26,1]].map(([dx,k],i)=>`<path d="M${180+dx-12} ${168-4+k*4}H${180+dx+12}" stroke="#b8ad95" stroke-width="1.2" opacity=".7"/>`).join('');
+  fig=`<g transform="translate(118 176) scale(.9)"><g class="tpop" style="--d:.5s">${tSit('#5a2a3e','#2a1620')}</g></g>`}
+ else if(m=='sunlight'||m=='seasons'||m=='weight'){const sun=m!='weight';mid=sun?`<g class="tpop" style="--d:.2s">${tBlob(250,70,80,hi,.6)}<circle cx="250" cy="70" r="24" fill="${hi}"/></g>`+Array.from({length:7},(_,i)=>{const an=Math.PI*(.6+i*.13);return `<path class="tdraw" style="--l:60" stroke-dasharray="60" d="M${f1(250+Math.cos(an)*34)} ${f1(70+Math.sin(an)*34)}L${f1(250+Math.cos(an)*80)} ${f1(70+Math.sin(an)*80)}" stroke="${hi}" stroke-width="3" opacity=".45" stroke-linecap="round"/>`}).join(''):tBlob(180,50,90,hi,.25);
+  fg=tWash(`M-10 196L-10 150Q120 128 200 112Q280 98 370 80V210H-10z`,c,.85)+tWash(`M-10 210L-10 176Q160 160 370 138V210z`,tDk(b,.3),.9)+(m=='seasons'?`<g transform="translate(270 128)"><path d="M0 0V-46" stroke="#6b4a2e" stroke-width="5"/><g class="tsway">${tBlob(-12,-52,22,'#e2a04a',.9)}${tBlob(10,-58,20,'#d0703a',.9)}${tBlob(0,-70,18,'#8fb36a',.9)}</g></g>`:'');
+  fig=`<g transform="translate(150 ${m=='weight'?134:130}) scale(.95)"><g class="tpop" style="--d:.5s">${tSit('#3a3a52','#1f1d2a',1)}${m=='weight'||m=='sunlight'?`<path d="M-4 -40L10 -24" stroke="#6b4a2e" stroke-width="2"/><ellipse cx="12" cy="-44" rx="15" ry="12" fill="#a8845a"/><path d="M2 -50Q12 -56 24 -48" stroke="#7a5a3a" stroke-width="1.6" fill="none"/>`:''}</g></g>`}
+ else if(m=='phone'){mid=`<g class="tpop" style="--d:.2s">${tBlob(300,60,50,hi,.25)}</g>`;fg=hills(156,0)+
+   `<g transform="translate(70 168)"><path d="M-24 0V-38L0 -54L24 -38V0z" fill="${tDk(a,.15)}"/><rect x="-7" y="-30" width="14" height="14" fill="${hi}"/></g><g transform="translate(300 160)"><path d="M-18 0V-28L0 -40L18 -28V0z" fill="${tDk(a,.15)}"/><rect x="-5" y="-22" width="10" height="10" fill="${hi}"/></g>`+
+   `<path class="tdraw" style="--l:260" stroke-dasharray="6 7" d="M84 112Q190 40 296 116" stroke="${hi}" stroke-width="2.4" fill="none" opacity=".8"/>`;
+  fig=`<g transform="translate(70 168) scale(.6)"><g class="tpop" style="--d:.5s">${tSit('#2c3550','#151a28',1)}</g></g>`}
+ else if(m=='garden'){fg=hills(140,0)+Array.from({length:14},(_,i)=>{const x=20+i*25+(h>>i)%10,y=168+(i%3)*8,col=['#e86a8a','#f2b33d','#b07ad8','#ff8f6b'][i%4];return `<g transform="translate(${x} ${y})"><path d="M0 0V-18" stroke="#4f8a5a" stroke-width="2"/><g class="tpop" style="--d:${(.1+i*.05).toFixed(2)}s">${tBlob(0,-20,8,col,.95)}</g></g>`}).join('');fig=`<g transform="translate(250 150) scale(.9)"><g class="tpop" style="--d:.5s">${tSit('#3e5a4a','#2a2420')}</g></g>`}
+ else if(m=='mirror'){fg=tWash(tWob(120,4,h%9,0),c,.55)+`<rect y="122" width="360" height="90" fill="${b}" opacity=".5"/>`+tWash(tWob(116,6,h%5,1).replace(/V-60H-10z$/,'V120H-10z'),tDk(a,.1),.0);
+  fig=`<g transform="translate(180 120)"><g class="tpop" style="--d:.4s">${tSit('#2a3a50','#151a24',1)}</g><g transform="scale(1 -1)" opacity=".35">${tSit('#2a3a50','#151a24',1)}</g></g>`+`<path d="M120 140H240M140 156H220M160 170H200" stroke="${hi}" stroke-width="1.4" opacity=".5"/>`}
+ else{/* sky: bird and cloud */mid=`<g class="tsway"><g transform="translate(240 70)">${tBlob(0,0,34,'#ffffff',.95)}${tBlob(-26,8,24,'#ffffff',.9)}${tBlob(26,8,26,'#f3f6fa',.9)}${Array.from({length:6},(_,i)=>`<path d="M${-24+i*10} 30l-4 14" stroke="#6b8fb8" stroke-width="2" stroke-linecap="round" opacity=".7"/>`).join('')}</g></g>`;
+  fg=hills(160,0)+`<g transform="translate(92 176)"><path d="M0 0V-58M0 -40L22 -58" stroke="#6b4a2e" stroke-width="6" stroke-linecap="round"/>${tBlob(-6,-70,26,'#6f9f5e',.95)}${tBlob(16,-62,18,'#7fae63',.9)}</g><g transform="translate(112 116)" class="tpop" style="--d:.4s"><ellipse cx="0" cy="0" rx="9" ry="6.5" fill="#e2725a"/><circle cx="7" cy="-5" r="4.5" fill="#e2725a"/><path d="M11 -5l5 1.5l-5 1.5z" fill="#f2b33d"/><circle cx="8" cy="-6" r="1.1" fill="#1d1a26"/></g>`}
+ const paper=`<rect y="-60" width="360" height="270" fill="url(#aKtpaper)" opacity=".18"/><defs><linearGradient id="aKtpaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient></defs>`;
+ return bg+mid+fg+fig+paper+tDefs()};
+
 /* ---- choose the toon picture for a post ---- */
 const TSCN={capitol:{set:'city',sky:'day',parts:[{p:'parl',x:180,y:150,z:1.1}]},vote:{set:'plain',sky:'day',parts:[{p:'ballot',x:180,y:172,z:1.2},{p:'crowd',x:80,y:176,z:1},{p:'person',x:280,y:180,z:1,pose:'hold'}]},
  chip:{set:'office',sky:'indoor',parts:[{p:'chip',x:200,y:176,z:1.6},{p:'rack',x:70,y:168,z:1.1}]},climate:{set:'dry',sky:'haze',parts:[{p:'thermo',x:200,y:176,z:1.3},{p:'acacia',x:80,y:160,z:1}]},
@@ -281,6 +382,9 @@ function toonNews(p){const a=p.art&&SC[p.art.s]?p.art:null,F=flagsIn(p.t||'');le
 const artFor0=artFor;
 function toonFor(p){if(!p)return null;const g=p._k||(typeof grpOf=='function'?grpOf(p):'');
  if(g=='news')return toonNews(p);
+ if(g=='poems'){const a=p.art&&p.art.s=='poem'?p.art:artFor0(p)||{},T=(p.t+' '+(p.art&&p.art.cap||'')).toLowerCase(),m=a.s=='poem'?a.m:/bird|cloud|rain/.test(T)?'sky':/moon/.test(T)?'moon':'stars';return {s:'toon',k:'poem',m,id:p.t,cap:p.t}}
+ if(g=='lessons')return {s:'toon',k:'lesson',v:p.v||{},take:p.take,tp:p.tp,id:p.t,cap:p.t,md:p.mood=='playful'?'joy':'smile'};
+ if(g=='world'){const a=p.art&&SC[p.art.s]?p.art:artFor0(p)||{};return {...a,s:'toon',k:'world',base:a.s,v:p.v||{},facts:p.facts||[],cap:a.cap||p.t}}
  if(g=='markets'){const a=p.art&&SC[p.art.s]?p.art:artFor0(p)||{};return {...a,s:'toon',k:'mkt',base:a.s,facts:p.facts||[],cap:a.cap||p.t}}
  return null}
 artFor=p=>{try{const t=toonFor(p);if(t)return t}catch(e){}return artFor0(p)};
