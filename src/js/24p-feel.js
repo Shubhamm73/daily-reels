@@ -36,6 +36,8 @@ addEventListener('scroll',cancelPress,{passive:true,capture:true});
 
 /* ---- a card's picture grows into the story page, and shrinks back to its card on close ----
    View Transitions where the browser has them (Chrome, Edge, Safari 18), a moving copy of the picture elsewhere */
+/* the story page gets a Story mode button in its top bar (wrapped first, so it is in place inside a view transition too) */
+{const _o=open;open=function(p,how){_o(p,how);const h=dp.querySelector('.dhd');if(h&&!h.querySelector('.cgo')){const b=document.createElement('button');b.className='cgo';b.setAttribute('aria-label','Story mode');b.innerHTML=`${aic('play')}<span>Story mode</span>`;const tn=h.querySelector('.tone');h.insertBefore(b,tn)}}}
 let vtFrom=null;
 const vtFig=el=>el&&el.querySelector(':scope figure.md:not([data-r])');
 const heroOf=()=>dp.querySelector('.dtop figure.md');
@@ -205,8 +207,6 @@ cine.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.cx')
  cine.addEventListener('click',e=>{if(cine._skip){e.stopImmediatePropagation()}},true)})();
 addEventListener('keydown',e=>{if(cine.hidden)return;if(e.key=='Escape'){e.stopImmediatePropagation();cineClose()}else if(e.key=='ArrowRight'||e.key==' '){e.preventDefault();cineShow(CX.i+1)}else if(e.key=='ArrowLeft')cineShow(CX.i-1)},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!cine.hidden){CX.paused=true;if(CX.a)CX.a.pause()}});
-/* the story page gets a Story mode button in its top bar */
-{const _o=open;open=function(p,how){_o(p,how);const h=dp.querySelector('.dhd');if(h&&!h.querySelector('.cgo')){const b=document.createElement('button');b.className='cgo';b.setAttribute('aria-label','Story mode');b.innerHTML=`${aic('play')}<span>Story mode</span>`;const tn=h.querySelector('.tone');h.insertBefore(b,tn)}}}
 dp.addEventListener('click',e=>{if(e.target.closest('.cgo')){e.stopPropagation();cineOpen(state.det)}},true);
 
 /* ---- the You page: two quiet switches ---- */

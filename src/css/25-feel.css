@@ -155,3 +155,10 @@ html.amb .hdr,html.amb .dhd,html.amb .bnav,html.amb .sxtop{background-color:var(
 
 /* the verse of the week uses the app's own Devanagari font first, so it reads the same on every device */
 .vdv,[lang="sa"]{font-family:'DR Devanagari',"Noto Serif Devanagari","Tiro Devanagari Sanskrit",serif}
+
+/* on touch screens a tapped button must not keep its hover look (Chrome on Android keeps :hover after a tap) */
+@media (hover:none){
+ .hb:hover,.post:hover,.back:hover,.side .it:hover,.side .mark:hover,.mlst button:hover,.htabs button:hover{background:none}
+ .act:not(.on):hover,.act.dd:hover,.act.sh:hover,.act.qz:hover,.act.nb:hover{background:none;color:var(--xg)}
+ .lk:hover{transform:none}
+}

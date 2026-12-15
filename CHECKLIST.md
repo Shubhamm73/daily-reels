@@ -1,5 +1,9 @@
 # Sutras checklist (the app was called Daily reels until 15 Dec)
 
+## Standing rule (Shubham, 15 Dec 2026, for every change by anyone)
+"Always make sure polished, refined, and smooth like butter experience across all app is a must have and non-negotiable."
+Nothing goes live that misses this: every tap, swipe, screen and transition, including older parts that a change touches, is checked on screen at phone, tablet landscape and laptop sizes and timed for smoothness (scripts/feel_check.mjs and scripts/scroll_perf.mjs) before it is pushed.
+
 Agreed with Shubham on 15 Dec 2026 (all defaults). Worked one item at a time, in this order.
 Each item is checked on screen at phone, tablet and laptop sizes before it is ticked.
 Testing limits: cloud Chrome only, 60 Hz. Real Samsung S23 Ultra, real Safari and 120 Hz are checked by Shubham.

@@ -25,9 +25,9 @@ jobs:
       - name: Scroll smoothness
         if: always()
         run: node scripts/scroll_perf.mjs
-      - name: Render check, newest day, phone tablet laptop
+      - name: Render check, every day, phone tablet laptop
         if: always()
-        run: node scripts/render_check.mjs --day "$(ls data | sed -n 's/^day-\(.*\)\.json$/\1/p' | sort | tail -1)" --size 390x844 --size 1024x768 --size 1280x800 --out render-check
+        run: node scripts/render_check.mjs --size 390x844 --size 1024x768 --size 1280x800 --out render-check
       - name: Put the feel screenshots on this work branch (never on main) so they can be looked at
         if: always() && github.ref != 'refs/heads/main' && startsWith(github.ref, 'refs/heads/claude/')
         run: |
