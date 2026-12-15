@@ -50,6 +50,7 @@ Root cause, from the Gansu quake story: every part (headline, hook, text, number
 - [ ] 26. Pictures: stop drawing the number strip into the picture; each picture shows what the text can't (a split, a change, a comparison, a timeline).
 - [ ] 27. New pieces in the app: status tag, two sources side by side, who-said-what lines, term and meaning, scoreboard, Remember line, glossary.
 - [ ] 28. A mood style for each kind of card, as approved in the mockup.
+  Shubham's answers (15 Dec): each area marks key words, key points, numbers and quotes its own way (see the box under each mood in the mockup); number strip only when it holds numbers said nowhere else; mood styles as shown; rewrite 13 to 15 Dec too. Waiting on his yes to the per-area marking before building.
 - [ ] 29. Rewrite 13, 14 and 15 Dec and the built-in lessons and poems to the new rule (only if Shubham says yes).
 - [ ] 30. The 6:40 AM refresh writes each new day this way, and the checker blocks a repeat before it goes live.
 - [ ] 31. Check every card at phone, tablet and laptop sizes; the screen check counts repeats.
