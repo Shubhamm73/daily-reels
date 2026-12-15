@@ -532,6 +532,17 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 
 /* a kit picture draws its own weather from its sky, so the tone's falling rain stays off it (no rain indoors) */
 .md.kit .fx::before{display:none}
+/* item 4: tap a chart (or the button under it) for the exact figures */
+.dp .vz{cursor:pointer}
+.vzb{display:flex;align-items:center;gap:6px;margin:6px auto 2px;padding:6px 12px;border-radius:999px;border:1px solid #2f3336;background:transparent;color:var(--mut,#8b98a5);font:600 13px/1.2 inherit;cursor:pointer}
+.vzb svg{width:16px;height:16px}
+.vzb[aria-expanded="true"]{color:var(--fg);border-color:#536471}
+.vzt{max-width:520px;margin:6px auto 10px}
+.vzt table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.vzt caption{caption-side:top;text-align:left;color:var(--mut,#8b98a5);font-size:13px;padding:0 0 6px}
+.vzt th{text-align:left;font-weight:500;padding:7px 8px;border-top:1px solid #2f3336}
+.vzt td{text-align:right;font-weight:700;padding:7px 8px;border-top:1px solid #2f3336;white-space:nowrap}
+.vzs{color:var(--mut,#8b98a5);font-size:12px;margin:6px 8px 0}
 /* ---------- market tiles ---------- */
 .viz>.snap{width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:8px}
 .tile{position:relative;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:8px 12px 11px;border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--fg) 6%,transparent);border:1px solid color-mix(in srgb,var(--fg) 10%,transparent)}
@@ -867,7 +878,9 @@ const LESSONS=[
 /* big numbers shrink to stay inside their ring */
 function statFs(p){const n=String(p.pre||'').length+num(p.v,p.dec||0).length+String(p.suf||'').length;return Math.min(46,Math.floor(230/Math.max(5,n)))}
 
-const S=i=>`<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${i}</svg>`;
+/* a tag that got two style attributes (a delay plus a colour) keeps both: the browser would drop the second */
+const oneStyle=h=>h.replace(/<[a-zA-Z][^<>]*\sstyle="[^"]*"[^<>]*\sstyle="[^<>]*>/g,t=>{const st=[];t=t.replace(/\sstyle="([^"]*)"/g,(m,c)=>{st.push(c.replace(/;\s*$/,''));return ''});return t.replace(/^<[a-zA-Z][\w:-]*/,m=>`${m} style="${st.join(';')}"`)});
+const S=i=>oneStyle(`<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${i}</svg>`);
 const D=(s)=>`style="--d:${s.toFixed(2)}s"`;
 const col=c=>({f:'var(--fg)',a:'var(--ac)',m:'var(--mu)'}[c]||'var(--fg)');
 const cnt=(v,dec=0,pre='',suf='')=>`data-c="${Number(v)}" data-dec="${dec}" data-pre="${esc(pre)}" data-suf="${esc(suf)}"`;
@@ -950,9 +963,9 @@ Object.assign(V,{
   return S(`<defs>${G(id,'var(--ac)','color-mix(in srgb,var(--ac) 45%,transparent)')}${G(id+'m','color-mix(in srgb,var(--fg) 55%,transparent)','color-mix(in srgb,var(--fg) 12%,transparent)')}</defs>${grid(50,236,4)}`+it.map((d,i)=>{const h=d.v/max*180,x=30+gap+i*(bw+gap);return `<rect class="gy" ${D(.15+i*.14)} x="${x}" y="${236-h}" width="${bw}" height="${h}" rx="10" fill="url(#${d.hi?id:id+'m'})"/>${d.hi?`<rect class="gy" ${D(.15+i*.14)} x="${x-4}" y="${236-h-4}" width="${bw+8}" height="${h+4}" rx="13" fill="none" stroke="var(--ac)" stroke-opacity=".35" stroke-width="2"/>`:''}<g class="fade" ${D(.6+i*.14)}><text class="t" x="${x+bw/2}" y="${226-h}" text-anchor="middle" style="${d.hi?'fill:var(--ac);font-size:16px':''}" ${cnt(d.v,p.dec||0,'',p.unit||'')}>${num(d.v,p.dec||0)}${esc(p.unit||'')}</text></g><text class="ts" x="${x+bw/2}" y="258" text-anchor="middle">${esc(d.l)}</text>`}).join('')+`<line x1="30" x2="330" y1="236" y2="236" stroke="var(--fg)" stroke-opacity=".4" stroke-width="1.5"/>${p.cap?`<text class="ts" x="180" y="288" text-anchor="middle">${esc(p.cap)}</text>`:''}`)},
  hbars(p){const it=p.items,max=p.max||Math.max(...it.map(i=>i.v)),bh=Math.min(26,190/it.length-16),id='hb'+(++UID);
   return S(`<defs>${G(id,'var(--ac)','color-mix(in srgb,var(--ac) 55%,var(--fg))',1,0)}</defs>`+it.map((d,i)=>{const y=44+i*(bh+34),w=Math.max(4,d.v/max*240);return `<text class="ts" x="30" y="${y-8}" style="opacity:.9">${esc(d.l)}</text><rect x="30" y="${y}" width="240" height="${bh}" rx="${bh/2}" fill="var(--fg)" opacity=".07"/><rect class="gl" ${D(.15+i*.14)} x="30" y="${y}" width="${w}" height="${bh}" rx="${bh/2}" fill="${d.hi?`url(#${id})`:'var(--fg)'}" opacity="${d.hi?1:.45}"/><text class="t" x="${Math.min(36+w,300)}" y="${y+bh/2+5}" ${cnt(d.v,0,'',p.suf||'')}>${num(d.v)}${esc(p.suf||'')}</text>`}).join('')+(p.cap?`<text class="ts" x="180" y="292" text-anchor="middle">${esc(p.cap)}</text>`:''))},
- dbars(p){const it=p.items,max=Math.max(...it.map(i=>Math.abs(i.v)))*1.05,bh=Math.min(24,212/it.length-10),gap=(244-bh*it.length)/(it.length+1),u='d'+(++UID);
+ dbars(p){const it=p.items,max=Math.max(+p.lim||0,...it.map(i=>Math.abs(i.v)))*(p.lim?1:1.05),bh=Math.min(24,212/it.length-10),gap=(244-bh*it.length)/(it.length+1),u='d'+(++UID);
   return S(`<defs>${G(u+'u','color-mix(in srgb,var(--up) 50%,transparent)','var(--up)',1,0)}${G(u+'d','var(--dn)','color-mix(in srgb,var(--dn) 50%,transparent)',1,0)}</defs>`+it.map((d,i)=>{const y=14+gap+i*(bh+gap),w=Math.max(3,Math.abs(d.v)/max*118),pos=d.v>=0,x=pos?182:178-w;
-   return `<rect x="62" y="${y}" width="236" height="${bh}" rx="${bh/2}" fill="var(--fg)" opacity=".05"/><rect class="${pos?'gl':'gr'}" ${D(.12+i*.09)} x="${x}" y="${y}" width="${w}" height="${bh}" rx="${bh/2}" fill="url(#${u}${pos?'u':'d'})"/><text class="t" x="${pos?172:188}" y="${y+bh/2+5}" text-anchor="${pos?'end':'start'}">${esc(d.l)}</text><text class="t fade" ${D(.55+i*.09)} x="${pos?x+w+6:x-6}" y="${y+bh/2+5}" text-anchor="${pos?'start':'end'}" style="fill:${pos?'var(--up)':'var(--dn)'}">${d.v>0?'+':'−'}${num(Math.abs(d.v),p.dec||0)}${esc(p.unit||'')}</text>`}).join('')+`<line x1="180" x2="180" y1="8" y2="262" stroke="var(--fg)" stroke-opacity=".3" stroke-dasharray="3 4"/>${p.cap?`<text class="ts" x="180" y="290" text-anchor="middle">${esc(p.cap)}</text>`:''}`)},
+   return `<rect x="62" y="${y}" width="236" height="${bh}" rx="${bh/2}" fill="var(--fg)" opacity=".05"/><rect class="${pos?'gl':'gr'}" ${D(.12+i*.09)} x="${x}" y="${y}" width="${w}" height="${bh}" rx="${bh/2}" fill="url(#${u}${pos?'u':'d'})"/><text class="t" x="${pos?172:188}" y="${y+bh/2+5}" text-anchor="${pos?'end':'start'}">${esc(d.l)}</text><text class="t fade" ${D(.55+i*.09)} x="${pos?x+w+6:x-6}" y="${y+bh/2+5}" text-anchor="${pos?'start':'end'}" style="fill:${pos?'var(--up)':'var(--dn)'}">${d.v>0?'+':'−'}${num(Math.abs(d.v),p.dec||0)}${esc(p.unit||'')}</text>`}).join('')+`<line x1="180" x2="180" y1="8" y2="262" stroke="var(--fg)" stroke-opacity=".3" stroke-dasharray="3 4"/>${p.lim?`<text class="ts" x="62" y="272">−${num(p.lim,p.dec&&p.lim<1?1:0)}${esc(p.unit||'')}</text><text class="ts" x="298" y="272" text-anchor="end">+${num(p.lim,p.dec&&p.lim<1?1:0)}${esc(p.unit||'')}</text>`:''}${p.cap?`<text class="ts" x="180" y="290" text-anchor="middle">${esc(p.cap)}</text>`:''}`)},
  stat(p){const C=2*Math.PI*84;return S(`<circle cx="180" cy="130" r="84" fill="none" stroke="var(--fg)" stroke-opacity=".1" stroke-width="10"/><circle class="draw" pathLength="1" cx="180" cy="130" r="84" fill="none" stroke="var(--ac)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 180 130)"/><circle class="pulse" cx="180" cy="130" r="84" fill="none" stroke="var(--ac)" stroke-width="2"/><text class="tb" x="180" y="${130+statFs(p)*.35|0}" style="font-size:${statFs(p)}px" text-anchor="middle" ${cnt(p.v,p.dec||0,p.pre||'',p.suf||'')}>${esc(p.pre||'')}${num(p.v,p.dec||0)}${esc(p.suf||'')}</text><text class="t" x="180" y="252" text-anchor="middle">${esc(p.l)}</text>`)},
  gauge(p){const f=Math.min(1,Math.max(0,p.v/p.max)),R=108,id='g'+(++UID);const P=(a)=>`${(180+R*Math.cos(a)).toFixed(1)} ${(206-R*Math.sin(a)).toFixed(1)}`;
   const ticks=Array.from({length:11},(_,i)=>{const a=Math.PI*(1-i/10);return `<line x1="${180+(R-22)*Math.cos(a)}" y1="${206-(R-22)*Math.sin(a)}" x2="${180+(R-14)*Math.cos(a)}" y2="${206-(R-14)*Math.sin(a)}" stroke="var(--fg)" stroke-opacity=".35" stroke-width="2"/>`}).join('');
@@ -981,7 +994,7 @@ Object.assign(V,{
    const body=d.f?`<rect class="gy" ${D(.15+i*.13)} x="${x+1}" y="${y+1}" width="${bw-2}" height="${h-1}" rx="10" fill="var(--fg)" fill-opacity=".06" stroke="var(--fg)" stroke-opacity=".7" stroke-width="2" stroke-dasharray="5 4"/>`:`<rect class="gy" ${D(.15+i*.13)} x="${x}" y="${y}" width="${bw}" height="${h}" rx="10" fill="url(#${d.hi?id:id+'m'})"/>`;
    return body+(d.hi?`<circle class="pulse" cx="${x+bw/2}" cy="${y}" r="6" fill="var(--ac)"/><circle class="pop" ${D(.9+i*.13)} cx="${x+bw/2}" cy="${y}" r="5" fill="var(--ac)"/>`:'')+`<text class="t fade" ${D(.55+i*.13)} x="${x+bw/2}" y="${y-12}" text-anchor="middle" style="${d.hi?'fill:var(--ac);font-size:16px;font-weight:700':''}" ${cnt(v,dec,'',p.unit||'')}>${num(v,dec)}${u}</text><text class="ts" x="${x+bw/2}" y="258" text-anchor="middle">${esc(d.l)}</text>`}).join('')
    +`<line x1="30" x2="330" y1="236" y2="236" stroke="var(--fg)" stroke-opacity=".45" stroke-width="1.5"/>`
-   +(anyF?`<g class="fade" ${D(1.3)}><rect x="96" y="270" width="16" height="11" rx="3" fill="url(#${id}m)"/><text class="ts" x="118" y="280">Actual</text><rect x="178" y="270" width="16" height="11" rx="3" fill="none" stroke="var(--fg)" stroke-dasharray="3 2"/><text class="ts" x="200" y="280">Forecast</text></g>`:p.cap?`<text class="ts" x="180" y="288" text-anchor="middle">${esc(p.cap)}</text>`:''))},
+   +(anyF?`<g class="fade" ${D(1.3)}><rect x="96" y="270" width="16" height="11" rx="3" fill="url(#${id}m)"/><text class="ts" x="118" y="280">${esc((p.lg||[])[0]||'Actual')}</text><rect x="178" y="270" width="16" height="11" rx="3" fill="none" stroke="var(--fg)" stroke-dasharray="3 2"/><text class="ts" x="200" y="280">${esc((p.lg||[])[1]||'Forecast')}</text></g>`:p.cap?`<text class="ts" x="180" y="288" text-anchor="middle">${esc(p.cap)}</text>`:''))},
  split(p){const cl=p.mode==='claims',r=(p.rows||[]).slice(0,3),n=r.length||1,h=n>2?22:28,step=n>2?78:100,y0=n>2?52:70,id='s'+(++UID);
   return S(r.map((d,i)=>{const a=+d.a||0,b=+d.b||0,t=a+b||1,wa=300*a/t,y=y0+i*step,win=a>b;
    return `<clipPath id="${id}${i}"><rect x="30" y="${y}" width="300" height="${h}" rx="${h/2}"/></clipPath>
@@ -2128,11 +2141,48 @@ const CF={
   return S(`${[a,b].map((d,i)=>{const x=i?270:90;return `<g class="pop" ${D(.1+i*.25)}><text class="tb" x="${x}" y="130" text-anchor="middle" style="font-size:${fsFit(vtxt(p,+d.v||0),40,160).toFixed(1)}px;${d.hi?'fill:var(--ac)':''}">${vtxt(p,+d.v||0)}</text>${wrap(d.l,18,2).map((l,k)=>`<text class="t" x="${x}" y="${164+k*19}" text-anchor="middle">${esc(l)}</text>`).join('')}</g>`}).join('')}
   <path d="M180 60V220" stroke="var(--fg)" stroke-opacity=".18" stroke-dasharray="4 6"/>${big&&isFinite(big)?`<g class="fade" ${D(.8)}><rect x="146" y="236" width="68" height="30" rx="15" fill="var(--ac)"/><text class="t" x="180" y="256" text-anchor="middle" style="fill:var(--bg3);font-weight:800">${big>=10?Math.round(big):big.toFixed(1)}×</text></g>`:''}`)}
 };
-const FORMS={stat:['ring','meter','dots','blocks','odo','stamp','years','thermo'],steps:['pills','stairs','chev','cards','zig','cal','flow','rail','tiles','circle'],qty:['bars','hbars','lolli','bubbles','pict','radial','iso','versus','stack','slope']};
-function canForm(f,v){const it=v.items||[],n=it.length;
- if(f=='dots')return (+v.v||0)>=4;if(f=='years')return /yr|year/i.test(v.suf||'');if(f=='odo')return `${v.pre||''}${num(+v.v||0,v.dec||0)}${v.suf||''}`.length<=9;
- if(f=='cards')return n>=2&&n<=4;if(f=='cal')return n>=2&&it.every(s=>/^[^:]{1,22}:\s*\S/.test(String(s)));if(f=='flow')return n>=2&&n<=3;if(f=='zig')return n>=3;
- if(f=='tiles')return n>=2&&n<=4;if(f=='circle')return n>=3&&n<=5;if(f=='slope')return n>=2&&n<=6;if(f=='stack')return n>=2&&n<=5;if(f=='bubbles')return n<=4;if(f=='versus')return n==2;if(f=='radial')return n>=2&&n<=5;if(f=='iso'||f=='lolli')return n<=6;if(f=='pict')return n<=5;return true}
+/* Each family lists only forms that tell the truth about its kind of data (item 4).
+   A row of steps never grows like a bar chart or loops like a cycle; a single number is never put "out of" a total it doesn't have;
+   amounts are compared by length on a shared zero, never by bubble area, 3D blocks or rings. */
+const FORMS={stat:['ring','odo','stamp','dots','meter','thermo','blocks','years'],steps:['rail','chev','cards','flow','pills','cal','circle'],qty:['bars','hbars','lolli','versus','stack','slope']};
+const longLab=it=>it.some(d=>String(d.l||'').length>12);
+function canForm(f,v){const it=v.items||[],n=it.length,anyF=it.some(d=>d.f);
+ if(v.chart&&FORMS[FAM(v)]&&FORMS[FAM(v)].includes(v.chart))return f==v.chart;
+ /* single number */
+ if(f=='meter'||f=='thermo'||f=='blocks')return +v.of>0&&+v.v<=+v.of;
+ if(f=='dots')return (+v.v||0)>=4&&!(v.dec>0)&&!/%/.test(v.suf||'')&&!v.idx;
+ if(f=='years')return /yr|year/i.test(v.suf||'');
+ if(f=='odo')return `${v.pre||''}${num(+v.v||0,v.dec||0)}${v.suf||''}`.length<=9;
+ /* steps: a cycle only when the steps really loop; dates only when every step starts with one */
+ if(f=='circle')return !!v.cycle&&n>=3&&n<=5;
+ if(f=='cal')return n>=2&&it.every(s=>/^[^:]{1,22}:\s*\S/.test(String(s)));
+ if(f=='cards')return n>=2&&n<=4;if(f=='flow')return n>=2&&n<=3;
+ /* amounts: a forecast or estimate is drawn dashed, which the plain bars do; long names need room, so they lie down */
+ if(anyF)return f=='bars';
+ if(f=='hbars')return true;
+ if(f=='bars'||f=='lolli')return n<=5&&!longLab(it);
+ if(f=='versus')return n==2;
+ if(f=='stack')return !!v.whole&&n>=2&&n<=5;
+ if(f=='slope')return !!v.time&&n>=2&&n<=6;
+ return true}
+
+/* spans: periods on one time line (truce windows, years an airline flew). a and b are dates (YYYY-MM-DD) or years.
+   Each period is a band on a shared scale, so lengths and gaps are true; f marks a period that is over or only planned. */
+const spanT=x=>typeof x=='number'||/^\d{4}$/.test(String(x))?+x:Date.parse(String(x)+'T00:00:00Z')/864e5;
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const spanLab=x=>{if(typeof x=='number'||/^\d{4}$/.test(String(x)))return String(x);const d=new Date(Date.parse(String(x)+'T00:00:00Z'));return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}`};
+V.spans=p=>{const it=(p.items||[]).slice(0,5),n=it.length||1,isY=it.every(d=>typeof d.a=='number'||/^\d{4}$/.test(String(d.a)));
+ const t0=spanT(p.from??it[0].a),t1=spanT(p.to??it[n-1].b),day=isY?0:1,x0=24,w=312,X=t=>x0+(t-t0)/Math.max(1e-9,t1-t0+day)*w;
+ const rh=Math.min(56,196/n),top=24;
+ const rows=it.map((d,i)=>{const a=spanT(d.a),b=spanT(d.b)+day,y=top+i*rh,xb0=Math.max(X(a)+8,X(b)),xb=Math.min(x0+w,xb0),xa=Math.min(X(a),xb-8),hi=!!d.hi,
+   col=hi?'var(--ac)':'var(--fg)',op=hi?1:d.f?.28:.55,ln=Math.round(spanT(d.b)-spanT(d.a))+(isY?0:1),len=d.n||(isY?`${ln} year${ln==1?'':'s'}`:`${ln} day${ln==1?'':'s'}`);
+   return `<g class="pop" ${D(.15+i*.18)}><text class="t" x="${x0}" y="${(y+15).toFixed(1)}" style="font-weight:${hi?800:600}">${esc(fit(d.l||'',30))}</text>
+   <text class="ts" x="${x0+w}" y="${(y+15).toFixed(1)}" text-anchor="end">${esc(d.s||len)}</text>
+   <rect x="${x0}" y="${(y+22).toFixed(1)}" width="${w}" height="12" rx="6" fill="var(--fg)" fill-opacity=".06"/>
+   <rect class="grow" ${D(.3+i*.18)} x="${xa.toFixed(1)}" y="${(y+22).toFixed(1)}" width="${(xb-xa).toFixed(1)}" height="12" rx="6" fill="${col}" fill-opacity="${op}" ${d.f?'stroke="var(--fg)" stroke-opacity=".5" stroke-dasharray="4 3"':''} style="transform-origin:${xa.toFixed(1)}px ${(y+28).toFixed(1)}px"/></g>`}).join('');
+ const ay=top+n*rh+12,marks=[...new Set([p.from??it[0].a,...(p.marks||[]),p.to??it[n-1].b].map(String))];
+ const ticks=marks.map(m=>{const x=X(spanT(m)+(m===String(p.to??it[n-1].b)?day:0));return `<path d="M${x.toFixed(1)} ${ay-6}v8" stroke="var(--fg)" stroke-opacity=".4" stroke-width="2"/><text class="ts" x="${x.toFixed(1)}" y="${ay+18}" text-anchor="${x<x0+20?'start':x>x0+w-20?'end':'middle'}">${esc(spanLab(m))}</text>`}).join('');
+ return S(`${rows}<path d="M${x0} ${ay-2}H${x0+w}" stroke="var(--fg)" stroke-opacity=".3"/>${ticks}${p.note?`<text class="t" x="180" y="${Math.min(268,ay+46)}" text-anchor="middle" style="font-weight:700">${esc(p.note)}</text>`:''}${p.cap?`<text class="ts" x="180" y="292" text-anchor="middle">${esc(fit(p.cap,58))}</text>`:''}`)};
 
 /* ---------- the day's allocation ---------- */
 let LOOKS=new Map(),LOOKKEY='';
@@ -2378,7 +2428,19 @@ const tiles=(f,poem)=>f&&f.length?`<div class="fts" style="--n:${Math.min(f.leng
 const bars=f=>{const q=(f||[]).map(x=>[x,pnum(x[1])]).filter(z=>z[1]&&!z[1].s);if(q.length<2)return '';const u=q[0][1].u,same=q.filter(z=>z[1].u==u);if(same.length<2)return '';
  const mx=Math.max(...same.map(z=>Math.abs(z[1].n)));if(!mx||same.every(z=>z[1].n==same[0][1].n))return '';
  return `<div class="bars">${same.map(z=>`<div><span>${esc(z[0][0])}</span><span><s style="--w:${(Math.abs(z[1].n)/mx*82+6).toFixed(0)}%"></s><b>${esc(z[0][1])}</b></span></div>`).join('')}</div>`};
-const chart=p=>{if(!p.v||!p.v.k||typeof viz!='function')return '';try{const h=chartFor(p);return h?`<div class="viz vz">${h}</div>`:''}catch(e){return ''}};
+/* the exact figures behind a chart, shown on tap: the chart reads at a glance, the table gives every number, its unit and the source */
+function vzRows(v){const u=(d,x)=>`${esc(v.pre||'')}${num(x,v.dec||0)}${esc(v.unit||v.suf||'')}`,R=[];
+ if(Array.isArray(v.items)&&v.items.length&&typeof v.items[0]=='object'&&v.k!='quad'&&v.k!='levers'){
+  for(const d of v.items){if(v.k=='spans')R.push([d.l,`${spanLab(d.a)} to ${spanLab(d.b)}`+(d.s?` (${d.s})`:'')]);
+   else if(typeof d.v=='number')R.push([d.l+(d.f?' (estimate)':''),(v.k=='dbars'&&d.v>0?'+':'')+u(d,d.v)])}}
+ else if(Array.isArray(v.pts))for(const d of v.pts)R.push([d.l,u(d,d.v)]);
+ else if(Array.isArray(v.rows))for(const r of v.rows){R.push([r.la||'A',num(r.a)]);R.push([r.lb||'B',num(r.b)])}
+ else if(Array.isArray(v.tiles))for(const t of v.tiles)R.push([t.l,`${num(t.v,t.dec||0)}`+(typeof t.c=='number'?` (${t.c>0?'+':t.c<0?'−':''}${num(Math.abs(t.c),2)}%)`:'')]);
+ else if(typeof v.v=='number'&&(v.k=='stat'||v.k=='gauge'))R.push([v.l||'Value',`${esc(v.pre||'')}${num(v.v,v.dec||0)}${esc(v.suf||'')}`+(v.max?` of ${num(v.max)}`:'')]);
+ return R}
+function vzTable(p){const v=p.v||{},R=vzRows(v);if(R.length<1)return '';const src=(p.s&&p.s[0]&&p.s[0][0])||'';
+ return `<button class="vzb" type="button" aria-expanded="false">${ic('chart')}<span>Show the exact figures</span></button><div class="vzt" hidden><table>${v.cap?`<caption>${esc(v.cap)}</caption>`:''}<tbody>${R.map(([a,b])=>`<tr><th scope="row">${esc(a)}</th><td>${b}</td></tr>`).join('')}</tbody></table>${src?`<p class="vzs">Source: ${esc(src)}</p>`:''}</div>`}
+const chart=p=>{if(!p.v||!p.v.k||typeof viz!='function')return '';try{const h=chartFor(p);return h?`<div class="viz vz">${h}</div>${vzTable(p)}`:''}catch(e){return ''}};
 const LINKS=p=>(p.links||[]).filter(l=>l&&byKey[l.to]&&byKey[l.to].id!==p.id);
 const SCAP={bg:'The scene of this story',num:'This story’s own figures over its scene',watch:'What to watch next in this story',use:'Putting this idea to use',links:'This story and the stories it connects to'};
 const sectionArt=(kind,p)=>{try{return sbArt(p,kind,SCAP[kind]+': '+(p.sh||p.t))}catch(e){return kind=='bg'?mainArt(p):''}};
@@ -2635,6 +2697,7 @@ dev.addEventListener('click',e=>{const T=e.target;
  if(T.closest('.newp')){takePending();return}
  if(T.closest('.fs')){const d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else d.requestFullscreen&&d.requestFullscreen().catch(()=>{});return}
  const lb=T.closest('[data-lib]');if(lb){const k=lb.dataset.lib;state.lib=k;if(/^\d{4}-/.test(k)&&k!==state.data.date&&!state.days[k]){render(true);loadDay(k).then(()=>{if(state.f=='archive'&&state.lib===k)render(true)})}else render(true);return}
+ const vb=T.closest('.vzb,.dp .vz');if(vb){const b=vb.classList.contains('vzb')?vb:vb.nextElementSibling;const t=b&&b.classList.contains('vzb')?b.nextElementSibling:null;if(t){const o=t.hidden;t.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('span').textContent=o?'Hide the exact figures':'Show the exact figures'}return}
  if(T.closest('.back')){closeP();return}
  const host=T.closest('[data-id]'),p=host&&host.dataset.id!=='cover'?byId(host.dataset.id):null;
  const sv=T.closest('.act.sv');if(sv){const q=T.closest('.dp')?state.det:p;if(q)toggleSave(q,sv);return}

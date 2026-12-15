@@ -27,7 +27,19 @@ const tiles=(f,poem)=>f&&f.length?`<div class="fts" style="--n:${Math.min(f.leng
 const bars=f=>{const q=(f||[]).map(x=>[x,pnum(x[1])]).filter(z=>z[1]&&!z[1].s);if(q.length<2)return '';const u=q[0][1].u,same=q.filter(z=>z[1].u==u);if(same.length<2)return '';
  const mx=Math.max(...same.map(z=>Math.abs(z[1].n)));if(!mx||same.every(z=>z[1].n==same[0][1].n))return '';
  return `<div class="bars">${same.map(z=>`<div><span>${esc(z[0][0])}</span><span><s style="--w:${(Math.abs(z[1].n)/mx*82+6).toFixed(0)}%"></s><b>${esc(z[0][1])}</b></span></div>`).join('')}</div>`};
-const chart=p=>{if(!p.v||!p.v.k||typeof viz!='function')return '';try{const h=chartFor(p);return h?`<div class="viz vz">${h}</div>`:''}catch(e){return ''}};
+/* the exact figures behind a chart, shown on tap: the chart reads at a glance, the table gives every number, its unit and the source */
+function vzRows(v){const u=(d,x)=>`${esc(v.pre||'')}${num(x,v.dec||0)}${esc(v.unit||v.suf||'')}`,R=[];
+ if(Array.isArray(v.items)&&v.items.length&&typeof v.items[0]=='object'&&v.k!='quad'&&v.k!='levers'){
+  for(const d of v.items){if(v.k=='spans')R.push([d.l,`${spanLab(d.a)} to ${spanLab(d.b)}`+(d.s?` (${d.s})`:'')]);
+   else if(typeof d.v=='number')R.push([d.l+(d.f?' (estimate)':''),(v.k=='dbars'&&d.v>0?'+':'')+u(d,d.v)])}}
+ else if(Array.isArray(v.pts))for(const d of v.pts)R.push([d.l,u(d,d.v)]);
+ else if(Array.isArray(v.rows))for(const r of v.rows){R.push([r.la||'A',num(r.a)]);R.push([r.lb||'B',num(r.b)])}
+ else if(Array.isArray(v.tiles))for(const t of v.tiles)R.push([t.l,`${num(t.v,t.dec||0)}`+(typeof t.c=='number'?` (${t.c>0?'+':t.c<0?'−':''}${num(Math.abs(t.c),2)}%)`:'')]);
+ else if(typeof v.v=='number'&&(v.k=='stat'||v.k=='gauge'))R.push([v.l||'Value',`${esc(v.pre||'')}${num(v.v,v.dec||0)}${esc(v.suf||'')}`+(v.max?` of ${num(v.max)}`:'')]);
+ return R}
+function vzTable(p){const v=p.v||{},R=vzRows(v);if(R.length<1)return '';const src=(p.s&&p.s[0]&&p.s[0][0])||'';
+ return `<button class="vzb" type="button" aria-expanded="false">${ic('chart')}<span>Show the exact figures</span></button><div class="vzt" hidden><table>${v.cap?`<caption>${esc(v.cap)}</caption>`:''}<tbody>${R.map(([a,b])=>`<tr><th scope="row">${esc(a)}</th><td>${b}</td></tr>`).join('')}</tbody></table>${src?`<p class="vzs">Source: ${esc(src)}</p>`:''}</div>`}
+const chart=p=>{if(!p.v||!p.v.k||typeof viz!='function')return '';try{const h=chartFor(p);return h?`<div class="viz vz">${h}</div>${vzTable(p)}`:''}catch(e){return ''}};
 const LINKS=p=>(p.links||[]).filter(l=>l&&byKey[l.to]&&byKey[l.to].id!==p.id);
 const SCAP={bg:'The scene of this story',num:'This story’s own figures over its scene',watch:'What to watch next in this story',use:'Putting this idea to use',links:'This story and the stories it connects to'};
 const sectionArt=(kind,p)=>{try{return sbArt(p,kind,SCAP[kind]+': '+(p.sh||p.t))}catch(e){return kind=='bg'?mainArt(p):''}};

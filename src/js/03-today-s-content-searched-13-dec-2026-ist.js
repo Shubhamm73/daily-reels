@@ -174,7 +174,9 @@ const LESSONS=[
 /* big numbers shrink to stay inside their ring */
 function statFs(p){const n=String(p.pre||'').length+num(p.v,p.dec||0).length+String(p.suf||'').length;return Math.min(46,Math.floor(230/Math.max(5,n)))}
 
-const S=i=>`<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${i}</svg>`;
+/* a tag that got two style attributes (a delay plus a colour) keeps both: the browser would drop the second */
+const oneStyle=h=>h.replace(/<[a-zA-Z][^<>]*\sstyle="[^"]*"[^<>]*\sstyle="[^<>]*>/g,t=>{const st=[];t=t.replace(/\sstyle="([^"]*)"/g,(m,c)=>{st.push(c.replace(/;\s*$/,''));return ''});return t.replace(/^<[a-zA-Z][\w:-]*/,m=>`${m} style="${st.join(';')}"`)});
+const S=i=>oneStyle(`<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${i}</svg>`);
 const D=(s)=>`style="--d:${s.toFixed(2)}s"`;
 const col=c=>({f:'var(--fg)',a:'var(--ac)',m:'var(--mu)'}[c]||'var(--fg)');
 const cnt=(v,dec=0,pre='',suf='')=>`data-c="${Number(v)}" data-dec="${dec}" data-pre="${esc(pre)}" data-suf="${esc(suf)}"`;

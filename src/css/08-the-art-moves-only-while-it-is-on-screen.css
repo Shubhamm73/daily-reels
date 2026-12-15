@@ -341,3 +341,14 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 
 /* a kit picture draws its own weather from its sky, so the tone's falling rain stays off it (no rain indoors) */
 .md.kit .fx::before{display:none}
+/* item 4: tap a chart (or the button under it) for the exact figures */
+.dp .vz{cursor:pointer}
+.vzb{display:flex;align-items:center;gap:6px;margin:6px auto 2px;padding:6px 12px;border-radius:999px;border:1px solid #2f3336;background:transparent;color:var(--mut,#8b98a5);font:600 13px/1.2 inherit;cursor:pointer}
+.vzb svg{width:16px;height:16px}
+.vzb[aria-expanded="true"]{color:var(--fg);border-color:#536471}
+.vzt{max-width:520px;margin:6px auto 10px}
+.vzt table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.vzt caption{caption-side:top;text-align:left;color:var(--mut,#8b98a5);font-size:13px;padding:0 0 6px}
+.vzt th{text-align:left;font-weight:500;padding:7px 8px;border-top:1px solid #2f3336}
+.vzt td{text-align:right;font-weight:700;padding:7px 8px;border-top:1px solid #2f3336;white-space:nowrap}
+.vzs{color:var(--mut,#8b98a5);font-size:12px;margin:6px 8px 0}

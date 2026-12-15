@@ -89,8 +89,45 @@ const CF={
   return S(`${[a,b].map((d,i)=>{const x=i?270:90;return `<g class="pop" ${D(.1+i*.25)}><text class="tb" x="${x}" y="130" text-anchor="middle" style="font-size:${fsFit(vtxt(p,+d.v||0),40,160).toFixed(1)}px;${d.hi?'fill:var(--ac)':''}">${vtxt(p,+d.v||0)}</text>${wrap(d.l,18,2).map((l,k)=>`<text class="t" x="${x}" y="${164+k*19}" text-anchor="middle">${esc(l)}</text>`).join('')}</g>`}).join('')}
   <path d="M180 60V220" stroke="var(--fg)" stroke-opacity=".18" stroke-dasharray="4 6"/>${big&&isFinite(big)?`<g class="fade" ${D(.8)}><rect x="146" y="236" width="68" height="30" rx="15" fill="var(--ac)"/><text class="t" x="180" y="256" text-anchor="middle" style="fill:var(--bg3);font-weight:800">${big>=10?Math.round(big):big.toFixed(1)}×</text></g>`:''}`)}
 };
-const FORMS={stat:['ring','meter','dots','blocks','odo','stamp','years','thermo'],steps:['pills','stairs','chev','cards','zig','cal','flow','rail','tiles','circle'],qty:['bars','hbars','lolli','bubbles','pict','radial','iso','versus','stack','slope']};
-function canForm(f,v){const it=v.items||[],n=it.length;
- if(f=='dots')return (+v.v||0)>=4;if(f=='years')return /yr|year/i.test(v.suf||'');if(f=='odo')return `${v.pre||''}${num(+v.v||0,v.dec||0)}${v.suf||''}`.length<=9;
- if(f=='cards')return n>=2&&n<=4;if(f=='cal')return n>=2&&it.every(s=>/^[^:]{1,22}:\s*\S/.test(String(s)));if(f=='flow')return n>=2&&n<=3;if(f=='zig')return n>=3;
- if(f=='tiles')return n>=2&&n<=4;if(f=='circle')return n>=3&&n<=5;if(f=='slope')return n>=2&&n<=6;if(f=='stack')return n>=2&&n<=5;if(f=='bubbles')return n<=4;if(f=='versus')return n==2;if(f=='radial')return n>=2&&n<=5;if(f=='iso'||f=='lolli')return n<=6;if(f=='pict')return n<=5;return true}
+/* Each family lists only forms that tell the truth about its kind of data (item 4).
+   A row of steps never grows like a bar chart or loops like a cycle; a single number is never put "out of" a total it doesn't have;
+   amounts are compared by length on a shared zero, never by bubble area, 3D blocks or rings. */
+const FORMS={stat:['ring','odo','stamp','dots','meter','thermo','blocks','years'],steps:['rail','chev','cards','flow','pills','cal','circle'],qty:['bars','hbars','lolli','versus','stack','slope']};
+const longLab=it=>it.some(d=>String(d.l||'').length>12);
+function canForm(f,v){const it=v.items||[],n=it.length,anyF=it.some(d=>d.f);
+ if(v.chart&&FORMS[FAM(v)]&&FORMS[FAM(v)].includes(v.chart))return f==v.chart;
+ /* single number */
+ if(f=='meter'||f=='thermo'||f=='blocks')return +v.of>0&&+v.v<=+v.of;
+ if(f=='dots')return (+v.v||0)>=4&&!(v.dec>0)&&!/%/.test(v.suf||'')&&!v.idx;
+ if(f=='years')return /yr|year/i.test(v.suf||'');
+ if(f=='odo')return `${v.pre||''}${num(+v.v||0,v.dec||0)}${v.suf||''}`.length<=9;
+ /* steps: a cycle only when the steps really loop; dates only when every step starts with one */
+ if(f=='circle')return !!v.cycle&&n>=3&&n<=5;
+ if(f=='cal')return n>=2&&it.every(s=>/^[^:]{1,22}:\s*\S/.test(String(s)));
+ if(f=='cards')return n>=2&&n<=4;if(f=='flow')return n>=2&&n<=3;
+ /* amounts: a forecast or estimate is drawn dashed, which the plain bars do; long names need room, so they lie down */
+ if(anyF)return f=='bars';
+ if(f=='hbars')return true;
+ if(f=='bars'||f=='lolli')return n<=5&&!longLab(it);
+ if(f=='versus')return n==2;
+ if(f=='stack')return !!v.whole&&n>=2&&n<=5;
+ if(f=='slope')return !!v.time&&n>=2&&n<=6;
+ return true}
+
+/* spans: periods on one time line (truce windows, years an airline flew). a and b are dates (YYYY-MM-DD) or years.
+   Each period is a band on a shared scale, so lengths and gaps are true; f marks a period that is over or only planned. */
+const spanT=x=>typeof x=='number'||/^\d{4}$/.test(String(x))?+x:Date.parse(String(x)+'T00:00:00Z')/864e5;
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const spanLab=x=>{if(typeof x=='number'||/^\d{4}$/.test(String(x)))return String(x);const d=new Date(Date.parse(String(x)+'T00:00:00Z'));return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}`};
+V.spans=p=>{const it=(p.items||[]).slice(0,5),n=it.length||1,isY=it.every(d=>typeof d.a=='number'||/^\d{4}$/.test(String(d.a)));
+ const t0=spanT(p.from??it[0].a),t1=spanT(p.to??it[n-1].b),day=isY?0:1,x0=24,w=312,X=t=>x0+(t-t0)/Math.max(1e-9,t1-t0+day)*w;
+ const rh=Math.min(56,196/n),top=24;
+ const rows=it.map((d,i)=>{const a=spanT(d.a),b=spanT(d.b)+day,y=top+i*rh,xb0=Math.max(X(a)+8,X(b)),xb=Math.min(x0+w,xb0),xa=Math.min(X(a),xb-8),hi=!!d.hi,
+   col=hi?'var(--ac)':'var(--fg)',op=hi?1:d.f?.28:.55,ln=Math.round(spanT(d.b)-spanT(d.a))+(isY?0:1),len=d.n||(isY?`${ln} year${ln==1?'':'s'}`:`${ln} day${ln==1?'':'s'}`);
+   return `<g class="pop" ${D(.15+i*.18)}><text class="t" x="${x0}" y="${(y+15).toFixed(1)}" style="font-weight:${hi?800:600}">${esc(fit(d.l||'',30))}</text>
+   <text class="ts" x="${x0+w}" y="${(y+15).toFixed(1)}" text-anchor="end">${esc(d.s||len)}</text>
+   <rect x="${x0}" y="${(y+22).toFixed(1)}" width="${w}" height="12" rx="6" fill="var(--fg)" fill-opacity=".06"/>
+   <rect class="grow" ${D(.3+i*.18)} x="${xa.toFixed(1)}" y="${(y+22).toFixed(1)}" width="${(xb-xa).toFixed(1)}" height="12" rx="6" fill="${col}" fill-opacity="${op}" ${d.f?'stroke="var(--fg)" stroke-opacity=".5" stroke-dasharray="4 3"':''} style="transform-origin:${xa.toFixed(1)}px ${(y+28).toFixed(1)}px"/></g>`}).join('');
+ const ay=top+n*rh+12,marks=[...new Set([p.from??it[0].a,...(p.marks||[]),p.to??it[n-1].b].map(String))];
+ const ticks=marks.map(m=>{const x=X(spanT(m)+(m===String(p.to??it[n-1].b)?day:0));return `<path d="M${x.toFixed(1)} ${ay-6}v8" stroke="var(--fg)" stroke-opacity=".4" stroke-width="2"/><text class="ts" x="${x.toFixed(1)}" y="${ay+18}" text-anchor="${x<x0+20?'start':x>x0+w-20?'end':'middle'}">${esc(spanLab(m))}</text>`}).join('');
+ return S(`${rows}<path d="M${x0} ${ay-2}H${x0+w}" stroke="var(--fg)" stroke-opacity=".3"/>${ticks}${p.note?`<text class="t" x="180" y="${Math.min(268,ay+46)}" text-anchor="middle" style="font-weight:700">${esc(p.note)}</text>`:''}${p.cap?`<text class="ts" x="180" y="292" text-anchor="middle">${esc(fit(p.cap,58))}</text>`:''}`)};
