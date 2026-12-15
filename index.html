@@ -338,7 +338,8 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .newp svg{width:17px;height:17px;stroke-width:2.6}
 @keyframes newp{from{opacity:0;transform:translate(-50%,-14px)}}
 /* posts */
-.post{content-visibility:auto;contain-intrinsic-size:auto 460px;outline:none}
+/* no content-visibility here: it held back each card's drawing until the card reached the screen, so the cost landed mid-scroll. Pictures are drawn in quiet moments ahead of the screen and given back far away instead */
+.post{outline:none}
 .post:focus-visible{box-shadow:inset 0 0 0 2px var(--ac)}
 .mdh{margin-top:10px;border-radius:16px;border:1px solid #2f3336;aspect-ratio:360/200;background:#050505}
 /* the day's top stories get a taller picture */
@@ -2739,7 +2740,7 @@ function tFact(fx,by,label,value,side){const v=String(value||'').trim(),k=tFactK
  else if(k=='time'){const sand='#f2b632',fr='#8a5a36';vis=tSh(fx,by,34)+tBox(fx,by,56,7,8,fr)+tBox(fx,by-80,56,7,8,fr)+`<path d="M${fx-20} ${by-80}Q${fx-20} ${by-52} ${fx-2} ${by-43}Q${fx-20} ${by-34} ${fx-20} ${by-7}H${fx+20}Q${fx+20} ${by-34} ${fx+2} ${by-43}Q${fx+20} ${by-52} ${fx+20} ${by-80}z" fill="#dff1ff" fill-opacity=".55" stroke="#fff" stroke-opacity=".7"/>`+
    `<path d="M${fx-12} ${by-62}H${fx+12}L${fx} ${by-45}z" fill="${sand}"/><path d="M${fx-17} ${by-8}Q${fx} ${by-30} ${fx+17} ${by-8}z" fill="${sand}"/><path d="M${fx} ${by-45}V${by-20}" stroke="${sand}" stroke-width="1.6"/>`+tPill(fx,by-100,v,{fs:14,mw:110})}
  else if(k=='num'){const m=s.match(/^(~?[\d.,–-]+\+?)\s*(.*)$/)||[0,v,''],num=m[1],unit=m[2],fs=aFs(num,40,100);
-  const ny=unit?by-24:by-12;vis=[4,3,2,1].map(i=>aT(fx+i*1.4,ny+i*1.2,num,{fs,f:tDk(ac,.5),fw:900})).join('')+aT(fx,ny,num,{fs,f:ac,fw:900})+(unit?aT(fx,by-6,unit,{fs:12,mw:96,f:'#fff',fw:800}):'')}
+  const ny=unit?by-30:by-12;vis=`<g aria-hidden="true" class="bgtx">${[4,3,2,1].map(i=>aT(fx+i*1.4,ny+i*1.2,num,{fs,f:tDk(ac,.5),fw:900})).join('')}</g>`+aT(fx,ny,num,{fs,f:ac,fw:900})+(unit?aT(fx,by-6,unit,{fs:12,mw:96,f:'#fff',fw:800}):'')}
  else{const words=v.split(/\s+/),l1=[],l2=[];for(const w of words)((l1.join(' ')+' '+w).trim().length<=11&&!l2.length?l1:l2).push(w);const ls=[l1.join(' '),l2.join(' ')].filter(Boolean),w=Math.min(104,Math.max(...ls.map(t=>aW(t,14)))+26),h=ls.length>1?50:34,y0=by-30-h;
   vis=tSh(fx,by,30)+`<rect x="${fx-w/2+5}" y="${y0+5}" width="${w}" height="${h}" rx="14" fill="#000" opacity=".25"/><path d="M${fx-8} ${y0+h-2}L${fx-14} ${by-14}L${fx+8} ${y0+h-2}z" fill="#fff"/><rect x="${fx-w/2}" y="${y0}" width="${w}" height="${h}" rx="14" fill="${tg('v','#ffffff')}"/>`+
    ls.map((t,i)=>aT(fx,y0+(ls.length>1?21+i*17:22),t,{fs:14,mw:w-16,f:'#1f2633',fw:900})).join('')}

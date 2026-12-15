@@ -155,6 +155,27 @@ title and never repeats one on the same day. To choose it yourself, set `ic` on 
 `dtree hourglass pen layers anchor flagp pin bell three quest gap gate split scale target brain bulb book eye
 clock globe person people gear shield chat heart bolt coin chip gov deal leaf factory up down`.
 
+### 6.5 How the app draws them (round 2, from 15 Dec)
+Nothing above changes for the daily run: it keeps writing the same `art`, `facts` and `v` fields. The app now
+turns them into a hand-drawn cartoon scene, with its own look for each section, and shows one key fact on it:
+
+| Section | Look | What it draws from |
+|---|---|---|
+| News | 3D-style cartoon figures and props | `art` (scene or `kit` parts), flags in the headline, the first `facts` pair as the key-fact pill |
+| Markets | clay toys (coins, gold bars, oil drums, bull or bear) | `art` scene and the first `facts` pair |
+| World now | a model map on a table (flag towers, derricks, tankers, a council table, levers) | `art` scene, `v.items` and `facts` |
+| Lessons | a teacher at a chalkboard | `v` (steps, bars, donut, quad) or else `take`, written on the board |
+| Poems | a soft painting of the poem's image, never the poet | `art.m` (or words in the title) |
+
+The scene name `toon` is the app's own and is never written in a day file. Write facts so that the first
+`facts` pair is the one number a reader should take away; it is the one shown on the picture. A picture
+moves once when its card settles on screen, then rests.
+
+### 6.6 Side-by-side tables
+A story's chart that compares 3 or more things (`bars`, `hbars`, `dbars`, `quad`, `spans` with 3+ `items`)
+also gets a "Side by side" table under it on the story page, built from the same `items`, with the first
+source as its credit. No extra field is needed. Items with `f: 1` show as forecasts.
+
 ## 7. Motion: `fx`
 
 `entrance/background/headline`, for example `drop/stars/rise`. **Today the app draws only the headline part**

@@ -51,6 +51,10 @@ under "What the checkers cannot verify".
   the venue, the leaders with their flags and who was missing; it is not a generic "summit" scene.
 - Labels are short (≤ 22 characters), never overlap each other or a figure, and never run outside the frame.
   **[checked: length, frame and cut-off in Chrome; overlaps between labels are not]**
+- Since 15 Dec the app draws each picture as a cartoon in its section's own look (see DATA-SPEC 6.5). Each
+  picture shows one key fact, taken from the card's first `facts` pair: make that pair the number that
+  matters most, short enough to read on a phone (value ≤ 14 characters).
+- Pictures never show a likeness of a real person: leaders are generic cartoon figures with their flag.
 - No picture, chart or composed scene identical to one from the last 7 days; a preset scene is used by at
   most 2 cards a day. **[checked]**
 
@@ -61,6 +65,8 @@ under "What the checkers cannot verify".
   estimates and forecasts dashed, small moves on a fixed scale so they look small. **[checked where the
   data says so]**
 - Every chart has a caption (≤ 60 characters) that says what is measured and in what unit.
+- A chart with 3 or more items also appears as a "Side by side" table on the story page, so its item names
+  must read on their own (no bare codes) and its values must share one unit.
 
 ## 6. Lettering and motion
 
