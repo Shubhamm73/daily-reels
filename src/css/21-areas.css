@@ -90,3 +90,6 @@
 
 /* the story page's section tabs: solid, so nothing in a section shows through them while it scrolls underneath */
 .dp .prog{background:#000!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* Right column: say what each market number is, so a lone figure never reads as the headline move */
+.mk span small{display:block;color:#71767b;font-size:12px;margin-top:1px}
