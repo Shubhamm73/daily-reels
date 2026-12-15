@@ -13,10 +13,14 @@ dev.innerHTML=`<div class="bgl" aria-hidden="true"><i></i><i></i><i></i></div><d
 document.body.appendChild(dev);
 const $=s=>dev.querySelector(s);
 const feed=$('.feed'),fin=$('.feedin'),dp=$('.dp'),colEl=$('.col'),bgl=$('.bgl'),hdr=$('.hdr'),side=$('.side'),newp=$('.newp');
+/* the page itself scrolls (as on X), so the browser can scroll it on its own fast path and a phone's address bar can tuck away */
+const PG=document.scrollingElement||document.documentElement;try{history.scrollRestoration='manual'}catch(e){}
 const touch=matchMedia('(hover:none)').matches;
 /* phone, tablet or laptop, from the screen's width */
-function lay(){const w=innerWidth,k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;if(k!='ph'){document.body.classList.remove('bh');colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
- const hh=hdr.offsetHeight;if(hh)dev.style.setProperty('--hh',hh+'px')}
+function lay(){const w=innerWidth,k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;if(k!='ph'){colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
+ const hh=hdr.offsetHeight;if(hh)dev.style.setProperty('--hh',hh+'px');colBox()}
+/* the full story and the pills sit over the middle column, which no longer fills the window */
+function colBox(){const r=colEl.getBoundingClientRect();dev.style.setProperty('--cl',r.left+'px');dev.style.setProperty('--cw',r.width+'px')}
 addEventListener('resize',()=>{lay()},{passive:true});
 let toastT;function toast(s){const t=$('.toast');t.textContent=s;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
 
@@ -33,33 +37,42 @@ const vis=new Map();
 /* pictures are drawn in quiet moments, a few at a time, so building one never lands inside a scroll frame */
 const artQ=[];let artBusy=false;
 const idleRun=window.requestIdleCallback?(f=>requestIdleCallback(f,{timeout:400})):(f=>setTimeout(()=>f({timeRemaining:()=>6}),60));
-function fillArt(el){const h=el.querySelector('.mdh[data-a]');if(!h)return;const p=byId(el.dataset.id);h.removeAttribute('data-a');if(p)h.outerHTML=mainArt(p);smil(el,el===curEl)}
+function fillArt(el){const h=el.querySelector('.mdh[data-a],figure.md[data-r]');if(!h)return;const p=byId(el.dataset.id);h.removeAttribute('data-a');if(p)h.outerHTML=mainArt(p);smil(el,el===curEl)}
 function flushArt(){if(artBusy||!artQ.length)return;artBusy=true;idleRun(dl=>{artBusy=false;let n=0;
  while(artQ.length&&(n<1||(!scrolling&&dl.timeRemaining()>5))){const el=artQ.shift();if(el.isConnected)fillArt(el);n++}
  if(artQ.length)flushArt()})}
 /* a meta row too long for the card (a long topic on a phone) moves its topic to a second line instead of cutting it: all reads first, then the writes */
 function fitMeta(els){const two=els.map(el=>{const m=el.querySelector('.ph1');const g=m&&m.querySelector('.tg');return m&&g&&!m.classList.contains('two')&&(g.scrollWidth>g.clientWidth+1||m.scrollWidth>m.clientWidth+1)?m:null});for(const m of two)if(m)m.classList.add('two')}
 const nearIO=new IntersectionObserver(es=>{fitMeta(es.filter(e=>e.isIntersecting).map(e=>e.target));for(const e of es)if(e.isIntersecting){const el=e.target;nearIO.unobserve(el);
- const b=e.boundingClientRect,r=e.rootBounds;if(r&&b.bottom>r.top-40&&b.top<r.bottom+40)fillArt(el);else artQ.push(el)}flushArt()},{root:feed,rootMargin:'1400px 0px'});
+ const b=e.boundingClientRect,r=e.rootBounds;if(r&&b.bottom>r.top-40&&b.top<r.bottom+40)fillArt(el);else artQ.push(el)}flushArt()},{rootMargin:'1400px 0px'});
+/* only the cards near the screen keep their pictures: one that scrolls far away gives its drawing back (its box stays, so nothing moves) and draws again on the way back */
+const farIO=new IntersectionObserver(es=>{for(const e of es)if(!e.isIntersecting){const el=e.target,f=el.querySelector('figure.md');if(f&&!f.dataset.r&&!el.querySelector('.mdh[data-a]')){f.dataset.r='1';f.innerHTML='';nearIO.observe(el)}}},{rootMargin:'4200px 0px'});
 const visIO=new IntersectionObserver(es=>{for(const e of es){const el=e.target;if(e.isIntersecting){el.classList.add('in','on');vis.set(el,e.intersectionRatio)}else{el.classList.remove('on');vis.delete(el)}}
- if(!scrolling)pickCur()},{root:feed,threshold:[0,.2,.4,.6,.8,1]});
-function pickCur(){let best=null,r=-1;for(const [el,v] of vis){const b=el.getBoundingClientRect(),fr=feed.getBoundingClientRect(),mid=fr.top+fr.height*.42,d=Math.abs((b.top+b.bottom)/2-mid),s=v*2-d/fr.height;if(s>r){r=s;best=el}}if(best)focusOn(best)}
+ if(!scrolling)pickCur()},{threshold:[0,.2,.4,.6,.8,1]});
+function pickCur(){let best=null,r=-1;for(const [el,v] of vis){const b=el.getBoundingClientRect(),fr={top:0,height:innerHeight},mid=fr.top+fr.height*.42,d=Math.abs((b.top+b.bottom)/2-mid),s=v*2-d/fr.height;if(s>r){r=s;best=el}}if(best)focusOn(best)}
 let scrolling=false,scT=0,lastY=0,hidT=0;
-feed.addEventListener('scroll',()=>{if(!scrolling){scrolling=true;feed.classList.add('scr')}clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;feed.classList.remove('scr');pickCur();flushArt()},140);
- const y=feed.scrollTop,d=y-lastY;lastY=y;if(dev.dataset.v=='ph'){if(d>6&&y>120){colEl.classList.add('hid');document.body.classList.add('bh')}else if(d<-6||y<60){colEl.classList.remove('hid');document.body.classList.remove('bh')}}
+addEventListener('scroll',()=>{if(state.det)return;if(!scrolling){scrolling=true;feed.classList.add('scr')}clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;feed.classList.remove('scr');pickCur();flushArt();savePlace()},140);
+ const y=PG.scrollTop,d=y-lastY;lastY=y;if(dev.dataset.v=='ph'){if(d>6&&y>120){if(!colEl.classList.contains('hid'))colEl.classList.add('hid')}else if((d<-6||y<60)&&colEl.classList.contains('hid'))colEl.classList.remove('hid')}
  if(y<40&&pending)newp.classList.add('top')},{passive:true});
 
 let LIST=[];
-function render(keep){visIO.disconnect();nearIO.disconnect();vis.clear();const y=feed.scrollTop;
+function render(keep){visIO.disconnect();nearIO.disconnect();farIO.disconnect();vis.clear();const y=PG.scrollTop;
  const {head,list,seenL}=compose();LIST=list;state.posts=[...list,...seenL];
  let h=head;
  if(list.length)h+=list.map(post).join('');
  if(state.f=='all'){h+=divider(list.length?'You’re all caught up':'Nothing new right now',seenL.length?(stale()?'Posts you’ve already seen':'Today’s posts you’ve already seen'):'New posts arrive every morning')+seenL.map(post).join('')}
  else if(!list.length)h+=state.f=='saved'||state.lib=='saved'?empty('Nothing saved yet','Tap the heart on any post to keep it here.'):state.lib=='watched'?empty('Nothing watched yet','Posts you read stay here with their day.'):state.f=='archive'&&state.lib&&state.lib!=='starter'&&!state.days[state.lib]&&state.lib!==state.data.date?empty('Loading this day…',''):empty('All caught up here','New posts arrive every morning.');
  fin.innerHTML=h;
- fin.querySelectorAll('.post,.brief').forEach(el=>{visIO.observe(el);if(el.classList.contains('post'))nearIO.observe(el)});
- smil(fin,0);curEl=null;feed.scrollTop=keep?y:0;hdrStats();if(!keep)curP=null}
+ fin.querySelectorAll('.post,.brief').forEach(el=>{visIO.observe(el);if(el.classList.contains('post')){nearIO.observe(el);farIO.observe(el)}});
+ smil(fin,0);curEl=null;PG.scrollTop=keep?y:0;hdrStats();if(!keep)curP=null}
 function hdrStats(){const dt=$('.dte'),o=stale();dt.textContent=(o?'Latest: ':'')+dayName(state.data.date);dt.classList.toggle('old',o);dt.title=o?'Today’s edition isn’t out yet':'';const s=streak();$('.stk').textContent=s+(s==1?' day':' days')+' streak'}
-function setF(f,lib){if(f==state.f&&!lib&&f!='archive'){feed.scrollTo({top:0,behavior:beh()});return}state.f=f;if(lib)state.lib=lib;$('.hdr h2').textContent=TITLE[f]||'For you';
+function setF(f,lib){if(f==state.f&&!lib&&f!='archive'){scrollTo({top:0,behavior:beh()});return}PLACE[placeKey()]=PG.scrollTop;state.f=f;if(lib)state.lib=lib;$('.hdr h2').textContent=TITLE[f]||'For you';
  dev.style.cssText=vars(TOP[f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';dev.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==f&&!b.classList.contains('mark')&&!b.classList.contains('hb')));
- colEl.classList.remove('hid');document.body.classList.remove('bh');closeP(true);fin.classList.add('sw');setTimeout(()=>{render();rail();fin.classList.remove('sw')},170)}
+ colEl.classList.remove('hid');closeP(true);fin.classList.add('sw');setTimeout(()=>{render();rail();fin.classList.remove('sw');const y=PLACE[placeKey()];if(y)PG.scrollTop=y},170)}
+/* Back keeps your place: each list remembers where you were, and the page remembers its spot when you leave and come back */
+const PLACE={};const placeKey=()=>state.f+'|'+(state.f=='archive'?state.lib||'':'');
+function savePlace(){if(state.det)return;const top=(hdr.getBoundingClientRect().bottom||0)+4;let at=null;for(const el of fin.querySelectorAll('.post')){const r=el.getBoundingClientRect();if(r.bottom>top){at={id:el.dataset.id,dy:Math.round(r.top-top)};break}}
+ try{sessionStorage.setItem('dr_place',JSON.stringify({k:placeKey(),d:state.data.date,y:PG.scrollTop,at}))}catch(e){}}
+function restorePlace(){let s=null;try{s=JSON.parse(sessionStorage.getItem('dr_place')||'null')}catch(e){}if(!s||s.k!==placeKey()||s.d!==state.data.date)return;
+ const el=s.at&&fin.querySelector(`.post[data-id="${CSS.escape(s.at.id)}"]`);if(el){const top=(hdr.getBoundingClientRect().bottom||0)+4;PG.scrollTop+=el.getBoundingClientRect().top-top-s.at.dy}else PG.scrollTop=s.y}
+addEventListener('pagehide',savePlace);

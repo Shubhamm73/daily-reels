@@ -342,7 +342,7 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .side .it.inst{margin-top:6px;color:#1d9bf0}
 
 /* while a finger or wheel is scrolling, the pictures hold still so every frame is spent on the scroll; they carry on the moment it stops */
-.feed.scr .md *,.feed.scr .md .fx::before,.feed.scr .md .fx::after{animation-play-state:paused!important}
+/* (round 2) the pictures no longer pause while scrolling: their motion is short and plays once, and pausing them touched every picture at the start and end of every scroll */
 
 
 /* a kit picture draws its own weather from its sky, so the tone's falling rain stays off it (no rain indoors) */

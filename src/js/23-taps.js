@@ -2,7 +2,7 @@
 /* ---------- taps ---------- */
 dev.addEventListener('click',e=>{const T=e.target;
  const f=T.closest('[data-f]');if(f){setF(f.dataset.f);return}
- if(T.closest('.mmgo,.mm')){const m=fin.querySelector('.smap');if(m)feed.scrollTo({top:m.offsetTop-(hdr.offsetHeight||56)-8,behavior:beh()});return}
+ if(T.closest('.mmgo,.mm')){const m=fin.querySelector('.smap');if(m)scrollTo({top:m.getBoundingClientRect().top+PG.scrollTop-(hdr.offsetHeight||56)-8,behavior:beh()});return}
  if(T.closest('.inst')){install();return}
  if(T.closest('.newp')){takePending();return}
  if(T.closest('.fs')){const d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else d.requestFullscreen&&d.requestFullscreen().catch(()=>{});return}

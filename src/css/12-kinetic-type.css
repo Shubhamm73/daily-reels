@@ -5,7 +5,7 @@
 .k-rise{--kn:kw-rise}.k-blur{--kn:kw-blur}.k-slide{--kn:kw-slide}.k-scale{--kn:kw-scale}.k-drop{--kn:kw-drop}.k-skew{--kn:kw-skew}.k-flip{--kn:kw-flip}
 .k-flip .kw{transform-origin:50% 100%}
 @keyframes kw-rise{from{opacity:0;transform:translateY(.55em)}}
-@keyframes kw-blur{from{opacity:0;filter:blur(7px)}}
+@keyframes kw-blur{from{opacity:0;transform:scale(1.12)}}
 @keyframes kw-slide{from{opacity:0;transform:translateX(-.7em)}}
 @keyframes kw-scale{from{opacity:0;transform:scale(.55)}}
 @keyframes kw-drop{from{opacity:0;transform:translateY(-.7em)}}

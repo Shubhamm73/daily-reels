@@ -118,7 +118,7 @@ svg.i{width:20px;height:20px;display:block;flex:none}
 .dtop{padding:16px 18px;border-bottom:1px solid #2f3336}
 .dtop h1{font-size:23px;font-weight:800;letter-spacing:-.03em;line-height:1.18;margin:8px 0}
 .dtop p{font-size:15px;line-height:1.55;color:#e7e9ea}
-.prog{display:flex;gap:6px;padding:12px 18px;position:sticky;top:0;z-index:1;background:#000000e0;border-bottom:1px solid #2f3336;overflow-x:auto;scrollbar-width:none}
+.prog{display:flex;gap:6px;padding:12px 18px;position:sticky;top:0;z-index:6;isolation:isolate;background:#000;border-bottom:1px solid #2f3336;overflow-x:auto;scrollbar-width:none}
 .prog button{white-space:nowrap;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:#71767b;border:1px solid #2f3336;transition:all .25s}
 .prog button.on{color:#000;background:var(--ac);border-color:var(--ac)}
 .dsec{padding:18px;border-bottom:1px solid #2f3336;opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
@@ -137,7 +137,7 @@ svg.i{width:20px;height:20px;display:block;flex:none}
 .dsec.in .bars s{width:var(--w)}
 .bars b{font-size:12px;color:#e7e9ea;margin-left:6px}
 .why{margin-top:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ac) 10%,transparent);border:1px solid color-mix(in srgb,var(--ac) 28%,transparent);font-size:14.5px;line-height:1.5}
-.why b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:3px}
+.why .wh{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:3px}
 .lk{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px;border-radius:14px;border:1px solid #2f3336;background:#ffffff05;width:100%;text-align:left;transition:background .2s,transform .2s}
 .lk:hover{background:#ffffff0c;transform:translateX(3px)}
 .lk .av{width:34px;height:34px}.lk .av svg{width:17px;height:17px}
@@ -533,7 +533,7 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .side .it.inst{margin-top:6px;color:#1d9bf0}
 
 /* while a finger or wheel is scrolling, the pictures hold still so every frame is spent on the scroll; they carry on the moment it stops */
-.feed.scr .md *,.feed.scr .md .fx::before,.feed.scr .md .fx::after{animation-play-state:paused!important}
+/* (round 2) the pictures no longer pause while scrolling: their motion is short and plays once, and pausing them touched every picture at the start and end of every scroll */
 
 
 /* a kit picture draws its own weather from its sky, so the tone's falling rain stays off it (no rain indoors) */
@@ -659,7 +659,7 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .k-rise{--kn:kw-rise}.k-blur{--kn:kw-blur}.k-slide{--kn:kw-slide}.k-scale{--kn:kw-scale}.k-drop{--kn:kw-drop}.k-skew{--kn:kw-skew}.k-flip{--kn:kw-flip}
 .k-flip .kw{transform-origin:50% 100%}
 @keyframes kw-rise{from{opacity:0;transform:translateY(.55em)}}
-@keyframes kw-blur{from{opacity:0;filter:blur(7px)}}
+@keyframes kw-blur{from{opacity:0;transform:scale(1.12)}}
 @keyframes kw-slide{from{opacity:0;transform:translateX(-.7em)}}
 @keyframes kw-scale{from{opacity:0;transform:scale(.55)}}
 @keyframes kw-drop{from{opacity:0;transform:translateY(-.7em)}}
@@ -680,6 +680,30 @@ body.pg .feed .md *,body.pg .feed .md .fx::before,body.pg .feed .md .fx::after{a
  .md .fx::before{animation:none!important;opacity:0!important}
  :is(.act,.hb,.prog button,.vzb,.achips button,.bnav button,.side .it,.quiz button,.mact button,.isb button,.box .qgo,.lk):active{scale:none}
 }
+/* ================= round 2: the page itself scrolls, as on X =================
+   One scroll for the whole page: the browser scrolls it on its own fast path, a phone's address bar tucks away,
+   and the menu (tablet, laptop) and the right column (laptop) stay where they are. */
+html{scrollbar-gutter:stable;overflow-x:clip}
+html,body{height:auto;overflow-y:visible;overscroll-behavior-y:auto}
+html.lock{overflow:hidden}
+body{min-height:100dvh}
+.device{position:relative;inset:auto;overflow:visible;height:auto;min-height:100dvh;width:auto}
+.bgl{position:fixed}
+.app{position:relative;inset:auto;min-height:100dvh;align-items:flex-start}
+.col{height:auto;min-height:100dvh;overflow:visible;overflow-x:clip}
+.feed{flex:none;overflow:visible;overscroll-behavior:auto}
+.hdr{position:sticky;top:0}
+.feedin{padding-top:0}
+.vtb .side,.vlp .side{position:sticky;top:0;height:100dvh;align-self:flex-start}
+.vlp .rail{position:sticky;top:0;height:100dvh;overflow-y:auto;align-self:flex-start}
+.bnav{position:fixed}
+/* the full story covers the middle column and scrolls on its own; the timeline keeps its place underneath */
+.dp{position:fixed;top:0;bottom:0;left:var(--cl,0px);right:auto;width:var(--cw,100vw)}
+.newp{position:fixed;left:calc(var(--cl,0px) + var(--cw,100vw) / 2)}
+.toast{position:fixed;left:calc(var(--cl,0px) + var(--cw,100vw) / 2)}
+/* while a finger or wheel is scrolling, cards ignore the pointer, so no hover colour repaints a picture mid-scroll */
+.feed.scr .post{pointer-events:none}
+.col.dim .feed{transform:none;opacity:1;transition:none}
 </style>
 </head>
 <body>
@@ -2262,7 +2286,7 @@ function marks(vb,icons,lay){const [X,Y,W,H]=vb.split(' ').map(Number),u=W/240,n
  const node=(x,y,i,k,r)=>`<g class="pop" ${D(.2+i*.2)}><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#000" fill-opacity=".72" stroke="var(--ac)" stroke-width="${1.4*u}"/>${I(k,x,y,r*1.1)}<circle cx="${(x+r*.75).toFixed(1)}" cy="${(y-r*.75).toFixed(1)}" r="${5*u}" fill="var(--ac)"/><text x="${(x+r*.75).toFixed(1)}" y="${(y-r*.75+2.4*u).toFixed(1)}" font-family="'DR Inter',Inter,system-ui,sans-serif" font-size="${7*u}" font-weight="800" text-anchor="middle" fill="#000">${i+1}</text></g>`;
  if(lay==0){/* a dotted road across the scene */const P=icons.map((_,i)=>[X+W*(.18+.64*i/Math.max(1,n-1)),Y+H*(i%2?.4:.62)]);o+=`<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#000" fill-opacity=".3"/><path class="draw" ${D(.1)} pathLength="1" d="M${P.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}" fill="none" stroke="var(--ac)" stroke-width="${2*u}" stroke-dasharray="1"/>`;P.forEach((q,i)=>o+=node(q[0],q[1],i,icons[i],14*u))}
  else if(lay==1){/* a radar in the corner */const cx=X+W*.8,cy=Y+H*.82;o+=OV.dim(X+W*.35,Y,W*.65,H,'r')+[1,2,3].map(r=>`<circle cx="${cx}" cy="${cy}" r="${r*30*u}" fill="none" stroke="var(--ac)" stroke-opacity="${.5-r*.12}" stroke-width="${u}"/>`).join('')+`<path class="asway" d="M${cx} ${cy}L${cx-80*u} ${cy-50*u}" stroke="var(--ac)" stroke-opacity=".6" stroke-width="${1.5*u}"/>`;icons.forEach((k,i)=>{const a=Math.PI*(1.08+i*.2),r=(34+i*24)*u;o+=node(cx+Math.cos(a)*r,cy+Math.sin(a)*r,i,k,12*u)})}
- else if(lay==2){/* a column of signals at the left */o+=OV.dim(X,Y,W*.5,H,'l');icons.forEach((k,i)=>o+=node(X+22*u,Y+H*(.2+.3*i),i,k,13*u)+`<rect class="grow" ${D(.3+i*.2)} x="${X+40*u}" y="${Y+H*(.2+.3*i)-2*u}" width="${(40+(hsh(k+i)%40))*u}" height="${4*u}" rx="${2*u}" fill="var(--ac)" fill-opacity=".6" style="transform-origin:${X+40*u}px 0"/>`)}
+ else if(lay==2){/* a column of signals at the left */o+=OV.dim(X,Y,W*.5,H,'l');icons.forEach((k,i)=>o+=node(X+26*u,Y+H*(.2+.3*i),i,k,13*u))}
  else{/* beacons along the bottom */o+=OV.dim(X,Y+H*.4,W,H*.6,'b');icons.forEach((k,i)=>{const x=X+W*(.2+.6*i/Math.max(1,n-1)),y=Y+H*.74;o+=`<path d="M${x} ${y}L${x-10*u} ${Y+H*.2}M${x} ${y}L${x+10*u} ${Y+H*.2}" stroke="var(--ac)" stroke-opacity=".25" stroke-width="${6*u}"/>`+node(x,y,i,k,14*u)})}
  return o}
 function linkOv(vb,me,ls,lay){const [X,Y,W,H]=vb.split(' ').map(Number),u=W/240;let o=`<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#000" fill-opacity=".5"/>`;
@@ -2509,13 +2533,13 @@ function page(p){const t=TOP[p._k]||TOP.news,dt=p.dt||{},isL=p._k=='lessons',isP
  if(dt.n)S.push({l:dt.n.h||(isP?'Words to know':isL?'Worked example':'By the numbers'),h:sectionArt('num',p)+tiles(dt.n.f,isP)+ch+(isP||ch?'':bars(dt.n.f))+(dt.n.p?`<p class="sp">${hl(sents(dt.n.p).join(' '))}</p>`:'')});
  else if(ch)S.push({l:isL?'In one picture':'By the numbers',h:sectionArt('num',p)+ch+(isL?'':tiles(p.facts))});
  const W=(dt.w&&dt.w.pts)||[];
- if(W.length||p.why||(isP&&p.take))S.push({l:(dt.w&&dt.w.h)||(isP?'Sit with it':isL?'Where you’ll see it':'What to watch'),h:sectionArt('watch',p)+(!isL&&!isP&&p.why?`<div class="why"><b>Why it matters</b>${hl(p.why)}</div>`:'')+(isP&&p.take?`<div class="why"><b>Take with you</b>${esc(p.take)}</div>`:'')+(W.length?`<ol class="tln">${W.map(x=>`<li><em>${ic(pico(x))}</em><span>${hl(x)}</span></li>`).join('')}</ol>`:'')});
+ if(W.length||p.why||(isP&&p.take))S.push({l:(dt.w&&dt.w.h)||(isP?'Sit with it':isL?'Where you’ll see it':'What to watch'),h:sectionArt('watch',p)+(!isL&&!isP&&p.why?`<div class="why"><b class="wh">Why it matters</b>${hl(p.why)}</div>`:'')+(isP&&p.take?`<div class="why"><b class="wh">Take with you</b>${esc(p.take)}</div>`:'')+(W.length?`<ol class="tln">${W.map(x=>`<li><em>${ic(pico(x))}</em><span>${hl(x)}</span></li>`).join('')}</ol>`:'')});
  const L=LINKS(p);
- if(isL)S.push({l:'Use it',h:sectionArt('use',p)+(p.try?`<div class="why"><b>Try it today</b>${esc(p.try)}</div>`:'')+(p.q?`<div class="quiz" id="qz"><p>${esc(p.q.q)}</p>${p.q.o.map((o,i)=>`<button data-i="${i}"><i>${'ABCD'[i]}</i><span>${esc(o)}</span></button>`).join('')}<p class="ex" aria-live="polite"></p></div>`:'')});
+ if(isL)S.push({l:'Use it',h:sectionArt('use',p)+(p.try?`<div class="why"><b class="wh">Try it today</b>${esc(p.try)}</div>`:'')+(p.q?`<div class="quiz" id="qz"><p>${esc(p.q.q)}</p>${p.q.o.map((o,i)=>`<button data-i="${i}"><i>${'ABCD'[i]}</i><span>${esc(o)}</span></button>`).join('')}<p class="ex" aria-live="polite"></p></div>`:'')});
  if(L.length)S.push({l:'Where it leads',h:sectionArt('links',p)+L.map(l=>{const q=prep(byKey[l.to]),tq=TOP[q._k]||TOP.news;return `<button class="lk" data-go="${esc(q.id)}" style="${vars(tq)}"><div class="av">${ic(tq.ic)}</div><span><small>${esc(l.r||tq.n)}</small><b>${esc(q.t)}</b></span></button>`}).join('')});
  const sn={},src=[...(p.s||[]),...((dt.s)||[])].filter(s=>s&&ok(s[1])&&!sn[s[1]]&&(sn[s[1]]=1)).slice(0,6);
  const top=isP?`<div class="pq">${(p.lines||[]).map(esc).join('<br>')}<cite>${esc(p.by||'')}</cite></div><h1>${kin(p,p.t)}</h1><p>${esc(p.b||'')}</p>`
-  :`${isL&&p.hook?`<p class="hk">${esc(p.hook)}</p>`:''}<h1>${kin(p,p.t)}</h1><p>${hl(p.b||'')}</p>${isL&&p.take?`<div class="why"><b>Remember</b>${esc(p.take)}</div>`:tiles(p.facts)}`;
+  :`${isL&&p.hook?`<p class="hk">${esc(p.hook)}</p>`:''}<h1>${kin(p,p.t)}</h1><p>${hl(p.b||'')}</p>${isL&&p.take?`<div class="why"><b class="wh">Remember</b>${esc(p.take)}</div>`:tiles(p.facts)}`;
  const tn=toneOf(p);
  return `<div class="dhd"><button class="back" aria-label="Back">${ic('back')}</button><div class="dht"><b>${esc(t.n)}</b><small>${S.length+1} parts${p.sh?' · '+esc(p.sh):''}</small></div><span class="tone t-${tn}">${TNAME[tn]}</span></div>
  <div class="dbody"><div class="dtop"><div class="ph1"><b>${esc(t.n)}</b><span class="hd">@${t.h}</span><span>·</span><span>${esc(whenOf(p))}</span></div>${top}
@@ -2615,10 +2639,14 @@ dev.innerHTML=`<div class="bgl" aria-hidden="true"><i></i><i></i><i></i></div><d
 document.body.appendChild(dev);
 const $=s=>dev.querySelector(s);
 const feed=$('.feed'),fin=$('.feedin'),dp=$('.dp'),colEl=$('.col'),bgl=$('.bgl'),hdr=$('.hdr'),side=$('.side'),newp=$('.newp');
+/* the page itself scrolls (as on X), so the browser can scroll it on its own fast path and a phone's address bar can tuck away */
+const PG=document.scrollingElement||document.documentElement;try{history.scrollRestoration='manual'}catch(e){}
 const touch=matchMedia('(hover:none)').matches;
 /* phone, tablet or laptop, from the screen's width */
-function lay(){const w=innerWidth,k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;if(k!='ph'){document.body.classList.remove('bh');colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
- const hh=hdr.offsetHeight;if(hh)dev.style.setProperty('--hh',hh+'px')}
+function lay(){const w=innerWidth,k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;if(k!='ph'){colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
+ const hh=hdr.offsetHeight;if(hh)dev.style.setProperty('--hh',hh+'px');colBox()}
+/* the full story and the pills sit over the middle column, which no longer fills the window */
+function colBox(){const r=colEl.getBoundingClientRect();dev.style.setProperty('--cl',r.left+'px');dev.style.setProperty('--cw',r.width+'px')}
 addEventListener('resize',()=>{lay()},{passive:true});
 let toastT;function toast(s){const t=$('.toast');t.textContent=s;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
 
@@ -2635,41 +2663,50 @@ const vis=new Map();
 /* pictures are drawn in quiet moments, a few at a time, so building one never lands inside a scroll frame */
 const artQ=[];let artBusy=false;
 const idleRun=window.requestIdleCallback?(f=>requestIdleCallback(f,{timeout:400})):(f=>setTimeout(()=>f({timeRemaining:()=>6}),60));
-function fillArt(el){const h=el.querySelector('.mdh[data-a]');if(!h)return;const p=byId(el.dataset.id);h.removeAttribute('data-a');if(p)h.outerHTML=mainArt(p);smil(el,el===curEl)}
+function fillArt(el){const h=el.querySelector('.mdh[data-a],figure.md[data-r]');if(!h)return;const p=byId(el.dataset.id);h.removeAttribute('data-a');if(p)h.outerHTML=mainArt(p);smil(el,el===curEl)}
 function flushArt(){if(artBusy||!artQ.length)return;artBusy=true;idleRun(dl=>{artBusy=false;let n=0;
  while(artQ.length&&(n<1||(!scrolling&&dl.timeRemaining()>5))){const el=artQ.shift();if(el.isConnected)fillArt(el);n++}
  if(artQ.length)flushArt()})}
 /* a meta row too long for the card (a long topic on a phone) moves its topic to a second line instead of cutting it: all reads first, then the writes */
 function fitMeta(els){const two=els.map(el=>{const m=el.querySelector('.ph1');const g=m&&m.querySelector('.tg');return m&&g&&!m.classList.contains('two')&&(g.scrollWidth>g.clientWidth+1||m.scrollWidth>m.clientWidth+1)?m:null});for(const m of two)if(m)m.classList.add('two')}
 const nearIO=new IntersectionObserver(es=>{fitMeta(es.filter(e=>e.isIntersecting).map(e=>e.target));for(const e of es)if(e.isIntersecting){const el=e.target;nearIO.unobserve(el);
- const b=e.boundingClientRect,r=e.rootBounds;if(r&&b.bottom>r.top-40&&b.top<r.bottom+40)fillArt(el);else artQ.push(el)}flushArt()},{root:feed,rootMargin:'1400px 0px'});
+ const b=e.boundingClientRect,r=e.rootBounds;if(r&&b.bottom>r.top-40&&b.top<r.bottom+40)fillArt(el);else artQ.push(el)}flushArt()},{rootMargin:'1400px 0px'});
+/* only the cards near the screen keep their pictures: one that scrolls far away gives its drawing back (its box stays, so nothing moves) and draws again on the way back */
+const farIO=new IntersectionObserver(es=>{for(const e of es)if(!e.isIntersecting){const el=e.target,f=el.querySelector('figure.md');if(f&&!f.dataset.r&&!el.querySelector('.mdh[data-a]')){f.dataset.r='1';f.innerHTML='';nearIO.observe(el)}}},{rootMargin:'4200px 0px'});
 const visIO=new IntersectionObserver(es=>{for(const e of es){const el=e.target;if(e.isIntersecting){el.classList.add('in','on');vis.set(el,e.intersectionRatio)}else{el.classList.remove('on');vis.delete(el)}}
- if(!scrolling)pickCur()},{root:feed,threshold:[0,.2,.4,.6,.8,1]});
-function pickCur(){let best=null,r=-1;for(const [el,v] of vis){const b=el.getBoundingClientRect(),fr=feed.getBoundingClientRect(),mid=fr.top+fr.height*.42,d=Math.abs((b.top+b.bottom)/2-mid),s=v*2-d/fr.height;if(s>r){r=s;best=el}}if(best)focusOn(best)}
+ if(!scrolling)pickCur()},{threshold:[0,.2,.4,.6,.8,1]});
+function pickCur(){let best=null,r=-1;for(const [el,v] of vis){const b=el.getBoundingClientRect(),fr={top:0,height:innerHeight},mid=fr.top+fr.height*.42,d=Math.abs((b.top+b.bottom)/2-mid),s=v*2-d/fr.height;if(s>r){r=s;best=el}}if(best)focusOn(best)}
 let scrolling=false,scT=0,lastY=0,hidT=0;
-feed.addEventListener('scroll',()=>{if(!scrolling){scrolling=true;feed.classList.add('scr')}clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;feed.classList.remove('scr');pickCur();flushArt()},140);
- const y=feed.scrollTop,d=y-lastY;lastY=y;if(dev.dataset.v=='ph'){if(d>6&&y>120){colEl.classList.add('hid');document.body.classList.add('bh')}else if(d<-6||y<60){colEl.classList.remove('hid');document.body.classList.remove('bh')}}
+addEventListener('scroll',()=>{if(state.det)return;if(!scrolling){scrolling=true;feed.classList.add('scr')}clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;feed.classList.remove('scr');pickCur();flushArt();savePlace()},140);
+ const y=PG.scrollTop,d=y-lastY;lastY=y;if(dev.dataset.v=='ph'){if(d>6&&y>120){if(!colEl.classList.contains('hid'))colEl.classList.add('hid')}else if((d<-6||y<60)&&colEl.classList.contains('hid'))colEl.classList.remove('hid')}
  if(y<40&&pending)newp.classList.add('top')},{passive:true});
 
 let LIST=[];
-function render(keep){visIO.disconnect();nearIO.disconnect();vis.clear();const y=feed.scrollTop;
+function render(keep){visIO.disconnect();nearIO.disconnect();farIO.disconnect();vis.clear();const y=PG.scrollTop;
  const {head,list,seenL}=compose();LIST=list;state.posts=[...list,...seenL];
  let h=head;
  if(list.length)h+=list.map(post).join('');
  if(state.f=='all'){h+=divider(list.length?'You’re all caught up':'Nothing new right now',seenL.length?(stale()?'Posts you’ve already seen':'Today’s posts you’ve already seen'):'New posts arrive every morning')+seenL.map(post).join('')}
  else if(!list.length)h+=state.f=='saved'||state.lib=='saved'?empty('Nothing saved yet','Tap the heart on any post to keep it here.'):state.lib=='watched'?empty('Nothing watched yet','Posts you read stay here with their day.'):state.f=='archive'&&state.lib&&state.lib!=='starter'&&!state.days[state.lib]&&state.lib!==state.data.date?empty('Loading this day…',''):empty('All caught up here','New posts arrive every morning.');
  fin.innerHTML=h;
- fin.querySelectorAll('.post,.brief').forEach(el=>{visIO.observe(el);if(el.classList.contains('post'))nearIO.observe(el)});
- smil(fin,0);curEl=null;feed.scrollTop=keep?y:0;hdrStats();if(!keep)curP=null}
+ fin.querySelectorAll('.post,.brief').forEach(el=>{visIO.observe(el);if(el.classList.contains('post')){nearIO.observe(el);farIO.observe(el)}});
+ smil(fin,0);curEl=null;PG.scrollTop=keep?y:0;hdrStats();if(!keep)curP=null}
 function hdrStats(){const dt=$('.dte'),o=stale();dt.textContent=(o?'Latest: ':'')+dayName(state.data.date);dt.classList.toggle('old',o);dt.title=o?'Today’s edition isn’t out yet':'';const s=streak();$('.stk').textContent=s+(s==1?' day':' days')+' streak'}
-function setF(f,lib){if(f==state.f&&!lib&&f!='archive'){feed.scrollTo({top:0,behavior:beh()});return}state.f=f;if(lib)state.lib=lib;$('.hdr h2').textContent=TITLE[f]||'For you';
+function setF(f,lib){if(f==state.f&&!lib&&f!='archive'){scrollTo({top:0,behavior:beh()});return}PLACE[placeKey()]=PG.scrollTop;state.f=f;if(lib)state.lib=lib;$('.hdr h2').textContent=TITLE[f]||'For you';
  dev.style.cssText=vars(TOP[f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';dev.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==f&&!b.classList.contains('mark')&&!b.classList.contains('hb')));
- colEl.classList.remove('hid');document.body.classList.remove('bh');closeP(true);fin.classList.add('sw');setTimeout(()=>{render();rail();fin.classList.remove('sw')},170)}
+ colEl.classList.remove('hid');closeP(true);fin.classList.add('sw');setTimeout(()=>{render();rail();fin.classList.remove('sw');const y=PLACE[placeKey()];if(y)PG.scrollTop=y},170)}
+/* Back keeps your place: each list remembers where you were, and the page remembers its spot when you leave and come back */
+const PLACE={};const placeKey=()=>state.f+'|'+(state.f=='archive'?state.lib||'':'');
+function savePlace(){if(state.det)return;const top=(hdr.getBoundingClientRect().bottom||0)+4;let at=null;for(const el of fin.querySelectorAll('.post')){const r=el.getBoundingClientRect();if(r.bottom>top){at={id:el.dataset.id,dy:Math.round(r.top-top)};break}}
+ try{sessionStorage.setItem('dr_place',JSON.stringify({k:placeKey(),d:state.data.date,y:PG.scrollTop,at}))}catch(e){}}
+function restorePlace(){let s=null;try{s=JSON.parse(sessionStorage.getItem('dr_place')||'null')}catch(e){}if(!s||s.k!==placeKey()||s.d!==state.data.date)return;
+ const el=s.at&&fin.querySelector(`.post[data-id="${CSS.escape(s.at.id)}"]`);if(el){const top=(hdr.getBoundingClientRect().bottom||0)+4;PG.scrollTop+=el.getBoundingClientRect().top-top-s.at.dy}else PG.scrollTop=s.y}
+addEventListener('pagehide',savePlace);
 
 /* ---------- full page ---------- */
 let pushed=false,secIO=null;
 function open(p,how){if(!p)return;prep(p);const was=state.det;state.det=p;if(!state.posts.includes(p))state.posts.push(p);
- dp.style.cssText=vars(TOP[p._k]||TOP.news)+';'+fontVars(p);dp.dataset.id=p.id;dp.innerHTML=page(p);dp.scrollTop=0;dp.classList.add('open');setCur(null);dp.querySelectorAll('.dsec').forEach(x=>smil(x,0));colEl.classList.add('dim');document.body.classList.add('pg');mood(p);
+ dp.style.cssText=vars(TOP[p._k]||TOP.news)+';'+fontVars(p);dp.dataset.id=p.id;dp.innerHTML=page(p);dp.scrollTop=0;dp.classList.add('open');setCur(null);dp.querySelectorAll('.dsec').forEach(x=>smil(x,0));colEl.classList.add('dim');document.body.classList.add('pg');document.documentElement.classList.add('lock');mood(p);
  if(!was){try{history.pushState({dr:1},'', '#p='+encodeURIComponent(p.id));pushed=true}catch(e){pushed=false}}else{try{history.replaceState({dr:1},'','#p='+encodeURIComponent(p.id))}catch(e){}}
  tstat(p.tp).dp++;prof.deep[p.id]=brief(p);markSeen(p);persist();
  const body=dp.querySelector('.dbody'),chips=[...dp.querySelectorAll('.prog button')];secIO&&secIO.disconnect();
@@ -2677,7 +2714,7 @@ function open(p,how){if(!p)return;prep(p);const was=state.det;state.det=p;if(!st
  dp.querySelectorAll('.dsec').forEach(s=>secIO.observe(s));
  if(how=='quiz')setTimeout(()=>jumpTo(dp.querySelector('#qz')),380);if(how=='num')setTimeout(()=>{const n=[...dp.querySelectorAll('.dsec')].find(s=>/numbers|example|picture|words/i.test(s.querySelector('h4').textContent));jumpTo(n)},380)}
 function jumpTo(el){if(!el)return;const b=dp.querySelector('.dbody'),pr=dp.querySelector('.prog');b.scrollTo({top:el.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-(pr?pr.offsetHeight:0)-8,behavior:beh()})}
-function closeP(silent){if(!state.det)return;dp.classList.remove('open');colEl.classList.remove('dim');document.body.classList.remove('pg');state.det=null;secIO&&secIO.disconnect();
+function closeP(silent){if(!state.det)return;dp.classList.remove('open');colEl.classList.remove('dim');document.body.classList.remove('pg');document.documentElement.classList.remove('lock');state.det=null;secIO&&secIO.disconnect();
  if(pushed&&!silent){pushed=false;try{history.back()}catch(e){}}else if(pushed){pushed=false;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
  const el=[...vis.keys()][0];curP=null;setCur(null);if(el)focusOn(el);setTimeout(()=>{if(!state.det)dp.innerHTML=''},450)}
 addEventListener('popstate',()=>{if(state.det){pushed=false;closeP(true)}});
@@ -2725,7 +2762,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){const reg=()=>set
 /* ---------- taps ---------- */
 dev.addEventListener('click',e=>{const T=e.target;
  const f=T.closest('[data-f]');if(f){setF(f.dataset.f);return}
- if(T.closest('.mmgo,.mm')){const m=fin.querySelector('.smap');if(m)feed.scrollTo({top:m.offsetTop-(hdr.offsetHeight||56)-8,behavior:beh()});return}
+ if(T.closest('.mmgo,.mm')){const m=fin.querySelector('.smap');if(m)scrollTo({top:m.getBoundingClientRect().top+PG.scrollTop-(hdr.offsetHeight||56)-8,behavior:beh()});return}
  if(T.closest('.inst')){install();return}
  if(T.closest('.newp')){takePending();return}
  if(T.closest('.fs')){const d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else d.requestFullscreen&&d.requestFullscreen().catch(()=>{});return}
@@ -2773,13 +2810,13 @@ globalThis.DR_VOCAB=()=>({scenes:Object.keys(SC),poemScenes:Object.keys(SP),kitS
 function newer(d){return d&&(d.updated||d.date)>(state.data.updated||state.data.date)}
 function adopt(d){if(state.data.date!==d.date)state.days[state.data.date]=state.data;state.data=d}
 function takePending(){if(!pending)return;adopt(pending);pending=null;newp.hidden=true;newp.classList.remove('top');setF('all');render();rail()}
-function first(){lay();render();rail();lay();const m=location.hash.match(/^#p=(.+)$/);if(m){const p=byId(decodeURIComponent(m[1]));if(p){history.replaceState(null,'',location.pathname+location.search);open(p)}}
+function first(){lay();render();rail();lay();const m=location.hash.match(/^#p=(.+)$/);if(m){const p=byId(decodeURIComponent(m[1]));if(p){history.replaceState(null,'',location.pathname+location.search);open(p)}}else restorePlace();
  if(document.fullscreenEnabled)$('.fs').hidden=false;document.fonts&&document.fonts.ready.then(lay)}
 /* back on the app after a while: if the day changed or a newer file is out, catch up */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;hdrStats();
  if(stale())fetch('data/latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const d=j&&clean(j);if(!newer(d))return;
-  if(feed.scrollTop<10&&!state.det){adopt(d);render();rail()}else{pending=d;newp.hidden=false}}).catch(()=>{});
- else if(feed.scrollTop<10&&!state.det&&$('.brief .bold'))render(true)});
+  if(PG.scrollTop<10&&!state.det){adopt(d);render();rail()}else{pending=d;newp.hidden=false}}).catch(()=>{});
+ else if(PG.scrollTop<10&&!state.det&&$('.brief .bold'))render(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(curP){logView(curP,performance.now()-t0);t0=performance.now()}ls.set('dr_prof',prof);ls.set('dr_seen',seen);flush()}});
 lay();
 if(window.__drBoot){window.__drBoot.then(j=>{const d=j&&clean(j);if(newer(d))adopt(d)}).catch(()=>{}).finally(first)}else first();
@@ -2789,8 +2826,8 @@ if(window.__drBoot){window.__drBoot.then(j=>{const d=j&&clean(j);if(newer(d))ado
  if(ix&&ix.exists){const days=(ix.data()||{}).days;if(Array.isArray(days))state.index=days.filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date)).slice(-400).map(x=>({date:x.date}))}
  const d=snap&&snap.exists?clean(snap.data()):null;
  const past=state.index.map(x=>x.date).filter(x=>x!==(d||state.data).date&&x!==state.data.date).sort().reverse().slice(0,7);await Promise.all(past.map(loadDay));
- if(newer(d)){if(feed.scrollTop<10&&!state.det){adopt(d);render();rail()}else{pending=d;newp.hidden=false}}
- else if(!state.det&&(state.f=='archive'||feed.scrollTop<10))render(true);
+ if(newer(d)){if(PG.scrollTop<10&&!state.det){adopt(d);render();rail()}else{pending=d;newp.hidden=false}}
+ else if(!state.det&&(state.f=='archive'||PG.scrollTop<10))render(true);
  if(profReady)sync()}catch(e){}})();
 
 /* scroll check, only with ?perf=1 in the address: scrolls the feed and shows frame times */
@@ -2798,9 +2835,9 @@ if(/[?&]perf=1/.test(location.search))setTimeout(()=>{
  const out=document.createElement('pre');out.style.cssText='position:fixed;z-index:99;left:8px;top:8px;margin:0;padding:8px 10px;background:#000e;color:#7CFC00;font:12px/1.4 monospace;border:1px solid #333;border-radius:8px;white-space:pre-wrap;max-width:94vw';document.body.appendChild(out);
  const lt=[];try{new PerformanceObserver(l=>{for(const e of l.getEntries())lt.push(e.duration)}).observe({type:'longtask',buffered:false})}catch(e){}
  const runs=[];let pass=0;
- function run(dir){return new Promise(res=>{const fr=[];let last=performance.now(),y0=feed.scrollTop,t0=last;lt.length=0;
+ function run(dir){return new Promise(res=>{const fr=[];let last=performance.now(),y0=PG.scrollTop,t0=last;lt.length=0;
   const v=2200*dir,dur=3200;
-  function step(t){fr.push(t-last);last=t;const el=t-t0;feed.scrollTop=Math.max(0,y0+v*el/1000);if(el<dur)requestAnimationFrame(step);else res({fr:fr.slice(2),lt:lt.slice()})}
+  function step(t){fr.push(t-last);last=t;const el=t-t0;PG.scrollTop=Math.max(0,y0+v*el/1000);if(el<dur)requestAnimationFrame(step);else res({fr:fr.slice(2),lt:lt.slice()})}
   requestAnimationFrame(t=>{last=t;t0=t;requestAnimationFrame(step)})})}
  const stat=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length,avg=s.reduce((x,y)=>x+y,0)/n;return {n,avg:avg.toFixed(1),p95:s[Math.floor(n*.95)].toFixed(1),max:s[n-1].toFixed(0),slow:(100*s.filter(x=>x>25).length/n).toFixed(1)}};
  (async()=>{out.textContent='scroll check running…';
