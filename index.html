@@ -943,13 +943,13 @@ body{background:#000;color:var(--xt)}
 .kw{animation:none!important;opacity:1!important;transform:none!important}
 .feedin.sw{transform:none}
 .pop,.on .pop{transform:none}
-.pop{opacity:0}
-.on .pop{animation-name:x-in!important;animation-timing-function:ease!important;animation-duration:.45s}
+@media (prefers-reduced-motion:no-preference){.pop:not(.on .pop){opacity:0}}
+.on .pop{animation-name:x-in!important;animation-timing-function:ease!important;animation-duration:.45s;animation-fill-mode:both!important}
 .on .tilt,.on .needle,.on .art .agrowy,.on .art .apop{animation-timing-function:cubic-bezier(.25,.8,.3,1)!important}
 .on .art .apop{animation-name:x-in!important}
 :is(.md,.dsec,.box,.lbx,.vwr) svg *{animation-iteration-count:1!important}
 @keyframes x-in{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.pop{opacity:1}}
+
 /* measuring aid for the scroll check (?perf=...): each class switches one part off; readers never get these classes */
 .pf-nocv .post{content-visibility:visible!important}
 .pf-nobg .bgl{display:none!important}
