@@ -59,11 +59,11 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   await run('feed scroll', async () => { if (touch) { const t = Date.now(); while (Date.now() - t < 3500) await drag(W / 2, H * .8, W / 2, H * .3, 220); } else { const t = Date.now(); while (Date.now() - t < 3500) { await page.mouse.wheel(0, 120); await wait(16); } } });
   await shot('02-feed-scrolled-header');
   await E(() => scrollTo(0, 0)); await wait(400);
-  /* double-tap like on the first card's text */
+  /* like with the heart button (a tap on the card itself opens the story at once, so there is no double-tap) */
   const card = await page.$('article.post .ph1');
   if (card && touch) { const r = await card.boundingBox(); const x = r.x + r.width / 2, y = r.y + Math.min(30, r.height / 2);
-    await run('double-tap like', async () => { await T('touchStart', [{x, y}]); await wait(30); await T('touchEnd', []); await wait(90); await T('touchStart', [{x, y}]); await wait(30); await T('touchEnd', []); await wait(200); await page.screenshot({path: path.join(OUT, `${name}-03-heart.jpg`), type: 'jpeg', quality: 62, scale: 'css'}); await wait(700); });
-    const liked = await E(() => Object.keys(JSON.parse(localStorage.getItem('dr_liked') || '{}')).length); if (!liked) problems.push(`${name}: double-tap did not like`);
+    await run('like', async () => { await tap('article.post .act.lv'); await wait(200); await page.screenshot({path: path.join(OUT, `${name}-03-like.jpg`), type: 'jpeg', quality: 62, scale: 'css'}); await wait(700); });
+    const liked = await E(() => Object.keys(JSON.parse(localStorage.getItem('dr_liked') || '{}')).length); if (!liked) problems.push(`${name}: like did not register`);
     await shot('04-toast-undo');
     await tap('.toast .tu'); await wait(300);
     /* long-press peek */
