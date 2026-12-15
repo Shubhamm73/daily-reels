@@ -18,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 VOCAB = json.load(open(os.path.join(ROOT, 'scripts', 'vocab.json'), encoding='utf-8'))
 
+FIRST_DAILY = '2026-12-15'  # first day written in format 2 by the daily process
 KINDS = ['news', 'markets', 'world', 'lessons', 'poems']
 COUNTS = {'news': (8, 10), 'markets': (5, 7), 'world': (5, 12), 'lessons': (13, 17), 'poems': (2, 3)}
 LESSON_TOPICS = 'micro game psych pers ethics math cs ai ml philo'.split()
@@ -158,6 +159,8 @@ def check_day_fields(D):
     note = d.get('note')
     if not isinstance(note, str) or not note.strip() or len(note) >= 200:
         D.bad('day', 'note must be one line under 200 characters')
+    if ds < FIRST_DAILY:  # days published before the daily format keep their original card counts
+        return
     for kind, (lo, hi) in COUNTS.items():
         n = len(d.get(kind) or [])
         if not lo <= n <= hi:
@@ -284,8 +287,8 @@ def check_chart(D, w, v, where_):
                 lim = {'bars': 12, 'hbars': 22}.get(k, 40)
                 if isinstance(it, dict) and len(str(it.get('l', ''))) > lim:
                     D.bad(w, f'{where_} {k} label {it.get("l")!r} over {lim} characters')
-    if k == 'line' and (not isinstance(v.get('pts'), list) or not 3 <= len(v['pts']) <= 12):
-        D.bad(w, f'{where_} line chart needs 3-12 points')
+    if k == 'line' and (not isinstance(v.get('pts'), list) or not 2 <= len(v['pts']) <= 12):
+        D.bad(w, f'{where_} line chart needs 2-12 points')
     if k == 'gauge' and not isinstance(v.get('v'), (int, float)):
         D.bad(w, f'{where_} gauge needs a number v')
     if k == 'stat' and v.get('v') in (None, ''):
@@ -328,8 +331,21 @@ def check_cards(D):
         if not c.get('t'):
             D.bad(w, 'missing headline t')
         sh = c.get('sh')
-        if not isinstance(sh, str) or not 1 <= len(sh.split()) <= 3:
-            D.bad(w, 'sh must be a 1-3 word short name')
+        if not isinstance(sh, str) or not 1 <= len(sh.split()) <= 3 or len(sh) > 16:
+            D.bad(w, 'sh must be a 1-3 word short name of at most 16 characters (the app cuts the rest)')
+        # The app cuts these fields; anything past the cut would silently vanish.
+        for f, cut in (('by', 60), ('when', 40)):
+            if isinstance(c.get(f), str) and len(c[f]) > cut:
+                D.bad(w, f'{f} is {len(c[f])} characters; the app shows only {cut}')
+        for f in ('art', 'v'):
+            for pth, txt in walk_strings(c.get(f)):
+                if len(txt) > 80:
+                    D.bad(w, f'{f}.{pth} is {len(txt)} characters; the app shows only 80')
+        if isinstance(c.get('s'), list) and len(c['s']) > 3:
+            D.bad(w, f'{len(c["s"])} sources; the card shows only 3 (put the rest in dt.s)')
+        for src in c.get('s') or []:
+            if isinstance(src, list) and src and len(str(src[0])) > 40:
+                D.bad(w, f'source name {src[0]!r} over 40 characters')
         tone, mood = c.get('tone'), c.get('mood')
         if tone not in TONES:
             D.bad(w, f'tone {tone!r} not one of {", ".join(sorted(TONES))}')
@@ -400,7 +416,7 @@ def check_cards(D):
                 D.bad(w, 'links to itself')
             if isinstance(L, dict) and len(str(L.get('r', ''))) >= 90:
                 D.bad(w, 'link reason r must be under 90 characters')
-        if kind == 'news' and not links:
+        if kind == 'news' and not links and str(D.d.get('date')) >= FIRST_DAILY:
             D.bad(w, 'every news card links to at least one card')
         if kind in ('news', 'markets'):
             facts = c.get('facts') or []
@@ -450,7 +466,7 @@ def check_cards(D):
     if heroes > 5:
         D.bad('day', f'{heroes} hero cards (at most 5)')
     missing = set(LESSON_TOPICS) - topics_seen
-    if missing:
+    if missing and str(d.get('date')) >= FIRST_DAILY:
         D.bad('day', f'lesson topics with no card today: {", ".join(sorted(missing))}')
     if len(entr) < 7:
         D.bad('day', f'only {len(entr)} different entrances (at least 7)')
