@@ -28,7 +28,7 @@ const bars=f=>{const q=(f||[]).map(x=>[x,pnum(x[1])]).filter(z=>z[1]&&!z[1].s);i
  const mx=Math.max(...same.map(z=>Math.abs(z[1].n)));if(!mx||same.every(z=>z[1].n==same[0][1].n))return '';
  return `<div class="bars">${same.map(z=>`<div><span>${esc(z[0][0])}</span><span><s style="--w:${(Math.abs(z[1].n)/mx*82+6).toFixed(0)}%"></s><b>${esc(z[0][1])}</b></span></div>`).join('')}</div>`};
 /* the exact figures behind a chart, shown on tap: the chart reads at a glance, the table gives every number, its unit and the source */
-function vzRows(v){const u=(d,x)=>`${esc(v.pre||'')}${num(x,v.dec||0)}${esc(v.unit||v.suf||'')}`,R=[];
+function vzRows(v){const u=(d,x)=>`${x<0?'−':''}${esc(v.pre||'')}${num(Math.abs(x),v.dec||0)}${esc(v.unit||v.suf||'')}`,R=[];
  if(Array.isArray(v.items)&&v.items.length&&typeof v.items[0]=='object'&&v.k!='quad'&&v.k!='levers'){
   for(const d of v.items){if(v.k=='spans')R.push([d.l,`${spanLab(d.a)} to ${spanLab(d.b)}`+(d.s?` (${d.s})`:'')]);
    else if(typeof d.v=='number')R.push([d.l+(d.f?' (estimate)':''),(v.k=='dbars'&&d.v>0?'+':'')+u(d,d.v)])}}
