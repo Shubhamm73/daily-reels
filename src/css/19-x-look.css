@@ -169,5 +169,5 @@ body{background:#000;color:var(--xt)}
 .on .tilt,.on .needle,.on .art .agrowy,.on .art .apop{animation-timing-function:cubic-bezier(.25,.8,.3,1)!important}
 .on .art .apop{animation-name:x-in!important}
 :is(.md,.dsec,.box,.lbx,.vwr) svg *{animation-iteration-count:1!important}
-@keyframes x-in{from{opacity:0}to{opacity:1}}
+@keyframes x-in{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.pop{opacity:1}}
