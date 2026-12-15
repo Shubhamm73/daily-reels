@@ -73,3 +73,7 @@ Root cause, from the Gansu quake story: every part (headline, hook, text, number
 - [x] 38. Every post (feed and full story) has a heart (Like, pink) and a bookmark (Save, blue). Tap fills it with one quick pop and a ring of dots, as on X; tap again to undo. No bounce loop; reduced motion turns the pop off.
 - [x] 39. Person icon in the top bar (and "You" in the laptop side menu) opens the You page with tabs Saved and Liked, newest first. More sections: add a row to YOU_TABS in src/js/18.
 - [x] 40. Likes and saves stay on that device and browser only (localStorage dr_liked, dr_saved; no account, no sync), so a shared link opens with the other person's own saves. Each like or save keeps the whole post, so it still opens after its day has passed.
+
+## Tablet layout (his Android tablet in landscape, 15 Dec evening)
+
+- [ ] 41. On a tablet the full story sits beside the side menu, never under it, in both orientations, at widths 768 to 1366. Cause: the story page takes its place from the middle column, measured only on a resize event; Android can fire that before the page has laid itself out again, which left the story full width under the menu. Now measured again whenever the column, the menu or the window changes size, after rotating, and each time a story opens. Offline copy dr-v8 so his tablet drops the old build.

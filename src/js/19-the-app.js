@@ -20,8 +20,16 @@ const touch=matchMedia('(hover:none)').matches;
 function lay(){const w=innerWidth,k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;if(k!='ph'){colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
  const hh=hdr.offsetHeight;if(hh)dev.style.setProperty('--hh',hh+'px');colBox()}
 /* the full story and the pills sit over the middle column, which no longer fills the window */
-function colBox(){const r=colEl.getBoundingClientRect();dev.style.setProperty('--cl',r.left+'px');dev.style.setProperty('--cw',r.width+'px')}
-addEventListener('resize',()=>{lay()},{passive:true});
+/* Android tablets can report the window's new width before the page has laid itself out again (on load,
+   on rotating, when Chrome's bars settle), which left the story page full width under the menu. So the column's
+   place is measured again whenever the column, the menu or the window changes size, and again when a story opens. */
+let cbL=-1,cbW=-1;
+function colBox(){const r=colEl.getBoundingClientRect();if(r.width<1)return;const l=Math.round(r.left),w=Math.round(r.width);if(l===cbL&&w===cbW)return;cbL=l;cbW=w;dev.style.setProperty('--cl',l+'px');dev.style.setProperty('--cw',w+'px')}
+let layQ=0;const layLater=()=>{if(layQ)return;layQ=requestAnimationFrame(()=>{layQ=0;lay()})};
+addEventListener('resize',()=>{lay();layLater()},{passive:true});
+addEventListener('orientationchange',()=>{layLater();setTimeout(lay,300)},{passive:true});
+addEventListener('pageshow',layLater);
+if(window.ResizeObserver){const ro=new ResizeObserver(layLater);ro.observe(document.documentElement);ro.observe(colEl);side&&ro.observe(side)}
 let toastT;function toast(s){const t=$('.toast');t.textContent=s;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
 
 /* the moving background follows the post on screen */

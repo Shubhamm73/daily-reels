@@ -2,7 +2,7 @@
 /* ---------- full page ---------- */
 let pushed=false,secIO=null;
 function open(p,how){if(!p)return;prep(p);const was=state.det;state.det=p;if(!state.posts.includes(p))state.posts.push(p);
- dp.style.cssText=vars(TOP[p._k]||TOP.news)+';'+fontVars(p);dp.dataset.id=p.id;dp.innerHTML=page(p);dp.scrollTop=0;MUP.p=false;dp.classList.add('open');setCur(null);dp.querySelectorAll('.dsec').forEach(x=>smil(x,0));colEl.classList.add('dim');document.body.classList.add('pg');document.documentElement.classList.add('lock');mood(p);
+ lay();dp.style.cssText=vars(TOP[p._k]||TOP.news)+';'+fontVars(p);dp.dataset.id=p.id;dp.innerHTML=page(p);dp.scrollTop=0;MUP.p=false;dp.classList.add('open');setCur(null);dp.querySelectorAll('.dsec').forEach(x=>smil(x,0));colEl.classList.add('dim');document.body.classList.add('pg');document.documentElement.classList.add('lock');mood(p);
  if(!was){try{history.pushState({dr:1},'', '#p='+encodeURIComponent(p.id));pushed=true}catch(e){pushed=false}}else{try{history.replaceState({dr:1},'','#p='+encodeURIComponent(p.id))}catch(e){}}
  tstat(p.tp).dp++;prof.deep[p.id]=brief(p);markSeen(p);persist();
  const body=dp.querySelector('.dbody'),chips=[...dp.querySelectorAll('.prog button')];secIO&&secIO.disconnect();
