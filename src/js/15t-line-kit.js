@@ -99,7 +99,7 @@ function lFacts(F,x,y,w){if(!F||!F.length)return '';const [l,v]=F[0],vs=String(v
  const two=n==null&&/\s/.test(vs.trim())&&aW(vs,34,LFF)>w*1.25;
  let uy=47;if(two){let L=lWrap(vs,20,w,2);if(/\u2026|\.\.\.$/.test(L[L.length-1]||'')||L.join(' ').length<vs.trim().length-1)L=lWrap(vs,16,w,3);const f0=L.length>2?16:20;fs=Math.min(...L.map(t=>aFs(t,f0,w,LFF,12)));const lh=Math.round(fs*1.15);uw=Math.min(w,Math.max(...L.map(t=>aW(t,fs,LFF)))+4);vt=L.map((t,i)=>lT(x,y+20+fs*.2+i*lh,t,{fs,fw:800,f:c,a:'start'})).join('');uy=Math.round(y+20+fs*.2+(L.length-1)*lh+12)}
  else vt=lT(x,y+36,vs,{fs,fw:800,f:c,a:'start'});
- let s=lF(lT(x,y,String(l).toUpperCase(),{fs:9.5,fw:700,op:.6,a:'start',mw:w,ls:'.06em'}),.1)+lF(vt,.25)+lP(`M${x} ${two?uy:y+47}H${l1(x+uw)}`,{c:'var(--ac)',w:2,d:.35,cap:'butt'});
+ let s=lF(lT(x,y,String(l).toUpperCase(),{fs:9.5,fw:700,op:.6,a:'start',mw:w-12,ls:'.06em'}),.1)+lF(vt,.25)+lP(`M${x} ${two?uy:y+47}H${l1(x+uw)}`,{c:'var(--ac)',w:2,d:.35,cap:'butt'});
  const y2=two?Math.max(y+72,uy+20):y+72;if(F[1])s+=lF(lT(x,y2,String(F[1][0]),{fs:9.5,fw:600,op:.55,a:'start',mw:w})+lT(x,y2+18,String(F[1][1]),{fs:aFs(String(F[1][1]),16,w,LFF,10),fw:700,a:'start'}),.6);
  return s}
 /* a kicker: small icon and a few words, top left */

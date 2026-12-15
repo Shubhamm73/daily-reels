@@ -6,8 +6,9 @@
 .said{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 .said li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:20px}
 .said .av2{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--xg);color:var(--xg);font-size:11px;font-weight:800;font-style:normal;display:grid;place-items:center}
-.said b{font-size:14px;color:var(--xt)}.said small{margin-left:6px;color:var(--xg);font-size:13px}
-.said em{display:block;font-style:normal;color:var(--xt)}
+.said b{font-size:14px;color:var(--xt)}.said small{color:var(--xg);font-size:13px}
+.said li>span{display:grid;gap:1px}.said li>span>span{display:flex;gap:6px;align-items:baseline}
+.said em{font-style:normal;color:var(--xt)}
 .sbd{display:grid;gap:6px;margin-top:10px}
 .sbr{display:grid;grid-template-columns:1fr auto auto;gap:2px 10px;align-items:baseline;border:1px solid var(--xl);border-radius:12px;padding:8px 12px;font-variant-numeric:tabular-nums}
 .sbr span{color:var(--xg);font-size:13px;font-weight:600}.sbr b{font-size:17px;color:var(--xt)}
@@ -28,8 +29,9 @@
 .post .vr .dv{font-size:17px}
 .vr .tr{margin-top:8px;font-style:italic;color:#e0c7a6;font-size:14px;line-height:20px}
 .vr .en{margin:10px 0 0;text-align:left;color:var(--xt);font-size:15px;line-height:21px;border-top:1px solid color-mix(in srgb,var(--ac) 35%,transparent);padding-top:10px}
-.vr figcaption{margin-top:8px;font-size:13px;font-weight:700;color:var(--ac)}
-.vr figcaption small{display:block;font-weight:500;color:var(--xg);font-size:12px;margin-top:2px}
+.vr figcaption{margin-top:8px;display:grid;gap:2px;justify-items:center}
+.vr figcaption b{font-size:13px;font-weight:700;color:var(--ac)}
+.vr figcaption small{font-weight:500;color:var(--xg);font-size:12px}
 .sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
 .sk>small{grid-column:1/-1;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ac)}
 .sk span{border:1px solid var(--xl);border-radius:12px;padding:8px 10px;display:grid;gap:1px}
@@ -85,3 +87,6 @@
 .ar-poem .tln li em{background:none!important;color:#e8a0b4!important}
 .ar-poem .why{border:0!important;border-top:1px solid #e8a0b466!important;border-radius:0!important;background:none!important;font-style:italic;color:#c5c9cd}
 .ar-poem .why .wh{color:#e8a0b4!important;font-style:normal}
+
+/* the story page's section tabs: solid, so nothing in a section shows through them while it scrolls underneath */
+.dp .prog{background:#000!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
