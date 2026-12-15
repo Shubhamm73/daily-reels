@@ -13,8 +13,9 @@ under "What the checkers cannot verify".
   it does not go in.
 - Plain words. A 16-year-old should follow every headline and the first line of every story without
   looking anything up. Jargon is explained the first time it appears, in the same sentence.
-- Headlines say what happened, with the number when there is one: "The Fed raised rates to 4.00–4.25%",
-  not "Fed makes a move". No clickbait, no questions as headlines on news, no exclamation marks.
+- Headlines say what happened, in words and with no numbers (section 5): "The Fed raises rates again", not
+  "Fed makes a move"; the figure goes in the text, picture or strip. No clickbait, no questions as headlines on
+  news, no exclamation marks.
 
 ## 2. Facts and sources
 
