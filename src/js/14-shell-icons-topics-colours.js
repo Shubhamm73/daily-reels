@@ -11,7 +11,7 @@ const X={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0
 const ic=(k,c)=>`<svg class="i${c?' '+c:''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${X[k]||IIC[k]||IIC.target}</svg>`;
 const TOP={news:{n:'World news',h:'news',ac:'#7c9cff',bg2:'#1b2340',bg3:'#121933',ic:'globe'},markets:{n:'Markets',h:'markets',ac:'#3ddc97',bg2:'#13302a',bg3:'#0e211d',ic:'up'},
  world:{n:'World now',h:'worldnow',ac:'#4fd1e8',bg2:'#123038',bg3:'#0c2128',ic:'eye'},lessons:{n:'Lessons',h:'lessons',ac:'#ffc857',bg2:'#33280f',bg3:'#221a0a',ic:'bulb'},poems:{n:'Poetry & shayari',h:'poetry',ac:'#ff7aa8',bg2:'#351a2a',bg3:'#22101b',ic:'heart'}};
-const SUBJ={micro:'Economics',game:'Game theory',psych:'Psychology',pers:'Persuasion',ethics:'Ethics',math:'Math',ml:'Machine learning',philo:'Philosophy',cs:'Computing',ai:'AI',power:'Power',hist:'History',money:'Money',stat:'Statistics',bio:'Biology',phys:'Physics'};
+const SUBJ={micro:'Economics',game:'Game theory',psych:'Psychology',pers:'Persuasion',ethics:'Ethics',math:'Math',ml:'Machine learning',philo:'Philosophy',veda:'Shastras and Vedas',cs:'Computing',ai:'AI',power:'Power',hist:'History',money:'Money',stat:'Statistics',bio:'Biology',phys:'Physics'};
 const MENU=[['all','For you','home'],['news','News','globe'],['markets','Markets','up'],['world','World now','eye'],['lessons','Lessons','bulb'],['poems','Poems','heart']];
 const TITLE={all:'For you',news:'News',markets:'Markets',world:'World now',lessons:'Lessons',poems:'Poetry',saved:'Saved',archive:'Archive'};
 const vars=t=>`--ac:${t.ac};--bg2:${t.bg2};--bg3:${t.bg3};--fg:#eef2f8;--mu:#8b98a5;--up:#00ba7c;--dn:#f4212e`;
@@ -30,7 +30,7 @@ const TY={
  ink:["'DR Cormorant',Georgia,serif",620,'0em',1.3,'italic','100%','normal',1.18,'1.2s','.09s','ease'],
  atlas:["'DR Anybody','DR Inter',system-ui,sans-serif",720,'-.012em',1.04,'normal','118%','normal',1.18,'.7s','.05s','cubic-bezier(.16,1,.3,1)']};
 const tyOf=p=>{if(!p)return 'report';if(TY[p.ty])return p.ty;const k=p._k||grpOf(p);if(k=='poems')return 'ink';
- if(k=='lessons')return ['philo','ethics','hist'].includes(p.tp)?'essay':['math','cs','ml','ai','stat','phys'].includes(p.tp)?'lab':'play';
+ if(k=='lessons')return ['philo','veda','ethics','hist'].includes(p.tp)?'essay':['math','cs','ml','ai','stat','phys'].includes(p.tp)?'lab':'play';
  if(k=='world')return 'atlas';const tn=toneOf(p);
  if(k=='markets')return tn=='grim'||tn=='tense'?'alarm':'ledger';
  return {grim:'elegy',tense:'alarm',hopeful:'warm',upbeat:'bright'}[tn]||'report'};

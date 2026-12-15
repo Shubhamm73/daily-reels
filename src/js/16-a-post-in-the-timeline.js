@@ -5,20 +5,20 @@ const stale=()=>!!state.data.date&&state.data.date<today();
 const longDay=s=>{const d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})};
 const shortWk=s=>{const d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('en-GB',{weekday:'long'})};
 const whenOf=p=>p._k=='poems'?'Sit with this':p.d&&p.d!==state.data.date?dayName(p.d):p.when?String(p.when).split(',')[0]:stale()?dayName(state.data.date):'Today';
-function partsOf(p){const dt=p.dt||{};return 1+(dt.d?1:0)+(dt.n||(p.v&&p.v.k&&p._k!='poems')?1:0)+(dt.w||p.why||p.take?1:0)+(p._k=='lessons'||LINKS(p).length?1:0)}
+function partsOf(p){const dt=p.dt||{};return 1+(dt.d?1:0)+(dt.n?1:0)+(dt.w||p.why||p.take?1:0)+(p._k=='lessons'||LINKS(p).length?1:0)}
 function post(p,i){const t=TOP[p._k]||TOP.news,nL=LINKS(p).length;
  const tag=p._rev?'Review':p._k=='lessons'?(SUBJ[p.tp]||'Lesson'):(p.sh||'');
  let body;
  if(p._k=='poems')body=`<div class="pq">${(p.lines||[]).map(esc).join('<br>')}<cite>${esc(String(p.by||'').split(',')[0])}</cite></div>`;
- else if(p._k=='lessons')body=`${p.hook?`<p class="hook">${esc(p.hook)}</p>`:''}<h3 class="pt">${kin(p,p.t)}</h3>`;
+ else if(p._k=='lessons')body=`${p.hook?`<p class="hook">${esc(p.hook)}</p>`:''}<h3 class="pt">${kin(p,p.t)}</h3>${verseB(p,0)}`;
  else body=`<h3 class="pt">${kin(p,p.t)}</h3><p class="pl">${hl(sents(p.b)[0]||'')}</p>`;
- const fig=`<div class="mdh${p.hero?' hero':''}" data-a="1"></div>`,fts=p._k=='news'||p._k=='markets'||p._k=='world'?tiles(p.facts):'';
+ const fig=`<div class="mdh${p.hero?' hero':''}" data-a="1"></div>`,fts=p._k=='news'||p._k=='markets'||p._k=='world'?(p.sb&&p.sb.length?sbB(p):tiles(p.facts)):'';
  const ln=nL?LINKS(p)[0]:null,conn=nL?`<div class="conn">${ic('link')}<span>Connects to <b>${esc(byKey[ln.to].sh||byKey[ln.to].t)}</b>${nL>1?` and ${nL-1} more`:''}</span></div>`:'';
  const sn=state.f=='archive'&&seen[p.id]?`<span class="sn">${ic('chk')}Watched</span>`:'';
- return `<article class="post${nL?' thr':''}" data-id="${esc(p.id)}" style="${vars(t)};${fontVars(p)}" tabindex="0"><div class="av">${ic(t.ic)}</div><div class="pb">
- <div class="ph1"><b>${esc(t.n)}</b><span class="hd">@${t.h}</span><span>·</span><span class="wh">${esc(whenOf(p))}</span>${tag?`<span>·</span><span class="tg">${esc(tag)}</span>`:''}${sn}</div>
+ return `<article class="post ${areaOf(p)}${nL?' thr':''}" data-id="${esc(p.id)}" style="${vars(t)};${fontVars(p)}" tabindex="0"><div class="av">${ic(t.ic)}</div><div class="pb">
+ <div class="ph1"><b>${esc(t.n)}</b><span class="hd">@${t.h}</span><span>·</span><span class="wh">${esc(whenOf(p))}</span>${tag?`<span>·</span><span class="tg">${esc(tag)}</span>`:''}${stTag(p)}${sn}</div>
  ${body}${fig}${fts}${conn}
- <div class="acts"><button class="act dd" aria-label="Open the full story">${ic('book')}<span>${partsOf(p)} parts</span></button>${p.tp=='poem'?'':p.q?`<button class="act qz" aria-label="Take the quiz">${ic('target')}<span>Quiz</span></button>`:`<button class="act nb" aria-label="See the numbers">${ic('chart')}<span>Numbers</span></button>`}<button class="act sv${saved[p.id]?' on':''}" aria-label="Save" aria-pressed="${!!saved[p.id]}">${ic('heartf')}</button><button class="act sh" aria-label="Share">${ic('share')}</button></div></div></article>`}
+ <div class="acts"><button class="act dd" aria-label="Open the full story">${ic('book')}<span>${partsOf(p)} parts</span></button>${p.tp=='poem'?'':p.q?`<button class="act qz" aria-label="Take the quiz">${ic('target')}<span>Quiz</span></button>`:p.dt&&p.dt.n?`<button class="act nb" aria-label="See the numbers">${ic('chart')}<span>Numbers</span></button>`:''}<button class="act sv${saved[p.id]?' on':''}" aria-label="Save" aria-pressed="${!!saved[p.id]}">${ic('heartf')}</button><button class="act sh" aria-label="Share">${ic('share')}</button></div></div></article>`}
 function briefCard(N){const g=doneToday(),st=streak();
  return `<section class="brief" data-id="cover" style="${vars(TOP.news)}">${stale()?`<small>Latest edition · ${esc(longDay(state.data.date))}</small><h3>${N.length?`Here’s ${esc(shortWk(state.data.date))}’s world.`:'You’re all caught up.'}</h3><p class="bold">Today’s edition (${esc(longDay(today()))}) isn’t out yet, so you’re reading ${esc(shortWk(state.data.date))}’s stories.</p>`:`<small>${esc(longDay(state.data.date))}</small><h3>${N.length?'Here’s your world today.':'You’re all caught up.'}</h3>`}${N.length?`<ol>${N.slice(0,3).map((p,i)=>`<li data-id="${esc(p.id)}"><b>0${i+1}</b><span>${esc(p.t)}</span></li>`).join('')}</ol>`:''}
  <div class="bst"><span><b>${st}</b> day streak</span><span><b>${Math.min(g,GOAL)}/${GOAL}</b> quiz answers right today</span><span><b>${Object.keys(seen).length}</b> watched</span></div></section>`}

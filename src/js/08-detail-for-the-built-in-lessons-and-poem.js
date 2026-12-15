@@ -6,7 +6,7 @@ try{for(const g of ['news','markets','world'])(DATA[g]||[]).forEach(c=>{if(c&&!c
 const SDT=v=>{if(!v||typeof v!='object')return undefined;const s=(x,n)=>typeof x=='string'?x.slice(0,n):'';
  const A=(a,n,m)=>Array.isArray(a)?a.filter(x=>typeof x=='string'&&x).slice(0,n).map(x=>x.slice(0,m)):[];const o={};
  if(v.d&&typeof v.d=='object'&&(v.d.p||v.d.pts))o.d={h:s(v.d.h,40),p:s(v.d.p,560),pts:A(v.d.pts,4,170)};
- if(v.n&&typeof v.n=='object'){const f=Array.isArray(v.n.f)?v.n.f.filter(x=>Array.isArray(x)&&x.length>1).slice(0,4).map(x=>[s(String(x[0]),26),s(String(x[1]),22)]):[];if(f.length||v.n.p)o.n={h:s(v.n.h,40),f,p:s(v.n.p,320)}}
+ if(v.n&&typeof v.n=='object'){const f=Array.isArray(v.n.f)?v.n.f.filter(x=>Array.isArray(x)&&x.length>1).slice(0,4).map(x=>[s(String(x[0]),26),s(String(x[1]),22)]):[];const vs=Array.isArray(v.n.vs)&&v.n.vs.length==2?v.n.vs.map(x=>[s(String((x||[])[0]??''),22),s(String((x||[])[1]??''),12)]):undefined;if(f.length||v.n.p||vs)o.n={h:s(v.n.h,40),f,p:s(v.n.p,320),vs}}
  if(v.w&&typeof v.w=='object'){const pts=A(v.w.pts,4,170);if(pts.length)o.w={h:s(v.w.h,40),pts}}
  o.s=Array.isArray(v.s)?v.s.filter(x=>Array.isArray(x)&&typeof x[1]=='string'&&/^https:\/\/[^\s<>"']+$/.test(x[1])).slice(0,3).map(x=>[s(x[0],40),x[1]]):[];
  return o.d||o.n||o.w?o:undefined};

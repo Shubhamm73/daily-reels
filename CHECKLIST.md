@@ -44,17 +44,19 @@ Testing limits: cloud Chrome only, 60 Hz. Real Samsung S23 Ultra, real Safari an
 Root cause, from the Gansu quake story: every part (headline, hook, text, number strip, chart, Why it matters, each story part) is written to stand on its own, so each restates the main facts; the app builds every picture from the number strip and the chart, so pictures draw numbers the card already shows; nothing checks for repeats, and check_day even requires a key number on every news card; the 6:40 AM refresh follows those rules. Mockup first, at mockup/ on the site (not part of the app). Nothing below is built until Shubham approves the mockup.
 
 - [x] Mockup: one fact, one place, with a formatting kit and a style per mood (disaster, markets, world affairs, good news, lesson, poem), built from real 15 Dec stories.
-- [ ] 24. Rulebook: the one-job rule (each fact in one place) and the formatting kit in DATA-SPEC and QUALITY-RULES, with the mood styles.
-- [ ] 25. Day checker: fail a card when a number, name or phrase repeats across its parts; stop requiring a key number on every news card.
+- [x] 24. Rulebook: the one-job rule (each fact in one place) and the formatting kit in DATA-SPEC and QUALITY-RULES, with the mood styles.
+- [x] 25. Day checker: fail a card when a number, name or phrase repeats across its parts; stop requiring a key number on every news card.
   Shubham's answer (15 Dec): no numbers in headlines. The checker fails a headline with a number; each number lives in the picture, text or strip instead.
-- [ ] 26. Pictures: stop drawing the number strip into the picture; each picture shows what the text can't (a split, a change, a comparison, a timeline).
-- [ ] 27. New pieces in the app: status tag, two sources side by side, who-said-what lines, term and meaning, scoreboard, Remember line, glossary.
-- [ ] 28. A mood style for each kind of card, as approved in the mockup.
-  Shubham's answers (15 Dec): each area marks key words, key points, numbers and quotes its own way (see the box under each mood in the mockup); number strip only when it holds numbers said nowhere else; mood styles as shown; rewrite 13 to 15 Dec too. Waiting on his yes to the per-area marking before building.
-- [ ] 29. Rewrite 13, 14 and 15 Dec and the built-in lessons and poems to the new rule (only if Shubham says yes).
-- [ ] 30. The 6:40 AM refresh writes each new day this way, and the checker blocks a repeat before it goes live.
-- [ ] 31. Check every card at phone, tablet and laptop sizes; the screen check counts repeats.
-- [ ] 32. Small fix found on the way: the offline helper (sw.js) saves any page you open (like the mockup) as the app's offline copy; it should save only the app's own page.
+- [x] 26. Pictures: stop drawing the number strip into the picture; each picture shows what the text can't (a split, a change, a comparison, a timeline).
+- [x] 27. New pieces in the app: status tag, two sources side by side, who-said-what lines, term and meaning, scoreboard, Remember line, glossary.
+- [x] 28. A mood style for each kind of card, as approved in the mockup.
+  Shubham's answers (15 Dec): each area marks key words, key points, numbers and quotes its own way (see the box under each mood in the mockup); number strip only when it holds numbers said nowhere else; mood styles as shown; rewrite 13 to 15 Dec too. He typed "Build it as shown" (15 Dec, 4:28 PM).
+- [x] 29. Rewrite 13, 14 and 15 Dec and the built-in lessons and poems to the new rule (only if Shubham says yes).
+- [x] 30. The 6:40 AM refresh writes each new day this way, and the checker blocks a repeat before it goes live.
+- [x] 31. Check every card at phone, tablet and laptop sizes; the screen check counts repeats.
+- [x] 32. Small fix found on the way: the offline helper (sw.js) saves any page you open (like the mockup) as the app's offline copy; it should save only the app's own page.
+- [x] 33. Shastras and Vedas (Shubham, 15 Dec, voice): one combined lesson topic (`veda`) with its own saffron style, in the checker, rulebook (DATA-SPEC 5.4) and daily feed. Each card shows a real verse in Devanagari with transliteration, meaning and citation (text, chapter, verse), checked against two sources and never invented, plus 2 to 5 key terms in Devanagari with transliteration and meaning; the checker enforces all of it. First cards: Rig Veda 1.164.46 (14 Dec) and Bhagavad Gita 2.47 (15 Dec). Devanagari font: Noto Serif Devanagari (open licence).
+- [x] 34. No duplication in any topic (Shubham, 15 Dec, voice): no story, teaching, verse or world card repeats within a day or the last 60 days; world cards are no longer copied forward. The checker enforces it (keys, shared four-word phrases, shared exact figures, verse citations).
 
 ## Standing rules
 - All art original: no photos, no copied artwork, no X or Twitter branding.

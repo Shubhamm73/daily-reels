@@ -20,8 +20,10 @@ VOCAB = json.load(open(os.path.join(ROOT, 'scripts', 'vocab.json'), encoding='ut
 
 FIRST_DAILY = '2026-12-15'  # first day written in format 2 by the daily process
 KINDS = ['news', 'markets', 'world', 'lessons', 'poems']
-COUNTS = {'news': (8, 10), 'markets': (5, 7), 'world': (5, 12), 'lessons': (13, 17), 'poems': (2, 3)}
-LESSON_TOPICS = 'micro game psych pers ethics math cs ai ml philo'.split()
+COUNTS = {'news': (8, 10), 'markets': (5, 7), 'world': (0, 5), 'lessons': (13, 17), 'poems': (2, 3)}
+LESSON_TOPICS = 'micro game psych pers ethics math cs ai ml philo veda'.split()
+DEVA = re.compile(r'[\u0900-\u097F]')
+VERSE_SRC = re.compile(r"^[A-Z][A-Za-z' -]{2,40} \d{1,3}(\.\d{1,4}){1,2}$")
 TP_OF = {'news': {'news'}, 'markets': {'markets'}, 'world': {'world'}, 'poems': {'poem'}, 'lessons': set(LESSON_TOPICS)}
 TONES = set(VOCAB['tones']) | {'steady'}
 MOODS = {'markets': {'up', 'down', 'flat'}, 'news': {'good', 'bad', 'tense', 'neutral'}, 'world': {'good', 'bad', 'tense', 'neutral'},
@@ -427,17 +429,16 @@ def check_cards(D):
                     D.bad(w, f'fact {f!r} must be [label, value]')
                 elif len(str(f[0])) > 14 or len(str(f[1])) > 12:
                     D.bad(w, f'fact {f!r} too long (label 14, value 12)')
-            v = c.get('v') or {}
-            nums = [i for i in ((v.get('items') or []) + (v.get('tiles') or [])) if isinstance(i, dict) and re.search(r'\d', str(i.get('v', '')))]
-            if not facts and not nums and not re.search(r'\d', str(v.get('v', ''))):
-                D.bad(w, 'the picture needs a key number: give facts, or v with numbers (DATA-SPEC 6.5)')
             dt = c.get('dt') or {}
             dd = dt.get('d') or {}
             if dd:
-                if not 300 <= len(dd.get('p', '')) <= 460:
-                    D.bad(w, f'dt.d.p is {len(dd.get("p", ""))} characters; allowed 300-460')
-                if not 3 <= len(dd.get('pts') or []) <= 4:
-                    D.bad(w, 'dt.d.pts needs 3-4 points')
+                # round 5: a section keeps only what is said nowhere else, so it may be short or have no paragraph
+                if len(dd.get('p', '')) > 460:
+                    D.bad(w, f'dt.d.p is {len(dd.get("p", ""))} characters; at most 460')
+                if len(dd.get('pts') or []) > 4:
+                    D.bad(w, 'dt.d.pts has at most 4 points')
+                if not dd.get('p') and not dd.get('pts'):
+                    D.bad(w, 'dt.d has neither p nor pts; leave dt.d out instead')
         if kind == 'lessons':
             q = c.get('q')
             if not (isinstance(q, dict) and isinstance(q.get('o'), list) and 3 <= len(q['o']) <= 4
@@ -448,6 +449,10 @@ def check_cards(D):
             for f in ('hook', 'b', 'take', 'try'):
                 if not c.get(f):
                     D.bad(w, f'lesson missing {f}')
+            if c.get('tp') == 'veda':
+                check_veda(D, w, c)
+            elif c.get('vr') or c.get('sk'):
+                D.bad(w, 'vr (verse) and sk (Sanskrit terms) are for Shastras and Vedas cards (tp veda) only')
         if kind == 'poems':
             lines = c.get('lines')
             if not isinstance(lines, list) or not 2 <= len(lines) <= 6:
@@ -535,8 +540,6 @@ def check_against_past(D):
             yfx.setdefault(c.get('tp'), set()).add(c.get('fx'))
     for kind, i, c in cards(d):
         w = where(kind, i, c)
-        if kind == 'world':
-            continue  # world cards keep their keys and are copied forward
         if c.get('key') in hkeys:
             D.bad(w, 'key was already used on an earlier day')
         fp = set(fingerprint(str(c.get('t', ''))))
@@ -622,6 +625,331 @@ def check_emphasis(D):
             D.bad(w, 'a quote needs the source it was read in, listed in s (QUALITY-RULES 2 and 6a)')
 
 
+# ---------- one fact, one place (DATA-SPEC 5.2, QUALITY-RULES 6b) ----------
+# A number or a phrase lives in one part of a card. The headline carries no numbers.
+NUM = re.compile(r'(?<![\w.\-/])[+\-−]?[$₹€£]?\d[\d,]*(?:[.:]\d+)?(?![\w])')
+HEAD_NUM = re.compile(r'(?<![\w.\-/])[+\-−]?[$₹€£]?\d[\d,]*(?:[.:]\d+)?%?(?![\w\-])')
+WORD = re.compile(r"[a-z0-9À-ɏ]+(?:['’][a-z]+)?")
+NGRAM = 4
+
+
+def _plain(t):
+    return str(t or '').replace('*', '')
+
+
+# numbers that are part of a name, not a figure: S&P 500, Nifty 50, Voyager 1, Boeing 737-400
+NAME_NUM = re.compile(r'\b(?:S&P|Nifty|Nikkei|FTSE|Sensex|Russell|Stoxx|DAX|CAC|Voyager|Boeing|Airbus|Dash|Ascend|Gemini|GPT|Claude|Llama|Apollo|Artemis|Chandrayaan|Gaganyaan)\s\d[\d\-]*(?![\d.,%])|\b\d+-(?:year|month|week|day|party)\b')
+
+
+def _nums(t):
+    out = set()
+    for m in NUM.finditer(NAME_NUM.sub(' ', _plain(t))):
+        raw = m.group(0)
+        core = re.sub(r'^[+\-−]?[$₹€£]?', '', raw).replace(',', '')
+        if ':' in core:
+            out.add(core)
+            continue
+        try:
+            n = float(core)
+        except ValueError:
+            continue
+        # small whole counts (0-9) are too common to tell apart; everything else must live in one place
+        if n.is_integer() and n < 10 and '.' not in core:
+            continue
+        out.add(('%g' % n))
+    return out
+
+
+def _grams(t):
+    w = WORD.findall(_plain(t).lower().replace('’', "'"))
+    g = set()
+    for i in range(len(w) - NGRAM + 1):
+        seg = w[i:i + NGRAM]
+        if sum(1 for x in seg if x not in STOP and not x.isdigit()) >= 2:
+            g.add(' '.join(seg))
+    return g
+
+
+def _chart_text(v):
+    """Numbers and words a chart draws."""
+    if not isinstance(v, dict):
+        return ''
+    bits = []
+    for k in ('v', 'l', 'sub', 'from', 'to', 'c', 'cl'):
+        if v.get(k) is not None:
+            bits.append(str(v[k]))
+    for k in ('items', 'tiles', 'pts', 'rows', 'marks'):
+        for it in v.get(k) or []:
+            if isinstance(it, dict):
+                bits += [str(it.get(x)) for x in ('l', 'v', 'a', 'b', 's', 'c', 'la', 'lb') if it.get(x) is not None]
+            else:
+                bits.append(str(it))
+    return ' '.join(bits)
+
+
+def places_of(kind, c):
+    """Every part of a card a reader sees, as (name, text)."""
+    P = []
+    add = lambda n, t: P.append((n, t)) if t not in (None, '') else None
+    # a hook is only shown on lessons; news, markets and world cards open on the headline
+    for f in ('t', 'hook', 'b', 'why', 'take', 'try', 'st'):
+        if f == 'hook' and kind != 'lessons':
+            continue
+        add(f, c.get(f) if isinstance(c.get(f), str) else None)
+    for i, f in enumerate(c.get('facts') or []):
+        if isinstance(f, list):
+            add(f'facts[{i}]', ' '.join(map(str, f)))
+    for i, r in enumerate(c.get('sb') or []):
+        if isinstance(r, dict):
+            add(f'sb[{i}]', ' '.join(str(r.get(x, '')) for x in ('l', 'v', 'ex', 'n')))
+    v = c.get('v')
+    if isinstance(v, dict):
+        add('picture (v)', _chart_text(v))
+        add('picture caption (v.cap)', v.get('cap'))
+    q = c.get('qt')
+    if isinstance(q, dict):
+        add('qt', q.get('q'))
+    for i, x in enumerate(c.get('said') or []):
+        if isinstance(x, dict):
+            add(f'said[{i}]', x.get('w'))
+    tm = c.get('term')
+    if isinstance(tm, dict):
+        add('term', tm.get('m'))
+    if kind == 'poems':
+        add('lines', ' '.join(map(str, c.get('lines') or [])))
+        for i, g in enumerate(c.get('gl') or []):
+            if isinstance(g, list):
+                add(f'gl[{i}]', ' '.join(map(str, g)))
+    dt = c.get('dt') or {}
+    d = dt.get('d') or {}
+    add('dt.d.p', d.get('p'))
+    for i, x in enumerate(d.get('pts') or []):
+        add(f'dt.d.pts[{i}]', x)
+    n = dt.get('n') or {}
+    for i, f in enumerate(n.get('f') or []):
+        if isinstance(f, list):
+            add(f'dt.n.f[{i}]', ' '.join(map(str, f)))
+    add('dt.n.p', n.get('p'))
+    if isinstance(n.get('v'), dict):
+        add('dt.n.v', _chart_text(n['v']))
+    for i, f in enumerate(n.get('vs') or []):
+        if isinstance(f, list):
+            add(f'dt.n.vs[{i}]', ' '.join(map(str, f)))
+    for i, x in enumerate((dt.get('w') or {}).get('pts') or []):
+        add(f'dt.w.pts[{i}]', x)
+    return P
+
+
+def check_one_place(D):
+    for kind, i, c in cards(D.d):
+        w = where(kind, i, c)
+        t = c.get('t')
+        if isinstance(t, str):
+            # a plain number right after a capitalised word is part of a name (Voyager 1, Nifty 50, S&P 500)
+            hn = [m.group(0) for m in HEAD_NUM.finditer(t)
+                  if not (re.fullmatch(r'\d+', m.group(0)) and re.search(r'(?:^|\s)[A-Z][\w&]*\s$', t[:m.start()]))]
+            if hn:
+                D.bad(w, f'headline has a number ({", ".join(hn)}); headlines carry no numbers, put it in the picture, strip or text (DATA-SPEC 5.2)')
+        P = places_of(kind, c)
+        seen_n, seen_g = {}, {}
+        for name, txt in P:
+            base = re.sub(r'\[\d+\]$', '', name)  # points of one list count as one place
+            for n in sorted(_nums(txt)):
+                if n in seen_n and seen_n[n] != base:
+                    D.bad(w, f'number {n} is in both {seen_n[n]} and {name}; say it in one place (DATA-SPEC 5.2)')
+                else:
+                    seen_n.setdefault(n, base)
+            if name in ('picture (v)',):
+                continue  # chart labels are single words; phrases are checked in text
+            for g in sorted(_grams(txt)):
+                if g in seen_g and seen_g[g] != base:
+                    D.bad(w, f'the words "{g}" are in both {seen_g[g]} and {name}; say it in one place (DATA-SPEC 5.2)')
+                else:
+                    seen_g.setdefault(g, base)
+
+
+# ---------- nothing repeats across topics or days (DATA-SPEC 9) ----------
+DISTINCT = re.compile(r'^(?:\d+\.\d{2,}|\d{5,}(?:\.\d+)?)$')
+CHARTS = {'picture (v)', 'dt.n.v'}
+SAME_TEXT = 3  # shared 4-word phrases that make two cards the same story
+
+
+def _figures(txt):
+    """Figures exact enough that two cards sharing one are saying the same thing: 24.61, 84602.6, 110000."""
+    # four or more significant digits: 24.61, 84602.6, 110000 is round and so left out; 2.89 is too short to tell apart
+    return {n for n in _nums(txt) if DISTINCT.match(n) and not re.fullmatch(r'\d+0{3,}', n)
+            and len(re.sub(r'^[0.]+', '', n).replace('.', '')) >= 4}
+
+
+def _story(kind, c):
+    txt = ' '.join(str(c.get(f) or '') for f in ('t', 'b'))
+    if kind == 'poems':
+        txt += ' ' + ' '.join(map(str, c.get('lines') or []))
+    vr = c.get('vr')
+    if isinstance(vr, dict):
+        tr = vr.get('tr') or ''
+        txt += ' ' + (' '.join(map(str, tr)) if isinstance(tr, list) else str(tr))
+    return _grams(txt)
+
+
+def check_no_repeats(D):
+    d = D.d
+    ds = d.get('date')
+    mk = d.get('markets') or []
+    snap = mk[0].get('key') if mk and isinstance(mk[0], dict) else None
+    C = [(kind, i, c) for kind, i, c in cards(d)]
+    # 1. two cards on one day
+    info = []
+    for kind, i, c in C:
+        figs = {}
+        for name, txt in places_of(kind, c):
+            base = re.sub(r'\[\d+\]$', '', name)
+            if c.get('key') == snap and base in CHARTS:
+                continue  # the snapshot board is the one place for closing levels; checked against text below
+            for n in _figures(txt):
+                figs.setdefault(n, base)
+        info.append((kind, i, c, figs, _story(kind, c)))
+    for a in range(len(info)):
+        ka, ia, ca, fa, ga = info[a]
+        for b in range(a + 1, len(info)):
+            kb, ib, cb, fb, gb = info[b]
+            both = sorted(set(fa) & set(fb))
+            if both:
+                D.bad(where(kb, ib, cb), f'figure {", ".join(both[:3])} is also on {ca.get("key")}; each figure lives on one card (DATA-SPEC 9)')
+            if len(ga & gb) >= SAME_TEXT:
+                D.bad(where(kb, ib, cb), f'tells the same story as {ca.get("key")} ("{sorted(ga & gb)[0]}"); one card per story (DATA-SPEC 9)')
+    if snap:
+        sc = mk[0]
+        board = _figures(_chart_text(sc.get('v')))
+        for kind, i, c in C:
+            if c is sc:
+                continue
+            for name, txt in places_of(kind, c):
+                if re.sub(r'\[\d+\]$', '', name) in CHARTS:
+                    continue
+                rep = sorted(board & _figures(txt))
+                if rep:
+                    D.bad(where(kind, i, c), f'{name} repeats {", ".join(rep[:3])} from the markets snapshot board; say what moved it, not the level (DATA-SPEC 9)')
+    # 2. against earlier days
+    if not isinstance(ds, str):
+        return
+    seen_src = {}
+    for p in past_days(ds, 60):
+        pd = p.get('date', '?')
+        for kind, i, c in cards(p):
+            g = _story(kind, c)
+            vr = c.get('vr')
+            if isinstance(vr, dict) and vr.get('src'):
+                seen_src.setdefault(str(vr['src']).strip().lower(), (c.get('key'), pd))
+            for kind2, i2, c2 in C:
+                if c2.get('key') == c.get('key'):
+                    D.bad(where(kind2, i2, c2), f'already ran on {pd}; a card never repeats, world cards included (DATA-SPEC 9)')
+                    continue
+                sh = _story(kind2, c2) & g
+                if len(sh) >= SAME_TEXT:
+                    D.bad(where(kind2, i2, c2), f'repeats {c.get("key")} from {pd} ("{sorted(sh)[0]}"); tell only what is new (DATA-SPEC 9)')
+    for kind, i, c in C:
+        vr = c.get('vr')
+        if isinstance(vr, dict) and str(vr.get('src') or '').strip().lower() in seen_src:
+            k, pd = seen_src[str(vr['src']).strip().lower()]
+            D.bad(where(kind, i, c), f'verse {vr["src"]} already ran on {pd} ({k}); pick another (DATA-SPEC 5.4)')
+
+
+# ---------- the pieces each area can use (DATA-SPEC 5.3) ----------
+SB_R = {'beat', 'miss', 'met'}
+
+
+def check_veda(D, w, c):
+    """Shastras and Vedas (DATA-SPEC 5.4): a real verse, cited, in Devanagari with transliteration and meaning,
+    and 2 to 5 key terms in Devanagari with transliteration and a short meaning."""
+    vr = c.get('vr')
+    if not isinstance(vr, dict):
+        D.bad(w, 'a Shastras and Vedas card needs vr: the verse it teaches (DATA-SPEC 5.4)')
+    else:
+        dv, tr = vr.get('dv'), vr.get('tr')
+        if not (isinstance(dv, list) and 1 <= len(dv) <= 4 and all(isinstance(x, str) and DEVA.search(x)
+                                                                    and not re.search(r'[A-Za-z]', x) for x in dv)):
+            D.bad(w, 'vr.dv is the verse in Devanagari: 1 to 4 lines, Devanagari only')
+        if not (isinstance(tr, list) and isinstance(dv, list) and len(tr) == len(dv)
+                and all(isinstance(x, str) and x.strip() and not DEVA.search(x) for x in tr)):
+            D.bad(w, 'vr.tr is the transliteration (IAST), one Roman line for each Devanagari line')
+        if not (isinstance(vr.get('en'), str) and 20 <= len(vr['en']) <= 420):
+            D.bad(w, 'vr.en is the meaning in English (20 to 420 characters)')
+        if not (isinstance(vr.get('src'), str) and VERSE_SRC.match(vr['src'])):
+            D.bad(w, 'vr.src cites the verse as text name and number, such as "Rig Veda 1.164.46" or "Bhagavad Gita 2.47"')
+        if vr.get('by') is not None and not (isinstance(vr['by'], str) and 3 <= len(vr['by']) <= 80):
+            D.bad(w, 'vr.by credits the translation used (3 to 80 characters)')
+    srcs = [x for x in (c.get('s') or []) if isinstance(x, list) and len(x) > 1 and str(x[1]).startswith('https://')]
+    if len(srcs) < 2:
+        D.bad(w, 'a Shastras and Vedas card lists at least 2 sources in s, where the verse text was checked (never from memory)')
+    sk = c.get('sk')
+    if not (isinstance(sk, list) and 2 <= len(sk) <= 5):
+        D.bad(w, 'sk is 2 to 5 key terms, each [Devanagari, transliteration, short meaning]')
+    else:
+        for x in sk:
+            if not (isinstance(x, list) and len(x) == 3 and all(isinstance(y, str) and y.strip() for y in x)):
+                D.bad(w, 'each sk term is [Devanagari, transliteration, short meaning]')
+            elif not DEVA.search(x[0]) or re.search(r'[A-Za-z]', x[0]):
+                D.bad(w, f'sk term {x[0]!r}: the first part is the word in Devanagari')
+            elif DEVA.search(x[1]) or DEVA.search(x[2]):
+                D.bad(w, f'sk term {x[0]!r}: transliteration and meaning are in Roman script')
+            elif len(x[0]) > 30 or len(x[1]) > 40 or not 3 <= len(x[2]) <= 80:
+                D.bad(w, f'sk term {x[0]!r}: word <=30, transliteration <=40, meaning 3-80 characters')
+    for f in ('t', 'hook', 'b', 'take', 'try'):
+        if DEVA.search(str(c.get(f) or '')):
+            D.bad(w, f'{f} stays in Roman script; Devanagari goes in vr.dv and sk only')
+
+
+def check_pieces(D):
+    for kind, i, c in cards(D.d):
+        w = where(kind, i, c)
+        news_like = kind in ('news', 'markets', 'world')
+        st = c.get('st')
+        if st is not None:
+            if not news_like:
+                D.bad(w, 'st (status tag) is for news, markets and world cards')
+            elif not isinstance(st, str) or not 3 <= len(st) <= 24:
+                D.bad(w, 'st is a status tag of 3 to 24 characters, such as "Early count" or "Not signed yet"')
+        said = c.get('said')
+        if said is not None:
+            if not news_like or not isinstance(said, list) or not 1 <= len(said) <= 3:
+                D.bad(w, 'said is 1 to 3 who-said-what lines, on news, markets or world cards')
+            else:
+                for x in said:
+                    if not (isinstance(x, dict) and isinstance(x.get('by'), str) and 2 <= len(x['by']) <= 40
+                            and isinstance(x.get('w'), str) and 10 <= len(x['w']) <= 140):
+                        D.bad(w, 'each said line is {"by": who (2-40), "w": what they said in our words (10-140), "r": optional role or where (<=40)}')
+                    elif re.search(r'[“”*]', x['w']) or len(str(x.get('r', ''))) > 40:
+                        D.bad(w, 'said.w is a paraphrase: no quote marks or stars; said.r at most 40 characters')
+                if not (c.get('s') or []):
+                    D.bad(w, 'said lines need the sources they were read in, listed in s')
+        sb = c.get('sb')
+        if sb is not None:
+            if kind != 'markets' or not isinstance(sb, list) or not 1 <= len(sb) <= 3:
+                D.bad(w, 'sb (scoreboard) is 1 to 3 rows, on markets cards only')
+            else:
+                for r in sb:
+                    if not (isinstance(r, dict) and isinstance(r.get('l'), str) and len(r['l']) <= 18 and isinstance(r.get('v'), str)
+                            and len(r['v']) <= 10 and r.get('r') in SB_R and len(str(r.get('ex', ''))) <= 12 and len(str(r.get('n', ''))) <= 20):
+                        D.bad(w, 'each sb row is {"l": label <=18, "v": actual <=10, "ex": expected <=12, "r": beat/miss/met, "n": note <=20}')
+            if c.get('facts'):
+                D.bad(w, 'a card with a scoreboard (sb) has no facts strip; the scoreboard takes its place')
+        tm = c.get('term')
+        if tm is not None and not (isinstance(tm, dict) and isinstance(tm.get('w'), str) and 2 <= len(tm['w']) <= 30
+                                   and isinstance(tm.get('m'), str) and 10 <= len(tm['m']) <= 120 and '*' not in tm['m']):
+            D.bad(w, 'term is {"w": the word (2-30), "m": its meaning in plain words (10-120)}')
+        vs = ((c.get('dt') or {}).get('n') or {}).get('vs')
+        if vs is not None and not (isinstance(vs, list) and len(vs) == 2 and all(isinstance(x, list) and len(x) == 2
+                                   and len(str(x[0])) <= 22 and len(str(x[1])) <= 12 for x in vs)):
+            D.bad(w, 'dt.n.vs is two [source, value] pairs (source <=22, value <=12) for sources that disagree')
+        gl = c.get('gl')
+        if gl is not None and not (kind == 'poems' and isinstance(gl, list) and 1 <= len(gl) <= 5 and all(
+                isinstance(x, list) and len(x) == 2 and len(str(x[0])) <= 16 and len(str(x[1])) <= 24 for x in gl)):
+            D.bad(w, 'gl (glossary) is 1 to 5 [word <=16, meaning <=24] pairs, on poems only')
+        if kind in ('news', 'markets', 'world') and isinstance(c.get('take'), str) and len(c['take']) > 199:
+            D.bad(w, 'take (Remember line) is at most 199 characters')
+
+
 def check(path, raw=None):
     try:
         if raw is None:
@@ -646,6 +974,9 @@ def check(path, raw=None):
     check_text(D)
     check_emphasis(D)
     check_cards(D)
+    check_pieces(D)
+    check_one_place(D)
+    check_no_repeats(D)
     check_against_past(D)
     return D
 

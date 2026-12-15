@@ -79,7 +79,7 @@ const LKEY=[[/earthquake|quake|tremor/,'quake'],[/famine|hunger|food/,'bowl'],[/
  [/stocks fell|fell|drop|slide|slump|plunge|lower/,'down'],[/rise|rose|jump|gain|record high|rally/,'up']];
 const LSC={chip:'chip',oil:'barrel',capitol:'dome',vote:'ballot',dig:'pyramid',blast:'burst',space:'planet',climate:'leaf',deal:'link',peace:'leaf',market:'bars',dial:'gauge',
  council:'seats',bubbles:'globe',levers:'scale',bond:'pct',flows:'ship',strait:'ship',piles:'gold',bank:'bank',map:'globe'};
-const LSUBJ={micro:'coin',money:'coin',game:'target',psych:'spiral',pers:'chat',ethics:'scale',math:'sigma',stat:'bars',cs:'code',ai:'chip',ml:'tree',philo:'book',hist:'hourglass',power:'bolt',bio:'leaf',phys:'atom'};
+const LSUBJ={micro:'coin',money:'coin',game:'target',psych:'spiral',pers:'chat',ethics:'scale',math:'sigma',stat:'bars',cs:'code',ai:'chip',ml:'tree',philo:'book',veda:'book',hist:'hourglass',power:'bolt',bio:'leaf',phys:'atom'};
 function lIconFor(o){const T=(o.words||'').toLowerCase();for(const [re,k] of LKEY)if(re.test(T))return k;return LSC[o.base]||LSC[(o.v||{}).k]||{news:'globe',mkt:'bars',world:'globe'}[o.k]||'globe'}
 
 /* ---- the quiet backgrounds: each story gets one, chosen by its section and its own id ---- */
@@ -224,17 +224,17 @@ SC.line=o=>{const hero=o.vb==HERO_VB,top=hero?-40:0,H=hero?240:200,dy=hero?-20:0
   if(o.by)body+=lF(lT(tx,152,o.by,{fs:9.5,fw:600,op:.55,a:'start',mw:150}),.6)}
  else if(o.k=='lesson'){const v=o.v||{},k=v.k,kick=lKick(ic,o.subj||'Lesson',22,32,200);
   if(k=='steps'||k=='quad')body=kick+lChart(v,{x:22,y:56,w:316,h:124},ic);
-  else if(!LCH[k]&&(o.emb=lEmbed(v,{x:136,y:hero?-14:10,w:216,h:hero?208:182}))){const L=lWrap(v.cap||o.take||'',12,104,6);
+  else if(!LCH[k]&&(o.emb=lEmbed(v,{x:136,y:hero?-14:10,w:216,h:hero?208:182}))){const L=lWrap(v.cap||o.sh||'',12,104,6);
    body=kick+L.map((t,i)=>lF(lT(22,72+i*16,t,{fs:11.5,fw:600,op:.85,a:'start',mw:108}),.15+i*.06)).join('')+lP(`M22 ${l1(72+L.length*16)}H70`,{c:'var(--ac)',w:2,d:.4,cap:'butt'})+lF(o.emb,.2)}
   else{let left='';const n=lNumOf(v.v);
    if(k=='stat'&&n!=null)left=lFacts([[v.l||'',lFmt(n,v)]],22,70,150);
    else if(k=='donut'&&v.c)left=lFacts([[v.cl||v.cap||'',v.c]],22,70,150);
-   else{const L=lWrap(v.cap||o.take||'',12,150,5);left=L.map((t,i)=>lF(lT(22,72+i*17,t,{fs:12,fw:600,op:.85,a:'start',mw:150}),.15+i*.06)).join('')+lP(`M22 ${l1(72+L.length*17)}H90`,{c:'var(--ac)',w:2,d:.4,cap:'butt'})}
+   else{const L=lWrap(v.cap||o.sh||'',12,150,5);left=L.map((t,i)=>lF(lT(22,72+i*17,t,{fs:12,fw:600,op:.85,a:'start',mw:150}),.15+i*.06)).join('')+lP(`M22 ${l1(72+L.length*17)}H90`,{c:'var(--ac)',w:2,d:.4,cap:'butt'})}
    body=kick+left+lP('M180 40V172',{op:.12,w:.8,d:.1})+(k=='stat'&&n!=null&&!v.of?LCH.icon({},{x:194,y:40,w:144,h:120},ic):lChart(k=='stat'?{...v,l:''}:v,{x:194,y:40,w:144,h:134},ic))}}
  else{/* news, markets, world */
   const v=o.v||{},wide=!F&&(v.k=='steps'||v.k=='quad'||v.k=='levers'),fx=flip?200:22,R=flip?{x:20,y:28,w:150,h:146}:{x:192,y:28,w:148,h:146};
   if(wide)body=lKick(ic,o.kick||'',22,32,260)+lChart(v,{x:22,y:52,w:316,h:128},ic);
-  else{const L=F||[[v.l||v.cap||'',lFmt(lNumOf(v.v),v)||'']];body=lIcon(ic,fx,22,.92,{w:1.6,d:.05})+lFacts(L[0][1]?L:[[o.kick||'',o.cap||'']],fx,70,140)+lP(`M${flip?184:178} 36V170`,{op:.12,w:.8,d:.1})+lChart(v,R,ic)}}
+  else{const L=F||[[v.l||v.cap||'',lFmt(lNumOf(v.v),v)||'']],W=lWrap(v.cap||o.kick||'',12,140,5);body=lIcon(ic,fx,22,.92,{w:1.6,d:.05})+(L[0][1]?lFacts(L,fx,70,140):W.map((t,i)=>lF(lT(fx,72+i*17,t,{fs:12,fw:600,op:.85,a:'start',mw:140}),.15+i*.06)).join(''))+lP(`M${flip?184:178} 36V170`,{op:.12,w:.8,d:.1})+lChart(v,R,ic)}}
  return lBack(o,top,H)+(dy?`<g transform="translate(0 ${dy})">${body}</g>`:body)};
 
 
@@ -271,9 +271,9 @@ const artFor0=artFor;
 function lineFor(p){if(!p)return null;const g=p._k||(typeof grpOf=='function'?grpOf(p):''),a=p.art||{},words=[p.t,p.sh,a.cap,a.tag,a.l].filter(Boolean).join(' ');
  const base=SC[a.s]&&a.s!='kit'?a.s:((artFor0(p)||{}).s||'');
  if(g=='poems'){const by=String(p.by||'').split(',')[0].split('(')[0].trim();return {s:'line',k:'poem',m:a.m,words:words+' '+(p.lines||[]).join(' '),title:p.t,by:/^original/i.test(by)?'An original poem':by,id:p.id||p.t,cap:p.t}}
- if(g=='lessons')return {s:'line',k:'lesson',v:p.v||{},take:p.take,subj:(typeof SUBJ!='undefined'&&SUBJ[p.tp])||'Lesson',ic:LSUBJ[p.tp]||'bulb',id:p.id||p.t,cap:p.t};
+ if(g=='lessons')return {s:'line',k:'lesson',v:p.v||{},sh:p.sh,subj:(typeof SUBJ!='undefined'&&SUBJ[p.tp])||'Lesson',ic:LSUBJ[p.tp]||'bulb',id:p.id||p.t,cap:p.t};
  const k=g=='markets'?'mkt':g=='world'?'world':'news';
- return {s:'line',k,base,v:p.v||{},facts:(p.facts||[]).filter(f=>f&&f[1]!=null&&String(f[1]).trim()),words,kick:p.sh||'',id:p.id||p.t,cap:p.t}}
+ return {s:'line',k,base,v:p.v||{},facts:[],words,kick:p.sh||'',id:p.id||p.t,cap:p.t}}
 LIC.bulb='<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>';
 artFor=p=>{try{const t=lineFor(p);if(t)return t}catch(e){}return artFor0(p)};
 SETTING.line='any';

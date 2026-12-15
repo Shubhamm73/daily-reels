@@ -25,7 +25,7 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 
 ```
 { "fmt": 2, "date": "2026-12-15", "updated": "2026-12-15T06:55:00+05:30", "note": "...",
-  "news": [8–10], "markets": [5–7], "world": [≥5], "lessons": [13–17], "poems": [2–3] }
+  "news": [8–10], "markets": [5–7], "world": [0–5], "lessons": [13–17], "poems": [2–3] }
 ```
 
 - `fmt` — 2 for this format. Every published day is format 2 (13 and 14 Dec were redrawn on 15 Dec).
@@ -36,9 +36,9 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 
 | Field | Rule |
 |---|---|
-| `key` | lower-case slug, unique in this day and never used in history (world cards keep their key forever) |
-| `tp` | `news`, `markets`, `world`, `poem`, or a lesson topic: `micro game psych pers ethics math cs ai ml philo` |
-| `t` | headline, < 90 |
+| `key` | lower-case slug, unique in this day and never used in the last 60 days, world cards included (section 9) |
+| `tp` | `news`, `markets`, `world`, `poem`, or a lesson topic: `micro game psych pers ethics math cs ai ml philo veda` (`veda` is Shastras and Vedas, section 5.4) |
+| `t` | headline, < 90, with no numbers in it (section 5.2) |
 | `sh` | 2–3 word short name |
 | `tone` | `grim tense steady hopeful upbeat` — how the story feels; drives palette, lettering and motion strength |
 | `mood` | markets `up down flat`; news and world `good bad tense neutral`; lessons and poems `curious thinking playful tender proud calm` |
@@ -53,20 +53,25 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 
 **News and markets**: `when`, `hook` <110, `b` <380, `why` <260, `facts` (≤3 pairs, label ≤14, value ≤12),
 `v` (chart, section 8), `dt` (story page):
-- `dt.d` — `p` 300–460 characters, `pts` 3–4 items of 60–130.
-- `dt.n` — `f` 3–4 pairs (label ≤18, value ≤14), `p` 120–260, optional `v` chart.
-- `dt.w` — `pts` exactly 3 items of 60–130.
+- `dt.d` — `p` up to 460 characters and/or `pts` up to 4 items. Only what no other part says (section 5.2);
+  leave `dt.d` out rather than repeat.
+- `dt.n` — `f` up to 4 pairs (label ≤18, value ≤14), `p` up to 320, optional `vs` (section 5.3). Only numbers
+  said nowhere else on the card.
+- `dt.w` — `pts` up to 4 items of 60–130, each a new point, not a retelling of `why`.
 - `dt.s` — extra https sources.
 - `hero` — `1` on the top 3 to 5 news cards of the day. A hero card gets a bespoke composed picture
   (section 6.2) and a taller frame. At most 5 per day.
 
 **Markets**: the first card is the day's `snapshot` (chart with 8 tiles).
 
-**World**: keys persist across days and are copied forward; `rev` goes up by 1 whenever a fact changes.
-`w-levers` carries a `quad` chart pointing at 4 of today's cards (`go` = key).
+**World**: 0 to 5 cards. A world card is new each day: it is never copied forward from an earlier day,
+and its key, story and facts must not have run in the last 60 days (section 9). When a world story moves on,
+write a new card with a new key about what changed, and say nothing the earlier card said. A day with no new
+world story has no world cards; the app shows an empty World list.
 
 **Lessons**: `hook`, `b`, `take` <200, `try` <160, `q` `{q, o:[3–4 options], a:index of the right one, w:why}`, `lv` 1–3,
-`ref` (key of an earlier lesson it builds on, must exist in history). Every topic appears at least once a day.
+`ref` (key of an earlier lesson it builds on, must exist in history). Every topic appears at least once a day,
+`veda` (Shastras and Vedas) included. `veda` cards also need `vr` and `sk` (section 5.4).
 
 **Poems**: `lines` 2–6, `by` (poet, or `Original for Daily reels`), `b` <300. Roman script. Original or truly
 public domain, always attributed. Never glorifies despair, self-harm or giving up; ends on reflection,
@@ -121,6 +126,72 @@ typeface does not change.
   `qt.by` names the speaker, 2 to 80 characters. Only a quote read word for word on a page listed in
   that card's `s`, the same day. Never shorten a quote so it changes meaning, and never invent one.
 - Curly quotes must be balanced in every string.
+
+### 5.2 One fact, one place (round 5, from 15 Dec)
+
+Each fact lives in exactly one part of a card. A reader who goes headline, text, picture, number strip, story
+page should meet something new at every step, never the same fact twice.
+
+- **No numbers in headlines.** `t` names what happened in words; the number goes in the text, the picture or
+  the strip. A number that is part of a name is fine ("Voyager 1", "S&P 500", "a 10-year bond").
+- **Each number appears once on a card**: in `b`, `hook`, `why`, `take`, `facts`, the picture (`v`), `dt.d`,
+  `dt.n` or `dt.w`, but not in two of them. The picture is a place: if the chart shows 121 injured, the
+  text does not say 121.
+- **The number strip (`facts`) only carries numbers said nowhere else.** If every number already sits in the
+  text or picture, leave `facts` out.
+- **No phrase of 4 or more words repeats** across a card's parts (the quiz excepted: it tests the card).
+- **Across the day**: no two cards share an exact figure (4 or more significant digits) or tell the same story.
+  The markets snapshot (first markets card) is the one place for closing levels; other cards describe the
+  move in words or use a different figure.
+- **Each part has one job**: `b` says what happened; `why` says why it matters to the reader; `dt.d` gives
+  background not in `b`; `dt.n` gives extra numbers; `dt.w` says what to watch next; `take` is the one line
+  to keep. A part with nothing new is left out.
+
+`scripts/check_day.py` checks all of this and names the two places a repeat sits.
+
+### 5.3 More places for a fact (optional)
+
+| Field | On | Shape | Shows as |
+|---|---|---|---|
+| `st` | news, markets, world | 3–24 characters, such as `"Early count"`, `"Not signed yet"` | a small status tag beside the headline |
+| `said` | news, markets, world | 1–3 `{"by": who, "w": what they said in our words (10–140), "r": role or where (≤40)}`; needs `s` | who-said-what lines on the story page. A paraphrase: no quote marks (use `qt` for exact words) |
+| `sb` | markets | 1–3 `{"l": label ≤18, "v": actual ≤10, "ex": expected ≤12, "r": "beat"/"miss"/"met", "n": note ≤20}` | a scoreboard (results against forecasts); replaces `facts` on that card |
+| `term` | any | `{"w": the word (2–30), "m": its meaning in plain words (10–120)}` | a term and its meaning on the story page |
+| `take` | news, markets, world | < 200 | a Remember line on the story page |
+| `gl` | poems | 1–5 `[word ≤16, meaning ≤24]` | a glossary of Urdu or Hindi words under the poem |
+| `dt.n.vs` | news, markets, world | exactly 2 `[source ≤22, value ≤12]` | two sources that disagree, side by side |
+
+Each area marks key words, points, numbers and quotes its own way (the app picks the area from the card):
+disasters and grim news quiet (plain bold, grey squares, muted red numbers); markets green or red boxes with
+▲/▼; world and everyday news a blue underline with numbered points; good news a yellow marker with ticks;
+lessons a dotted purple underline with flashcards; Shastras and Vedas saffron; poems colour only. The data is
+written the same way for all of them (section 5.1); only the look differs.
+
+### 5.4 Shastras and Vedas (`tp: "veda"`, from 15 Dec)
+
+One lesson topic covering the Vedas, Upanishads, Bhagavad Gita, Shastras and related classical texts. At least
+one card a day. Each card teaches one real verse or passage, in plain words, with its Sanskrit or Hindi terms
+shown properly every time.
+
+| Field | Rule |
+|---|---|
+| `vr.dv` | the verse in Devanagari, 1–4 lines, copied exactly from a source in `s`. Devanagari only |
+| `vr.tr` | its transliteration (IAST, with diacritics), one Roman line per Devanagari line |
+| `vr.en` | the meaning in English, 20–420 characters. A public-domain translation (credit it in `vr.by`) or a plain meaning in our words (`vr.by`: "Plain meaning, not a word-for-word translation") |
+| `vr.by` | who translated it, optional, 3–80 |
+| `vr.src` | the citation: text name and number, such as `"Rig Veda 1.164.46"`, `"Bhagavad Gita 2.47"`, `"Katha Upanishad 1.2.23"` |
+| `sk` | 2–5 key terms, each `[Devanagari, transliteration, short meaning]`, such as `["कर्म", "karma", "action, work"]` |
+| `s` | at least 2 https sources where the verse text was checked, read that day |
+
+- **Never invent or reconstruct a verse, a translation or a citation.** Copy the Devanagari from a source
+  page, and check it against a second source before using it. If the two disagree or cannot be read, pick
+  another verse.
+- `t`, `hook`, `b`, `take` and `try` stay in Roman script; Devanagari goes only in `vr.dv` and `sk`.
+- Say plainly where readings differ (for example, two commentators reading a verse differently). Present
+  the text with respect: no claims that it proves science, no mockery, no preaching.
+- `b` gives the context (who says it, to whom, where); `vr.en` gives the meaning. Do not retell the verse in `b`.
+- A verse (`vr.src`) never repeats within 60 days, and no story or teaching repeats any other topic's card
+  (section 9).
 
 ## 6. Pictures: `art`
 
@@ -261,7 +332,10 @@ plain amounts as areas or in 3D.
 
 ## 9. Uniqueness
 
-- A `key` never repeats history (World now keys excepted: they are kept and copied forward).
+- **Nothing repeats** (Shubham's rule for all topics, 15 Dec): no card repeats the key or the story of any
+  card from the last 60 days, in any topic, world included. Two cards tell the same story when their headline
+  and text share 3 or more four-word phrases. A verse (`vr.src`) never repeats.
+- A `key` never repeats history.
 - A headline's fingerprint (its first 8 different content words, lower case, without possessive 's, one-letter
   words and small words such as the, of, who, how) shares at most 4 words with any earlier one.
 - A preset scene is shared by at most 2 cards a day; grim or tense cards get no cheerful scene.
@@ -297,7 +371,7 @@ QUALITY-RULES.md in the same commit.
 
 ## 11. Worked examples
 
-One real card of each kind from `data/day-2026-12-15.json`, exactly as published (it passes
+One real card of each kind from the published days (13 to 15 Dec), exactly as published after the round 5 rewrite (it passes
 `scripts/check_day.py`). Copy the shape, never the words.
 
 ### 11.1 News
@@ -364,39 +438,19 @@ A news card (hero, grim): the Gansu earthquake. Grim tone: a snowy mountain scen
     "sky": "snow",
     "tag": "Huining county, Gansu"
   },
-  "b": "The quake hit Huining county in Baiyin city at a depth of about 10 km, *killing at least 59* in Gansu and 2 in neighbouring Ningxia, with more than 121 injured. About 900 rescuers are searching in snow and sub-zero cold.",
+  "b": "The quake hit Huining county in Baiyin city at a depth of about 10 km, with more than 121 injured. About 900 rescuers are searching in snow and *sub-zero cold*.",
   "dt": {
     "d": {
       "h": "What happened",
       "p": "The quake struck Huining county, part of Baiyin city, at 5:13 a.m. local time on Monday, while most people were asleep. It was felt in Lanzhou, about 143 km away. Rural mud-brick houses collapsed, walls cracked, and roads suffered collapses and landslides. Snow has fallen in the county since December 12, and frozen mountain roads are slowing rescuers.",
       "pts": [
-        "The China Earthquake Networks Center rated it 5.8; the US Geological Survey rated it 5.4.",
         "Relief teams are sending tents, heaters and warm clothing, Seoul Economic Daily reports.",
-        "Xi Jinping ordered an all-out rescue from Miami, where he is at the G20.",
         "Rural homes in the area are often built of mud brick, which collapses easily in quakes."
       ]
     },
     "n": {
-      "f": [
-        [
-          "Magnitude (China)",
-          "5.8"
-        ],
-        [
-          "Magnitude (USGS)",
-          "5.4"
-        ],
-        [
-          "Local time",
-          "5:13 a.m."
-        ],
-        [
-          "Rescuers",
-          "~900"
-        ]
-      ],
       "h": "By the numbers",
-      "p": "The death toll rose through the day, from 39 in early reports to at least 61. Two of the dead were in Ningxia Hui Autonomous Region, next to Gansu."
+      "p": "Two of the dead were in Ningxia Hui Autonomous Region, next to Gansu."
     },
     "s": [
       [
@@ -421,14 +475,6 @@ A news card (hero, grim): the Gansu earthquake. Grim tone: a snowy mountain scen
     [
       "Dead",
       "61+"
-    ],
-    [
-      "Injured",
-      "121+"
-    ],
-    [
-      "Depth",
-      "~10 km"
     ]
   ],
   "fx": "drop/grid/blur",
@@ -454,7 +500,7 @@ A news card (hero, grim): the Gansu earthquake. Grim tone: a snowy mountain scen
     ]
   ],
   "sh": "Gansu quake",
-  "t": "A 5.8 earthquake in China’s Gansu province kills at least 61 people in freezing cold",
+  "t": "Deadly quake hits China’s Gansu province in freezing cold",
   "tone": "grim",
   "tp": "news",
   "v": {
@@ -488,39 +534,21 @@ A markets card: the US reversal on Monday. A `dbars` chart of the biggest movers
     "l": "SOX −3%",
     "s": "chip"
   },
-  "b": "The S&P 500 fell 81.59 points to 6,984.58 and the Dow lost 494.33 points, with the *Philadelphia chip index* down 3.07%. Boeing fell 5.44% and Intel 5.11%, while Tesla rose 3.84%.",
+  "b": "The S&P 500 lost 81.59 points and the Dow 494.33, with the *Philadelphia chip index* down 3.07%. Boeing and Intel fell hard, while Tesla rose.",
   "dt": {
     "d": {
       "h": "What happened",
-      "p": "Stocks rose in the morning and then sold off. CEO Economy, which tracks 44 large US companies, counted 33 that fell. Boeing closed at $151.17 and Intel at $51.86, while Tesla closed at $362.57. The small-company Russell 2000 index fell 0.97% to 2,620.58. Neither source pointed to one piece of news that turned the market.",
-      "pts": [
-        "Qualcomm fell 4.69% and Lam Research 4.21%, both tied to chip demand.",
-        "Western Digital rose 3.77%, one of the few technology shares to gain on the day.",
-        "The Dow’s 494-point drop is about 1.0%, close to the S&P 500’s fall.",
-        "Last week the S&P 500 lost 3.2% and the Dow 3.5%, so Monday added to recent losses."
-      ]
+      "p": "Stocks rose in the morning and then sold off. Boeing closed at $151.17 and Intel at $51.86, while Tesla closed at $362.57. The small-company Russell 2000 index fell 0.97% to 2,620.58. Neither source pointed to one piece of news that turned the market."
     },
     "n": {
       "f": [
         [
-          "Dow points",
-          "−494.33"
-        ],
-        [
           "Nasdaq points",
           "−279.21"
-        ],
-        [
-          "Russell 2000",
-          "−0.97%"
-        ],
-        [
-          "Tesla",
-          "+3.84%"
         ]
       ],
       "h": "By the numbers",
-      "p": "Monday’s drop came after a week in which the S&P 500 lost 3.2%. Chip shares led both moves, which puts this week’s AI-related results in focus."
+      "p": "Chip shares led both moves, which puts this week’s AI-related results in focus."
     },
     "s": [
       [
@@ -542,14 +570,6 @@ A markets card: the US reversal on Monday. A `dbars` chart of the biggest movers
     }
   },
   "facts": [
-    [
-      "S&P points",
-      "−81.59"
-    ],
-    [
-      "Chip index",
-      "−3.07%"
-    ],
     [
       "Fallers",
       "33 of 44"
@@ -582,7 +602,7 @@ A markets card: the US reversal on Monday. A `dbars` chart of the biggest movers
     ]
   ],
   "sh": "Chip slide",
-  "t": "US stocks give up early gains as chip makers drag the Nasdaq down 1.2%",
+  "t": "US stocks give up early gains as chip makers drag the Nasdaq down",
   "tone": "tense",
   "tp": "markets",
   "v": {
@@ -625,26 +645,38 @@ A markets card: the US reversal on Monday. A `dbars` chart of the biggest movers
 
 ### 11.3 World now
 
-A World now card: the UN Security Council. World cards keep their key forever and raise `rev` when a fact changes; this one draws its own `council` chart, so it carries no `art`.
+A World now card: the UN Security Council. This one draws its own `council` chart, so it carries no `art`.
 
 ```json
 {
+  "art": {
+    "cap": "The five permanent members of the Security Council",
+    "flags": [
+      "us",
+      "cn",
+      "ru",
+      "gb",
+      "fr"
+    ],
+    "s": "council",
+    "stamp": "VETO"
+  },
   "b": "The UN Security Council has 15 members. *Five are permanent*: China, France, Russia, the UK and the US. The other ten are elected by the General Assembly for two-year terms.",
   "dt": {
     "d": {
       "h": "How the veto works",
-      "p": "The Security Council is the UN body that can impose sanctions or authorise force, and its decisions bind all members. Each of its 15 members has one vote. Procedural matters need nine yes votes. Everything else needs nine yes votes with no no-vote from any of the five permanent members: China, France, Russia, the UK and the US. A permanent member that disagrees but abstains does not block a resolution.",
+      "p": "Procedural matters need nine yes votes. Everything else needs nine yes votes with no no-vote from any of the five permanent members, which is the veto. All five have used it at one time or another. A permanent member that disagrees but abstains does not block a resolution, as long as nine members still vote yes.",
       "pts": [
         "The veto does not apply to procedural matters, only to substantive decisions.",
-        "Since 2022 the General Assembly must meet within 10 working days of any veto to debate it.",
-        "Elected members need a two-thirds vote in the General Assembly, or 128 votes, even if unopposed.",
-        "More than 50 UN member states have never sat on the Council."
+        "Elected members need a two-thirds vote in the General Assembly, or 128 votes, even if they run unopposed.",
+        "More than 50 UN member states have never sat on the Council.",
+        "Kyrgyzstan, elected for 2027-28, will serve for the first time since it joined the UN in 1992."
       ]
     },
     "n": {
       "f": [
         [
-          "Africa-Asia seats",
+          "Africa and Asia",
           "5"
         ],
         [
@@ -660,7 +692,7 @@ A World now card: the UN Security Council. World cards keep their key forever an
           "1"
         ]
       ],
-      "h": "By the numbers",
+      "h": "Seats by region",
       "p": "The ten elected seats are split by region, and five are filled every year. On January 1, Austria, Portugal, Trinidad and Tobago, Zimbabwe and Kyrgyzstan replace Denmark, Greece, Pakistan, Panama and Somalia."
     },
     "s": [
@@ -669,28 +701,22 @@ A World now card: the UN Security Council. World cards keep their key forever an
         "https://www.un.org/securitycouncil/content/voting-system"
       ],
       [
-        "UN News",
-        "https://news.un.org/en/story/2026/06/1167636"
-      ],
-      [
         "Onmanorama",
         "https://www.onmanorama.com/upsc/current-affairs/2026/07/15/how-are-non-permanent-members-at-unsc-elected.html"
+      ],
+      [
+        "UN News",
+        "https://news.un.org/en/story/2026/06/1167636"
       ]
     ],
     "w": {
       "h": "What to watch",
       "pts": [
-        "India has served eight terms, most recently 2021-22, and is running for a 2028-29 seat.",
-        "India will face Tajikistan for the single Asia-Pacific seat in the vote due in June 2027.",
-        "Pakistan’s term ends on December 31; Bahrain, Colombia, DR Congo, Latvia and Liberia stay through 2027."
+        "India has served eight terms, most recently in 2021-22, and is running for a 2028-29 seat."
       ]
     }
   },
   "facts": [
-    [
-      "Members",
-      "15"
-    ],
     [
       "Permanent",
       "5"
@@ -700,22 +726,21 @@ A World now card: the UN Security Council. World cards keep their key forever an
       "2 years"
     ]
   ],
-  "fx": "rise/stars/rise",
+  "fx": "flip/grid/rise",
   "key": "w-unsc",
   "links": [
     {
       "an": 1,
-      "r": "With a permanent member at war, the Council can do little on Ukraine.",
-      "to": "ukr-xmas-truce"
+      "r": "The Iran war is the kind of crisis the Council handles.",
+      "to": "us-iran-vote"
     },
     {
-      "an": 1,
-      "r": "Russia’s war split the G20 room too.",
-      "to": "g20-putin-video"
+      "r": "Israel’s new government backs the stalled Gaza peace plan.",
+      "to": "il-pm"
     }
   ],
   "mood": "neutral",
-  "rev": 1,
+  "prop": "flags:un",
   "s": [
     [
       "United Nations",
@@ -752,7 +777,7 @@ A lesson: who really pays a tariff, tied to the day's India and US deal. One ide
   "dt": {
     "d": {
       "h": "How it works",
-      "p": "Economists call the question of who really pays a tax its incidence. The legal payer is whoever writes the cheque, but prices adjust. A seller with many other buyers, or a buyer with many other sellers, can push the cost onto the other side. A textbook case: a tariff on imported cars may fall largely on foreign carmakers, because buyers can switch to cars made at home.",
+      "p": "The legal payer is whoever writes the cheque, but prices adjust. A seller with many other buyers, or a buyer with many other sellers, can push the cost onto the other side. A textbook case: a tariff on imported cars may fall largely on foreign carmakers, because buyers can switch to cars made at home.",
       "pts": [
         "Elasticity measures how much quantity changes when price changes; the more elastic side pays less.",
         "A tariff also shields home producers, who can raise their own prices too.",
@@ -770,16 +795,11 @@ A lesson: who really pays a tariff, tied to the day's India and US deal. One ide
           "$9.40"
         ],
         [
-          "Tariff 17%",
-          "$1.60"
-        ],
-        [
           "Buyer pays",
           "$11"
         ]
       ],
-      "h": "A worked example",
-      "p": "Suppose a $10 shirt faces a 17% tariff. If buyers can switch, the exporter cuts its price to $9.40, the tariff is about $1.60, and the buyer pays $11. The buyer bears $1.00 of it and the seller $0.60."
+      "h": "A worked example"
     },
     "s": [
       [
@@ -823,7 +843,6 @@ A lesson: who really pays a tariff, tied to the day's India and US deal. One ide
   "try": "Think of a product you buy whose price jumped. Could you have switched easily? That tells you who paid.",
   "v": {
     "c": "$1.60",
-    "cap": "Who bears a 17% tariff in our worked example",
     "cl": "tariff, worked example",
     "items": [
       {
@@ -836,8 +855,7 @@ A lesson: who really pays a tariff, tied to the day's India and US deal. One ide
       }
     ],
     "k": "donut"
-  },
-  "why": "India’s 17% US rate versus 18% to 20% for rivals matters because US buyers can switch between those countries."
+  }
 }
 ```
 
@@ -908,7 +926,113 @@ A poem: an original in Roman script, attributed "Original for Daily reels", endi
   "t": "Unfinished work, a full moon",
   "take": "An unfinished day can still be a good day; rest is part of the work.",
   "tone": "hopeful",
-  "tp": "poem",
-  "try": "Tonight, write down one thing you did today, however small, and one step for tomorrow."
+  "tp": "poem"
+}
+```
+
+### 11.6 Shastras and Vedas
+
+A Shastras and Vedas lesson: the verse in Devanagari with its transliteration and meaning, cited by text and number and checked against two sources; key terms in Devanagari with transliteration and meaning. The context goes in `b`, the meaning in `vr.en`, so neither repeats the other.
+
+```json
+{
+  "b": "Krishna says this to Arjuna on the battlefield of Kurukshetra, when Arjuna wants to *put down his bow* rather than fight. It is one of the most quoted lines of the Gita.",
+  "dt": {
+    "d": {
+      "h": "How we got here",
+      "p": "The Gita has 700 verses in 18 chapters and sits inside the Mahabharata, in its Bhishma Parva. Chapter 2 is where Krishna begins his teaching."
+    },
+    "s": [
+      [
+        "Holy Bhagavad Gita: 2.47",
+        "https://www.holy-bhagavad-gita.org/chapter/2/verse/47"
+      ],
+      [
+        "Shlokam: Bhagavad Gita 2.47",
+        "https://shlokam.org/bhagavad-gita/2-47/"
+      ]
+    ],
+    "w": {
+      "h": "Where you’ll see it",
+      "pts": [
+        "Coaches who tell players to focus on the process, not the scoreboard.",
+        "Exam season: the study is yours, the marks only partly."
+      ]
+    }
+  },
+  "fx": "zoom/rays/rise",
+  "hook": "Why does checking the score so often make you play worse?",
+  "key": "gita-2-47",
+  "lv": 1,
+  "mood": "calm",
+  "q": {
+    "a": 1,
+    "o": [
+      "Working too hard",
+      "Giving up action",
+      "Asking for advice"
+    ],
+    "q": "Besides chasing results, what does the verse warn against?",
+    "w": "The second line says not to cling to inaction either."
+  },
+  "s": [
+    [
+      "Holy Bhagavad Gita: 2.47",
+      "https://www.holy-bhagavad-gita.org/chapter/2/verse/47"
+    ],
+    [
+      "Shlokam: Bhagavad Gita 2.47",
+      "https://shlokam.org/bhagavad-gita/2-47/"
+    ]
+  ],
+  "sh": "Effort first",
+  "sk": [
+    [
+      "कर्म",
+      "karma",
+      "action, work"
+    ],
+    [
+      "अधिकार",
+      "adhikāra",
+      "right, rightful claim"
+    ],
+    [
+      "फल",
+      "phala",
+      "fruit, result"
+    ],
+    [
+      "सङ्ग",
+      "saṅga",
+      "attachment, clinging"
+    ]
+  ],
+  "t": "Do your work, and let go of the results",
+  "take": "Judge your day by the effort you gave, and hold the outcome lightly.",
+  "tone": "steady",
+  "tp": "veda",
+  "try": "Pick one task today and rate it only on the care you put in.",
+  "v": {
+    "items": [
+      "Effort: in your hands",
+      "Outcome: shaped by many things",
+      "Focus: the effort"
+    ],
+    "k": "steps"
+  },
+  "vr": {
+    "by": "Plain meaning, not a word-for-word translation",
+    "dv": [
+      "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।",
+      "मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥"
+    ],
+    "en": "Your right is to the work alone, never to its fruits. Do not let the fruits be your reason for acting, and do not cling to doing nothing either.",
+    "src": "Bhagavad Gita 2.47",
+    "tr": [
+      "karmaṇyevādhikāraste mā phaleṣu kadācana",
+      "mā karmaphalaheturbhūrmā te saṅgo’stvakarmaṇi"
+    ]
+  }
 }
 ```

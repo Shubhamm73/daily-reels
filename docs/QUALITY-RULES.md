@@ -68,8 +68,9 @@ under "What the checkers cannot verify".
   estimates and forecasts dashed, small moves on a fixed scale so they look small. **[checked where the
   data says so]**
 - Every chart has a caption (≤ 60 characters) that says what is measured and in what unit.
-- A chart with 3 or more items also appears as a "Side by side" table on the story page, so its item names
-  must read on their own (no bare codes) and its values must share one unit.
+- The chart is drawn once, in the card's picture; the story page shows that same picture at the top and
+  no second copy or table (round 5). Item names must read on their own (no bare codes) and values share one unit.
+- No numbers in headlines (Shubham, 15 Dec). **[checked]**
 
 ## 6. Lettering and motion
 
@@ -91,12 +92,32 @@ under "What the checkers cannot verify".
   meaning. Grief stories quote with care, never for shock. **[checked: shape and a source; the words are not]**
 - Short quotations inside text use curly quotes and are balanced. **[checked]**
 
+## 6b. One fact, one place (round 5)
+
+- Each fact is said once per card: in the text, the picture, the number strip or one story-page part, never
+  two of them (DATA-SPEC 5.2). Before writing a part, ask what it adds that the reader has not seen yet; if
+  nothing, leave it out. **[checked: numbers and 4-word phrases; meaning is not]**
+- Each part has one job: `b` what happened, the picture what words can't show (a split, a change, a
+  comparison, a timeline), `why` why it matters, `dt.d` background, `dt.n` extra numbers, `dt.w` what to
+  watch, `take` the line to keep.
+- Across the day the markets snapshot holds the closing levels; no figure or story is told on two cards.
+  **[checked]**
+- Across days nothing repeats in any topic (Shubham, 15 Dec): a story, teaching, verse or world card that ran
+  in the last 60 days is not written again. A story that moved on gets a new card about what changed.
+  **[checked: keys, 4-word phrases, verse citations]**
+
 ## 7. Lessons
 
 - One idea per lesson, tied to today's news when there is an honest link ("Today's deal sets a 17% tariff…").
 - `hook` is a question or a surprise; `b` explains with one concrete example; `take` is the one line to keep;
   `try` is something to notice or do today. The quiz has one clearly right answer and plausible others.
 - Every lesson topic appears at least once a day; a lesson may build on an earlier one with `ref`. **[checked]**
+- **Shastras and Vedas** (`veda`, DATA-SPEC 5.4): one real verse or passage, copied in Devanagari from a source
+  and checked against a second, with its transliteration, its meaning and its citation (text, chapter,
+  verse). Key Sanskrit or Hindi terms in Devanagari with transliteration and a short meaning, every time.
+  Never invent, reconstruct or misquote a verse or translation; say where readings differ; respectful, not
+  preachy, and no claims that a text proves modern science. **[checked: Devanagari present, citation shape,
+  2 sources, no repeat verse; that the text is right is not]**
 
 ## 8. Poems
 
@@ -114,6 +135,7 @@ under "What the checkers cannot verify".
   motion; a preset scene is used by at most 2 cards. **[checked]**
 - Nothing repeats the last 7 days: no identical picture, composed scene, chart or headline, and no topic
   reuses yesterday's motion. **[checked]**
+- No story, teaching, verse or world card repeats the last 60 days, in any topic (section 6b). **[checked]**
 - Two stories on the same event are merged into one card with the strongest facts.
 
 ## 10. On screen

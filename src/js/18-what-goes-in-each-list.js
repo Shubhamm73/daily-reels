@@ -8,7 +8,10 @@ function lists(){const m=known();KN=m;const all=[...m.values()].map(prep);byKey=
  return {m,all,td,news:td.filter(p=>p.tp=='news'),mk:td.filter(p=>p.tp=='markets'),wd:td.filter(p=>p.tp=='world'),learn:all.filter(p=>p.q||p.tp=='poem')}}
 const order=a=>[...a.filter(fresh),...a.filter(p=>!fresh(p))];
 function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let head='',list=[],tail='',seenL=[];
- if(f=='news'){list=order(news);head=mapBlock(Lx.td)}else if(f=='markets')list=order(mk);else if(f=='world')list=order(wd);
+ if(f=='news'){list=order(news);head=mapBlock(Lx.td)}else if(f=='markets')list=order(mk);else if(f=='world'){list=order(wd);if(!list.length){/* no new world story today (stories are never copied forward): show the last week's, newest first */
+  const wk=new Date(Date.parse((state.data.date||today())+'T12:00:00')-7*864e5).toISOString().slice(0,10);
+  list=all.filter(p=>p.tp=='world'&&p.d&&p.d<(state.data.date||'')&&p.d>=wk).sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,8);
+  head=divider('No new world story today',list.length?'Earlier this week':'New world stories appear when something changes.')}}
  else if(f=='poems'){const P=learn.filter(p=>p.tp=='poem');list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
  else if(f=='lessons'){const P=learn.filter(p=>p.tp!='poem');list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
  else if(f=='saved'){list=all.filter(p=>saved[p.id]).reverse()}
