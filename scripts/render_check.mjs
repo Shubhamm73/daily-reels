@@ -5,6 +5,10 @@
      - console errors and page errors
      - cut-off text: text cut with an ellipsis or clipped by its box, and picture labels that run outside the picture
      - blank pictures: a picture or chart that draws (almost) nothing
+     - broken text: a bold number or word inside a sentence that is drawn as its own block (on its own line)
+     - overlaps in a picture: two labels on top of each other, or two badges/markers on top of each other
+     - cut shapes: a badge, marker or label box drawn over a picture that runs past the picture's edge
+     - things over the tab bar: in a full story, anything that shows on top of the sticky tab bar while you scroll
      - a page wider than the screen
    and saves a screenshot of every card under the output folder.
 
@@ -90,6 +94,38 @@ const inspect = (root) => {
       if (over > 3) out.push({type: 'cut-text', where: label(svg) || 'picture', text: t.textContent.trim().slice(0, 60), detail: `runs ${Math.round(over)}px outside the picture`});
     }
   }
+  /* inline words drawn as a block: <b>, <span> and the like inside running text */
+  for (const el of root.querySelectorAll('b, strong, em, i, span, a, mark, small')) {
+    if (el.closest('svg') || el.classList.contains('wh') || !vis(el)) continue;
+    const d = getComputedStyle(el).display;
+    if (!/^(block|flex|grid|list-item|table)$/.test(d)) continue;
+    const sib = [el.previousSibling, el.nextSibling].some(n => n && n.nodeType === 3 && n.textContent.trim());
+    if (sib) out.push({type: 'broken-text', where: label(el), text: txt(el), detail: `is drawn as its own block (${d}) inside a sentence`});
+  }
+  /* inside each picture: labels on top of labels, markers on top of markers, markers cut by the edge */
+  const area = (a) => Math.max(0, a.right - a.left) * Math.max(0, a.bottom - a.top);
+  const inter = (a, b) => ({left: Math.max(a.left, b.left), right: Math.min(a.right, b.right), top: Math.max(a.top, b.top), bottom: Math.min(a.bottom, b.bottom)});
+  for (const svg of root.querySelectorAll('svg')) {
+    if (!vis(svg) || svg.closest('button') || svg.getBoundingClientRect().width < 60) continue;
+    const box = svg.getBoundingClientRect();
+    const T = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim() && getComputedStyle(t).visibility !== 'hidden' && +getComputedStyle(t).opacity !== 0 && !t.closest('[aria-hidden="true"].bgtx'))
+      .map(t => ({t, r: t.getBoundingClientRect()})).filter(o => o.r.width > 0);
+    for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) {
+      const a = T[i], b = T[j];
+      if (a.t.parentNode === b.t.parentNode && a.t.parentNode.tagName === 'text') continue;
+      const ov = area(inter(a.r, b.r)), sm = Math.min(area(a.r), area(b.r));
+      if (sm > 0 && ov / sm > 0.25) out.push({type: 'overlap', where: label(svg) || 'picture', text: `${a.t.textContent.trim().slice(0, 28)} / ${b.t.textContent.trim().slice(0, 28)}`, detail: 'two labels sit on top of each other'});
+    }
+    const P = [...svg.querySelectorAll('g.pop')].filter(g => !g.parentNode.closest('g.pop')).map(g => ({g, r: g.getBoundingClientRect()})).filter(o => o.r.width > 0);
+    for (let i = 0; i < P.length; i++) {
+      const a = P[i], over = Math.max(box.left - a.r.left, a.r.right - box.right, box.top - a.r.top, a.r.bottom - box.bottom);
+      if (over > 3) out.push({type: 'cut-shape', where: label(svg) || 'picture', text: txt(a.g) || 'marker', detail: `runs ${Math.round(over)}px past the picture's edge`});
+      for (let j = i + 1; j < P.length; j++) {
+        const b = P[j], ov = area(inter(a.r, b.r)), sm = Math.min(area(a.r), area(b.r));
+        if (sm > 0 && ov / sm > 0.3) out.push({type: 'overlap', where: label(svg) || 'picture', text: `${txt(a.g).slice(0, 28) || 'marker'} / ${txt(b.g).slice(0, 28) || 'marker'}`, detail: 'two markers sit on top of each other'});
+      }
+    }
+  }
   const pics = [...root.querySelectorAll('.mdh, figure.md, .dsec figure, .dsec .ch, .dsec svg.chart')].filter(vis);
   return {out, pics: pics.length};
 };
@@ -159,7 +195,30 @@ for (const [W, H] of SIZES) {
           await btn.click();
           await page.waitForSelector('.dp.open', {timeout: 5000}).catch(() => {});
           const secs = await page.$$('.dp.open .dsec');
-          for (const s of secs) { await s.scrollIntoViewIfNeeded(); await page.waitForTimeout(120); }
+          for (const s of secs) {
+            await s.scrollIntoViewIfNeeded(); await page.waitForTimeout(120);
+            /* slide the section half under the tab bar, then ask what is drawn on top at points along the bar */
+            const hit = await s.evaluate(sec => {
+              const bar = document.querySelector('.dp.open .prog'), sc = sec.closest('.dp.open') && [...document.querySelectorAll('.dp.open *')].find(e => e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY));
+              if (!bar || !sc) return [];
+              const bump = (y) => { sc.scrollTop += y; };
+              const res = [];
+              for (const off of [0.25, 0.5, 0.75]) {
+                const b = bar.getBoundingClientRect(), r = sec.getBoundingClientRect();
+                bump(r.top - b.bottom + r.height * off);
+                const b2 = bar.getBoundingClientRect();
+                if (b2.height < 4) continue;
+                for (let k = 1; k < 10; k++) {
+                  const x = b2.left + b2.width * k / 10, y = b2.top + b2.height / 2;
+                  const el = document.elementFromPoint(x, y);
+                  if (el && !bar.contains(el) && !el.closest('.dhd')) res.push((el.textContent || el.tagName).replace(/\s+/g, ' ').trim().slice(0, 40) || el.tagName);
+                }
+              }
+              return [...new Set(res)];
+            });
+            const h4 = await s.evaluate(e => (e.querySelector('h4')?.textContent || '').trim());
+            hit.forEach(t => at('over-tab-bar', `"${t}" shows on top of the tab bar`, `story, ${h4}`));
+          }
           const dp = await page.$('.dp.open');
           if (dp) {
             const r2 = await dp.evaluate(inspect);
@@ -194,7 +253,7 @@ function CSS_escape(s) { return String(s).replace(/["\\]/g, '\\$&'); }
 fs.mkdirSync(OUT, {recursive: true});
 fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify({days: DAYS, sizes: SIZES.map(s => s.join('x')), screenshots: shots.length, problems}, null, 1));
 console.log(`screenshots: ${shots.length} in ${path.relative(process.cwd(), OUT) || OUT}`);
-if (!problems.length) { console.log('PASS no console errors, cut-off text or blank pictures'); process.exit(0); }
+if (!problems.length) { console.log('PASS no console errors, cut-off or broken text, overlaps, cut shapes, things over the tab bar or blank pictures'); process.exit(0); }
 const by = {}; problems.forEach(p => { by[p.type] = (by[p.type] || 0) + 1; });
 console.log('FAIL ' + Object.entries(by).map(([k, v]) => `${v} ${k}`).join(', '));
 for (const p of problems.slice(0, 200)) console.log(`- ${p.size} ${p.day} [${p.type}] ${p.card ? p.card + ' — ' : ''}${p.detail}`);
