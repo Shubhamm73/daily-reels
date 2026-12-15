@@ -66,4 +66,4 @@ Root cause, from the Gansu quake story: every part (headline, hook, text, number
 ## Rename to Sutras (15 Dec, his voice asks)
 - [x] 35. Every name a reader sees says Sutras (title, install name, install sheet, poem credit, docs). Drive inbox, day file names and saved-data keys keep the old name.
 - [x] 36. Old installed icon: when /daily-reels/ stops answering, the saved copy shows "Sutras has moved" with a Move to Sutras button (service worker serves the saved page on a 404).
-- [ ] 37. Repo rename to sutras: GitHub refused it from here (settings writes blocked); he renames it in GitHub settings.
+- [x] 37. Repo renamed to Shubhamm73/sutras by him (15 Dec, 5:44 PM IST). Live at https://shubhamm73.github.io/sutras/ ; Pages rebuilt, Checks pass, import workflow active and reads its address from the repo name. Saved progress carries over (same site, same browser storage). Untested: the Move to Sutras button on a real old install (the cloud browser showed GitHub's 404 page, probably because it never picked up the version with the button).

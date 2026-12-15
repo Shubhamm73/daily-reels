@@ -1,6 +1,6 @@
 # Sutras
 
-A daily timeline of news, markets, world stories, short lessons and poems. (Called Daily reels until 15 Dec 2026; the repository, web address, Drive inbox and day file names keep the old name.)
+A daily timeline of news, markets, world stories, short lessons and poems. Live at https://shubhamm73.github.io/sutras/ (repository Shubhamm73/sutras). Called Daily reels until 15 Dec 2026; the Drive inbox, the day file names and the saved-data keys keep the old name on purpose.
 
 A full-screen, swipeable daily feed of world news, markets, world affairs, lessons and poems.
 
