@@ -1,4 +1,4 @@
-# Daily reels day-data format (format 2)
+# Sutras day-data format (format 2)
 
 Status: **in use from 15 Dec 2026.** This file is the single source of truth for what a day file may contain.
 `docs/QUALITY-RULES.md` says what makes a day good; `scripts/check_day.py` checks a day against both, and
@@ -73,7 +73,7 @@ world story has no world cards; the app shows an empty World list.
 `ref` (key of an earlier lesson it builds on, must exist in history). Every topic appears at least once a day,
 `veda` (Shastras and Vedas) included. `veda` cards also need `vr` and `sk` (section 5.4).
 
-**Poems**: `lines` 2–6, `by` (poet, or `Original for Daily reels`), `b` <300. Roman script. Original or truly
+**Poems**: `lines` 2–6, `by` (poet, or `Original for Sutras`), `b` <300. Roman script. Original or truly
 public domain, always attributed. Never glorifies despair, self-harm or giving up; ends on reflection,
 dignity or a small way forward.
 
@@ -864,7 +864,7 @@ A lesson: who really pays a tariff, tied to the day's India and US deal. One ide
 
 ### 11.5 Poems
 
-A poem: an original in Roman script, attributed "Original for Daily reels", ending on a small way forward.
+A poem: an original in Roman script, attributed "Original for Sutras", ending on a small way forward.
 
 ```json
 {
@@ -873,11 +873,11 @@ A poem: an original in Roman script, attributed "Original for Daily reels", endi
     "s": "poem"
   },
   "b": "Today’s work was left unfinished, but up on the roof the moon was full. The speaker decides: one more step tomorrow, and for today, *this much was enough*.",
-  "by": "Original for Daily reels",
+  "by": "Original for Sutras",
   "dt": {
     "d": {
       "h": "Behind the poem",
-      "p": "This short poem in Roman Hindustani was written for Daily reels. It sets two words against each other: adhoora, unfinished, and poora, full. The work is half done, but the moon is whole, and noticing it is enough to make peace with the day. The last two lines do not pretend the work is finished; they promise one more step and allow some rest tonight.",
+      "p": "This short poem in Roman Hindustani was written for Sutras. It sets two words against each other: adhoora, unfinished, and poora, full. The work is half done, but the moon is whole, and noticing it is enough to make peace with the day. The last two lines do not pretend the work is finished; they promise one more step and allow some rest tonight.",
       "pts": [
         "The rhyme pairs poora tha with kaafi tha, ending both halves on a calm note.",
         "The roof, chhat, is where many Indian families go on warm evenings to breathe.",

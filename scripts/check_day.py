@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check one Daily reels day file against docs/DATA-SPEC.md and docs/QUALITY-RULES.md.
+"""Check one Sutras day file against docs/DATA-SPEC.md and docs/QUALITY-RULES.md.
 
 Usage:
   python3 scripts/check_day.py data/day-2026-12-15.json      # a day already in the repo

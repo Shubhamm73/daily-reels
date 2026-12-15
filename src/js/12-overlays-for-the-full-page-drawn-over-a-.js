@@ -53,7 +53,7 @@ function sbArt(p,kind,cap){const base=artFor(p);if(!base)return '';if(base.s=='l
  else if(kind=='bg'&&p._k=='poems'){const by=String(p.by||''),nm=by.split('(')[0].split(',')[0].trim();ov=facts(p,[[/^original/i.test(nm)?'An original poem':'Poet',/^original/i.test(nm)?'Daily reels':nm]],box,h%2?2:1)}
  NOTAG=!!ov;try{return artT({...base,vb:box=='0 0 360 200'?'':box,ov:OV.grad()+ov,bare:!!ov},cap,p)}finally{NOTAG=false}}
 
-/* ===== Daily reels: a timeline of posts, one full page per post ===== */
+/* ===== Sutras: a timeline of posts, one full page per post ===== */
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const ok=u=>typeof u=='string'&&/^https:\/\/[^\s"'<>]+$/.test(u);
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');

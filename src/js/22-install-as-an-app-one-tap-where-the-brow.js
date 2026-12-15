@@ -10,7 +10,7 @@ function guideFor(){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)
 function instOn(){if(standalone()){ls.set('dr_inst',1);return false}if(bip)return true;if(ls.get('dr_inst',0))return false;if(+ls.get('dr_inst_later',0)>Date.now())return false;return !!guideFor()}
 function instRefresh(){const on=instOn();dev.querySelectorAll('.inst').forEach(b=>b.hidden=!on)}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;ls.set('dr_inst',0);instRefresh()});
-addEventListener('appinstalled',()=>{bip=null;ls.set('dr_inst',1);instRefresh();isheet.hidden=true;toast('Installed. Open Daily reels from your apps.')});
+addEventListener('appinstalled',()=>{bip=null;ls.set('dr_inst',1);instRefresh();isheet.hidden=true;toast('Installed. Open Sutras from your apps.')});
 const isheet=$('.isheet');
 function install(){if(bip){const e=bip;bip=null;e.prompt();e.userChoice.then(c=>{if(c&&c.outcome==='accepted')ls.set('dr_inst',1);instRefresh()}).catch(()=>instRefresh());return}
  const g=guideFor();if(!g)return;isheet.querySelector('.ist').textContent=g.t;isheet.querySelector('.iss').innerHTML=g.s.map(([i,s])=>`<li><span>${ic(i)}</span><p>${s}</p></li>`).join('');isheet.hidden=false;requestAnimationFrame(()=>isheet.classList.add('on'))}

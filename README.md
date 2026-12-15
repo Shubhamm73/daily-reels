@@ -1,4 +1,6 @@
-# Daily reels
+# Sutras
+
+A daily timeline of news, markets, world stories, short lessons and poems. (Called Daily reels until 15 Dec 2026; the repository, web address, Drive inbox and day file names keep the old name.)
 
 A full-screen, swipeable daily feed of world news, markets, world affairs, lessons and poems.
 

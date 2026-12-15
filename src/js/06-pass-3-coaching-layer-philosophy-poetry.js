@@ -44,7 +44,7 @@ LESSONS.push(
 const POEMS=[
  {t:'A thousand desires',by:'Mirza Ghalib (1797–1869)',lines:['Hazaaron khwahishein aisi','ki har khwahish pe dam nikle','Bahut nikle mere armaan','lekin phir bhi kam nikle'],
   b:'Thousands of desires, *each one worth dying for*. Many of my hopes came true, and still they felt too few.',key:'Wanting more is human. Notice one wish that already came true, and let it count.'},
- {t:'The unspoken weight',by:'Original for Daily reels',lines:['Jo dard kabhi kaha nahin,','woh chehre pe likha raha','Hum muskura ke chal diye,','aur dil akela raha'],
+ {t:'The unspoken weight',by:'Original for Sutras',lines:['Jo dard kabhi kaha nahin,','woh chehre pe likha raha','Hum muskura ke chal diye,','aur dil akela raha'],
   b:'The pain I never spoke *stayed written on my face*. I smiled and walked on, and my heart stayed alone.',key:'Strength isn’t silence. Tell one friend how you really are this week.'},
  {t:'Foolish heart',by:'Mirza Ghalib (1797–1869)',lines:['Dil-e-naadaan tujhe hua kya hai','Aakhir is dard ki dawa kya hai'],
   b:'Foolish heart, *what has happened to you*? What, after all, is the cure for this pain?',key:'Naming a feeling is the first step to easing it. Say it plainly, to yourself or someone you trust.'},

@@ -1,4 +1,4 @@
-# Daily reels quality rules
+# Sutras quality rules
 
 The bar every day must clear. `docs/DATA-SPEC.md` says what a day file may contain; this file says what makes a
 day good. The daily refresh reads both files fresh on every run. Rules marked **[checked]** are enforced by
@@ -124,7 +124,7 @@ under "What the checkers cannot verify".
 
 - Two or three a day, in Roman script (Hindi and Urdu written in English letters), with word notes for any
   word a casual reader may not know.
-- Original or truly public domain, and always attributed: the poet with years, or "Original for Daily reels".
+- Original or truly public domain, and always attributed: the poet with years, or "Original for Sutras".
   Never copyrighted lines. **[checked: attribution present; copyright is not]**
 - Never glorify despair, self-harm or giving up. A sad poem ends on reflection, dignity or a small way
   forward.

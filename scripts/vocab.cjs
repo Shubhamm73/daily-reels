@@ -2,7 +2,7 @@
 // Needs jsdom (npm i --no-save jsdom). Usage: node scripts/vocab.cjs [--check]   (--check fails if vocab.json is out of date)
 const {JSDOM,VirtualConsole}=require('jsdom');const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..');const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-const dom=new JSDOM(html,{url:'https://x.test/daily-reels/',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:new VirtualConsole(),
+const dom=new JSDOM(html,{url:'https://x.test/sutras/',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:new VirtualConsole(),
  beforeParse(w){w.fetch=async()=>({ok:false,status:404,json:async()=>null});
   w.IntersectionObserver=class{observe(){}unobserve(){}disconnect(){}};w.ResizeObserver=w.IntersectionObserver;
   w.matchMedia=q=>({matches:false,media:q,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}});

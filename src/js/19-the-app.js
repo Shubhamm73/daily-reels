@@ -9,7 +9,7 @@ dev.innerHTML=`<div class="bgl" aria-hidden="true"><i></i><i></i><i></i></div><d
  <div class="dp" role="dialog" aria-modal="true" aria-label="Full story"></div>
  <nav class="bnav" aria-label="Menu">${MENU.map(([k,l,i])=>`<button data-f="${k}" class="${k=='all'?'on':''}">${ic(i)}<span>${l.replace('World now','World')}</span></button>`).join('')}</nav></div>
  <aside class="rail"><label class="srch">${ic('search')}<input type="search" placeholder="Search posts" aria-label="Search posts" autocomplete="off"></label><div class="sres" hidden></div><div class="rbox"></div></aside></div>
- <div class="toast" role="status"></div><div class="isheet" hidden role="dialog" aria-modal="true" aria-labelledby="ish"><div class="isc"><div class="isi">${ic('logo')}</div><h3 id="ish">Install Daily reels</h3><p class="ist"></p><ol class="iss"></ol><div class="isb"><button class="isl">Not now</button><button class="isd">I’ve added it</button></div></div></div>`;
+ <div class="toast" role="status"></div><div class="isheet" hidden role="dialog" aria-modal="true" aria-labelledby="ish"><div class="isc"><div class="isi">${ic('logo')}</div><h3 id="ish">Install Sutras</h3><p class="ist"></p><ol class="iss"></ol><div class="isb"><button class="isl">Not now</button><button class="isd">I’ve added it</button></div></div></div>`;
 document.body.appendChild(dev);
 const $=s=>dev.querySelector(s);
 const feed=$('.feed'),fin=$('.feedin'),dp=$('.dp'),colEl=$('.col'),bgl=$('.bgl'),hdr=$('.hdr'),side=$('.side'),newp=$('.newp');

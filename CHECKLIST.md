@@ -1,4 +1,4 @@
-# Daily reels checklist
+# Sutras checklist (the app was called Daily reels until 15 Dec)
 
 Agreed with Shubham on 15 Dec 2026 (all defaults). Worked one item at a time, in this order.
 Each item is checked on screen at phone, tablet and laptop sizes before it is ticked.
