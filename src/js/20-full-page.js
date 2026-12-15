@@ -2,17 +2,17 @@
 /* ---------- full page ---------- */
 let pushed=false,secIO=null;
 function open(p,how){if(!p)return;prep(p);const was=state.det;state.det=p;if(!state.posts.includes(p))state.posts.push(p);
- dp.style.cssText=vars(TOP[p._k]||TOP.news)+';'+fontVars(p);dp.dataset.id=p.id;dp.innerHTML=page(p);dp.scrollTop=0;dp.classList.add('open');colEl.classList.add('dim');document.body.classList.add('pg');mood(p);
+ dp.style.cssText=vars(TOP[p._k]||TOP.news)+';'+fontVars(p);dp.dataset.id=p.id;dp.innerHTML=page(p);dp.scrollTop=0;dp.classList.add('open');setCur(null);dp.querySelectorAll('.dsec').forEach(x=>smil(x,0));colEl.classList.add('dim');document.body.classList.add('pg');mood(p);
  if(!was){try{history.pushState({dr:1},'', '#p='+encodeURIComponent(p.id));pushed=true}catch(e){pushed=false}}else{try{history.replaceState({dr:1},'','#p='+encodeURIComponent(p.id))}catch(e){}}
  tstat(p.tp).dp++;prof.deep[p.id]=brief(p);markSeen(p);persist();
  const body=dp.querySelector('.dbody'),chips=[...dp.querySelectorAll('.prog button')];secIO&&secIO.disconnect();
- secIO=new IntersectionObserver(es=>{for(const e of es){const s=e.target;s.classList.toggle('on',e.isIntersecting);if(e.isIntersecting){s.classList.add('in');if(!s.dataset.cd){s.dataset.cd=1;count(s)}const i=+s.dataset.s;chips.forEach((c,k)=>c.classList.toggle('on',k==i));const c=chips[i];if(c){const n=c.parentNode;n.scrollTo({left:c.offsetLeft-40,behavior:'smooth'})}}}},{root:body,threshold:.25});
+ secIO=new IntersectionObserver(es=>{for(const e of es){const s=e.target;s.classList.toggle('on',e.isIntersecting);smil(s,e.isIntersecting);if(e.isIntersecting){s.classList.add('in');if(!s.dataset.cd){s.dataset.cd=1;count(s)}const i=+s.dataset.s;chips.forEach((c,k)=>c.classList.toggle('on',k==i));const c=chips[i];if(c){const n=c.parentNode;n.scrollTo({left:c.offsetLeft-40,behavior:beh()})}}}},{root:body,threshold:.25});
  dp.querySelectorAll('.dsec').forEach(s=>secIO.observe(s));
  if(how=='quiz')setTimeout(()=>jumpTo(dp.querySelector('#qz')),380);if(how=='num')setTimeout(()=>{const n=[...dp.querySelectorAll('.dsec')].find(s=>/numbers|example|picture|words/i.test(s.querySelector('h4').textContent));jumpTo(n)},380)}
-function jumpTo(el){if(!el)return;const b=dp.querySelector('.dbody'),pr=dp.querySelector('.prog');b.scrollTo({top:el.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-(pr?pr.offsetHeight:0)-8,behavior:'smooth'})}
+function jumpTo(el){if(!el)return;const b=dp.querySelector('.dbody'),pr=dp.querySelector('.prog');b.scrollTo({top:el.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-(pr?pr.offsetHeight:0)-8,behavior:beh()})}
 function closeP(silent){if(!state.det)return;dp.classList.remove('open');colEl.classList.remove('dim');document.body.classList.remove('pg');state.det=null;secIO&&secIO.disconnect();
  if(pushed&&!silent){pushed=false;try{history.back()}catch(e){}}else if(pushed){pushed=false;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
- const el=[...vis.keys()][0];curP=null;if(el)focusOn(el);setTimeout(()=>{if(!state.det)dp.innerHTML=''},450)}
+ const el=[...vis.keys()][0];curP=null;setCur(null);if(el)focusOn(el);setTimeout(()=>{if(!state.det)dp.innerHTML=''},450)}
 addEventListener('popstate',()=>{if(state.det){pushed=false;closeP(true)}});
-function count(el){el.querySelectorAll('[data-c]').forEach(t=>{const v=+t.dataset.c,dec=+t.dataset.dec||0,pre=t.dataset.pre||'',suf=t.dataset.suf||'';if(!isFinite(v)||!v)return;const s0=performance.now()+120;
+function count(el){el.querySelectorAll('[data-c]').forEach(t=>{const v=+t.dataset.c,dec=+t.dataset.dec||0,pre=t.dataset.pre||'',suf=t.dataset.suf||'';if(!isFinite(v)||!v)return;const s0=performance.now()+120;if(RM.matches){t.textContent=pre+(v<0?'−':'')+num(Math.abs(v),dec)+suf;return}
  const step=n=>{const k=Math.max(0,Math.min(1,(n-s0)/1300)),e=1-(1-k)**4;t.textContent=pre+(v<0?'−':'')+num(Math.abs(v)*e,dec)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}

@@ -10,17 +10,17 @@
 .on .gl,.on .gr{animation:grow 1s cubic-bezier(.5,0,.15,1) var(--d,0s) forwards}
 .fade{opacity:0}
 .on .fade{animation:fade .7s ease var(--d,0s) forwards}
-.on .float{animation:float 5s ease-in-out infinite}
-.on .pulse{animation:pulse 2.2s ease-out infinite}
+:is(.cur,.dsec.on) .float{animation:float 5s ease-in-out 3}
+:is(.cur,.dsec.on) .pulse{animation:pulse 2.2s ease-out 3 forwards}
 .spin{transform-box:fill-box;transform-origin:center}
-.on .spin{animation:spin 18s linear infinite}
+:is(.cur,.dsec.on) .spin{animation:spin 18s linear 1}
 .on .spin.rev{animation-direction:reverse}
-.flow{stroke-opacity:0}.on .flow{stroke-opacity:1;stroke-dasharray:6 14;animation:flow 1s linear infinite}
+.flow{stroke-opacity:0}:is(.cur,.dsec.on) .flow{stroke-opacity:1;stroke-dasharray:6 14;animation:flow 1s linear 8}
 .on .tilt{animation:tilt 1.6s cubic-bezier(.4,1.6,.5,1) .4s forwards}
 .tilt{transform-box:view-box;transform-origin:180px 150px}
-.on .scan{animation:scan 3.2s ease-in-out infinite}
-.on .sway{animation:sway 3.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.on .blink{animation:blink 1.4s steps(2) infinite}
+:is(.cur,.dsec.on) .scan{animation:scan 3.2s ease-in-out 3}
+:is(.cur,.dsec.on) .sway{animation:sway 3.5s ease-in-out 3;transform-box:fill-box;transform-origin:center}
+:is(.cur,.dsec.on) .blink{animation:blink 1.4s steps(2) 4}
 .pulse{transform-box:fill-box;transform-origin:center}
 .needle{transform-box:view-box;transform:rotate(-90deg)}
 .on .needle{animation:needle 1.9s cubic-bezier(.3,1.45,.5,1) .35s forwards}
@@ -57,31 +57,31 @@
 .snap .tile .mv i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--m)*100%);background:var(--up);transform-origin:left;transform:scaleX(0);transition:transform .9s .3s cubic-bezier(.2,.9,.25,1)}
 .snap .tile.td .mv i{background:var(--dn)}
 .on .snap .tile .mv i,.on .snap .tile .mv i{transform:none}
-.on .art .ag{animation:a-glow 3.2s ease-in-out infinite alternate}
-.on .art .atw{animation:a-tw 2.4s ease-in-out infinite alternate}
-.on .art .afl{animation:a-fl 4s ease-in-out infinite alternate}
-.on .art .abob{animation:a-bob 3s ease-in-out infinite alternate}
-.on .art .awv{animation:a-wv 6s linear infinite}
+:is(.cur,.dsec.on) .art .ag{animation:a-glow 3.2s ease-in-out 4 alternate forwards}
+:is(.cur,.dsec.on) .art .atw{animation:a-tw 2.4s ease-in-out 4 alternate forwards}
+:is(.cur,.dsec.on) .art .afl{animation:a-fl 4s ease-in-out 4 alternate forwards}
+:is(.cur,.dsec.on) .art .abob{animation:a-bob 3s ease-in-out 4 alternate forwards}
+:is(.cur,.dsec.on) .art .awv{animation:a-wv 6s linear 2}
 .on .art .adr{stroke-dasharray:1;stroke-dashoffset:1;animation:a-dr 1.6s .3s cubic-bezier(.4,0,.2,1) forwards}
-.on .art .asm{animation:a-sm 5s ease-in-out infinite alternate}
-.on .art .apump{transform-origin:-6px -46px;animation:a-pump 2.2s ease-in-out infinite alternate}
-.on .art .arot{animation:a-rot 14s linear infinite}
-.on .art .asig{animation:a-sig 1.8s linear infinite}
-.on .art .adash{animation:a-dash 1.4s linear infinite}
+:is(.cur,.dsec.on) .art .asm{animation:a-sm 5s ease-in-out 4 alternate forwards}
+:is(.cur,.dsec.on) .art .apump{transform-origin:-6px -46px;animation:a-pump 2.2s ease-in-out 4 alternate forwards}
+:is(.cur,.dsec.on) .art .arot{animation:a-rot 14s linear 1}
+:is(.cur,.dsec.on) .art .asig{animation:a-sig 1.8s linear 6}
+:is(.cur,.dsec.on) .art .adash{animation:a-dash 1.4s linear 6}
 .on .art .adash.r{animation-direction:reverse}
-.on .art .atk{transform-box:fill-box;animation:a-tk 14s linear infinite}
-.on .art .abeat{transform-box:fill-box;transform-origin:50% 50%;animation:a-beat 1.3s ease-in-out infinite}
-.on .art .asway{transform-box:fill-box;transform-origin:50% 100%;animation:a-sway 3s ease-in-out infinite alternate}
-.on .art .adrip{animation:a-drip 2.6s ease-in infinite}
+:is(.cur,.dsec.on) .art .atk{transform-box:fill-box;animation:a-tk 14s linear 1}
+:is(.cur,.dsec.on) .art .abeat{transform-box:fill-box;transform-origin:50% 50%;animation:a-beat 1.3s ease-in-out 4}
+:is(.cur,.dsec.on) .art .asway{transform-box:fill-box;transform-origin:50% 100%;animation:a-sway 3s ease-in-out 4 alternate forwards}
+:is(.cur,.dsec.on) .art .adrip{animation:a-drip 2.6s ease-in 3 forwards}
 .on .art .agrow{transform-box:fill-box;transform-origin:50% 100%;animation:a-grow 2.4s ease-out both}
 .on .art .agrowy{animation:a-growy 1.4s cubic-bezier(.2,.9,.25,1.15) both}
 .on .art .apop{transform-box:fill-box;transform-origin:50% 50%;animation:a-pop .8s .6s cubic-bezier(.2,.9,.25,1.4) both}
-.on .art .aw{transform-box:fill-box;transform-origin:0 100%;animation:a-wave 1.2s ease-in-out infinite alternate}
-.on .art .aw2{transform-box:fill-box;transform-origin:100% 100%;animation:a-wave 1.2s .3s ease-in-out infinite alternate-reverse}
-.on .art .ab{transform-box:fill-box;transform-origin:50% 50%;animation:a-blink 5s infinite}
-.on .art .abr{animation:a-br 3.6s ease-in-out infinite alternate}
-.on .art .awg{transform-box:fill-box;transform-origin:30% 100%;animation:a-wg .5s ease-in-out infinite alternate}
-.on .art .aroll{animation:a-roll 3s ease-in-out infinite alternate}
-.on .art .adriveR{animation:a-drR 3s ease-in-out infinite alternate}
-.on .art .adriveL{animation:a-drL 3s ease-in-out infinite alternate}
+:is(.cur,.dsec.on) .art .aw{transform-box:fill-box;transform-origin:0 100%;animation:a-wave 1.2s ease-in-out 6 alternate forwards}
+:is(.cur,.dsec.on) .art .aw2{transform-box:fill-box;transform-origin:100% 100%;animation:a-wave 1.2s .3s ease-in-out 6 alternate-reverse forwards}
+:is(.cur,.dsec.on) .art .ab{transform-box:fill-box;transform-origin:50% 50%;animation:a-blink 5s 3}
+:is(.cur,.dsec.on) .art .abr{animation:a-br 3.6s ease-in-out 4 alternate forwards}
+:is(.cur,.dsec.on) .art .awg{transform-box:fill-box;transform-origin:30% 100%;animation:a-wg .5s ease-in-out 8 alternate forwards}
+:is(.cur,.dsec.on) .art .aroll{animation:a-roll 3s ease-in-out 4 alternate forwards}
+:is(.cur,.dsec.on) .art .adriveR{animation:a-drR 3s ease-in-out 4 alternate forwards}
+:is(.cur,.dsec.on) .art .adriveL{animation:a-drL 3s ease-in-out 4 alternate forwards}
 @keyframes a-glow{from{opacity:.65}to{opacity:1}}@keyframes a-tw{from{opacity:.35}to{opacity:1}}@keyframes a-fl{from{translate:0 0}to{translate:0 -5px}}@keyframes a-bob{from{translate:0 0;rotate:0deg}to{translate:0 2.5px;rotate:.8deg}}@keyframes a-wv{from{translate:0 0}to{translate:-80px 0}}@keyframes a-dr{to{stroke-dashoffset:0}}@keyframes a-sm{from{translate:0 0;opacity:.85}to{translate:0 -8px;opacity:1}}@keyframes a-pump{from{rotate:-7deg}to{rotate:7deg}}@keyframes a-rot{from{rotate:0deg}to{rotate:360deg}}@keyframes a-sig{from{stroke-dashoffset:0}to{stroke-dashoffset:-24}}@keyframes a-dash{to{stroke-dashoffset:-28}}@keyframes a-tk{from{translate:0 0}to{translate:-50% 0}}@keyframes a-beat{0%,100%{scale:1}20%{scale:1.08}40%{scale:.98}}@keyframes a-sway{from{rotate:-4deg}to{rotate:4deg}}@keyframes a-drip{0%{translate:0 -6px;opacity:0}30%{opacity:1}100%{translate:0 40px;opacity:0}}@keyframes a-grow{from{scale:1 .2}to{scale:1 1}}@keyframes a-growy{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}@keyframes a-pop{from{scale:0}to{scale:1}}@keyframes a-wave{from{rotate:-8deg}to{rotate:10deg}}@keyframes a-blink{0%,94%,100%{scale:1 1}96%{scale:1 .1}}@keyframes a-br{from{translate:0 0}to{translate:0 -1.2px}}@keyframes a-wg{from{rotate:-12deg}to{rotate:14deg}}@keyframes a-roll{from{translate:-8px -14px}to{translate:14px 10px}}@keyframes a-drR{from{translate:0 0}to{translate:26px 0}}@keyframes a-drL{from{translate:0 0}to{translate:-26px 0}}

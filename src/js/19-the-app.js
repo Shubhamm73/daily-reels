@@ -24,7 +24,7 @@ let toastT;function toast(s){const t=$('.toast');t.textContent=s;t.classList.add
 let curP=null,t0=0,seenT=0;
 function mood(p){const t=TOP[p&&p._k]||TOP.news,tn=p?toneOf(p):'steady',pal=TPAL[tn]||t;
  bgl.style.setProperty('--b1',pal.ac||t.ac);bgl.style.setProperty('--b2',pal.bg2||t.bg2);bgl.style.setProperty('--b3',t.ac);bgl.dataset.t=tn}
-function focusOn(el){const p=el&&el.dataset.id&&el.dataset.id!=='cover'?byId(el.dataset.id):null;
+function focusOn(el){setCur(el);const p=el&&el.dataset.id&&el.dataset.id!=='cover'?byId(el.dataset.id):null;
  if(curP&&curP!==p){logView(curP,performance.now()-t0)}clearTimeout(seenT);
  if(p!==curP){curP=p;t0=performance.now();if(p){mood(p);seenT=setTimeout(()=>{if(curP===p){markSeen(p);hdrStats()}},1500)}else mood(null)}}
 
@@ -33,7 +33,7 @@ const vis=new Map();
 /* pictures are drawn in quiet moments, a few at a time, so building one never lands inside a scroll frame */
 const artQ=[];let artBusy=false;
 const idleRun=window.requestIdleCallback?(f=>requestIdleCallback(f,{timeout:400})):(f=>setTimeout(()=>f({timeRemaining:()=>6}),60));
-function fillArt(el){const h=el.querySelector('.mdh[data-a]');if(!h)return;const p=byId(el.dataset.id);h.removeAttribute('data-a');if(p)h.outerHTML=mainArt(p)}
+function fillArt(el){const h=el.querySelector('.mdh[data-a]');if(!h)return;const p=byId(el.dataset.id);h.removeAttribute('data-a');if(p)h.outerHTML=mainArt(p);smil(el,el===curEl)}
 function flushArt(){if(artBusy||!artQ.length)return;artBusy=true;idleRun(dl=>{artBusy=false;let n=0;
  while(artQ.length&&(n<1||(!scrolling&&dl.timeRemaining()>5))){const el=artQ.shift();if(el.isConnected)fillArt(el);n++}
  if(artQ.length)flushArt()})}
@@ -56,8 +56,8 @@ function render(keep){visIO.disconnect();nearIO.disconnect();vis.clear();const y
  else if(!list.length)h+=state.f=='saved'||state.lib=='saved'?empty('Nothing saved yet','Tap the heart on any post to keep it here.'):state.lib=='watched'?empty('Nothing watched yet','Posts you read stay here with their day.'):state.f=='archive'&&state.lib&&state.lib!=='starter'&&!state.days[state.lib]&&state.lib!==state.data.date?empty('Loading this day…',''):empty('All caught up here','New posts arrive every morning.');
  fin.innerHTML=h;
  fin.querySelectorAll('.post,.brief').forEach(el=>{visIO.observe(el);if(el.classList.contains('post'))nearIO.observe(el)});
- feed.scrollTop=keep?y:0;hdrStats();if(!keep)curP=null}
+ smil(fin,0);curEl=null;feed.scrollTop=keep?y:0;hdrStats();if(!keep)curP=null}
 function hdrStats(){const dt=$('.dte'),o=stale();dt.textContent=(o?'Latest: ':'')+dayName(state.data.date);dt.classList.toggle('old',o);dt.title=o?'Today’s edition isn’t out yet':'';const s=streak();$('.stk').textContent=s+(s==1?' day':' days')+' streak'}
-function setF(f,lib){if(f==state.f&&!lib&&f!='archive'){feed.scrollTo({top:0,behavior:'smooth'});return}state.f=f;if(lib)state.lib=lib;$('.hdr h2').textContent=TITLE[f]||'For you';
+function setF(f,lib){if(f==state.f&&!lib&&f!='archive'){feed.scrollTo({top:0,behavior:beh()});return}state.f=f;if(lib)state.lib=lib;$('.hdr h2').textContent=TITLE[f]||'For you';
  dev.style.cssText=vars(TOP[f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';dev.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==f&&!b.classList.contains('mark')&&!b.classList.contains('hb')));
  colEl.classList.remove('hid');document.body.classList.remove('bh');closeP(true);fin.classList.add('sw');setTimeout(()=>{render();rail();fin.classList.remove('sw')},170)}
