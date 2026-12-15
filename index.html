@@ -684,7 +684,9 @@ body.pg .feed .md *,body.pg .feed .md .fx::before,body.pg .feed .md .fx::after{a
    One scroll for the whole page: the browser scrolls it on its own fast path, a phone's address bar tucks away,
    and the menu (tablet, laptop) and the right column (laptop) stay where they are. */
 html{scrollbar-gutter:stable;overflow-x:clip}
-html,body{height:auto;overflow-y:visible;overscroll-behavior-y:auto}
+html,body{height:auto;overscroll-behavior-y:auto}
+body{overflow:visible}
+/* (no scroll box anywhere above the header, menu or right column, or they could not stay put) */
 html.lock{overflow:hidden}
 body{min-height:100dvh}
 .device{position:relative;inset:auto;overflow:visible;height:auto;min-height:100dvh;width:auto}
