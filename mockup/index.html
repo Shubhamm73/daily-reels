@@ -179,6 +179,42 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
 @keyframes grow{to{transform:none}}
 @keyframes fade{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.anim .ln{stroke-dashoffset:0!important;animation:none!important}.anim .gr,.anim .gu{transform:none!important;animation:none!important}.anim .fd{opacity:1!important;animation:none!important}}
+
+/* per-area marking (round 5b) */
+.marks{border:1px solid var(--xl);border-radius:14px;padding:8px 12px 4px;margin:0 0 12px}
+.marks .mh{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);padding:2px 0 4px}
+.mr{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--xl);font-size:15px;line-height:21px}
+.mh+.mr{border-top:0}
+.ml{color:var(--xg);font-size:13px;font-weight:700;line-height:21px}
+/* disaster: quiet, no colour fills */
+#grim mark.ky{background:none;color:#fff;font-weight:700;padding:0}
+.g-pt{display:flex;gap:9px}.g-pt::before{content:'';flex:none;width:6px;height:6px;margin-top:8px;background:#8b98a5}
+.g-num b{font-weight:700;font-variant-numeric:tabular-nums}.g-num .dead{color:#c4534a}.g-num i{font-style:normal;color:var(--xg)}
+.g-said{font-style:italic;color:#c5c9cd;border-left:2px solid #3a3f44;padding-left:10px}.g-said b{font-style:normal;color:#fff}
+/* markets: green or red boxes, arrows, figures in chips */
+#markets mark.ky{background:#00ba7c26;color:#00ba7c;font-weight:700;border-radius:4px;padding:0 4px}
+#markets mark.ky.dn,.m-dn{background:#f4212e26;color:#ff5c66;font-weight:700;border-radius:4px;padding:0 4px}
+.m-pt{display:block;font-variant-numeric:tabular-nums}.m-pt .u{color:#00ba7c;font-weight:800;margin-right:6px}.m-pt .d{color:#f4212e;font-weight:800;margin-right:6px}
+.m-chip{display:inline-flex;gap:6px;align-items:baseline;font-variant-numeric:tabular-nums;font-weight:800;border:1px solid var(--xl);border-radius:8px;padding:1px 8px;background:#16181c}.m-chip small{font-weight:600;color:#ff5c66;font-size:13px}
+/* world affairs: briefing style, underline and numbered points */
+#world mark.ky{background:none;color:#fff;font-weight:700;padding:0;text-decoration:underline;text-decoration-color:#1d9bf0;text-decoration-thickness:2px;text-underline-offset:4px}
+.w-pts{margin:0;padding:0;list-style:none;counter-reset:w}.w-pts li{counter-increment:w;display:flex;gap:9px}.w-pts li::before{content:counter(w);flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:#1d9bf0;color:#000;font-size:12px;font-weight:800;display:grid;place-items:center}
+.w-num{color:#1d9bf0;font-weight:800;font-variant-numeric:tabular-nums}
+.w-said{display:flex;gap:10px;align-items:flex-start}.w-said .av2{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid #1d9bf0;color:#1d9bf0;font-size:12px;font-weight:800;display:grid;place-items:center}.w-said b{display:block;font-size:13px}.w-said i{display:block;font-style:normal;color:var(--xg);font-size:12px}
+/* good news: warm marker, ticks, pills */
+#hope mark.ky{background:#ffd40040;color:#fff;font-weight:700;border-radius:6px 2px 6px 2px;padding:0 4px}
+.h-pt{display:flex;gap:8px}.h-pt::before{content:'\2713';flex:none;color:#ffd400;font-weight:900}
+.h-pill{display:inline-block;background:#ffd400;color:#000;font-weight:800;border-radius:999px;padding:0 10px;font-variant-numeric:tabular-nums}
+.h-said{background:#ffd40014;border-radius:12px;padding:8px 10px}.h-said b{color:#ffd400}
+/* lesson: notebook, terms, steps, flashcard */
+#lesson mark.ky{background:none;color:#b9a6ff;font-weight:700;padding:0;border-bottom:2px dotted #7856ff;border-radius:0}
+.l-steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.l-steps span{border:1px solid #7856ff88;border-radius:8px;padding:1px 8px;font-size:14px}.l-steps em{font-style:normal;color:#7856ff;font-weight:800}
+.l-big{display:flex;gap:10px;align-items:baseline}.l-big b{font-size:30px;line-height:32px;font-weight:800;color:#b9a6ff;font-variant-numeric:tabular-nums}.l-big span{color:var(--xg);font-size:14px}
+.l-card{border:1.5px dashed #7856ff;border-radius:12px;padding:8px 10px}.l-card b{display:block;color:#b9a6ff;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+/* poem: colour only, nothing boxed */
+#poem mark.ky{background:none;color:#e8a0b4;font-weight:700;padding:0;letter-spacing:.02em}
+.p-mean{font-style:italic;color:#c5c9cd;border-top:1px solid #e8a0b466;padding-top:6px}
+.p-verse{text-align:center;line-height:26px}.p-verse i{display:block;font-style:normal;color:var(--xg);font-size:13px;text-align:right}
 </style>
 </head>
 <body>
@@ -238,7 +274,7 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
 <!-- ===================== THE KIT ===================== -->
 <section id="kit">
   <h2>The formatting kit</h2>
-  <p class="lead">Eight pieces, one look across the app. Each mood below uses only the ones it needs.</p>
+  <p class="lead">Eight pieces. Each area below marks them in its own way: see the box under each mood.</p>
   <div class="kit">
     <div class="it"><div class="nm">Key number</div>
       <div class="kn"><b>84%</b><span>chose web and print<br>once the decoy was there</span></div>
@@ -276,6 +312,7 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
     <li>The toll is said once, in the picture. An <span class="tag" style="font-size:11px">Early count</span> tag says it may rise.</li>
     <li>The picture shows the toll and where the dead were, in one place.</li>
   </ul>
+  <div class="marks"><div class="mh">How this area marks things</div><div class="mr"><div class="ml">Key word</div><div class="mv">Roads gave way to <mark class="ky">collapses and landslides</mark>.</div></div><div class="mr"><div class="ml">Key point</div><div class="mv"><div class="g-pt">Rescuers are working on frozen mountain roads.</div></div></div><div class="mr"><div class="ml">Number</div><div class="mv"><span class="g-num"><b class="dead">59</b> <i>Gansu</i> &nbsp; <b class="dead">2</b> <i>Ningxia</i> &nbsp; <b>~10 km</b> <i>deep</i></span></div></div><div class="mr"><div class="ml">Who said what</div><div class="mv"><div class="g-said"><b>Xi Jinping</b> ordered an all-out rescue.</div></div></div></div>
   <article class="post">
     <div class="av"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M2 12h4l2-6 3 11 3-8 2 3h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="body">
@@ -331,6 +368,7 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
     <li>The share move sits in the top line, like a ticker. Forecasts are dashed in charts.</li>
     <li>The text explains what the numbers mean, and never reads them out again.</li>
   </ul>
+  <div class="marks"><div class="mh">How this area marks things</div><div class="mr"><div class="ml">Key word</div><div class="mv">Oracle pours money into <mark class="ky">AI data centres</mark>, and its <mark class="ky dn">backlog shrank</mark>.</div></div><div class="mr"><div class="ml">Key point</div><div class="mv"><span class="m-pt"><span class="u">▲</span>Revenue beat forecasts</span><span class="m-pt"><span class="d">▼</span>Backlog came in below forecasts</span></div></div><div class="mr"><div class="ml">Number</div><div class="mv"><span class="m-chip">$638B <small>▼ from $664B</small></span></div></div><div class="mr"><div class="ml">Words</div><div class="mv">Not used here. Market cards let the scoreboard speak.</div></div></div>
   <article class="post">
     <div class="av"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 17l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="body">
@@ -374,6 +412,7 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
     <li>Leaders' words are paraphrased with a name and a source. Quote marks only for exact words.</li>
     <li>One key phrase, and a clear line on what hasn't happened yet.</li>
   </ul>
+  <div class="marks"><div class="mh">How this area marks things</div><div class="mr"><div class="ml">Key word</div><div class="mv">Talks are <mark class="ky">substantially concluded</mark>.</div></div><div class="mr"><div class="ml">Key point</div><div class="mv"><ol class="w-pts"><li>Dairy and grain stay out.</li><li>Generic medicines stay duty-free.</li><li>No signing date yet.</li></ol></div></div><div class="mr"><div class="ml">Number</div><div class="mv">Tariff on Indian goods goes to <span class="w-num">17%</span>.</div></div><div class="mr"><div class="ml">Who said what</div><div class="mv"><div class="w-said"><span class="av2">RZ</span><div><b>Rachel Ziemba</b>So far it lacks substance.<i>Analyst, to Al Jazeera</i></div></div></div></div></div>
   <article class="post">
     <div class="av"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 11h16M11 3c3 3 3 13 0 16M11 3c-3 3-3 13 0 16" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div>
     <div class="body">
@@ -417,6 +456,7 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
     <li>Warm accent, open layout, the picture carries the long gap in time.</li>
     <li>Hope stays honest: a tag says what is still missing.</li>
   </ul>
+  <div class="marks"><div class="mh">How this area marks things</div><div class="mr"><div class="ml">Key word</div><div class="mv">A Dash 8-400 in its colours <mark class="ky">landed in Mogadishu</mark>.</div></div><div class="mr"><div class="ml">Key point</div><div class="mv"><div class="h-pt">A Boeing 737-400 joins it to start.</div></div></div><div class="mr"><div class="ml">Number</div><div class="mv"><span class="h-pill">10,000</span> tourists came in 2024</div></div><div class="mr"><div class="ml">Words</div><div class="mv"><div class="h-said">Not used here. A real quote would sit in a <b>warm box</b> like this.</div></div></div></div>
   <article class="post">
     <div class="av"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M2 13l8-2 6-7c1-1 3 0 2 2l-4 7 1 6-2 1-3-5-6 1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
     <div class="body">
@@ -448,6 +488,7 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
     <li>The picture is the experiment: the offer, then what people picked. The text tells the story without its numbers.</li>
     <li>Ends with a Remember line and a Try it.</li>
   </ul>
+  <div class="marks"><div class="mh">How this area marks things</div><div class="mr"><div class="ml">Key word</div><div class="mv">A worse option makes another look like <mark class="ky">a bargain</mark>.</div></div><div class="mr"><div class="ml">Key point</div><div class="mv"><div class="l-steps"><span>Add a worse option</span><em>→</em><span>its neighbour looks cheap</span><em>→</em><span>people pick the neighbour</span></div></div></div><div class="mr"><div class="ml">Number</div><div class="mv"><div class="l-big"><b>84%</b><span>picked web + print</span></div></div></div><div class="mr"><div class="ml">Remember</div><div class="mv"><div class="l-card"><b>Flashcard</b>When a third option appears, ask whether it helps you choose or steers you.</div></div></div></div>
   <article class="post">
     <div class="av"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="5" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 9h8M7 13h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
     <div class="body">
@@ -487,6 +528,7 @@ svg .soft{fill:none;stroke:var(--xg);stroke-width:1.5;stroke-linecap:round;strok
     <li>The heart of the poem gets the key phrase mark; its meaning sits once, under it.</li>
     <li>Hard words are a small glossary, and it ends on one line to keep.</li>
   </ul>
+  <div class="marks"><div class="mh">How this area marks things</div><div class="mr"><div class="ml">Key word</div><div class="mv"><mark class="ky">Dhai akhar prem ka</mark></div></div><div class="mr"><div class="ml">Meaning</div><div class="mv"><div class="p-mean">Whoever reads the two and a half letters of love becomes truly wise.</div></div></div><div class="mr"><div class="ml">Number</div><div class="mv">Not used. Poems carry no numbers.</div></div><div class="mr"><div class="ml">The lines</div><div class="mv"><div class="p-verse">Pothi padhi padhi jag mua, pandit bhaya na koy<i>Kabir</i></div></div></div></div>
   <article class="post">
     <div class="av"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 18s-7-4.3-7-9a3.8 3.8 0 0 1 7-2 3.8 3.8 0 0 1 7 2c0 4.7-7 9-7 9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
     <div class="body">
