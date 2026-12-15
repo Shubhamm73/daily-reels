@@ -3259,7 +3259,7 @@ function rail(){if(dev.dataset.v!=='lp')return;const {mk,news,learn}=lists(),Ls=
  res.innerHTML=hits.length?hits.map(p=>{prep(p);const tq=TOP[p._k]||TOP.news;return `<button class="lk" data-id="${esc(p.id)}" style="${vars(tq)}"><div class="av">${ic(tq.ic)}</div><span><small>${esc(tq.n)} · ${esc(p.d?dayName(p.d):'Starter')}</small><b>${esc(p.t)}</b></span></button>`}).join(''):'<p class="nores">No posts match that yet.</p>';res.hidden=false},160)});
  inp.addEventListener('keydown',e=>{if(e.key=='Escape'){inp.value='';res.hidden=true}})})();
 /* What the app can draw, read by scripts/vocab.cjs so the day checker always matches the app. */
-globalThis.DR_VOCAB=()=>({scenes:Object.keys(SC),poemScenes:Object.keys(SP),kitSets:Object.keys(KSET),kitSkies:Object.keys(KSKY),kitParts:Object.keys(KP),charts:Object.keys(V),chartForms:Object.keys(CF),ty:Object.keys(TY),headlineFx:HDS.slice(),props:PROPS.slice(),icons:Object.keys(IIC),tones:Object.keys(TPAL)});
+globalThis.DR_VOCAB=()=>({scenes:Object.keys(SC).filter(k=>k!='toon'),poemScenes:Object.keys(SP),kitSets:Object.keys(KSET),kitSkies:Object.keys(KSKY),kitParts:Object.keys(KP),charts:Object.keys(V),chartForms:Object.keys(CF),ty:Object.keys(TY),headlineFx:HDS.slice(),props:PROPS.slice(),icons:Object.keys(IIC),tones:Object.keys(TPAL)});
 
 /* ---------- start: wait briefly for today's file, then show it; earlier days load behind it ---------- */
 function newer(d){return d&&(d.updated||d.date)>(state.data.updated||state.data.date)}
