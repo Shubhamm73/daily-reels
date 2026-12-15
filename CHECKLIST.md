@@ -20,9 +20,14 @@ Testing limits: cloud Chrome only, 60 Hz. Real Samsung S23 Ultra, real Safari an
 - [x] 6. Future days: a Claude Duet routine (6:40 AM IST, from 16 Dec) writes each day to the shared Drive folder "Daily reels inbox"; the Import workflow fetches it at 7:05 AM IST (retries 7:35 and 8:35), runs check_day, and publishes it. Scheduled imports are on (pause with the repository variable DAILY_FEED_PAUSED = yes).
 - [x] 10. Daily refresh prompt: Shubham's Part 2, adapted so the routine reads the repo, writes and checks the day, and saves it to the Drive inbox; the Action publishes it. Set up 15 Dec.
 
-## To do
+## To do (round 2, 15 Dec: his answers were the hand-drawn kit and all defaults)
 
-Nothing left: all ten items are done.
+- [ ] 11. Screenshot glitches: the see-through tab bar that lets a chart label float over it, bold numbers breaking onto their own lines in "Why it matters", and the "What to watch" picture's empty bars over the scene. The screen check learns to catch all three kinds (things over the tab bar, inline text broken into blocks, shapes overlapping or cut at the frame edge).
+- [ ] 12. Scroll lag: smooth scrolling in the feed and in full stories, on phone and laptop, in Chrome and Safari.
+- [ ] 13. Feel like X: whole-page scrolling, only nearby cards kept loaded, Back returns to the same spot, tap a picture to see it full screen, instant feedback on Like and Save.
+- [ ] 14. New art: a hand-drawn cartoon kit with soft 3D shading, built once (no AI pictures, no daily image cost). A look for each section (News: cartoon scenes; Markets: clay-style toy objects; World now: small model map; Lessons: a teacher at a board; Poems: soft painted art). Every picture is unique to its story and shows its one key fact. A picture plays a short animation once when it comes into view, then rests; nothing moves during a scroll.
+- [ ] 15. Tables: comparison tables in full stories wherever a story compares 3 or more things.
+- [ ] 16. Redraw 13 to 16 Dec in the new style, and update DATA-SPEC, QUALITY-RULES, check_day and render_check so the morning routine writes the new style.
 
 ## Standing rules
 - All art original: no photos, no copied artwork, no X or Twitter branding.
