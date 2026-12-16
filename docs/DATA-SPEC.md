@@ -364,7 +364,7 @@ When a story from the last 14 days has real news, the new card says so with `fu`
 1. The daily routine writes the day as `daily-reels-YYYY-MM-DD.json` (this format, compact JSON) into the
    Drive folder **Daily reels inbox**, which is shared "anyone with the link can view" (nothing in it is
    private). Routines cannot push to GitHub, so they never touch the repo. The routine saves each day once.
-2. The GitHub Action `.github/workflows/import-day.yml` runs at 7:05, 7:35 and 8:35 AM IST. It runs
+2. The GitHub Action `.github/workflows/import-day.yml` runs at 7:05 AM IST and retries at odd minutes until 9:49 AM IST (GitHub starts scheduled runs late or skips them when busy; it skipped the first two on 16 Dec). It runs
    `scripts/fetch_inbox.py`, which reads the folder's public listing page (an unofficial Google page) and
    downloads today's file. The folder keeps the canary file `daily-reels-2000-01-01.json`: if the listing stops
    showing it, the run fails loudly, because the page changed or the folder lost its link sharing. Never

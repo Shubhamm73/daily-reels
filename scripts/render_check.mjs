@@ -144,7 +144,7 @@ for (const [W, H] of SIZES) {
     class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D})()`);
   const page = await ctx.newPage();
   const errs = [];
-  page.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+  page.on('console', m => { if (m.type() !== 'error') return; /* the day's spoken briefing is made a few minutes after the day is published; until then the app finds none */ if (/Failed to load resource/.test(m.text()) && /\/data\/audio\/brief-\d{4}-\d\d-\d\d\.json/.test((m.location() || {}).url || '')) return; errs.push(m.text().slice(0, 200)); });
   page.on('pageerror', e => errs.push(String(e.message || e).slice(0, 200)));
   await page.goto(BASE, {waitUntil: 'networkidle'});
   await page.evaluate(() => document.fonts.ready);
