@@ -1,0 +1,38 @@
+light-phone: page.evaluate: ReferenceError: W is not defined
+    at eval (eval at evaluate (:377:30), <anonymous>:1:19)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+light-tablet-landscape: page.evaluate: ReferenceError: W is not defined
+    at eval (eval at evaluate (:377:30), <anonymous>:1:19)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+light-laptop 01-feed: hard to read: Take the quiz (qgo, contrast 1.0)
+light-laptop 02-feed-down: hard to read: Take the quiz (qgo, contrast 1.0)
+light-laptop 03-feed-further: hard to read: Take the quiz (qgo, contrast 1.0)
+light-laptop 04-story: hard to read: Take the quiz (qgo, contrast 1.0)
+light-laptop 05-story-middle: hard to read: Take the quiz (qgo, contrast 1.0)
+light-laptop 06-story-end: hard to read: Take the quiz (qgo, contrast 1.0)
+light-laptop 07-quiz-or-story: hard to read: Take the quiz (qgo, contrast 1.0)
+light-laptop 08-markets: hard to read: Take the quiz (qgo, contrast 1.0)
+light-laptop 09-world-now: hard to read: Take the quiz (qgo, contrast 1.0)
+light-laptop 10-lessons: hard to read: Take the quiz (qgo, contrast 1.0)
+light-laptop 11-shastras-vedas: hard to read: Take the quiz (qgo, contrast 1.0)
+light-laptop 12-poems: hard to read: Take the quiz (qgo, contrast 1.0)
+light-laptop 13-you: hard to read: Take the quiz (qgo, contrast 1.0)
+light-laptop 14-archive: hard to read: Take the quiz (qgo, contrast 1.0)
+light-laptop: page.evaluate: ReferenceError: W is not defined
+    at eval (eval at evaluate (:377:30), <anonymous>:1:19)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+dark-phone: page.evaluate: ReferenceError: W is not defined
+    at eval (eval at evaluate (:377:30), <anonymous>:1:19)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+dark-tablet-landscape: page.evaluate: ReferenceError: W is not defined
+    at eval (eval at evaluate (:377:30), <anonymous>:1:19)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+dark-laptop: page.evaluate: ReferenceError: W is not defined
+    at eval (eval at evaluate (:377:30), <anonymous>:1:19)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
