@@ -4280,7 +4280,9 @@ addEventListener('pagehide',savePlace);
 /* ---------- full page ---------- */
 let pushed=false,secIO=null;
 function open(p,how){if(!p)return;prep(p);const was=state.det;state.det=p;if(!state.posts.includes(p))state.posts.push(p);
- lay();dp.style.cssText=vars(TOP[p._k]||TOP.news)+';'+fontVars(p);dp.dataset.id=p.id;dp.innerHTML=page(p);MUP.p=false;dp.classList.add('open');setCur(null);dp.querySelectorAll('.dsec').forEach(x=>smil(x,0));colEl.classList.add('dim');document.body.classList.add('pg');/* the page behind is held still by the story itself (it contains its own scrolling); only the laptop, with a mouse wheel over the side columns, also locks the page, since switching the page's overflow re-lays out the whole feed */if(dev.dataset.v=='lp')document.documentElement.classList.add('lock');mood(p);
+ lay();dp.style.cssText=vars(TOP[p._k]||TOP.news)+';'+fontVars(p);dp.dataset.id=p.id;dp.innerHTML=page(p);MUP.p=false;dp.classList.add('open');dp.querySelectorAll('.dsec').forEach(x=>smil(x,0));
+ /* the feed behind is told it is covered two frames later, once the page is already moving, so the tap's frame only draws the page */
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(state.det!==p)return;setCur(null);colEl.classList.add('dim');document.body.classList.add('pg')}));/* the page behind is held still by the story itself (it contains its own scrolling); only the laptop, with a mouse wheel over the side columns, also locks the page, since switching the page's overflow re-lays out the whole feed */if(dev.dataset.v=='lp')document.documentElement.classList.add('lock');mood(p);
  if(!was){try{history.pushState({dr:1},'', '#p='+encodeURIComponent(p.id));pushed=true}catch(e){pushed=false}}else{try{history.replaceState({dr:1},'','#p='+encodeURIComponent(p.id))}catch(e){}}
  /* the bookkeeping waits until the page has started to move, so the tap is answered first */
  setTimeout(()=>{tstat(p.tp).dp++;prof.deep[p.id]=brief(p);markSeen(p);persist()},60);
