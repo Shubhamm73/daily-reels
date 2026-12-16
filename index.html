@@ -1553,6 +1553,8 @@ html.amb .hdr,html.amb .dhd,html.amb .bnav,html.amb .sxtop{background-color:var(
 .dp.grow:not(.open){visibility:visible}
 .growc{contain:layout paint;backface-visibility:hidden}
 .growc *{animation-play-state:paused!important}
+/* a story's parts are laid out only as they come near the screen, so a tap draws just the top of the page and opens faster */
+.dbody .dsec{content-visibility:auto;contain-intrinsic-size:auto 520px}
 /* highlights: a soft marker stroke over the chosen words, a small pill under the selection, and the kept lines under You */
 mark.hl{background:linear-gradient(transparent 14%,#ffd4003d 14%,#ffd4003d 90%,transparent 90%);color:inherit;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:pointer;animation:hlIn .5s cubic-bezier(.32,.72,0,1) both}
 @keyframes hlIn{from{background-size:0 100%}to{background-size:100% 100%}}
@@ -4286,7 +4288,9 @@ function open(p,how){if(!p)return;prep(p);const was=state.det;state.det=p;if(!st
  secIO=new IntersectionObserver(es=>{for(const e of es){const s=e.target;if(e.isIntersecting&&(s.classList.contains('st')||dscr&&MUP.p))still(s);else if(e.isIntersecting&&dscr)s.classList.add('kz');s.classList.toggle('on',e.isIntersecting);if(e.isIntersecting&&!dscr)markPl(s,'on');smil(s,e.isIntersecting);if(e.isIntersecting){s.classList.add('in');if(!s.dataset.cd){s.dataset.cd=1;count(s,s.classList.contains('st'))}const i=+s.dataset.s;chips.forEach((c,k)=>c.classList.toggle('on',k==i));const c=chips[i];if(c){const n=c.parentNode;n.scrollTo({left:c.offsetLeft-40,behavior:beh()})}}}},{root:body,threshold:.25});
  dp.querySelectorAll('.dsec').forEach(s=>secIO.observe(s));
  if(how=='quiz')setTimeout(()=>jumpTo(dp.querySelector('#qz')),380);if(how=='num')setTimeout(()=>{const n=[...dp.querySelectorAll('.dsec')].find(s=>/numbers|example|picture|words/i.test(s.querySelector('h4').textContent));jumpTo(n)},380)}
-function jumpTo(el){if(!el)return;const b=dp.querySelector('.dbody'),pr=dp.querySelector('.prog');b.scrollTo({top:el.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-(pr?pr.offsetHeight:0)-8,behavior:beh()})}
+function jumpTo(el){if(!el)return;const b=dp.querySelector('.dbody'),pr=dp.querySelector('.prog'),at=()=>el.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-(pr?pr.offsetHeight:0)-8;b.scrollTo({top:at(),behavior:beh()});
+ /* parts further down are laid out only as they come near, so their true place is known once the scroll arrives: settle there */
+ clearTimeout(jumpTo.t);jumpTo.t=setTimeout(()=>{if(!el.isConnected)return;const y=at();if(Math.abs(y-b.scrollTop)>6)b.scrollTo({top:y,behavior:beh()})},beh()=='smooth'?520:60)}
 function closeP(silent){if(!state.det)return;dp.classList.remove('open');colEl.classList.remove('dim');document.body.classList.remove('pg');document.documentElement.classList.remove('lock');state.det=null;secIO&&secIO.disconnect();
  if(pushed&&!silent){pushed=false;try{history.back()}catch(e){}}else if(pushed){pushed=false;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
  /* the feed picks its current post once the page has started to slide away, so the tap is answered first */
@@ -4794,8 +4798,10 @@ function setRows(){const sw=(k,l,s)=>`<button class="setr" data-set="${k}" role=
 dev.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;e.stopPropagation();const k=b.dataset.set;SET[k]=!SET[k];setSave();b.setAttribute('aria-checked',SET[k]);b.querySelector('.tg2').classList.toggle('on',SET[k]);buzz(8);if(k=='lt')setTheme(SET.lt);if(k=='snd'&&SET.snd)clk('up')},true);
 
 /* ---- remembered place: the list, the tab, the open story and the spot in the list come back when the app opens again ---- */
+/* where the open story is read up to: which part is at the top, and how far into it */
+function dsAt(){const b=dp.querySelector('.dbody');if(!b)return null;const t=b.getBoundingClientRect().top,ss=[...b.querySelectorAll('.dsec')];for(let i=0;i<ss.length;i++){const r=ss[i].getBoundingClientRect();if(r.bottom>t+1)return {i,dy:Math.round(r.top-t)}}return null}
 function ctxSave(){try{const top=(hdr.getBoundingClientRect().bottom||0)+4;let at=null;if(!state.det)for(const el of fin.querySelectorAll('.post')){const r=el.getBoundingClientRect();if(r.bottom>top){at={id:el.dataset.id,dy:Math.round(r.top-top)};break}}
- const prev=ls.get('dr_ctx',null)||{};ls.set('dr_ctx',{f:state.f,lt:state.lt|0,ltv:2,lib:state.lib||null,yt:state.yt,d:state.data.date,y:state.det?prev.y||0:PG.scrollTop,at:state.det?prev.at||null:at,det:state.det?state.det.id:null,ds:state.det&&dp.querySelector('.dbody')?dp.querySelector('.dbody').scrollTop:0,ts:Date.now()})}catch(e){}}
+ const prev=ls.get('dr_ctx',null)||{};ls.set('dr_ctx',{f:state.f,lt:state.lt|0,ltv:2,lib:state.lib||null,yt:state.yt,d:state.data.date,y:state.det?prev.y||0:PG.scrollTop,at:state.det?prev.at||null:at,det:state.det?state.det.id:null,ds:state.det&&dp.querySelector('.dbody')?dp.querySelector('.dbody').scrollTop:0,dsa:state.det?dsAt():null,ts:Date.now()})}catch(e){}}
 addEventListener('pagehide',ctxSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)ctxSave()});
 let ctxQ=0;addEventListener('scroll',()=>{clearTimeout(ctxQ);ctxQ=setTimeout(ctxSave,700)},{passive:true});
 /* called once the first day is on screen: a fresh day starts at the top of For you; the same day picks up where you were */
@@ -4803,7 +4809,9 @@ function ctxRestore(){const c=ls.get('dr_ctx',null);if(!c||c.d!==state.data.date
  if(c.f&&c.f!=='all'&&(TITLE[c.f]||c.f=='archive')){state.f=c.f;state.lt=Math.min(LTABS.length-1,c.ltv==2?c.lt|0:c.lt==1?4:0);if(c.lib)state.lib=c.lib;if(c.yt)state.yt=c.yt;$('.hdr h2').textContent=TITLE[c.f]||'For you';dev.style.cssText=vars(TOP[c.f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';
   dev.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==c.f&&!b.classList.contains('mark')&&(!b.classList.contains('hb')||b.classList.contains('you'))));ltShow();render();rail()}
  const el=c.at&&fin.querySelector(`.post[data-id="${CSS.escape(c.at.id)}"]`);if(el){const top=(hdr.getBoundingClientRect().bottom||0)+4;PG.scrollTop+=el.getBoundingClientRect().top-top-c.at.dy}else if(c.y)PG.scrollTop=c.y;
- if(c.det){const p=byId(c.det);if(p){open(p);if(c.ds)requestAnimationFrame(()=>{const b=dp.querySelector('.dbody');if(b)b.scrollTop=c.ds})}}return true}
+ if(c.det){const p=byId(c.det);if(p){open(p);if(c.ds)requestAnimationFrame(()=>{const b=dp.querySelector('.dbody');if(!b)return;b.scrollTop=c.ds;
+  /* parts are laid out only as they come near, so the saved spot is found again by its part, once and again a frame later as the parts around it settle */
+  const go=()=>{const a=c.dsa,s=a&&b.querySelectorAll('.dsec')[a.i];if(s)b.scrollTop+=s.getBoundingClientRect().top-b.getBoundingClientRect().top-a.dy};go();requestAnimationFrame(go)})}}return true}
 
 /* ---- shimmer while a list, a day or search loads ---- */
 function skelPosts(n){let h='';for(let i=0;i<n;i++)h+=`<div class="skp" aria-hidden="true"><i class="sa"></i><div><i class="s1"></i><i class="s2"></i><i class="s3"></i>${i%2?'':'<i class="sf"></i>'}</div></div>`;return h}

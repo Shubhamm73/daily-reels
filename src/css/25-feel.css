@@ -176,3 +176,5 @@ html.amb .hdr,html.amb .dhd,html.amb .bnav,html.amb .sxtop{background-color:var(
 .dp.grow:not(.open){visibility:visible}
 .growc{contain:layout paint;backface-visibility:hidden}
 .growc *{animation-play-state:paused!important}
+/* a story's parts are laid out only as they come near the screen, so a tap draws just the top of the page and opens faster */
+.dbody .dsec{content-visibility:auto;contain-intrinsic-size:auto 520px}
