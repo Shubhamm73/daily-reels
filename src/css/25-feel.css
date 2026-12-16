@@ -169,3 +169,9 @@ html.amb .hdr,html.amb .dhd,html.amb .bnav,html.amb .sxtop{background-color:var(
 /* the story page and search keep their scrolling to themselves, so the feed behind never moves and the page needs no lock */
 .dp,.sx{overscroll-behavior:contain}
 .dp,.sx{overflow:hidden}
+
+/* the picture grows into the story: the page fades where it stands (no slide) and stays visible while it fades out */
+.dp.grow{transform:none!important;transition:none!important;box-shadow:none}
+.dp.grow:not(.open){visibility:visible}
+.growc{contain:layout paint;backface-visibility:hidden}
+.growc *{animation-play-state:paused!important}

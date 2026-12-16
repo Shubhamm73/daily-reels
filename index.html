@@ -1543,6 +1543,12 @@ html.amb .hdr,html.amb .dhd,html.amb .bnav,html.amb .sxtop{background-color:var(
 /* the story page and search keep their scrolling to themselves, so the feed behind never moves and the page needs no lock */
 .dp,.sx{overscroll-behavior:contain}
 .dp,.sx{overflow:hidden}
+
+/* the picture grows into the story: the page fades where it stands (no slide) and stays visible while it fades out */
+.dp.grow{transform:none!important;transition:none!important;box-shadow:none}
+.dp.grow:not(.open){visibility:visible}
+.growc{contain:layout paint;backface-visibility:hidden}
+.growc *{animation-play-state:paused!important}
 /* measuring aid for the scroll check (?perf=...): each class switches one part off; readers never get these classes */
 .pf-nocv .post{content-visibility:visible!important}
 .pf-nobg .bgl{display:none!important}
@@ -4396,15 +4402,46 @@ let vtFrom=null;
 const vtFig=el=>el&&el.querySelector(':scope figure.md:not([data-r])');
 const heroOf=()=>dp.querySelector('.dtop figure.md');
 const onScreen=el=>{if(!el||!el.isConnected)return false;const r=el.getBoundingClientRect();return r.bottom>40&&r.top<innerHeight-40&&r.width>0};
-/* The story page slides straight in as the tap lands. An earlier version also flew the post's picture into the story
-   with a View Transition; on phones that froze the screen for 100-190 ms while the browser photographed the page,
-   so it is gone: smoothness comes first. */
+/* ---- the post's picture grows into the story, and shrinks back into the post on close ----
+   An earlier version used a View Transition: the browser photographed the whole page first, which froze phones for
+   100-190 ms. This one photographs nothing. Only two things move, both with transform or opacity, which the graphics
+   chip moves by itself: a still copy of the post's picture (its own motion paused), and the story page, which fades
+   in where it stands instead of sliding. If the picture is not on screen, the story slides in as before. */
+const GROW=380;let GR=null;
+function growClone(f,r){const c=f.cloneNode(true);c.classList.add('growc');c.removeAttribute('data-a');
+ c.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:40;pointer-events:none;transform-origin:0 0;will-change:transform,opacity`;
+ c.querySelectorAll('svg').forEach(s=>{try{s.pauseAnimations()}catch(e){}});document.body.appendChild(c);return c}
+/* the story page back to its ordinary slide, without a slide being seen */
+function ungrow(){if(!dp.classList.contains('grow'))return;const t=dp.style.transition;dp.style.transition='none';dp.classList.remove('grow');getComputedStyle(dp).transform;dp.style.transition=t}
+function growEnd(){if(!GR)return;const g=GR;GR=null;clearTimeout(g.t);clearTimeout(g.u);if(g.h)g.h.style.visibility='';try{g.an.onfinish=null;g.an.cancel()}catch(e){}try{g.fa.onfinish=null;g.fa.cancel()}catch(e){}g.c.remove();if(g.f)g.f.style.visibility='';ungrow()}
+/* from rectangle a to rectangle b: the picture keeps its own shape (no stretching) and fades into the real one at the end */
+const growKF=(a,b)=>{const sx=b.width/a.width,sy=b.height/a.height,same=Math.abs(sx/sy-1)<.04,s=same?null:sx,
+ to=same?`translate(${(b.left-a.left).toFixed(1)}px,${(b.top-a.top).toFixed(1)}px) scale(${sx.toFixed(4)},${sy.toFixed(4)})`
+  :`translate(${(b.left-a.left).toFixed(1)}px,${(b.top+b.height/2-a.top-a.height*s/2).toFixed(1)}px) scale(${s.toFixed(4)})`;return {to,same}};
+{const _o=open;
+ open=function(p,how){const card=vtFrom;vtFrom=null;const f=card&&vtFig(card);growEnd();
+  if(!f||state.det||RM.matches||PERF.has('nogrow')||!onScreen(f)){ungrow();_o(p,how);return}
+  const a=f.getBoundingClientRect();dp.classList.add('grow');_o(p,how);dp._card=card;dp.dataset.g=(+dp.dataset.g||0)+1;
+  const fa=dp.animate([{opacity:0},{opacity:1}],{duration:GROW*.6,easing:'ease-out'});
+  const h=heroOf(),b=h&&h.getBoundingClientRect();
+  if(!b||!b.width||b.bottom<0||b.top>innerHeight){GR={c:document.createElement('i'),f:null,an:fa,fa,t:setTimeout(growEnd,GROW)};return}
+  const c=growClone(f,a),k=growKF(a,b);f.style.visibility='hidden';h.style.visibility='hidden';
+  const an=c.animate([{transform:'none',opacity:1},{transform:k.to,opacity:1,offset:.8},{transform:k.to,opacity:0}],{duration:GROW,easing:SMOOTH,fill:'forwards'});
+  GR={c,f,h,an,fa,t:setTimeout(growEnd,GROW+120),u:setTimeout(()=>{h.style.visibility=''},GROW*.78)};an.onfinish=growEnd}}
+{const _c=closeP;
+ closeP=function(silent){const card=dp._card;dp._card=null;growEnd();const h=state.det&&heroOf(),f=card&&card.isConnected&&vtFig(card);
+  if(!state.det||!h||!f||RM.matches||PERF.has('nogrow')||dp.classList.contains('drag')||!onScreen(f)||!onScreen(h)){_c(silent);return}
+  const a=h.getBoundingClientRect(),b=f.getBoundingClientRect();dp.classList.add('grow');_c(silent);dp.dataset.g=(+dp.dataset.g||0)+1;
+  const fa=dp.animate([{opacity:1},{opacity:0}],{duration:GROW*.7,easing:'ease-in',fill:'forwards'});
+  const c=growClone(f,b),k=growKF(b,a);f.style.visibility='hidden';h.style.visibility='hidden';
+  const an=c.animate([{transform:k.to,opacity:k.same?1:0},{transform:k.to,opacity:1,offset:.15},{transform:'none',opacity:1}],{duration:GROW,easing:SMOOTH,fill:'forwards'});
+  GR={c,f,h,an,fa,t:setTimeout(growEnd,GROW+120)};an.onfinish=growEnd}}
 
 /* ---- swipe back: drag a story from the left edge; it follows the finger and springs home or away ---- */
 (()=>{let s=null;
  document.addEventListener('touchstart',e=>{s=null;if(!state.det||e.touches.length>1||!cine.hidden||lbOpen())return;const t=e.touches[0],dl=dp.getBoundingClientRect().left,rx=t.clientX-dl;if(!(t.clientX<28||(rx>=-24&&rx<=32)))return;s={x:t.clientX,y:t.clientY,on:false,dx:0,v:0,lx:t.clientX,lt:performance.now()}},{passive:true});
  document.addEventListener('touchmove',e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
-  if(!s.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){s=null;return}if(dx<8)return;s.on=true;dp.classList.add('drag');dp.style.transition='none'}
+  if(!s.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){s=null;return}if(dx<8)return;s.on=true;growEnd();dp.classList.add('drag');dp.style.transition='none'}
   const now=performance.now();s.v=(t.clientX-s.lx)/Math.max(1,now-s.lt);s.lx=t.clientX;s.lt=now;s.dx=Math.max(0,dx);dp.style.transform=`translate3d(${s.dx.toFixed(1)}px,0,0)`},{passive:true});
  const end=()=>{if(!s||!s.on){s=null;return}const w=dp.offsetWidth||innerWidth,go=s.dx>w*.33||(s.v>.5&&s.dx>30),d=s.dx;s=null;
   if(go){dp.style.transition=`transform ${RM.matches?1:260}ms cubic-bezier(.2,.7,.3,1)`;dp.style.transform='translate3d(102%,0,0)';buzz(6);setTimeout(()=>{dp.style.transition='none';closeP();requestAnimationFrame(()=>{dp.style.transition='';dp.style.transform='';dp.classList.remove('drag')})},RM.matches?0:250)}
