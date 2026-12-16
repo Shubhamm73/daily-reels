@@ -53,9 +53,10 @@ function growClone(f,r){const c=f.cloneNode(true);c.classList.add('growc');c.rem
  c.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:40;pointer-events:none;transform-origin:0 0;will-change:transform,opacity`;
  c.querySelectorAll('svg').forEach(s=>{try{s.pauseAnimations()}catch(e){}});document.body.appendChild(c);return c}
 /* the first grow would otherwise pay for its code and layers on the tap: rehearse it once, unseen, while the app is idle */
-/* the picture grows into the story on tablet and laptop. On a phone-sized screen it stays off: in the slowed-down phone test the
-   first frame of the open waited up to 150 ms with it against about 100 ms without, which is a visible hitch (?perf=grow turns it on to test) */
-const growOK=()=>!RM.matches&&!PERF.has('nogrow')&&(Math.min(innerWidth,screen.width||innerWidth)>=700||PERF.has('grow'));
+/* the picture grows into the story at every size. In the slowed-down phone test the story starts to move about 100 ms after the
+   tap with the grow, against about 140 ms without it, because the grow answers in the first frame and builds the page in the next.
+   ?perf=nogrow turns it off to compare */
+const growOK=()=>!RM.matches&&!PERF.has('nogrow');
 setTimeout(()=>idle(()=>{try{if(!growOK()||state.det)return;const f=vtFig(fin.querySelector('.post'));if(!f)return;
  const c=growClone(f,f.getBoundingClientRect());c.style.opacity='0';c.style.visibility='hidden';
  const m=c.animate([{transform:'none'},{transform:'translate(1px,1px) scale(1.01)'}],{duration:16});growKF(f.getBoundingClientRect(),f.getBoundingClientRect());
