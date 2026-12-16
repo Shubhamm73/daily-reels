@@ -982,8 +982,10 @@ def check_pieces(D):
 
 # ---------- listen mode script (DATA-SPEC 12) and story follow-ups (DATA-SPEC 9.1) ----------
 LISTEN_ORDER = ['open', 'news', 'markets', 'world', 'lessons', 'poems', 'verse', 'close']
-LISTEN_WPS = 2.55   # words a second, a calm Hinglish narration pace
-LISTEN_MAX = 360    # seconds
+LISTEN_WPS = 2.3    # words a second, the measured pace of the spoken briefing (15 and 16 Dec)
+LISTEN_MIN = 290    # seconds: 5 to 6 minutes (Shubham, 16 Dec), with a little room either way
+LISTEN_MAX = 370
+LISTEN_FROM = '2026-12-17'  # first day the length rule and a listen script are required
 FU_DAYS = 14
 FU_KIND = {'news': 'news', 'markets': 'markets', 'world': 'world'}
 
@@ -1012,7 +1014,9 @@ def check_listen(D):
     d = D.d
     L = d.get('listen')
     if L is None:
-        return  # optional: the briefing script falls back to a plainer one built from the cards
+        if str(d.get('date', '')) >= LISTEN_FROM:
+            D.bad('listen', 'every day from 17 Dec has a listen script (the spoken briefing, DATA-SPEC 12)')
+        return  # older days: the briefing script falls back to a plainer one built from the cards
     if not isinstance(L, dict) or not isinstance(L.get('parts'), list):
         D.bad('listen', 'must be {"parts": [...]}')
         return
@@ -1074,8 +1078,12 @@ def check_listen(D):
     if not any(isinstance(p, dict) and p.get('ch') == 'verse' for p in P) and any(c.get('tp') == 'veda' for _, _, c in cards(d)):
         D.bad('listen', 'has no verse part though the day has a Shastras and Vedas card')
     est = words / LISTEN_WPS + 0.6 * len(P)
-    if est > LISTEN_MAX * 1.12:
-        D.bad('listen', f'about {round(est)} s when read; keep it under {LISTEN_MAX} s (about {int(LISTEN_MAX * LISTEN_WPS)} words)')
+    if str(d.get('date', '')) >= LISTEN_FROM:
+        if not LISTEN_MIN <= est <= LISTEN_MAX:
+            D.bad('listen', f'about {round(est)} s when read ({words} words in {len(P)} parts); the briefing runs 5 to 6 minutes, '
+                            f'so write about {int((LISTEN_MIN + 10 - 0.6 * len(P)) * LISTEN_WPS)} to {int((LISTEN_MAX - 15 - 0.6 * len(P)) * LISTEN_WPS)} words (DATA-SPEC 12)')
+    elif est > 360 * 1.12:
+        D.bad('listen', f'about {round(est)} s when read; keep it under 360 s')
 
 
 def check_follow_ups(D):

@@ -38,7 +38,7 @@ MAX_SEC = 360
 KEEP = 7
 ORDER = ['open', 'news', 'markets', 'world', 'lessons', 'poems', 'verse', 'close']
 GAP_PART, GAP_CH = 0.55, 1.1
-WPS = 2.55  # words a second, a planning figure for Hindi speech
+WPS = 2.3  # words a second, the measured pace of the voice (15 and 16 Dec)
 
 HI_DAY = ['सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार', 'रविवार']
 HI_MON = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर']
