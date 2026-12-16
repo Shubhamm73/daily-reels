@@ -186,7 +186,7 @@ function ambNow(){const d=new Date(),h=d.getHours()+d.getMinutes()/60;let i=0;wh
 function amb(){const c=SET.amb?ambNow():[0,0,0],r=document.documentElement.style;r.setProperty('--bk',`rgb(${c.join(',')})`);r.setProperty('--bka',`rgba(${c.join(',')},.85)`);document.documentElement.classList.toggle('amb',!!SET.amb)}
 amb();setInterval(amb,5*60e3);
 /* ---- light mode and pure black: the whole app changes together in one soft cross-fade, and the choice stays on this device ---- */
-function setTheme(on){const go=()=>{document.documentElement.classList.toggle('lt',!!on);const t=$('meta[name="theme-color"]'),b=$('meta[name="apple-mobile-web-app-status-bar-style"]');if(t)t.content=on?'#ffffff':'#000000';if(b)b.content=on?'default':'black-translucent';
+function setTheme(on){const go=()=>{const ss=document.getElementById('ltcss');if(ss)ss.media=on?'all':'not all';document.documentElement.classList.toggle('lt',!!on);const t=$('meta[name="theme-color"]'),b=$('meta[name="apple-mobile-web-app-status-bar-style"]');if(t)t.content=on?'#ffffff':'#000000';if(b)b.content=on?'default':'black-translucent';
   dev.style.cssText=vars(TOP[state.f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';const y=PG.scrollTop;render(true);rail();PG.scrollTop=y;
 };
  if(document.startViewTransition&&!RM.matches)document.startViewTransition(go);else go()}document.addEventListener('visibilitychange',()=>{if(!document.hidden)amb()});

@@ -16,7 +16,17 @@ function decls(body) { // split a declaration block on ; outside brackets
 // pictures, charts drawn inside them, and story mode keep their own dark look in light mode, the way photos and video do in X's light theme
 const ART = ':is(.md,.cine,.ill)';
 const NOT = `:not(${ART},${ART} *)`;
+// classes that can sit inside a picture or story mode, read from the files that draw them. Only a rule whose last part has one of
+// these classes, or no class at all, needs the guard; the guard costs a look up the tree, so the rest go without it
+const ART_FILES = ['04-premium-visual-upgrades', '05-pass-3-clearer-exact-charts', '07-pass-3-keys-links-world-now', '09-backdrops-set-pieces-drawn-behind-a-scen', '09k-kit-composed-pictures', '10-chart-forms', '12-overlays-for-the-full-page-drawn-over-a-', '15-pictures-each-one-takes-its-story-s-mood', '15t-line-kit', '15u-compare', '15z-pieces', '24p-feel'];
+const ART_CLS = new Set();
+for (const f of ART_FILES) { let t = ''; try { t = readFileSync(new URL(`../src/js/${f}.js`, import.meta.url), 'utf8') } catch (e) { continue }
+  for (const m of t.matchAll(/class(?:Name)?\s*=\s*\\?["'`]([^"'`]*)/g)) for (const w of m[1].split(/\s+/)) { const c = w.replace(/\$\{[^}]*\}?/g, '').replace(/[^\w-]/g, ''); if (c) ART_CLS.add(c) }
+  for (const m of t.matchAll(/classList\.(?:add|toggle)\(\s*['"]([\w-]+)/g)) ART_CLS.add(m[1]) }
+function needsGuard(s) { const parts = s.replace(/\([^()]*\)/g, '()').split(/[\s>+~]+/).filter(Boolean); const last = parts[parts.length - 1] || '';
+  const cls = [...last.matchAll(/\.([\w-]+)/g)].map(m => m[1]); return !cls.length || cls.some(c => ART_CLS.has(c)) }
 function keepArt(s) { // put the :not() before any pseudo-element at the end of the selector
+  if (!needsGuard(s)) return s;
   const m = s.match(/(::?(before|after|placeholder|selection|marker|first-line|first-letter|backdrop|-webkit-[\w-]+|-moz-[\w-]+)(\([^)]*\))?)+$/);
   return m ? s.slice(0, m.index) + NOT + m[0] : s + NOT }
 function scope(sel) {
