@@ -102,13 +102,13 @@ for (const [W, H, rate, name, touch] of [[390, 844, PCPU, 'phone', true], [1024,
   for (const [k, how] of [[1, 'tap'], [0, 'tap'], [1, touch ? 'swipe' : 'tap'], [0, touch ? 'swipe' : 'tap']]) {
     await cpu(rate); await frames();
     const t0 = await E(() => performance.now());
-    if (how == 'tap') { const b = await E(k => { const r = document.querySelector(`.htabs [data-lt="${k}"]`).getBoundingClientRect(); return {x: r.x + r.width / 2, y: r.y + r.height / 2}; }, k); await tapAt(b.x, b.y); }
+    let under = ''; if (how == 'tap') { const b = await E(k => { const r = document.querySelector(`.htabs [data-lt="${k}"]`).getBoundingClientRect(); const x = r.x + r.width / 2, y = r.y + r.height / 2, u = document.elementFromPoint(x, y); return {x, y, u: u ? (u.outerHTML.slice(0, 160) + ' in ' + (u.parentElement && u.parentElement.className)) : 'nothing'}; }, k); under = b.u; await tapAt(b.x, b.y); }
     else { const f = await E(() => { const r = document.querySelector('.feedin').getBoundingClientRect(); return {l: r.left, w: r.width}; }); await drag(f.l + f.w * (k ? .85 : .15), H * .55, f.l + f.w * (k ? .15 : .85), H * .55, 260); }
     await wait(900); const r = await stop(); await cpu(1);
     const s = sum(`lessons ${how} to ${k ? 'Shastras and Vedas' : 'Lessons'}`, r);
     if (s.slow > BUDGET.slow) problems.push(`${name}: lessons ${how} ${(s.slow * 100).toFixed(0)}% slow frames`);
     const on = await E(k => document.querySelector(`.htabs [data-lt="${k}"]`).classList.contains('on'), k);
-    if (!on) problems.push(`${name}: lessons ${how} did not switch`);
+    if (!on) problems.push(`${name}: lessons ${how} to ${k} did not switch (under the finger: ${under})`);
     if (k == 1 && how == 'tap') await page.screenshot({path: path.join(OUT, `${name}-veda.jpg`), type: 'jpeg', quality: 60, scale: 'css'});
   }
   { const m = await E(() => ({mut: window.__mut, same: window.__first === document.querySelector('.feedin .post')})); log(`      lessons switches added ${m.mut} nodes to the list, first post kept: ${m.same}`); if (!m.same) problems.push(`${name}: lessons list was rebuilt on a tab switch`); }
