@@ -2,6 +2,10 @@
 /* ---------- pass 3: coaching layer, philosophy, poetry ---------- */
 T.philo={n:'Philosophy',bg:'#1d1440',bg2:'#3b2a7a',bg3:'#100a26',fg:'#f3f0ff',ac:'#c3a6ff',mu:'#8f80c0'};
 T.veda={n:'Shastras and Vedas',bg:'#2e1805',bg2:'#6e3510',bg3:'#1c0e03',fg:'#fff4e6',ac:'#ff9f43',mu:'#c9935a'};
+/* from 17 Dec: the whole economy, finance (world, country, business, personal) and Wisdom (one great work a day) */
+T.macro={n:'The economy',bg:'#0b2f3a',bg2:'#176075',bg3:'#061c24',fg:'#eefaff',ac:'#4fd1c5',mu:'#7fb3bf'};
+T.fin={n:'Finance',bg:'#0d2a17',bg2:'#1d5a33',bg3:'#07190d',fg:'#effbf2',ac:'#5fd38d',mu:'#7fb08f'};
+T.wis={n:'Wisdom',bg:'#2b0f2e',bg2:'#5e2463',bg3:'#1a081c',fg:'#fff2fb',ac:'#ffc46b',mu:'#c08bbd'};
 T.poem={n:'Poetry & shayari',bg:'#1a1020',bg2:'#3a2240',bg3:'#0d0710',fg:'#fbf3ea',ac:'#e9b872',mu:'#a88a9a'};
 const HOOK=[
 'Why does a bad harvest make so much of what you buy pricier?','Why can a fuel pump raise prices while a café can’t?','What did that “free” evening really cost you?',

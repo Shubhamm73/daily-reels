@@ -79,7 +79,7 @@ const LKEY=[[/earthquake|quake|tremor/,'quake'],[/famine|hunger|food/,'bowl'],[/
  [/stocks fell|fell|drop|slide|slump|plunge|lower/,'down'],[/rise|rose|jump|gain|record high|rally/,'up']];
 const LSC={chip:'chip',oil:'barrel',capitol:'dome',vote:'ballot',dig:'pyramid',blast:'burst',space:'planet',climate:'leaf',deal:'link',peace:'leaf',market:'bars',dial:'gauge',
  council:'seats',bubbles:'globe',levers:'scale',bond:'pct',flows:'ship',strait:'ship',piles:'gold',bank:'bank',map:'globe'};
-const LSUBJ={micro:'coin',money:'coin',game:'target',psych:'spiral',pers:'chat',ethics:'scale',math:'sigma',stat:'bars',cs:'code',ai:'chip',ml:'tree',philo:'book',veda:'book',hist:'hourglass',power:'bolt',bio:'leaf',phys:'atom'};
+const LSUBJ={micro:'coin',money:'coin',game:'target',psych:'spiral',pers:'chat',ethics:'scale',math:'sigma',stat:'bars',cs:'code',ai:'chip',ml:'tree',philo:'book',veda:'book',macro:'globe',fin:'coin',wis:'book',hist:'hourglass',power:'bolt',bio:'leaf',phys:'atom'};
 function lIconFor(o){const T=(o.words||'').toLowerCase();for(const [re,k] of LKEY)if(re.test(T))return k;return LSC[o.base]||LSC[(o.v||{}).k]||{news:'globe',mkt:'bars',world:'globe'}[o.k]||'globe'}
 
 /* ---- the quiet backgrounds: each story gets one, chosen by its section and its own id ---- */
@@ -271,7 +271,7 @@ const artFor0=artFor;
 function lineFor(p){if(!p)return null;const g=p._k||(typeof grpOf=='function'?grpOf(p):''),a=p.art||{},words=[p.t,p.sh,a.cap,a.tag,a.l].filter(Boolean).join(' ');
  const base=SC[a.s]&&a.s!='kit'?a.s:((artFor0(p)||{}).s||'');
  if(g=='poems'){const by=String(p.by||'').split(',')[0].split('(')[0].trim();return {s:'line',k:'poem',m:a.m,words:words+' '+(p.lines||[]).join(' '),title:p.t,by:/^original/i.test(by)?'An original poem':by,id:p.id||p.t,cap:p.t}}
- if(g=='lessons')return {s:'line',k:'lesson',v:p.v||{},sh:p.sh,subj:(typeof SUBJ!='undefined'&&SUBJ[p.tp])||'Lesson',ic:LSUBJ[p.tp]||'bulb',id:p.id||p.t,cap:p.t};
+ if(g=='lessons')return {s:'line',k:'lesson',v:p.v||{},sh:p.sh,subj:(typeof subjOf!='undefined'&&subjOf(p))||'Lesson',ic:LSUBJ[p.tp]||'bulb',id:p.id||p.t,cap:p.t};
  const k=g=='markets'?'mkt':g=='world'?'world':'news';
  return {s:'line',k,base,v:p.v||{},facts:[],words,kick:p.sh||'',id:p.id||p.t,cap:p.t}}
 LIC.bulb='<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>';

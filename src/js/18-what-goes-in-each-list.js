@@ -34,7 +34,7 @@ function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let he
   list=all.filter(p=>p.tp=='world'&&p.d&&p.d<(state.data.date||'')&&p.d>=wk).sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,8);
   head=divider('No new world story today',list.length?'Earlier this week':'New world stories appear when something changes.')}}
  else if(f=='poems'){const P=learn.filter(p=>p.tp=='poem');list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
- else if(f=='lessons'){/* two tabs: Lessons, and Shastras and Vedas (tp veda) */const P=learn.filter(p=>p.tp!='poem'&&(state.lt==1?p.tp=='veda':p.tp!='veda'));list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
+ else if(f=='lessons'){/* tabs: Lessons, Economics, Finance, Wisdom, Shastras and Vedas (LTABS in 14) */const lt=state.lt|0,P=learn.filter(p=>p.tp!='poem'&&ltOf(p.tp)===lt);list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
  else if(f=='saved'){list=savedList(all)}
  else if(f=='you'){head=youHead(all);list=state.yt=='liked'?marked(liked,all):state.yt=='notes'?marked(notes,all):state.yt=='hl'?marked(hls,all):savedList(all)}
  else if(f=='archive'){head=archHead(all);const k=state.lib;

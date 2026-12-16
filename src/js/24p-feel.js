@@ -253,12 +253,12 @@ dev.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)re
 
 /* ---- remembered place: the list, the tab, the open story and the spot in the list come back when the app opens again ---- */
 function ctxSave(){try{const top=(hdr.getBoundingClientRect().bottom||0)+4;let at=null;if(!state.det)for(const el of fin.querySelectorAll('.post')){const r=el.getBoundingClientRect();if(r.bottom>top){at={id:el.dataset.id,dy:Math.round(r.top-top)};break}}
- const prev=ls.get('dr_ctx',null)||{};ls.set('dr_ctx',{f:state.f,lt:state.lt|0,lib:state.lib||null,yt:state.yt,d:state.data.date,y:state.det?prev.y||0:PG.scrollTop,at:state.det?prev.at||null:at,det:state.det?state.det.id:null,ds:state.det&&dp.querySelector('.dbody')?dp.querySelector('.dbody').scrollTop:0,ts:Date.now()})}catch(e){}}
+ const prev=ls.get('dr_ctx',null)||{};ls.set('dr_ctx',{f:state.f,lt:state.lt|0,ltv:2,lib:state.lib||null,yt:state.yt,d:state.data.date,y:state.det?prev.y||0:PG.scrollTop,at:state.det?prev.at||null:at,det:state.det?state.det.id:null,ds:state.det&&dp.querySelector('.dbody')?dp.querySelector('.dbody').scrollTop:0,ts:Date.now()})}catch(e){}}
 addEventListener('pagehide',ctxSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)ctxSave()});
 let ctxQ=0;addEventListener('scroll',()=>{clearTimeout(ctxQ);ctxQ=setTimeout(ctxSave,700)},{passive:true});
 /* called once the first day is on screen: a fresh day starts at the top of For you; the same day picks up where you were */
 function ctxRestore(){const c=ls.get('dr_ctx',null);if(!c||c.d!==state.data.date||Date.now()-c.ts>36*3600e3||location.hash)return false;
- if(c.f&&c.f!=='all'&&(TITLE[c.f]||c.f=='archive')){state.f=c.f;state.lt=c.lt|0;if(c.lib)state.lib=c.lib;if(c.yt)state.yt=c.yt;$('.hdr h2').textContent=TITLE[c.f]||'For you';dev.style.cssText=vars(TOP[c.f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';
+ if(c.f&&c.f!=='all'&&(TITLE[c.f]||c.f=='archive')){state.f=c.f;state.lt=Math.min(LTABS.length-1,c.ltv==2?c.lt|0:c.lt==1?4:0);if(c.lib)state.lib=c.lib;if(c.yt)state.yt=c.yt;$('.hdr h2').textContent=TITLE[c.f]||'For you';dev.style.cssText=vars(TOP[c.f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';
   dev.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==c.f&&!b.classList.contains('mark')&&(!b.classList.contains('hb')||b.classList.contains('you'))));ltShow();render();rail()}
  const el=c.at&&fin.querySelector(`.post[data-id="${CSS.escape(c.at.id)}"]`);if(el){const top=(hdr.getBoundingClientRect().bottom||0)+4;PG.scrollTop+=el.getBoundingClientRect().top-top-c.at.dy}else if(c.y)PG.scrollTop=c.y;
  if(c.det){const p=byId(c.det);if(p){open(p);if(c.ds)requestAnimationFrame(()=>{const b=dp.querySelector('.dbody');if(b)b.scrollTop=c.ds})}}return true}

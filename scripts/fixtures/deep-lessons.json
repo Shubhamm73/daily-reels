@@ -1,0 +1,267 @@
+{
+ "note": "Sample lessons in the 17 Dec format (DATA-SPEC 4 and 11.4). Used by scripts/theme_shots.mjs to show the new parts; never published.",
+ "lessons": [
+  {
+   "key": "demand-pull-inflation",
+   "tp": "macro",
+   "idea": "demand-pull inflation",
+   "lv": 1,
+   "mood": "thinking",
+   "tone": "steady",
+   "fx": "unfold/grid/slide",
+   "ic": "globe",
+   "t": "Why prices rise everywhere at once: too much money chasing too few goods",
+   "sh": "Demand-pull",
+   "hook": "When nearly everything in the shop costs more at once, look at how much people are trying to spend.",
+   "b": "Inflation is a rise in prices across the whole economy, not just one item. One main cause is *demand-pull*: when people, firms and the government together want to buy more than the economy can make, sellers raise prices because they can.",
+   "take": "When total spending grows faster than what an economy can produce, prices rise across the board.",
+   "try": "Next time prices jump, ask: did people get more money to spend, or did goods get scarcer? The answer points to the cause.",
+   "v": {
+    "k": "steps",
+    "items": [
+     "More money to spend",
+     "Same goods on shelves",
+     "Prices bid up",
+     "Rates go up"
+    ]
+   },
+   "dt": {
+    "d": {
+     "p": "An economy can only make so much in a year: it has a set number of workers, machines and hours. Spending can grow faster than that, from higher wages, cheap loans or government handouts. When orders pile up and shelves empty, firms raise prices and hire at higher pay, which feeds more spending. Central banks then raise interest rates to cool borrowing.",
+     "pts": [
+      "Spending rises: wages, loans or government payments put more money in pockets.",
+      "Firms can’t make more fast enough, so stock runs short.",
+      "Sellers raise prices, and workers ask for more pay to keep up.",
+      "The central bank lifts interest rates so borrowing slows and prices settle."
+     ]
+    },
+    "e": {
+     "p": "After the pandemic, the United States sent households large relief payments while factories and ports were still struggling. People bought cars, furniture and electronics faster than they could be made. Consumer prices rose at the fastest pace in four decades, peaking at 9.1% a year in June 2022, and the Federal Reserve raised rates sharply."
+    },
+    "m": {
+     "p": "Not every price rise comes from demand-pull. When oil or food gets scarce, prices climb even as people spend less: that is cost-push inflation, and higher interest rates cure it far less well. Check which one you are seeing before blaming spending."
+    },
+    "w": {
+     "pts": [
+      "When your salary rises, check whether prices rose faster: that tells you if you are really better off.",
+      "When the RBI raises the repo rate, expect loans to cost more and price rises to slow some months later.",
+      "Before a big purchase, notice whether a shortage is pushing the price up for a while or for good.",
+      "Hear promises of cash handouts with one question: will there also be more goods to buy?"
+     ]
+    }
+   },
+   "q": {
+    "q": "Shops are full, but everyone suddenly gets a big bonus. What happens to prices next?",
+    "o": [
+     "They fall",
+     "They rise",
+     "They stay the same"
+    ],
+    "a": 1,
+    "w": "More money chasing the same goods lets sellers charge more."
+   },
+   "s": [
+    [
+     "Wikipedia: Demand-pull inflation",
+     "https://en.wikipedia.org/wiki/Demand-pull_inflation"
+    ],
+    [
+     "US Bureau of Labor Statistics: CPI",
+     "https://www.bls.gov/cpi/"
+    ]
+   ]
+  },
+  {
+   "key": "rupee-cost-averaging",
+   "tp": "fin",
+   "fs": "personal",
+   "idea": "rupee cost averaging",
+   "lv": 1,
+   "mood": "calm",
+   "tone": "steady",
+   "fx": "rise/silk/scale",
+   "ic": "coin",
+   "t": "Why a fixed monthly investment buys more when prices fall",
+   "sh": "Cost averaging",
+   "hook": "Investing the same small amount every month can quietly beat trying to guess the right day to buy.",
+   "b": "*Rupee cost averaging* means putting the same amount into an investment at regular times, whatever its price. When the price is low your money buys more units, and when it is high it buys fewer, so your average cost ends up below the average price.",
+   "take": "A steady amount at steady times picks up extra units in the cheap months, with no guessing.",
+   "try": "Look up the systematic investment plan option on a fund you hold, and note the smallest monthly amount it allows.",
+   "dt": {
+    "d": {
+     "p": "A fund’s price per unit, its NAV, goes up and down. If you invest a fixed sum, the number of units you get is that sum divided by the day’s NAV. Low prices give you more units, high prices fewer. Over many months the cheap units pull your average cost down. It suits money you won’t need soon, because it does not stop a fall in value.",
+     "pts": [
+      "Pick a fixed amount and a fixed date each month.",
+      "Each month that amount buys units at that day’s price.",
+      "Cheap months add more units than dear months do.",
+      "Your cost per unit lands under the simple average of the prices."
+     ]
+    },
+    "e": {
+     "p": "Say you put ₹1,000 into a fund each month. In the first month its NAV is ₹100, so you get 10 units. In the second it falls to ₹50, so you get 20 units. You paid ₹2,000 for 30 units, about ₹66.67 each, though the average of the two prices was ₹75."
+    },
+    "m": {
+     "p": "Averaging lowers your cost; it does not protect you from loss. If a fund keeps falling for years, regular buying keeps buying a falling thing. It also beats a lump sum only when prices dip along the way; in a market that only rises, investing everything at once would have done better."
+    },
+    "w": {
+     "pts": [
+      "Set your monthly investment for the day after salary arrives, so it happens before spending does.",
+      "Keep investing through a market fall instead of pausing; the low months are where the method helps.",
+      "Use it for long goals such as retirement, not for money you need within a year or two.",
+      "Review the fund once a year, not every day, so price swings don’t push you into rash moves."
+     ]
+    }
+   },
+   "q": {
+    "q": "Prices swing up and down for a year. Who likely ends with the lower cost per unit?",
+    "o": [
+     "Someone who invests the same amount each month",
+     "Someone who buys the same number of units each month",
+     "Both pay the same"
+    ],
+    "a": 0,
+    "w": "A fixed amount buys extra units when prices are low, pulling the average cost down."
+   },
+   "s": [
+    [
+     "Wikipedia: Dollar cost averaging",
+     "https://en.wikipedia.org/wiki/Dollar_cost_averaging"
+    ],
+    [
+     "SEBI investor education",
+     "https://investor.sebi.gov.in/"
+    ]
+   ]
+  },
+  {
+   "key": "frankl-search-for-meaning",
+   "tp": "wis",
+   "idea": "choosing your response",
+   "lv": 1,
+   "mood": "tender",
+   "tone": "hopeful",
+   "fx": "iris/stars/blur",
+   "ic": "book",
+   "wk": {
+    "a": "Viktor E. Frankl",
+    "w": "Man’s Search for Meaning",
+    "k": "memoir",
+    "y": 1946
+   },
+   "t": "The freedom no one can take: choosing how you meet what happens",
+   "sh": "Your response",
+   "hook": "A psychiatrist who survived the Nazi death camps found one freedom that no guard could ever remove.",
+   "b": "In his memoir, Viktor Frankl describes life in Auschwitz and other camps. He saw that even when everything else was taken, people kept *the freedom to choose their attitude*. Those who held on to a reason to live, a person, a task or a hope, were often better able to endure.",
+   "amp": "It strengthens your sense of agency: the habit of finding the space between what happens to you and what you do next.",
+   "qt": {
+    "q": "the last of the human freedoms",
+    "by": "Viktor E. Frankl"
+   },
+   "take": "You cannot always choose what happens, but you can choose your response and the meaning you give it.",
+   "try": "Before you react to the next annoying moment today, pause for one breath and choose your reply on purpose.",
+   "dt": {
+    "d": {
+     "p": "Frankl argues that people are driven less by pleasure or power than by meaning. Meaning can come from work we do, from people we love, and from the stance we take towards suffering we cannot avoid. He later built a therapy on this, logotherapy, which helps people find their own reason to live rather than handing them one.",
+     "pts": [
+      "Something happens that you did not choose and cannot change.",
+      "Notice the gap before you react, even if it is brief.",
+      "Ask what this moment asks of you, not only what it takes from you.",
+      "Act from that answer: a task, a person or a stance you can stand behind."
+     ]
+    },
+    "e": {
+     "p": "Frankl tells of prisoners who walked through the huts comforting others and giving away their last piece of bread. They were few, he writes, but they showed that a person’s inner stance could not be ordered by the camp. He himself kept going partly by imagining lecturing, after the war, about what the camps had taught him."
+    },
+    "m": {
+     "p": "Choosing your attitude is not the same as accepting harm. Frankl never says suffering is good or that people should stay in situations they can change. Where you can fix the problem or leave, do that first; the inner freedom is for what truly cannot be changed."
+    },
+    "w": {
+     "pts": [
+      "In traffic or a long queue, name one thing you can still choose, such as a podcast, a call or calm.",
+      "When work goes badly, write a line on what the setback is teaching you before deciding your next step.",
+      "In an argument, take a breath before replying and decide what kind of person you want to be in it.",
+      "On a hard day, list a person and a task that give your life meaning, and do something small for each."
+     ]
+    }
+   },
+   "q": {
+    "q": "In Frankl’s view, what can never be taken from a person?",
+    "o": [
+     "Their health",
+     "Their choice of attitude",
+     "Their possessions",
+     "Their good name"
+    ],
+    "a": 1,
+    "w": "Even in the camps, people kept the freedom to decide how they met what happened."
+   },
+   "s": [
+    [
+     "Wikipedia: Man’s Search for Meaning",
+     "https://en.wikipedia.org/wiki/Man%27s_Search_for_Meaning"
+    ],
+    [
+     "Viktor Frankl Institute",
+     "https://www.viktorfrankl.org/"
+    ]
+   ]
+  },
+  {
+   "key": "spotlight-effect",
+   "tp": "psych",
+   "idea": "spotlight effect",
+   "lv": 1,
+   "mood": "playful",
+   "tone": "upbeat",
+   "fx": "zoom/dots/rise",
+   "ic": "eye",
+   "t": "Why you think everyone noticed your mistake, and why they mostly didn’t",
+   "sh": "Spotlight effect",
+   "hook": "You spill tea at a meeting and replay it all evening. Most people there forgot it within minutes.",
+   "b": "The *spotlight effect* is our habit of overestimating how much others notice our looks, slips and actions. We feel at the centre of the stage because we see ourselves from the inside all day, while everyone else is busy under their own light.",
+   "take": "People notice you far less than it feels, because they are mostly thinking about themselves.",
+   "try": "Do one small thing today you have been avoiding for fear of looking silly, then notice how few people react.",
+   "dt": {
+    "d": {
+     "p": "We start from our own view of a moment, which is vivid and detailed, and then adjust for how others see it. The adjustment is too small. So we guess that others saw our stain or stumble as clearly as we felt it. In truth their attention was split across many things, mostly their own worries.",
+     "pts": [
+      "You feel a moment strongly from the inside.",
+      "You use that feeling as your first guess of what others saw.",
+      "You adjust for their view, but not nearly enough.",
+      "So you overestimate how much they noticed and remember."
+     ]
+    },
+    "e": {
+     "p": "In a well-known study at Cornell, students walked into a room wearing a T-shirt with a famous singer’s face that they found embarrassing. They guessed about half the room would notice it. In fact only about a quarter of the people there could say what was on the shirt."
+    },
+    "m": {
+     "p": "The effect does not mean nobody ever notices. A big public moment, a speech or a job where people are paid to watch you, does get real attention. The lesson is to stop overrating small slips, not to stop caring how you treat people."
+    },
+    "w": {
+     "pts": [
+      "Before speaking up in class or a meeting, remember most people are thinking about their own turn.",
+      "After a small slip, give yourself a minute to fix it, then let it go instead of replaying it.",
+      "When you try a new style or hobby, expect a few comments at most, not a crowd of judges.",
+      "When a friend worries about a tiny mistake, tell them about this habit of mind to ease their worry."
+     ]
+    }
+   },
+   "q": {
+    "q": "You trip slightly walking into a busy café. How many people will likely remember it an hour later?",
+    "o": [
+     "Almost everyone",
+     "Very few",
+     "Exactly half"
+    ],
+    "a": 1,
+    "w": "Others are busy with their own worries, so small slips fade from their minds fast."
+   },
+   "s": [
+    [
+     "Wikipedia: Spotlight effect",
+     "https://en.wikipedia.org/wiki/Spotlight_effect"
+    ]
+   ]
+  }
+ ]
+}

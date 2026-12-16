@@ -48,6 +48,13 @@ const lowContrast = () => {
 for (const mode of ['light', 'dark']) for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'tablet-landscape', true], [1280, 800, 'laptop', false]]) {
   const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
   await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{localStorage.setItem('dr_kn',JSON.stringify(['x']));localStorage.setItem('dr_set',JSON.stringify({lt:${mode === 'light'}}))}catch(e){}})()`);
+  /* the sample lessons in the 17 Dec format (scripts/fixtures/deep-lessons.json) are added to the newest day as served
+     here, so the new Economics, Finance and Wisdom tabs and the new parts of a lesson are shot too; nothing is written */
+  const FIX = path.join(ROOT, 'scripts/fixtures/deep-lessons.json');
+  if (fs.existsSync(FIX)) await ctx.route(new RegExp(`/data/(latest|day-${NEWEST})\\.json`), async r => {
+    const d = JSON.parse(fs.readFileSync(path.join(ROOT, `data/day-${NEWEST}.json`), 'utf8'));
+    d.lessons = [...(d.lessons || []), ...JSON.parse(fs.readFileSync(FIX, 'utf8')).lessons];
+    await r.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify(d)}); });
   const page = await ctx.newPage();
   const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message)); page.on('console', m => { if (m.type() === 'error' && !/brief-|audio|404/.test(m.text())) errs.push(m.text()); });
   await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await wait(1800);
@@ -69,7 +76,18 @@ for (const mode of ['light', 'dark']) for (const [W, H, name, touch] of [[390, 8
     await go('markets'); await shot('08-markets');
     await go('world'); await shot('09-world-now');
     await go('lessons'); await shot('10-lessons');
-    await E(() => { const b = document.querySelector('.htabs [data-lt="1"]'); b && b.click(); }); await wait(800); await shot('11-shastras-vedas');
+    for (const [n, k] of [[1, '11a-economics'], [2, '11b-finance'], [3, '11c-wisdom'], [4, '11d-shastras-vedas']]) {
+      await E(n => { const b = document.querySelector(`.htabs [data-lt="${n}"]`); b && b.click(); }, n); await wait(800); await shot(k); }
+    /* the Wisdom card's own page: the credit, what it strengthens, and the new parts */
+    await E(() => { const b = document.querySelector('.htabs [data-lt="3"]'); b && b.click(); }); await wait(700);
+    await E(() => { const c = document.querySelector('article.post .ph1'); c && c.click(); }); await wait(1200); await shot('11e-wisdom-story');
+    await E(() => { const d = document.querySelector('.dp .dbody') || document.querySelector('.dp'); d.scrollTop = d.scrollHeight * .5; }); await shot('11f-wisdom-story-middle');
+    await page.keyboard.press('Escape'); await wait(700);
+    await E(() => { const b = document.querySelector('.htabs [data-lt="1"]'); b && b.click(); }); await wait(700);
+    await E(() => { const c = [...document.querySelectorAll('article.post')].find(e => /The economy/.test(e.textContent)); c && c.querySelector('.ph1').click(); }); await wait(1200);
+    await E(() => { const d = document.querySelector('.dp .dbody') || document.querySelector('.dp'); d.scrollTop = d.scrollHeight * .55; }); await shot('11g-economy-lesson-middle');
+    await page.keyboard.press('Escape'); await wait(700);
+    await E(() => { const b = document.querySelector('.htabs [data-lt="0"]'); b && b.click(); }); await wait(600);
     await go('poems'); await shot('12-poems');
     await go('you'); await shot('13-you');
     await go('archive'); await shot('14-archive');

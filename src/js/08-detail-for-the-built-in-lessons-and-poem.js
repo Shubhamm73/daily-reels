@@ -8,8 +8,9 @@ const SDT=v=>{if(!v||typeof v!='object')return undefined;const s=(x,n)=>typeof x
  if(v.d&&typeof v.d=='object'&&(v.d.p||v.d.pts))o.d={h:s(v.d.h,40),p:s(v.d.p,560),pts:A(v.d.pts,4,170)};
  if(v.n&&typeof v.n=='object'){const f=Array.isArray(v.n.f)?v.n.f.filter(x=>Array.isArray(x)&&x.length>1).slice(0,4).map(x=>[s(String(x[0]),26),s(String(x[1]),22)]):[];const vs=Array.isArray(v.n.vs)&&v.n.vs.length==2?v.n.vs.map(x=>[s(String((x||[])[0]??''),22),s(String((x||[])[1]??''),12)]):undefined;if(f.length||v.n.p||vs)o.n={h:s(v.n.h,40),f,p:s(v.n.p,320),vs}}
  if(v.w&&typeof v.w=='object'){const pts=A(v.w.pts,4,170);if(pts.length)o.w={h:s(v.w.h,40),pts}}
+ for(const k of ['e','m'])if(v[k]&&typeof v[k]=='object'&&typeof v[k].p=='string'&&v[k].p)o[k]={h:s(v[k].h,40),p:s(v[k].p,560)};
  o.s=Array.isArray(v.s)?v.s.filter(x=>Array.isArray(x)&&typeof x[1]=='string'&&/^https:\/\/[^\s<>"']+$/.test(x[1])).slice(0,3).map(x=>[s(x[0],40),x[1]]):[];
- return o.d||o.n||o.w?o:undefined};
+ return o.d||o.n||o.w||o.e||o.m?o:undefined};
 
 /* ---- section pictures: each part of a post's full page gets its own scene ---- */
 const cut=(s,n)=>{s=String(s??'');if(s.length<=n)return s;const i=s.lastIndexOf(' ',n-1);return (i>n*.5?s.slice(0,i):s.slice(0,n-1)).replace(/[,;:.\s]+$/,'')+'…'};

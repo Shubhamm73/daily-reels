@@ -1,13 +1,14 @@
 /* ---------- the feel pass (15 Dec night) ---------- */
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Lessons and Shastras and Vedas: two tabs under the top bar, as on X */
+/* Lessons tabs under the top bar, as on X: they share the width, and scroll sideways when they don't fit */
 .hdr.tabs{flex-wrap:wrap;padding-bottom:0!important;row-gap:0;height:auto!important}
 .vtb .hdr.tabs>h2,.vlp .hdr.tabs>h2{min-height:53px;display:flex;align-items:center}
-.htabs{position:relative;flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr;margin:2px -16px 0;height:49px}
+.htabs{position:relative;flex:1 0 100%;display:flex;margin:2px -16px 0;height:49px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.htabs::-webkit-scrollbar{display:none}
 .vph .htabs{margin:2px -12px 0}
 .htabs[hidden]{display:none}
-.htabs button{position:relative;display:grid;place-items:center;height:100%;color:var(--xg);font-size:15px;font-weight:500;transition:background .2s,color .2s}
+.htabs button{position:relative;flex:1 0 auto;padding:0 16px;white-space:nowrap;display:grid;place-items:center;height:100%;color:var(--xg);font-size:15px;font-weight:500;transition:background .2s,color .2s}
 .htabs button span{display:inline-block;padding:0 2px}
 .htabs button.on{color:var(--xt);font-weight:700}
 .htabs .hln{position:absolute;left:0;bottom:0;height:4px;width:56px;border-radius:4px;background:var(--ac,#1d9bf0);transform-origin:0 0;will-change:transform}

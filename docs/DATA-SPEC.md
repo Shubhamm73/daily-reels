@@ -25,7 +25,7 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 
 ```
 { "fmt": 2, "date": "2026-12-15", "updated": "2026-12-15T06:55:00+05:30", "note": "...",
-  "news": [8–10], "markets": [5–7], "world": [0–5], "lessons": [13–17], "poems": [2–3] }
+  "news": [8–10], "markets": [5–7], "world": [0–5], "lessons": [14–18 from 17 Dec; 13–17 before], "poems": [2–3] }
 ```
 
 - `fmt` — 2 for this format. Every published day is format 2 (13 and 14 Dec were redrawn on 15 Dec).
@@ -37,7 +37,7 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 | Field | Rule |
 |---|---|
 | `key` | lower-case slug, unique in this day and never used in the last 60 days, world cards included (section 9) |
-| `tp` | `news`, `markets`, `world`, `poem`, or a lesson topic: `micro game psych pers ethics math cs ai ml philo veda` (`veda` is Shastras and Vedas, section 5.4) |
+| `tp` | `news`, `markets`, `world`, `poem`, or a lesson topic: `micro game psych pers ethics math cs ai ml philo veda macro fin wis` (`veda` is Shastras and Vedas, section 5.4; `macro`, `fin` and `wis` from 17 Dec, section 4) |
 | `t` | headline, < 90, with no numbers in it (section 5.2) |
 | `sh` | 2–3 word short name |
 | `tone` | `grim tense steady hopeful upbeat` — how the story feels; drives palette, lettering and motion strength |
@@ -73,6 +73,50 @@ world story has no world cards; the app shows an empty World list.
 `ref` (key of an earlier lesson it builds on, must exist in history). Every topic appears at least once a day,
 `veda` (Shastras and Vedas) included. `veda` cards also need `vr` and `sk` (section 5.4).
 
+**Lessons, from 17 Dec: full but brisk.** A lesson gives real understanding, not a vague line. Every lesson,
+`veda` and `wis` included, has these parts, in this order on its page (example 11.4):
+
+| Part | Field | Length (characters) | What it holds |
+|---|---|---|---|
+| Hook | `hook` | 50–109 | a question or a surprising fact, from today's news when the link is honest |
+| The idea in plain words | `b` | 180–379 | the one idea, its proper name marked with stars, and one concrete example |
+| How it works | `dt.d` | `p` 220–460, `pts` 3–4 steps of 30–160 | the mechanism, then its steps in order |
+| A real example | `dt.e` `{h?, p}` | `p` 180–460 | one real case told in full: today's story when the link is honest, otherwise a well-known real case from a source in `s` |
+| Worked numbers | `dt.n` | as for news (optional) | only when numbers help |
+| Watch out | `dt.m` `{h?, p}` | `p` 100–320 | the common mistake, the trap or the limit of the idea |
+| In your life | `dt.w.pts` | 3–4 points of 50–130 | each a different, concrete place to use the idea this week |
+| Remember, Try it, Quiz | `take` 50–199, `try` 60–159, `q` | | as before |
+| The idea's name | `idea` | 1–6 words, 3–60 | such as "demand-pull inflation"; never taught before (section 9.2) |
+| Sources | `s` | at least one https page | where the idea and the example were checked |
+
+`h` on `dt.e` and `dt.m` is optional (3–24 characters); the app's headings are "A real example" and "Watch out",
+and for Wisdom "From the work" and "Where it can mislead". The card in the list stays clean: subject, hook,
+headline and picture; the depth is on the lesson's page. Lessons a day: 14 to 18 from 17 Dec (13 to 17 before).
+
+**Economics (`macro`, from 17 Dec)**: the whole economy: growth, inflation, money and interest rates, jobs, trade,
+budgets and policy. Shown in the Economics tab with `micro` (everyday choices, prices and markets). At least one a day.
+
+**Finance (`fin`, from 17 Dec)**: one or more a day, each with `fs`, its side: `world` (global money, currencies,
+crises, debt), `country` (a nation's budget, banks, central bank, public debt), `business` (how firms raise, spend
+and earn: cash flow, balance sheets, valuation) or `personal` (saving, investing, loans, insurance, tax,
+retirement). Today's finance lessons are never all on yesterday's side. Explain; never advise buying or selling a
+named product. Example 11.8.
+
+**Wisdom (`wis`, from 17 Dec)**: exactly one a day: one great work that gives real insight into life, the world,
+people or nature: a self-help book, a great novel, a biography or memoir, an essay or article, a speech, a letter
+or a short note by a great author. Example 11.7.
+- `wk` `{a: author 2–60, w: title 2–90, k: kind, y: year (optional, such as 1946 or -400 for 400 BCE)}`; `k` is one of
+  `book novel biography autobiography memoir essay article speech letter poem play story note talk diary`. The app
+  shows the title and author under the headline, and the kind beside the subject ("Wisdom · Memoir").
+- `amp` 60–200: what the work strengthens in a reader (patience, courage, clear thinking, kindness...).
+- Explain the work in our own words. At most one short quote, in `qt` (25 words and 160 characters at most,
+  `qt.by` written as `wk.a`), read today on a page listed in `s`; never long passages of a work under copyright.
+- `dt.d` is the big idea, `dt.e` a scene, story or argument from the work, `dt.m` where the idea can mislead,
+  `dt.w` how to bring it into an ordinary day, `try` one small step for today.
+- `s` lists at least one https page about the work, read today.
+- The same work (author and title) never runs twice; the same author waits 30 days; the kind of work changes from
+  yesterday's (section 9.2).
+
 **Poems**: `lines` 2–6, `by` (poet, or `Original for Sutras`), `b` <300. Roman script. Original or truly
 public domain, always attributed. Never glorifies despair, self-harm or giving up; ends on reflection,
 dignity or a small way forward.
@@ -91,9 +135,9 @@ fonts/LICENSES.md). Body text is always Inter. The headline animates word by wor
 | `warm` | Fraunces, soft | warm and human | hopeful news, deals, rescues |
 | `bright` | Bricolage Grotesque | lively | upbeat news, records, launches |
 | `ledger` | Space Grotesk | numbers first | markets on an ordinary day |
-| `essay` | Fraunces italic | reflective | philosophy and ethics lessons |
+| `essay` | Fraunces italic | reflective | philosophy, ethics and Wisdom lessons |
 | `lab` | Space Grotesk | precise | maths, computing, ML and AI lessons |
-| `play` | Bricolage, slightly narrow | curious | game theory, psychology, persuasion, economics lessons |
+| `play` | Bricolage, slightly narrow | curious | game theory, psychology, persuasion, economics and finance lessons |
 | `ink` | Cormorant italic | lyrical | poems |
 | `atlas` | Anybody, wide | big picture | World now |
 
@@ -343,6 +387,15 @@ plain amounts as areas or in 3D.
   words and small words such as the, of, who, how) shares at most 4 words with any earlier one.
 - A preset scene is shared by at most 2 cards a day; grim or tense cards get no cheerful scene.
 - No picture, chart or composed scene identical to one from the last 7 days.
+
+### 9.2 Lessons are never taught twice (from 17 Dec)
+- Every lesson names its idea in `idea`. Its words (lower case, small words dropped, plurals and endings such as
+  -ity and -ing trimmed) must not equal, or sit inside, the words of any earlier lesson's `idea` or `key`, any other
+  lesson today, or a built-in starter lesson's title. `python3 scripts/check_day.py --ideas` lists them all.
+- A Wisdom work never runs twice; the same author waits 30 days; the kind of work is not yesterday's.
+- The one way back is deeper: `lv` 2 or 3 and `ref` = the earlier key, with a hook that says what is new.
+- The history file keeps, for each lesson, `i` (its idea), `fs` (finance side), and for Wisdom `wk` (author and
+  title, reduced), `wa` (author, reduced) and `wkk` (kind), written by scripts/import_day.py.
 
 ### 9.1 Story follow-ups: `fu` (round 6, from 16 Dec)
 
@@ -798,92 +851,79 @@ A World now card: the UN Security Council. This one draws its own `council` char
 
 ### 11.4 Lessons
 
-A lesson: who really pays a tariff, tied to the day's India and US deal. One idea, a quiz with one right answer, and a `donut` for parts of one whole.
+A lesson in the 17 Dec format: the whole economy (`macro`). Every part is there and each says something new: the
+idea in plain words, how it works in steps, one real case, the common mistake, and four places to use it. Copy the
+shape and the depth, never the words. More: `scripts/fixtures/deep-lessons.json` (a psychology lesson too).
 
 ```json
 {
-  "b": "A tariff is a tax on imports, paid at the border by the importer. Who bears it in the end depends on *who can switch more easily*: if buyers can find other suppliers, sellers cut prices and absorb it; if not, buyers pay more.",
+  "b": "Inflation is a rise in prices across the whole economy, not just one item. One main cause is *demand-pull*: when people, firms and the government together want to buy more than the economy can make, sellers raise prices because they can.",
   "dt": {
     "d": {
-      "h": "How it works",
-      "p": "The legal payer is whoever writes the cheque, but prices adjust. A seller with many other buyers, or a buyer with many other sellers, can push the cost onto the other side. A textbook case: a tariff on imported cars may fall largely on foreign carmakers, because buyers can switch to cars made at home.",
+      "p": "An economy can only make so much in a year: it has a set number of workers, machines and hours. Spending can grow faster than that, from higher wages, cheap loans or government handouts. When orders pile up and shelves empty, firms raise prices and hire at higher pay, which feeds more spending. Central banks then raise interest rates to cool borrowing.",
       "pts": [
-        "Elasticity measures how much quantity changes when price changes; the more elastic side pays less.",
-        "A tariff also shields home producers, who can raise their own prices too.",
-        "When rival countries face higher tariffs, a lower rate works like a price advantage."
+        "Spending rises: wages, loans or government payments put more money in pockets.",
+        "Firms can’t make more fast enough, so stock runs short.",
+        "Sellers raise prices, and workers ask for more pay to keep up.",
+        "The central bank lifts interest rates so borrowing slows and prices settle."
       ]
     },
-    "n": {
-      "f": [
-        [
-          "Old price",
-          "$10"
-        ],
-        [
-          "New price",
-          "$9.40"
-        ],
-        [
-          "Buyer pays",
-          "$11"
-        ]
-      ],
-      "h": "A worked example"
+    "e": {
+      "p": "After the pandemic, the United States sent households large relief payments while factories and ports were still struggling. People bought cars, furniture and electronics faster than they could be made. Consumer prices rose at the fastest pace in four decades, peaking at 9.1% a year in June 2022, and the Federal Reserve raised rates sharply."
     },
-    "s": [
-      [
-        "Wikipedia: Tax incidence",
-        "https://en.wikipedia.org/wiki/Tax_incidence"
-      ],
-      [
-        "Wikipedia: Tariff",
-        "https://en.wikipedia.org/wiki/Tariff"
-      ]
-    ],
+    "m": {
+      "p": "Not every price rise comes from demand-pull. When oil or food gets scarce, prices climb even as people spend less: that is cost-push inflation, and higher interest rates cure it far less well. Check which one you are seeing before blaming spending."
+    },
     "w": {
-      "h": "Where you’ll see it",
       "pts": [
-        "Trade deals, where a small gap in tariff rates decides orders between rival countries.",
-        "Fuel taxes, which drivers mostly bear because they cannot easily switch.",
-        "Trap: a headline tariff rate is not the price rise; check who can switch."
+        "When your salary rises, check whether prices rose faster: that tells you if you are really better off.",
+        "When the RBI raises the repo rate, expect loans to cost more and price rises to slow some months later.",
+        "Before a big purchase, notice whether a shortage is pushing the price up for a while or for good.",
+        "Hear promises of cash handouts with one question: will there also be more goods to buy?"
       ]
     }
   },
-  "fx": "unfold/waves/flip",
-  "hook": "Today’s deal sets a 17% US tariff on Indian goods. The bill does not land where most people think.",
-  "key": "tariff-incidence",
+  "fx": "unfold/grid/slide",
+  "hook": "When nearly everything in the shop costs more at once, look at how much people are trying to spend.",
+  "ic": "globe",
+  "idea": "demand-pull inflation",
+  "key": "demand-pull-inflation",
   "lv": 1,
-  "mood": "curious",
+  "mood": "thinking",
   "q": {
     "a": 1,
     "o": [
-      "The US buyer",
-      "The Indian exporter",
-      "The US government"
+      "They fall",
+      "They rise",
+      "They stay the same"
     ],
-    "q": "US buyers can easily switch to Vietnamese shirts. Who likely bears more of a tariff on Indian shirts?",
-    "w": "When buyers can switch, sellers must cut prices to keep the sale."
+    "q": "Shops are full, but everyone suddenly gets a big bonus. What happens to prices next?",
+    "w": "More money chasing the same goods lets sellers charge more."
   },
-  "sh": "Who pays tariffs",
-  "t": "Who really pays a tariff: it depends on who can walk away",
-  "take": "The side with fewer alternatives pays most of any tax, whoever hands over the money.",
-  "tone": "steady",
-  "tp": "micro",
-  "try": "Think of a product you buy whose price jumped. Could you have switched easily? That tells you who paid.",
-  "v": {
-    "c": "$1.60",
-    "cl": "tariff, worked example",
-    "items": [
-      {
-        "l": "Buyer pays more",
-        "v": 1.0
-      },
-      {
-        "l": "Seller gets less",
-        "v": 0.6
-      }
+  "s": [
+    [
+      "Wikipedia: Demand-pull inflation",
+      "https://en.wikipedia.org/wiki/Demand-pull_inflation"
     ],
-    "k": "donut"
+    [
+      "US Bureau of Labor Statistics: CPI",
+      "https://www.bls.gov/cpi/"
+    ]
+  ],
+  "sh": "Demand-pull",
+  "t": "Why prices rise everywhere at once: too much money chasing too few goods",
+  "take": "When total spending grows faster than what an economy can produce, prices rise across the board.",
+  "tone": "steady",
+  "tp": "macro",
+  "try": "Next time prices jump, ask: did people get more money to spend, or did goods get scarcer? The answer points to the cause.",
+  "v": {
+    "items": [
+      "More money to spend",
+      "Same goods on shelves",
+      "Prices bid up",
+      "Rates go up"
+    ],
+    "k": "steps"
   }
 }
 ```
@@ -1063,6 +1103,155 @@ A Shastras and Vedas lesson: the verse in Devanagari with its transliteration an
       "mā karmaphalaheturbhūrmā te saṅgo’stvakarmaṇi"
     ]
   }
+}
+```
+
+### 11.7 Wisdom
+
+One great work, credited and explained in our own words, with one short quote at most.
+
+```json
+{
+  "amp": "It strengthens your sense of agency: the habit of finding the space between what happens to you and what you do next.",
+  "b": "In his memoir, Viktor Frankl describes life in Auschwitz and other camps. He saw that even when everything else was taken, people kept *the freedom to choose their attitude*. Those who held on to a reason to live, a person, a task or a hope, were often better able to endure.",
+  "dt": {
+    "d": {
+      "p": "Frankl argues that people are driven less by pleasure or power than by meaning. Meaning can come from work we do, from people we love, and from the stance we take towards suffering we cannot avoid. He later built a therapy on this, logotherapy, which helps people find their own reason to live rather than handing them one.",
+      "pts": [
+        "Something happens that you did not choose and cannot change.",
+        "Notice the gap before you react, even if it is brief.",
+        "Ask what this moment asks of you, not only what it takes from you.",
+        "Act from that answer: a task, a person or a stance you can stand behind."
+      ]
+    },
+    "e": {
+      "p": "Frankl tells of prisoners who walked through the huts comforting others and giving away their last piece of bread. They were few, he writes, but they showed that a person’s inner stance could not be ordered by the camp. He himself kept going partly by imagining lecturing, after the war, about what the camps had taught him."
+    },
+    "m": {
+      "p": "Choosing your attitude is not the same as accepting harm. Frankl never says suffering is good or that people should stay in situations they can change. Where you can fix the problem or leave, do that first; the inner freedom is for what truly cannot be changed."
+    },
+    "w": {
+      "pts": [
+        "In traffic or a long queue, name one thing you can still choose, such as a podcast, a call or calm.",
+        "When work goes badly, write a line on what the setback is teaching you before deciding your next step.",
+        "In an argument, take a breath before replying and decide what kind of person you want to be in it.",
+        "On a hard day, list a person and a task that give your life meaning, and do something small for each."
+      ]
+    }
+  },
+  "fx": "iris/stars/blur",
+  "hook": "A psychiatrist who survived the Nazi death camps found one freedom that no guard could ever remove.",
+  "ic": "book",
+  "idea": "choosing your response",
+  "key": "frankl-search-for-meaning",
+  "lv": 1,
+  "mood": "tender",
+  "q": {
+    "a": 1,
+    "o": [
+      "Their health",
+      "Their choice of attitude",
+      "Their possessions",
+      "Their good name"
+    ],
+    "q": "In Frankl’s view, what can never be taken from a person?",
+    "w": "Even in the camps, people kept the freedom to decide how they met what happened."
+  },
+  "qt": {
+    "by": "Viktor E. Frankl",
+    "q": "the last of the human freedoms"
+  },
+  "s": [
+    [
+      "Wikipedia: Man’s Search for Meaning",
+      "https://en.wikipedia.org/wiki/Man%27s_Search_for_Meaning"
+    ],
+    [
+      "Viktor Frankl Institute",
+      "https://www.viktorfrankl.org/"
+    ]
+  ],
+  "sh": "Your response",
+  "t": "The freedom no one can take: choosing how you meet what happens",
+  "take": "You cannot always choose what happens, but you can choose your response and the meaning you give it.",
+  "tone": "hopeful",
+  "tp": "wis",
+  "try": "Before you react to the next annoying moment today, pause for one breath and choose your reply on purpose.",
+  "wk": {
+    "a": "Viktor E. Frankl",
+    "k": "memoir",
+    "w": "Man’s Search for Meaning",
+    "y": 1946
+  }
+}
+```
+
+### 11.8 Finance
+
+A personal finance lesson (`fs: personal`); tomorrow's turns to world, country or business.
+
+```json
+{
+  "b": "*Rupee cost averaging* means putting the same amount into an investment at regular times, whatever its price. When the price is low your money buys more units, and when it is high it buys fewer, so your average cost ends up below the average price.",
+  "dt": {
+    "d": {
+      "p": "A fund’s price per unit, its NAV, goes up and down. If you invest a fixed sum, the number of units you get is that sum divided by the day’s NAV. Low prices give you more units, high prices fewer. Over many months the cheap units pull your average cost down. It suits money you won’t need soon, because it does not stop a fall in value.",
+      "pts": [
+        "Pick a fixed amount and a fixed date each month.",
+        "Each month that amount buys units at that day’s price.",
+        "Cheap months add more units than dear months do.",
+        "Your cost per unit lands under the simple average of the prices."
+      ]
+    },
+    "e": {
+      "p": "Say you put ₹1,000 into a fund each month. In the first month its NAV is ₹100, so you get 10 units. In the second it falls to ₹50, so you get 20 units. You paid ₹2,000 for 30 units, about ₹66.67 each, though the average of the two prices was ₹75."
+    },
+    "m": {
+      "p": "Averaging lowers your cost; it does not protect you from loss. If a fund keeps falling for years, regular buying keeps buying a falling thing. It also beats a lump sum only when prices dip along the way; in a market that only rises, investing everything at once would have done better."
+    },
+    "w": {
+      "pts": [
+        "Set your monthly investment for the day after salary arrives, so it happens before spending does.",
+        "Keep investing through a market fall instead of pausing; the low months are where the method helps.",
+        "Use it for long goals such as retirement, not for money you need within a year or two.",
+        "Review the fund once a year, not every day, so price swings don’t push you into rash moves."
+      ]
+    }
+  },
+  "fs": "personal",
+  "fx": "rise/silk/scale",
+  "hook": "Investing the same small amount every month can quietly beat trying to guess the right day to buy.",
+  "ic": "coin",
+  "idea": "rupee cost averaging",
+  "key": "rupee-cost-averaging",
+  "lv": 1,
+  "mood": "calm",
+  "q": {
+    "a": 0,
+    "o": [
+      "Someone who invests the same amount each month",
+      "Someone who buys the same number of units each month",
+      "Both pay the same"
+    ],
+    "q": "Prices swing up and down for a year. Who likely ends with the lower cost per unit?",
+    "w": "A fixed amount buys extra units when prices are low, pulling the average cost down."
+  },
+  "s": [
+    [
+      "Wikipedia: Dollar cost averaging",
+      "https://en.wikipedia.org/wiki/Dollar_cost_averaging"
+    ],
+    [
+      "SEBI investor education",
+      "https://investor.sebi.gov.in/"
+    ]
+  ],
+  "sh": "Cost averaging",
+  "t": "Why a fixed monthly investment buys more when prices fall",
+  "take": "A steady amount at steady times picks up extra units in the cheap months, with no guessing.",
+  "tone": "steady",
+  "tp": "fin",
+  "try": "Look up the systematic investment plan option on a fund you hold, and note the smallest monthly amount it allows."
 }
 ```
 

@@ -26,7 +26,9 @@ const SG=[
  ['Space','space','nasa','isro','rocket','moon','mars','satellite','voyager','planet','orbit','neptune','spacecraft'],
  ['Health','health','vaccine','virus','disease','hospital','cancer','drug','drugs','medicine','who'],
  ['Sport','cricket','ipl','football','olympics','match','world cup','tennis'],
- ['Economics','economics','economy','supply','demand','price','prices','incentive','incentives','gdp','growth','recession','budget','tax','taxes'],
+ ['Economics','economics','economy','supply','demand','price','prices','incentive','incentives','gdp','growth','recession','budget','tax','taxes','inflation','interest rate','interest rates','central bank','rbi','fed','repo','trade','deficit','jobs','unemployment'],
+ ['Finance','finance','money','invest','investing','investment','stocks','shares','bonds','mutual fund','sip','savings','saving','loan','loans','debt','credit','insurance','pension','cash flow','balance sheet','profit'],
+ ['Wisdom','wisdom','book','books','novel','novels','biography','memoir','essay','author','reading','self-help','self help','life lessons'],
  ['Game theory','game theory','prisoner','dilemma','nash','equilibrium','strategy','cooperate','signal','signalling','signaling'],
  ['Psychology','psychology','bias','biases','anchoring','heuristic','heuristics','mind','brain','behaviour','behavior','habit','habits','memory'],
  ['Persuasion','persuasion','persuade','influence','framing','frame','reciprocity','scarcity','cialdini','social proof'],
@@ -44,8 +46,8 @@ const SX={open:false,q:'',tab:'Top',off:{},typing:false,loading:false,all:false,
 function sxIndex(){const m=KN&&KN.size?KN:known();if(SX.idx&&SX.idxN===m.size)return SX.idx;
  const str=o=>{const out=[];const walk=(v,d)=>{if(d>4||v==null)return;if(typeof v=='string')out.push(v);else if(Array.isArray(v))v.forEach(x=>walk(x,d+1));else if(typeof v=='object')Object.values(v).forEach(x=>walk(x,d+1))};walk(o,0);return out.join(' ')};
  SX.idx=[...m.values()].map(p=>{prep(p);const vr=p.vr||{};
-  const T=[p.t,p.sh].filter(Boolean).join(' '),B=[p.b,p.hook,(p.lines||[]).join(' '),vr.en,vr.src,noteOf(p.id),hlOf(p.id).join(' ')].filter(Boolean).join(' '),
-   O=[p.why,p.take,p.by,(vr.tr||[]).join(' '),(vr.dv||[]).join(' '),SUBJ[p.tp]||'',(p.facts||[]).map(f=>f.join(' ')).join(' '),(p.said||[]).map(x=>x.w).join(' '),p.term?p.term.w+' '+p.term.m:'',str(p.dt)].filter(Boolean).join(' ');
+  const T=[p.t,p.sh].filter(Boolean).join(' '),B=[p.b,p.hook,(p.lines||[]).join(' '),vr.en,vr.src,p.wk?p.wk.w+' '+p.wk.a:'',noteOf(p.id),hlOf(p.id).join(' ')].filter(Boolean).join(' '),
+   O=[p.why,p.take,p.by,(vr.tr||[]).join(' '),(vr.dv||[]).join(' '),SUBJ[p.tp]||'',p.amp,p.idea,p.tp=='fin'?FSN[p.fs]||'':'',(p.facts||[]).map(f=>f.join(' ')).join(' '),(p.said||[]).map(x=>x.w).join(' '),p.term?p.term.w+' '+p.term.m:'',str(p.dt)].filter(Boolean).join(' ');
   return {p,T:sxN(T),B:sxN(B),O:sxN(O),d:p.d||''}});SX.idxN=m.size;return SX.idx}
 function sxExpand(q){const n=sxN(q).trim(),ws=n.split(/\s+/).filter(Boolean),ex=new Set(ws),rel=new Set();
  for(const g of SG){const terms=g.slice(1);
@@ -71,7 +73,7 @@ function sxSnip(p,ex,rel){const parts=[p.b,p.hook,(p.lines||[]).join(' · '),p.v
  const s=sents(parts[0]||'')[0]||parts[0]||'';return s.length>200?s.slice(0,197)+'…':s}
 const SXT=[['Top',()=>1],['Latest',()=>1],['News',p=>p._k=='news'],['Markets',p=>p._k=='markets'],['World now',p=>p._k=='world'],['Learn',p=>p._k=='lessons'||p._k=='poems']];
 const sxDay=p=>p.d?(p.d===today()?'Today':p.d===addDays(today(),-1)?'Yesterday':dayName(p.d)):'Starter';
-function sxRow(x,i,ex,rel){const p=x.p,t=TOP[p._k]||TOP.news,tag=p._k=='lessons'?(SUBJ[p.tp]||'Lesson'):(p.sh||'');
+function sxRow(x,i,ex,rel){const p=x.p,t=TOP[p._k]||TOP.news,tag=p._k=='lessons'?subjOf(p):(p.sh||'');
  const title=p._k=='poems'&&!p.t?(p.lines||[])[0]||'':p.t;
  return `<button class="sxr-row" data-sid="${esc(p.id)}" style="${vars(t)};--i:${Math.min(i,10)}"><span class="av">${ic(t.ic)}</span><span class="sxr-b"><span class="sxr-m"><b>${esc(t.n)}</b><span>·</span><span>${esc(sxDay(p))}</span>${tag?`<span>·</span><span class="tg">${esc(tag)}</span>`:''}</span><span class="sxr-t">${sxMark(title,ex,rel)}</span><span class="sxr-s">${sxMark(sxSnip(p,ex,rel),ex,rel)}</span>${x.why?`<span class="sxr-w">${ic('link')}Related: matched <mark class="sxr">${esc(x.why)}</mark></span>`:''}</span></button>`}
 /* trending: the topics with the most stories in the last three days, with how many posts each has in the app */

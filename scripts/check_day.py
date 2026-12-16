@@ -5,6 +5,7 @@ Usage:
   python3 scripts/check_day.py data/day-2026-12-15.json      # a day already in the repo
   python3 scripts/check_day.py --incoming /tmp/new-day.json  # a day about to be added
   python3 scripts/check_day.py --all                         # every day in data/
+  python3 scripts/check_day.py --ideas                       # every lesson idea and work already taught
 
 Exits 0 when the day passes, 1 with a numbered list of problems otherwise.
 What the app can draw is read from scripts/vocab.json, which scripts/vocab.cjs writes from the built app,
@@ -21,7 +22,15 @@ VOCAB = json.load(open(os.path.join(ROOT, 'scripts', 'vocab.json'), encoding='ut
 FIRST_DAILY = '2026-12-15'  # first day written in format 2 by the daily process
 KINDS = ['news', 'markets', 'world', 'lessons', 'poems']
 COUNTS = {'news': (8, 10), 'markets': (5, 7), 'world': (0, 5), 'lessons': (13, 17), 'poems': (2, 3)}
-LESSON_TOPICS = 'micro game psych pers ethics math cs ai ml philo veda'.split()
+# From 17 Dec lessons are deeper (DATA-SPEC 4 "Lessons, from 17 Dec") and three topics join:
+# macro (the whole economy), fin (finance: world, country, business or personal) and wis (Wisdom: one great work a day).
+DEEP = '2026-12-17'
+COUNTS_DEEP = {'lessons': (14, 18)}
+LESSON_TOPICS = 'micro game psych pers ethics math cs ai ml philo veda macro fin wis'.split()
+NEW_TOPICS = {'macro', 'fin', 'wis'}
+FIN_SIDES = {'world', 'country', 'business', 'personal'}
+WORK_KINDS = {'book', 'novel', 'biography', 'autobiography', 'memoir', 'essay', 'article', 'speech', 'letter',
+              'poem', 'play', 'story', 'note', 'talk', 'diary'}
 DEVA = re.compile(r'[\u0900-\u097F]')
 VERSE_SRC = re.compile(r"^[A-Z][A-Za-z' -]{2,40} \d{1,3}(\.\d{1,4}){1,2}$")
 TP_OF = {'news': {'news'}, 'markets': {'markets'}, 'world': {'world'}, 'poems': {'poem'}, 'lessons': set(LESSON_TOPICS)}
@@ -164,6 +173,8 @@ def check_day_fields(D):
     if ds < FIRST_DAILY:  # days published before the daily format keep their original card counts
         return
     for kind, (lo, hi) in COUNTS.items():
+        if ds >= DEEP and kind in COUNTS_DEEP:
+            lo, hi = COUNTS_DEEP[kind]
         n = len(d.get(kind) or [])
         if not lo <= n <= hi:
             D.bad('day', f'{kind} has {n} cards; allowed {lo}-{hi}')
@@ -482,7 +493,7 @@ def check_cards(D):
         D.bad('day', f'{counts["barsish"]} bars + hbars charts (at most 10)')
     if heroes > 5:
         D.bad('day', f'{heroes} hero cards (at most 5)')
-    missing = set(LESSON_TOPICS) - topics_seen
+    missing = set(LESSON_TOPICS) - topics_seen - (set() if str(d.get('date')) >= DEEP else NEW_TOPICS)
     if missing and str(d.get('date')) >= FIRST_DAILY:
         D.bad('day', f'lesson topics with no card today: {", ".join(sorted(missing))}')
     if len(entr) < 7:
@@ -767,6 +778,9 @@ def places_of(kind, c):
             add(f'dt.n.vs[{i}]', ' '.join(map(str, f)))
     for i, x in enumerate((dt.get('w') or {}).get('pts') or []):
         add(f'dt.w.pts[{i}]', x)
+    for f in ('e', 'm'):
+        add(f'dt.{f}.p', (dt.get(f) or {}).get('p') if isinstance(dt.get(f), dict) else None)
+    add('amp', c.get('amp') if isinstance(c.get('amp'), str) else None)
     return P
 
 
@@ -887,6 +901,190 @@ def check_no_repeats(D):
 
 # ---------- the pieces each area can use (DATA-SPEC 5.3) ----------
 SB_R = {'beat', 'miss', 'met'}
+
+
+# ---------- deeper lessons, new topics and no repeats across all history (DATA-SPEC 4 and 9.2, from 17 Dec) ----------
+# Each lesson teaches one idea fully but briskly: hook, the idea in plain words (b), how it works step by step
+# (dt.d), a real example (dt.e), where it goes wrong (dt.m), how to use it in life (dt.w), take, try and a quiz.
+DEEP_LEN = {'hook': (50, 109), 'b': (180, 379), 'take': (50, 199), 'try': (60, 159)}
+IDEA_STOP = STOP | set('what your you when one two do does make makes made why idea ideas thing things'.split())
+
+
+def _stem(w):
+    for suf in ('ities', 'ity', 'ness', 'ments', 'ment', 'ings', 'ing', 'ies', 'ed', 'es', 's'):
+        if len(w) > len(suf) + 3 and w.endswith(suf):
+            w = w[:-len(suf)] + ('y' if suf == 'ies' else '')
+            break
+    return w
+
+
+def idea_stems(t):
+    t = unicodedata.normalize('NFKD', str(t).lower().replace('-', ' '))
+    return frozenset(_stem(x) for x in re.findall(r'[a-z0-9]+', t) if len(x) > 1 and x not in IDEA_STOP)
+
+
+def work_id(wk):
+    """an author and a title, reduced so that spelling, case and a leading 'The' do not hide a repeat"""
+    if not isinstance(wk, dict):
+        return None
+    a = ' '.join(sorted(idea_stems(wk.get('a', ''))))
+    t = ' '.join(sorted(idea_stems(re.sub(r'^(the|a|an)\s+', '', str(wk.get('w', '')).lower()))))
+    return f'{a}|{t}' if a and t else None
+
+
+def starter_titles():
+    """titles of the built-in starter lessons in the app, which no daily lesson repeats"""
+    out = []
+    for f in glob.glob(os.path.join(ROOT, 'src', 'js', '0[36]-*.js')):
+        try:
+            out += re.findall(r"\{tp:'[a-z]+',t:'([^']+)'", open(f, encoding='utf-8').read())
+        except Exception:
+            pass
+    return out
+
+
+def past_lessons(before):
+    """every lesson ever published before this day: (key, idea, title, work, fin side, date)"""
+    out = []
+    for e in history_entries(before=before):
+        if e.get('kind') == 'lesson':
+            out.append({'k': e.get('k', ''), 'i': e.get('i') or '', 't': e.get('t', ''), 'wk': e.get('wk'),
+                        'a': e.get('wa'), 'kd': e.get('wkk'), 'fs': e.get('fs'), 'd': e.get('d', ''), 'tp': e.get('tp')})
+    return out
+
+
+def _same_idea(a, b):
+    return bool(a) and bool(b) and (a == b or (len(a) >= 2 and a <= b) or (len(b) >= 2 and b <= a))
+
+
+def check_lessons_deep(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    if ds < DEEP:
+        return
+    past = past_lessons(ds)
+    starters = [idea_stems(t) for t in starter_titles()]
+    yday = str(date.fromisoformat(ds) - timedelta(days=1)) if re.fullmatch(r'\d{4}-\d\d-\d\d', ds) else ''
+    today_ideas, today_works = {}, {}
+    for kind, i, c in cards(d):
+        if kind != 'lessons':
+            continue
+        w = where(kind, i, c)
+        tp = c.get('tp')
+        for f, (lo, hi) in DEEP_LEN.items():
+            v = c.get(f)
+            if isinstance(v, str) and not lo <= len(v) <= hi:
+                D.bad(w, f'{f} is {len(v)} characters; a lesson from 17 Dec keeps it {lo} to {hi} (DATA-SPEC 4)')
+        dt = c.get('dt') if isinstance(c.get('dt'), dict) else {}
+        dd = dt.get('d') if isinstance(dt.get('d'), dict) else None
+        if not dd or not isinstance(dd.get('p'), str) or not 220 <= len(dd['p']) <= 460:
+            D.bad(w, 'dt.d is "How it works": p of 220 to 460 characters explaining the mechanism (DATA-SPEC 4)')
+        pts = (dd or {}).get('pts') or []
+        if not (isinstance(pts, list) and 3 <= len(pts) <= 4 and all(isinstance(x, str) and 30 <= len(x) <= 160 for x in pts)):
+            D.bad(w, 'dt.d.pts are the steps of how it works: 3 or 4 steps of 30 to 160 characters, in order')
+        for f, lo, hi, what in (('e', 180, 460, 'A real example: one concrete case, from today’s news where the link is honest'),
+                                ('m', 100, 320, 'Watch out: the common mistake or the limit of the idea')):
+            x = dt.get(f)
+            if not (isinstance(x, dict) and isinstance(x.get('p'), str) and lo <= len(x['p']) <= hi):
+                D.bad(w, f'dt.{f} is "{what}": p of {lo} to {hi} characters (DATA-SPEC 4)')
+            elif x.get('h') is not None and not (isinstance(x['h'], str) and 3 <= len(x['h']) <= 24):
+                D.bad(w, f'dt.{f}.h is a heading of 3 to 24 characters, or leave it out')
+        wp = (dt.get('w') or {}).get('pts') if isinstance(dt.get('w'), dict) else None
+        if not (isinstance(wp, list) and 3 <= len(wp) <= 4 and all(isinstance(x, str) and 50 <= len(x) <= 130 for x in wp)):
+            D.bad(w, 'dt.w is "In your life": 3 or 4 points of 50 to 130 characters, each a different place to use the idea')
+        if not isinstance(c.get('s'), list) or not any(isinstance(x, list) and len(x) > 1 and str(x[1]).startswith('https://') for x in c['s'] + (dt.get('s') or [])):
+            D.bad(w, 'a lesson lists at least one https source it was checked against, in s or dt.s')
+        # the one idea, named plainly, never taught before
+        idea = c.get('idea')
+        if not (isinstance(idea, str) and 3 <= len(idea) <= 60 and 1 <= len(idea.split()) <= 6):
+            D.bad(w, 'idea names the one idea the lesson teaches, in 1 to 6 words (such as "price elasticity of demand")')
+            continue
+        st = idea_stems(idea)
+        for oi, ow in today_ideas.items():
+            if _same_idea(st, oi):
+                D.bad(w, f'idea "{idea}" is the same as {ow} today')
+        today_ideas[st] = w
+        deepen = c.get('lv') in (2, 3) and c.get('ref')
+        for e in past:
+            if _same_idea(st, idea_stems(e['i'])) or _same_idea(st, idea_stems(e['k'])):
+                if not (deepen and c['ref'] == e['k']):
+                    D.bad(w, f'idea "{idea}" was taught on {e["d"]} ({e["k"]}): pick a new idea, or go a level deeper with lv 2 or 3 and ref "{e["k"]}"')
+                break
+        else:
+            for sst in starters:
+                if len(st) >= 2 and st <= sst:
+                    D.bad(w, f'idea "{idea}" is a built-in starter lesson in the app: pick a new idea')
+                    break
+        if tp == 'fin':
+            if c.get('fs') not in FIN_SIDES:
+                D.bad(w, 'a finance lesson needs fs: world, country, business or personal')
+        elif c.get('fs') is not None:
+            D.bad(w, 'fs is for finance lessons (tp fin) only')
+        if tp == 'wis':
+            check_wisdom(D, w, c, past, yday, today_works)
+        elif c.get('wk') is not None or c.get('amp') is not None:
+            D.bad(w, 'wk and amp are for Wisdom cards (tp wis) only')
+    # finance turns: today's finance lessons are not all on the side yesterday's were
+    fs_today = {c.get('fs') for k, i, c in cards(d) if k == 'lessons' and c.get('tp') == 'fin'}
+    fs_y = {e['fs'] for e in past if e['d'] == yday and e['tp'] == 'fin' and e['fs']}
+    if fs_today and fs_y and fs_today <= fs_y:
+        D.bad('day', f'finance lessons are all on the {", ".join(sorted(fs_today))} side again: turn between world, country, business and personal (yesterday: {", ".join(sorted(fs_y))})')
+
+
+def check_wisdom(D, w, c, past, yday, today_works):
+    """Wisdom (tp wis): one great work a day: a book, novel, biography, essay, article, speech or short note.
+    Credited, explained in our own words, what it strengthens in a person, and how to bring it into a day."""
+    wk = c.get('wk')
+    if not (isinstance(wk, dict) and isinstance(wk.get('a'), str) and 2 <= len(wk['a']) <= 60
+            and isinstance(wk.get('w'), str) and 2 <= len(wk['w']) <= 90 and wk.get('k') in WORK_KINDS):
+        D.bad(w, 'wk credits the work: a (author, 2 to 60), w (title, 2 to 90), k (one of ' + ', '.join(sorted(WORK_KINDS)) + ')')
+        return
+    if wk.get('y') is not None and not (isinstance(wk['y'], (int, str)) and re.fullmatch(r'-?\d{1,4}s?', str(wk['y']))):
+        D.bad(w, 'wk.y is the year it came out, such as 1952 or -400 (BCE), or leave it out')
+    if set(wk) - {'a', 'w', 'k', 'y'}:
+        D.bad(w, 'wk takes only a, w, k and y')
+    amp = c.get('amp')
+    if not (isinstance(amp, str) and 60 <= len(amp) <= 200):
+        D.bad(w, 'amp says what the work strengthens in a reader (60 to 200 characters)')
+    q = c.get('qt')
+    if q is not None:
+        if isinstance(q, dict) and isinstance(q.get('q'), str):
+            if len(q['q'].split()) > 25 or len(q['q']) > 160:
+                D.bad(w, 'a Wisdom quote is one short line: at most 25 words and 160 characters, the rest in our own words')
+            if q.get('by') != wk['a']:
+                D.bad(w, 'qt.by on a Wisdom card is the author, written as in wk.a')
+    srcs = [x for x in (c.get('s') or []) if isinstance(x, list) and len(x) > 1 and str(x[1]).startswith('https://')]
+    if not srcs:
+        D.bad(w, 'a Wisdom card lists at least one https page about the work, read today, in s')
+    wid = work_id(wk)
+    if wid in today_works:
+        D.bad(w, f'the same work as {today_works[wid]} today')
+    today_works[wid] = w
+    deepen = c.get('lv') in (2, 3) and c.get('ref')
+    for e in past:
+        if e['wk'] and e['wk'] == wid and not (deepen and c['ref'] == e['k']):
+            D.bad(w, f'{wk["w"]} by {wk["a"]} already ran on {e["d"]} ({e["k"]}): choose another work, or go deeper with lv 2 or 3 and ref "{e["k"]}"')
+            break
+    aid = ' '.join(sorted(idea_stems(wk['a'])))
+    lim = str(date.fromisoformat(str(D.d['date'])) - timedelta(days=30))
+    for e in past:
+        if e['a'] and e['a'] == aid and e['d'] >= lim and e['wk'] != wid:
+            D.bad(w, f'{wk["a"]} already had a Wisdom card on {e["d"]}: the same author waits 30 days')
+            break
+    ky = {e['kd'] for e in past if e['d'] == yday and e['tp'] == 'wis'}
+    if wk['k'] in ky:
+        D.bad(w, f'yesterday’s Wisdom card was also a {wk["k"]}: turn between books, novels, biographies, essays, speeches and notes')
+
+
+def list_ideas():
+    """everything already taught, for whoever writes tomorrow's lessons: python3 scripts/check_day.py --ideas"""
+    rows = past_lessons('9999')
+    for e in sorted(rows, key=lambda e: (e['tp'] or '', e['d'])):
+        extra = f'  [{e["wk"]}]' if e['wk'] else (f'  [{e["fs"]}]' if e['fs'] else '')
+        print(f'{e["tp"]:6} {e["d"]}  {e["k"]:32} {e["i"] or "-":34} {e["t"]}{extra}')
+    print('\nbuilt-in starter lessons in the app:')
+    for t in starter_titles():
+        print('  ' + t)
 
 
 def check_veda(D, w, c):
@@ -1165,6 +1363,7 @@ def check(path, raw=None):
     check_listen(D)
     check_follow_ups(D)
     check_against_past(D)
+    check_lessons_deep(D)
     return D
 
 
@@ -1194,6 +1393,9 @@ def main(argv):
             print('FAIL data/latest.json is not byte-identical to the newest day')
             ok = False
         return 0 if ok else 1
+    if argv[0] == '--ideas':
+        list_ideas()
+        return 0
     if argv[0] == '--incoming':
         return 0 if report(check(argv[1])) else 1
     return 0 if all([report(check(p)) for p in argv]) else 1
