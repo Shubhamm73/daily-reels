@@ -3957,14 +3957,20 @@ function page(p){const t=TOP[p._k]||TOP.news,dt=p.dt||{},isL=p._k=='lessons',isP
 
 /* ---------- what goes in each list ---------- */
 const fresh=p=>!seen[p.id];
-/* a built-in lesson steps aside when a daily lesson teaches the same named idea ("Anchoring: ..."), so the Lessons list never shows it twice */
-const lhead=t=>{t=String(t||'');const i=t.indexOf(':');return i>0?t.slice(0,i).trim().toLowerCase():''};
+/* a built-in lesson steps aside when a daily lesson teaches the same idea, so the Lessons list never shows it twice:
+   the same named idea ("Anchoring: ..." or a whole title), or two or more of the same content words ("Loss aversion: why
+   a fall hurts ..." and "Losses hurt about twice ..."). A built-in lesson that steps aside stays in the archive and search. */
+const lhead=t=>{t=String(t||'').trim().toLowerCase();const i=t.indexOf(':');return (i>0?t.slice(0,i):t).trim()};
+const LSTOP=new Set('a an and are as at be by can do does for from how in into is it its more most of on one or so than that the their them they this to two what when where who why will with you your yet not no up out over about just own own'.split(' '));
+const lwords=t=>new Set(String(t||'').toLowerCase().replace(/[’']s\b/g,'').split(/[^a-z]+/).filter(w=>w.length>2&&!LSTOP.has(w)).map(w=>w.replace(/ing$/,'').replace(/(ss|x|ch|sh)es$/,'$1').replace(/([^s])s$/,'$1')).filter(w=>w.length>2));
+const lsame=(a,b)=>{let n=0;for(const w of a)if(b.has(w)&&++n>1)return true;return false};
 function lists(){const m=known();KN=m;const all=[...m.values()].map(prep);byKey={};
- const dh=new Set(all.filter(p=>p.q&&!/^l\d+$/.test(p.id)).map(p=>lhead(p.t)).filter(Boolean));
+ const dl=all.filter(p=>p.q&&!/^l\d+$/.test(p.id)),dh=new Set(dl.map(p=>lhead(p.t)).filter(Boolean)),dw=dl.map(p=>lwords(p.t));
+ const aside=p=>{if(!/^l\d+$/.test(p.id))return false;if(dh.has(lhead(p.t)))return true;const w=lwords(p.t);return dw.some(x=>lsame(w,x))};
  for(const p of [...all].reverse())if(p.key)byKey[p.key]=p;
  const td=dayPosts(state.data).map(p=>prep(m.get(p.id)||p));td.forEach(p=>{if(p.key)byKey[p.key]=p});
  try{assignLooks(td,(state.data.date||'')+'|'+(state.data.updated||''))}catch(e){}
- return {m,all,td,news:td.filter(p=>p.tp=='news'),mk:td.filter(p=>p.tp=='markets'),wd:td.filter(p=>p.tp=='world'),learn:all.filter(p=>(p.q||p.tp=='poem')&&!(/^l\d+$/.test(p.id)&&dh.has(lhead(p.t))))}}
+ return {m,all,td,news:td.filter(p=>p.tp=='news'),mk:td.filter(p=>p.tp=='markets'),wd:td.filter(p=>p.tp=='world'),learn:all.filter(p=>(p.q||p.tp=='poem')&&!aside(p))}}
 /* saved posts, the one saved most recently first (each save keeps its own time) */
 const savedList=all=>marked(saved,all);
 /* the You page (top-bar person icon): one tab per list kept on this device. To add a section later, add a row here. */

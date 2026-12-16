@@ -317,7 +317,7 @@ figures" table), `dec` (decimals), `pre` (before a value, such as `$`), `suf` or
 | `stat` | `v`, `l`, `dec`, `pre`, `suf`, `of` (the whole it is part of) | |
 | `steps` | `items` (2–5 strings; "Date: text" for dated steps), `cycle` (true only if the steps loop) | |
 | `spans` | `from`, `to` (YYYY-MM-DD or year), `marks[]`, `note` | `l`, `a`, `b`, `hi`, `f` (ended or planned, drawn grey), `s` (right label) |
-| `quad` | `items` (4) | `l`, `go` (a card key) |
+| `quad` | `items` (4) | `l` short label ≤ 12 (shown in capitals), `v` the big word or value ≤ 8, `s` caption ≤ 24, `go` (a card key, optional). All three text fields are required: each box is a small square, and longer text runs into the next box |
 | `snapshot` | `tiles` (8) | `l`, `v`, `c` (% change), `dec`, `pre`, `suf` |
 
 ### 8.2 How the chart shape is chosen
@@ -361,14 +361,21 @@ When a story from the last 14 days has real news, the new card says so with `fu`
 
 ## 10. How a new day is published
 
-1. The daily routine writes the day as `daily-reels-YYYY-MM-DD.json` (this format, compact JSON) into the
-   Drive folder **Daily reels inbox**, which is shared "anyone with the link can view" (nothing in it is
-   private). Routines cannot push to GitHub, so they never touch the repo. The routine saves each day once.
-2. The GitHub Action `.github/workflows/import-day.yml` runs at 7:05 AM IST and retries at odd minutes until 9:49 AM IST (GitHub starts scheduled runs late or skips them when busy; it skipped the first two on 16 Dec). It runs
+1. **Main way in (from 17 Dec): a push.** The daily routine writes the day as `inbox/daily-reels-YYYY-MM-DD.json`
+   (this format, compact JSON) and pushes that one file to the repo: to `main`, or to its own branch if it may not
+   push to `main`. The push starts `.github/workflows/import-day.yml` at once. It takes the pushed file, works on
+   `main`, and runs steps 3 and 4 below, plus `scripts/render_check.mjs` for that day at 390x844, 1024x768 and
+   1440x900 before anything goes live. A failed run publishes nothing; fix the file and push it again. A day
+   pushed to `main` leaves no inbox file behind. The routine changes no other file.
+2. **Backup: the Drive inbox.** A routine that cannot push writes the same file, named `daily-reels-YYYY-MM-DD.json`,
+   into the Drive folder **Daily reels inbox**, which is shared "anyone with the link can view" (nothing in it is
+   private). The same workflow runs at 7:05 AM IST and retries at odd minutes until 9:49 AM IST (GitHub starts
+   scheduled runs late or skips them when busy; it skipped the first two on 16 Dec). It runs
    `scripts/fetch_inbox.py`, which reads the folder's public listing page (an unofficial Google page) and
    downloads today's file. The folder keeps the canary file `daily-reels-2000-01-01.json`: if the listing stops
    showing it, the run fails loudly, because the page changed or the folder lost its link sharing. Never
-   delete the canary. A manual run with "test" ticked only fetches, and publishes nothing.
+   delete the canary. A manual run with "test" ticked only fetches, and publishes nothing. Whichever way brings
+   the day first wins; the other then finds the day published and stops.
 3. `scripts/import_day.py` refuses the day unless it passes `scripts/check_day.py`, is today or yesterday in
    India, is newer than the newest published day and has no file yet. It then writes `day-DATE.json`,
    `latest.json`, and appends to `index.json` and `history-YYYY-MM.json`. Nothing else in the repo changes.
