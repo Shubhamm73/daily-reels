@@ -13,13 +13,25 @@ function decls(body) { // split a declaration block on ; outside brackets
   for (const ch of body) { if (ch == '(') d++; if (ch == ')') d--; if (ch == ';' && !d) { out.push(cur); cur = '' } else cur += ch }
   if (cur.trim()) out.push(cur); return out;
 }
+// pictures, charts drawn inside them, and story mode keep their own dark look in light mode, the way photos and video do in X's light theme
+const ART = ':is(.md,.cine,.ill)';
+const NOT = `:not(${ART},${ART} *)`;
+function keepArt(s) { // put the :not() before any pseudo-element at the end of the selector
+  const m = s.match(/(::?(before|after|placeholder|selection|marker|first-line|first-letter|backdrop|-webkit-[\w-]+|-moz-[\w-]+)(\([^)]*\))?)+$/);
+  return m ? s.slice(0, m.index) + NOT + m[0] : s + NOT }
 function scope(sel) {
-  return sel.split(/,(?![^()]*\))/).map(s => { s = s.trim(); if (!s) return s;
+  return sel.split(/,(?![^()]*\))/).filter(s => !/\.(md|cine|ill)\b/.test(s)).map(s => { s = s.trim(); if (!s) return s;
     if (/^:root\b/.test(s)) return s.replace(/^:root/, 'html.lt');
-    if (/^html\b/.test(s)) return s.replace(/^html/, 'html.lt');
-    return 'html.lt ' + s }).join(',');
+    if (/^html\b/.test(s) && !/\s/.test(s.trim())) return s.replace(/^html/, 'html.lt');
+    if (/^html\b/.test(s)) return keepArt(s.replace(/^html/, 'html.lt'));
+    if (/^body\b/.test(s) && !/\s/.test(s.trim())) return 'html.lt ' + s;
+    return keepArt('html.lt ' + s) }).join(',');
 }
 // walk the stylesheet; @media and @supports blocks are kept, @keyframes are given light twins under a new name
+function hsl(c) { c = c.trim().toLowerCase(); let r, g, b, a = 1, m = c.match(/^#([0-9a-f]{3,8})$/);
+  if (m) { let h = m[1]; if (h.length <= 4) h = [...h].map(x => x + x).join(''); [r, g, b] = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); if (h.length == 8) a = parseInt(h.slice(6), 16) / 255 }
+  else if ((m = c.match(/^rgba?\(([^)]*)\)$/))) { const p = m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat); [r, g, b] = p; if (p.length > 3) a = p[3] } else return null;
+  r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn, s = d ? (l > .5 ? d / (2 - mx - mn) : d / (mx + mn)) : 0; return [0, s, l, a] }
 export function light(css) {
   css = css.replace(/\/\*[\s\S]*?\*\//g, '');
   let i = 0, out = '';
@@ -42,12 +54,18 @@ export function light(css) {
   for (const { head, body, wrap } of rules) {
     if (/html\.lt\b/.test(head)) continue; // rules written for light mode by hand are already light
     const got = [];
+    const fills = decls(body).map(x => x.match(/^\s*(background(-color)?)\s*:(.*)$/s)).filter(Boolean).flatMap(m => m[3].match(COL) || []);
+    const onColour = fills.some(c => { const h = hsl(c); return h && h[3] > .5 && h[1] > .35 && h[2] > .25 && h[2] < .7 });
     for (const x of decls(body)) { const m = x.match(/^\s*(--[\w-]+|[\w-]+)\s*:(.*)$/s); if (!m) continue; const [, prop, val0] = m; const val = val0.trim();
       if (/^animation(-name)?$/.test(prop)) { let hit = false; const v = val.replace(/[\w-]+/g, w => kf.has(w) ? (hit = true, w + '-lt') : w); if (hit) got.push(prop + ':' + v); continue }
       COL.lastIndex = 0; if (!COL.test(val)) continue; COL.lastIndex = 0;
       const use = prop.startsWith('--') ? (/^--(fg|tx|mu|ac|up|dn|ink|text|txt|sub|dim|t\d|c\d)\b/.test(prop) ? 'fg' : 'bg') : useOf(prop);
-      got.push(prop + ':' + val.replace(COL, c => swap(c, use))) }
-    if (got.length) { let r = scope(head) + '{' + got.join(';') + '}'; for (const w of [...wrap].reverse()) r = w + '{' + r + '}'; out += r }
+      got.push(prop + ':' + val.replace(COL, c => { const h = hsl(c); return onColour && use == 'fg' && h && h[2] > .9 ? c : swap(c, use) })) }
+    if (got.length && scope(head).replace(/,/g, '').trim()) { let r = scope(head) + '{' + got.join(';') + '}'; for (const w of [...wrap].reverse()) r = w + '{' + r + '}'; out += r }
   }
+  // inside pictures and story mode the page's own colour variables go back to their dark values
+  const rootVars = [];
+  for (const { head, body, wrap } of rules) if (!wrap.length && /^(:root|html)$/.test(head.trim())) for (const x of decls(body)) { const m = x.match(/^\s*(--[\w-]+)\s*:(.*)$/s); if (m && /#[0-9a-f]{3}|rgba?\(/i.test(m[2])) rootVars.push(m[1] + ':' + m[2].trim()) }
+  out += `html.lt ${ART}{${rootVars.join(';')}${rootVars.length ? ';' : ''}--fg:#eef2f8;--mu:#8b98a5;--up:#00ba7c;--dn:#f4212e;color:#e7e9ea;color-scheme:dark}`;
   return out + [...kf.values()].join('');
 }

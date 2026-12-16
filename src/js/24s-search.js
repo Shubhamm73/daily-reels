@@ -44,7 +44,7 @@ const SX={open:false,q:'',tab:'Top',off:{},typing:false,loading:false,all:false,
 function sxIndex(){const m=KN&&KN.size?KN:known();if(SX.idx&&SX.idxN===m.size)return SX.idx;
  const str=o=>{const out=[];const walk=(v,d)=>{if(d>4||v==null)return;if(typeof v=='string')out.push(v);else if(Array.isArray(v))v.forEach(x=>walk(x,d+1));else if(typeof v=='object')Object.values(v).forEach(x=>walk(x,d+1))};walk(o,0);return out.join(' ')};
  SX.idx=[...m.values()].map(p=>{prep(p);const vr=p.vr||{};
-  const T=[p.t,p.sh].filter(Boolean).join(' '),B=[p.b,p.hook,(p.lines||[]).join(' '),vr.en,vr.src].filter(Boolean).join(' '),
+  const T=[p.t,p.sh].filter(Boolean).join(' '),B=[p.b,p.hook,(p.lines||[]).join(' '),vr.en,vr.src,noteOf(p.id),hlOf(p.id).join(' ')].filter(Boolean).join(' '),
    O=[p.why,p.take,p.by,(vr.tr||[]).join(' '),(vr.dv||[]).join(' '),SUBJ[p.tp]||'',(p.facts||[]).map(f=>f.join(' ')).join(' '),(p.said||[]).map(x=>x.w).join(' '),p.term?p.term.w+' '+p.term.m:'',str(p.dt)].filter(Boolean).join(' ');
   return {p,T:sxN(T),B:sxN(B),O:sxN(O),d:p.d||''}});SX.idxN=m.size;return SX.idx}
 function sxExpand(q){const n=sxN(q).trim(),ws=n.split(/\s+/).filter(Boolean),ex=new Set(ws),rel=new Set();

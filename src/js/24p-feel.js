@@ -53,7 +53,10 @@ function growClone(f,r){const c=f.cloneNode(true);c.classList.add('growc');c.rem
  c.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:40;pointer-events:none;transform-origin:0 0;will-change:transform,opacity`;
  c.querySelectorAll('svg').forEach(s=>{try{s.pauseAnimations()}catch(e){}});document.body.appendChild(c);return c}
 /* the first grow would otherwise pay for its code and layers on the tap: rehearse it once, unseen, while the app is idle */
-setTimeout(()=>idle(()=>{try{if(RM.matches||PERF.has('nogrow')||state.det)return;const f=vtFig(fin.querySelector('.post'));if(!f)return;
+/* the picture grows into the story on tablet and laptop. On a phone-sized screen it stays off: in the slowed-down phone test the
+   first frame of the open waited up to 150 ms with it against about 100 ms without, which is a visible hitch (?perf=grow turns it on to test) */
+const growOK=()=>!RM.matches&&!PERF.has('nogrow')&&(Math.min(innerWidth,screen.width||innerWidth)>=700||PERF.has('grow'));
+setTimeout(()=>idle(()=>{try{if(!growOK()||state.det)return;const f=vtFig(fin.querySelector('.post'));if(!f)return;
  const c=growClone(f,f.getBoundingClientRect());c.style.opacity='0';c.style.visibility='hidden';
  const m=c.animate([{transform:'none'},{transform:'translate(1px,1px) scale(1.01)'}],{duration:16});growKF(f.getBoundingClientRect(),f.getBoundingClientRect());
  m.onfinish=m.oncancel=()=>c.remove();setTimeout(()=>c.remove(),400)}catch(e){}}),2500);
@@ -71,7 +74,7 @@ const onView=el=>{if(!el)return false;const r=el.getBoundingClientRect();return 
     its words held back. The picture's copy is made and measured one frame later, so the tap answers as fast as it would
     with no grow at all; on that frame the post's picture is still in place under the faint page, so nothing jumps. */
  open=function(p,how){const card=vtFrom;vtFrom=null;const f=card&&vtFig(card);growEnd();
-  if(!f||state.det||RM.matches||PERF.has('nogrow')||!onScreen(f)){ungrow();_o(p,how);return}
+  if(!f||state.det||!growOK()||!onScreen(f)){ungrow();_o(p,how);return}
   const a=f.getBoundingClientRect();dp.classList.add('grow');_o(p,how);dp._card=card;
   const an=[dp.animate([{opacity:0},{opacity:1}],{duration:120,easing:'linear'}),
    ...[...dp.children].map(x=>x.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:GROW,easing:'ease-out'}))];
@@ -84,7 +87,7 @@ const onView=el=>{if(!el)return false;const r=el.getBoundingClientRect();return 
    const m=c.animate([{transform:'none',opacity:1},{transform:k.to,opacity:1,offset:.82},{transform:k.to,opacity:0}],{duration:GROW,easing:SMOOTH,fill:'forwards'});
    an.push(m);Object.assign(g,{c,f,h});clearTimeout(g.t);g.t=setTimeout(growEnd,GROW+120);g.u=setTimeout(()=>{h.style.visibility=''},GROW*.8);m.onfinish=growEnd})}}{const _c=closeP;
  closeP=function(silent){const card=dp._card;dp._card=null;growEnd();const h=state.det&&heroOf(),f=card&&card.isConnected&&vtFig(card);
-  if(!state.det||!h||!f||RM.matches||PERF.has('nogrow')||dp.classList.contains('drag')||!onScreen(f)||!onView(h)){_c(silent);return}
+  if(!state.det||!h||!f||!growOK()||dp.classList.contains('drag')||!onScreen(f)||!onView(h)){_c(silent);return}
   const a=h.getBoundingClientRect(),b=f.getBoundingClientRect();
   const kids=[...dp.children].map(x=>x.animate([{opacity:1},{opacity:0}],{duration:GROW*.3,easing:'ease-in',fill:'forwards'}));
   dp.classList.add('grow');_c(silent);dp.dataset.g=(+dp.dataset.g||0)+1;
@@ -204,7 +207,7 @@ function ritual(){const k=$('.hdr .rit')||(()=>{const b=document.createElement('
  const n=Math.min(5,act[today()]||0),done=n>=5,c=2*Math.PI*8;k.classList.toggle('done',done);k.setAttribute('aria-label',done?'You’ve read today':'Today’s reading: '+n+' of 5');
  k.innerHTML=`<svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" class="rt0"/><circle cx="11" cy="11" r="8" class="rt1" style="stroke-dasharray:${c.toFixed(1)};stroke-dashoffset:${(c*(1-n/5)).toFixed(1)}"/>${done?'<path d="M7.4 11.3l2.4 2.4 4.8-5" class="rtc"/>':''}</svg>`}
 dev.addEventListener('click',e=>{if(!e.target.closest('.hb.rit'))return;e.stopPropagation();const n=readDays().size,w=weekDots().filter(x=>x.on).length,r=act[today()]||0;
- toast(r>=5?`Read today · ${w} ${w==1?'day':'days'} this week · ${n} in all`:`${r} of 5 stories today · ${w} ${w==1?'day':'days'} this week`)},true);
+ const R=runs(),sk=R.cur>=2?` · ${R.cur}-day streak`:'';toast(r>=5?`Read today${sk} · ${w} ${w==1?'day':'days'} this week · ${n} in all`:`${r} of 5 stories today${sk} · ${w} ${w==1?'day':'days'} this week`)},true);
 
 /* ---- story mode: full screen, one part at a time, tap to move on; it follows the spoken briefing where it covers the story ---- */
 const cine=document.createElement('div');cine.className='cine';cine.hidden=true;cine.setAttribute('role','dialog');cine.setAttribute('aria-label','Story mode');document.body.appendChild(cine);

@@ -21,7 +21,7 @@ const fmt = (r, g, b, a) => a >= .999 ? '#' + [r, g, b].map(x => Math.max(0, Mat
 function themeSwap(c, use) {
   const p = parse(c); if (!p) return c; const [r, g, b, a] = p, [h, s, l] = toHsl(r, g, b);
   if (use == 'sh') return fmt(15, 20, 25, Math.min(.18, a * .3)); // shadows: soft and light
-  if (s < .14 || l > .93 || l < .06 || (use != 'fg' && l < .2)) { // neutrals, and the dark tinted surfaces
+  if (s < .14 || l > .93 || l < .2) { // neutrals, the dark tinted surfaces, and dark ink set on light chips
     if (a < .999) { // see-through neutrals
       if (l > .5) return fmt(15, 20, 25, Math.min(.12, a * .75)); // white glows and hairlines -> soft ink shades
       return use == 'bg' && a >= .6 ? fmt(255, 255, 255, a) : fmt(15, 20, 25, a * .45); // black bars stay frosted, but white; scrims and shades lighten

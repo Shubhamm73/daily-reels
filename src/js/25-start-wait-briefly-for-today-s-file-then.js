@@ -13,6 +13,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;hdrS
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(curP){logView(curP,performance.now()-t0);t0=performance.now()}ls.set('dr_prof',prof);ls.set('dr_seen',seen);flush()}});
 r6init();lay();
 if(window.__drBoot){window.__drBoot.then(j=>{const d=j&&clean(j);if(newer(d))adopt(d)}).catch(()=>{}).finally(first)}else first();
+/* a weak signal may have opened an older saved day: once the network answers in full, today's edition takes its place */
+setTimeout(()=>{if(!stale()||!navigator.onLine)return;fetch('data/latest.json?t='+Date.now()+'&full=1',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const d=j&&clean(j);if(!newer(d))return;
+ try{localStorage.setItem('dailyreels-latest',JSON.stringify(j))}catch(e){}if(PG.scrollTop<10&&!state.det){adopt(d);render();rail()}else{pending=d;newp.hidden=false}}).catch(()=>{})},3000);
 (async()=>{try{if(window.__drBoot)await window.__drBoot.catch(()=>{});db=await window.claude?.use?.('db');if(!db)return;
  const [snap,ix,pf]=await Promise.all([timed(db.doc('feed/latest').get()).catch(()=>null),timed(db.doc('feed/index').get()).catch(()=>null),timed(db.doc('feed/profile').get()).catch(()=>null)]);
  if(pf){profReady=true;if(pf.exists&&!Object.keys(prof.t).length){const t=(pf.data()||{}).topics||{};for(const [k,s] of Object.entries(t))if(AT.includes(k)&&s)prof.t[k]={v:+s.views||0,dw:(+s.sec||0)*1000,s:+s.saves||0,dp:+s.deeper||0,r:+s.right||0,w:+s.wrong||0,sk:+s.skips||0}}}

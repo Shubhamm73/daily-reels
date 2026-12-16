@@ -74,7 +74,7 @@ for (const mode of ['light', 'dark']) for (const [W, H, name, touch] of [[390, 8
     await go('you'); await shot('13-you');
     await go('archive'); await shot('14-archive');
     await go('all');
-    await E(() => { const b = W >= 1100 ? document.querySelector('.srch input') : document.querySelector('.hb.sxo'); if (b) (b.focus(), b.click()); }); await wait(700);
+    await E(w => { const b = w >= 1100 ? document.querySelector('.srch input') : document.querySelector('.hb.sxo'); if (b) (b.focus(), b.click()); }, W); await wait(700);
     await page.keyboard.type('crude oil', {delay: 40}); await page.keyboard.press('Enter'); await wait(1000); await shot('15-search');
     await page.keyboard.press('Escape'); await wait(500); await E(() => { const c = document.querySelector('.sxc,.sxbk'); if (document.querySelector('.sx.in') && c) c.click(); }); await wait(500);
     if (mode === 'dark' && name === 'phone') { /* the switch itself: pure black to light, in one cross-fade */
