@@ -7,6 +7,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#000000">
+<script>/* light or pure-black theme, set before the first paint so the app never flashes the other one */
+(function(){var lt=false;try{lt=!!(JSON.parse(localStorage.getItem('dr_set')||'{}')||{}).lt}catch(e){}var q=/[?&]theme=(light|dark)/.exec(location.search);if(q)lt=q[1]=='light';
+if(!lt)return;document.documentElement.classList.add('lt');var t=document.querySelector('meta[name="theme-color"]'),s=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(t)t.content='#ffffff';if(s)s.content='default'})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">

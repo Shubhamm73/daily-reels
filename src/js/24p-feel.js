@@ -3,8 +3,8 @@
    ranking, story mode, the ambient tint, fresh markers, remembered place and the daily ritual ---------- */
 const SPRING=(()=>{const v=getComputedStyle(document.documentElement).getPropertyValue('--spring').trim();return v&&(!/^linear/.test(v)||CSS.supports('transition-timing-function',v))?v:'cubic-bezier(.34,1.4,.5,1)'})();
 const SMOOTH='cubic-bezier(.32,.72,0,1)';
-/* settings kept on this device: the time-of-day tint (on) and soft sounds (off) */
-const SET=Object.assign({amb:true,snd:false},ls.get('dr_set',{}));const setSave=()=>ls.set('dr_set',SET);
+/* settings kept on this device: light mode (off: pure black) and soft sounds (off). The old time-of-day tint is retired: off is pure black. */
+const SET=Object.assign({lt:false,snd:false},ls.get('dr_set',{}));SET.amb=false;const setSave=()=>ls.set('dr_set',SET);
 /* haptics: a short tap where the phone allows it (Chrome on Android); Safari has no vibration and this does nothing there */
 function buzz(p){try{if(navigator.vibrate&&!document.hidden)navigator.vibrate(p||8)}catch(e){}}
 /* sound: a barely audible click, off unless turned on. On iPhone the "ambient" audio session follows the silent switch. */
@@ -52,6 +52,11 @@ const GROW=360;let GR=null;
 function growClone(f,r){const c=f.cloneNode(true);c.classList.add('growc');c.removeAttribute('data-a');
  c.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:40;pointer-events:none;transform-origin:0 0;will-change:transform,opacity`;
  c.querySelectorAll('svg').forEach(s=>{try{s.pauseAnimations()}catch(e){}});document.body.appendChild(c);return c}
+/* the first grow would otherwise pay for its code and layers on the tap: rehearse it once, unseen, while the app is idle */
+setTimeout(()=>idle(()=>{try{if(RM.matches||PERF.has('nogrow')||state.det)return;const f=vtFig(fin.querySelector('.post'));if(!f)return;
+ const c=growClone(f,f.getBoundingClientRect());c.style.opacity='0';c.style.visibility='hidden';
+ const m=c.animate([{transform:'none'},{transform:'translate(1px,1px) scale(1.01)'}],{duration:16});growKF(f.getBoundingClientRect(),f.getBoundingClientRect());
+ m.onfinish=m.oncancel=()=>c.remove();setTimeout(()=>c.remove(),400)}catch(e){}}),2500);
 /* the story page back to its ordinary slide, without a slide being seen */
 function ungrow(){if(!dp.classList.contains('grow'))return;const t=dp.style.transition;dp.style.transition='none';dp.classList.remove('grow');getComputedStyle(dp).transform;dp.style.transition=t}
 const growStop=a=>{(a||[]).forEach(x=>{try{x.onfinish=null;x.cancel()}catch(e){}})};
@@ -176,7 +181,12 @@ function affSort(a){if(a.length<4)return a;const keep=a.slice(0,2),rest=a.slice(
 const AMB=[[0,[2,3,8]],[5,[3,3,6]],[7,[8,5,3]],[10,[5,4,3]],[13,[4,4,4]],[17,[6,4,3]],[20,[3,3,7]],[24,[2,3,8]]];
 function ambNow(){const d=new Date(),h=d.getHours()+d.getMinutes()/60;let i=0;while(i<AMB.length-2&&AMB[i+1][0]<=h)i++;const [h0,a]=AMB[i],[h1,b]=AMB[i+1],k=(h-h0)/(h1-h0);return a.map((x,j)=>Math.round(x+(b[j]-x)*k))}
 function amb(){const c=SET.amb?ambNow():[0,0,0],r=document.documentElement.style;r.setProperty('--bk',`rgb(${c.join(',')})`);r.setProperty('--bka',`rgba(${c.join(',')},.85)`);document.documentElement.classList.toggle('amb',!!SET.amb)}
-amb();setInterval(amb,5*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)amb()});
+amb();setInterval(amb,5*60e3);
+/* ---- light mode and pure black: the whole app changes together in one soft cross-fade, and the choice stays on this device ---- */
+function setTheme(on){const go=()=>{document.documentElement.classList.toggle('lt',!!on);const t=$('meta[name="theme-color"]'),b=$('meta[name="apple-mobile-web-app-status-bar-style"]');if(t)t.content=on?'#ffffff':'#000000';if(b)b.content=on?'default':'black-translucent';
+  dev.style.cssText=vars(TOP[state.f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';const y=PG.scrollTop;render(true);rail();PG.scrollTop=y;
+};
+ if(document.startViewTransition&&!RM.matches)document.startViewTransition(go);else go()}document.addEventListener('visibilitychange',()=>{if(!document.hidden)amb()});
 
 /* ---- fresh markers: a soft dot on stories that arrived since the last visit, and a live "updated" time ---- */
 const KNOWN0=new Set(ls.get('dr_kn',null)||[]),firstVisit=!ls.get('dr_kn',null);
@@ -234,8 +244,8 @@ dp.addEventListener('click',e=>{if(e.target.closest('.cgo')){e.stopPropagation()
 
 /* ---- the You page: two quiet switches ---- */
 function setRows(){const sw=(k,l,s)=>`<button class="setr" data-set="${k}" role="switch" aria-checked="${!!SET[k]}"><span><b>${l}</b><small>${s}</small></span><i class="tg2${SET[k]?' on':''}"><i></i></i></button>`;
- return `<div class="sets">${sw('amb','Time-of-day tint','A very faint warm or cool tint on the black. Off is pure black.')}${sw('snd','Soft sounds','Barely audible clicks on like, save and refresh.')}</div>`}
-dev.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;e.stopPropagation();const k=b.dataset.set;SET[k]=!SET[k];setSave();b.setAttribute('aria-checked',SET[k]);b.querySelector('.tg2').classList.toggle('on',SET[k]);buzz(8);if(k=='amb')amb();if(k=='snd'&&SET.snd)clk('up')},true);
+ return `<div class="sets">${sw('lt','Light mode','On is a full light theme. Off is pure black.')}${sw('snd','Soft sounds','Barely audible clicks on like, save and refresh.')}</div>`}
+dev.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;e.stopPropagation();const k=b.dataset.set;SET[k]=!SET[k];setSave();b.setAttribute('aria-checked',SET[k]);b.querySelector('.tg2').classList.toggle('on',SET[k]);buzz(8);if(k=='lt')setTheme(SET.lt);if(k=='snd'&&SET.snd)clk('up')},true);
 
 /* ---- remembered place: the list, the tab, the open story and the spot in the list come back when the app opens again ---- */
 function ctxSave(){try{const top=(hdr.getBoundingClientRect().bottom||0)+4;let at=null;if(!state.det)for(const el of fin.querySelectorAll('.post')){const r=el.getBoundingClientRect();if(r.bottom>top){at={id:el.dataset.id,dy:Math.round(r.top-top)};break}}

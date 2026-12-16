@@ -35,7 +35,7 @@ let toastT;function toast(s,undo){const t=$('.toast');t.textContent=s;t._u=undo|
 /* the moving background follows the post on screen */
 let curP=null,t0=0,seenT=0;
 function mood(p){const t=TOP[p&&p._k]||TOP.news,tn=p?toneOf(p):'steady',pal=TPAL[tn]||t;
- bgl.style.setProperty('--b1',pal.ac||t.ac);bgl.style.setProperty('--b2',pal.bg2||t.bg2);bgl.style.setProperty('--b3',t.ac);bgl.dataset.t=tn}
+ bgl.style.setProperty('--b1',tc(pal.ac||t.ac,'bg'));bgl.style.setProperty('--b2',tc(pal.bg2||t.bg2,'bg'));bgl.style.setProperty('--b3',tc(t.ac,'bg'));bgl.dataset.t=tn}
 function focusOn(el){setCur(el);const p=el&&el.dataset.id&&el.dataset.id!=='cover'?byId(el.dataset.id):null;
  if(curP&&curP!==p){logView(curP,performance.now()-t0)}clearTimeout(seenT);
  if(p!==curP){curP=p;t0=performance.now();if(p){mood(p);seenT=setTimeout(()=>{if(curP===p){markSeen(p);hdrStats()}},1500)}else mood(null)}}

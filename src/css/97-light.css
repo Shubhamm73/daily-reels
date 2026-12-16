@@ -1,0 +1,8 @@
+/* light mode, by hand: what the automatic light twins can't reach (colours written inside drawn pictures and overlays) */
+html.lt svg [fill="#fff"],html.lt svg [fill="#ffffff"],html.lt svg [fill="#e7e9ea"]{fill:#0f1419}
+html.lt svg [stroke="#fff"],html.lt svg [stroke="#ffffff"]{stroke:#0f1419}
+html.lt svg [fill="#000"],html.lt svg [fill="#000000"]{fill:#fff}
+html.lt svg [stop-color="#000"]{stop-color:#fff}
+html.lt .bgl{opacity:.35}
+html.lt ::selection{background:#1d9bf033}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
