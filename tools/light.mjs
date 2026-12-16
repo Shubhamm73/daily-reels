@@ -51,18 +51,27 @@ export function light(css) {
     }
   };
   coll(false, []);
-  for (const { head, body, wrap } of rules) {
-    if (/html\.lt\b/.test(head)) continue; // rules written for light mode by hand are already light
+  // a later rule for the same selector that sets the same property (even to a value with no colour, like none) wins in the dark
+  // styles, so only the last one gets a light twin; otherwise an old colour would come back in light mode
+  const fam = p => /^background/.test(p) ? 'background' : /^border(-(top|right|bottom|left))?(-color)?$/.test(p) ? 'border' : p;
+  const parts = h => h.split(/,(?![^()]*\))/).map(x => x.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  const last = new Map();
+  rules.forEach(({ head, body, wrap }, i) => { const ps = parts(head); for (const x of decls(body)) { const m = x.match(/^\s*(--[\w-]+|[\w-]+)\s*:/); if (m) for (const q of ps) last.set(wrap.join('@') + '|' + q + '|' + fam(m[1]), i) } });
+  rules.forEach(({ head, body, wrap }, ri) => {
+    if (/html\.lt\b/.test(head)) return; // rules written for light mode by hand are already light
+    for (const part of parts(head)) {
     const got = [];
     const fills = decls(body).map(x => x.match(/^\s*(background(-color)?)\s*:(.*)$/s)).filter(Boolean).flatMap(m => m[3].match(COL) || []);
     const onColour = fills.some(c => { const h = hsl(c); return h && h[3] > .5 && h[1] > .35 && h[2] > .25 && h[2] < .7 });
     for (const x of decls(body)) { const m = x.match(/^\s*(--[\w-]+|[\w-]+)\s*:(.*)$/s); if (!m) continue; const [, prop, val0] = m; const val = val0.trim();
-      if (/^animation(-name)?$/.test(prop)) { let hit = false; const v = val.replace(/[\w-]+/g, w => kf.has(w) ? (hit = true, w + '-lt') : w); if (hit) got.push(prop + ':' + v); continue }
+      if (/^animation(-name)?$/.test(prop)) { if (last.get(wrap.join('@') + '|' + part + '|' + fam(prop)) !== ri) continue; let hit = false; const v = val.replace(/[\w-]+/g, w => kf.has(w) ? (hit = true, w + '-lt') : w); if (hit) got.push(prop + ':' + v); continue }
       COL.lastIndex = 0; if (!COL.test(val)) continue; COL.lastIndex = 0;
-      const use = prop.startsWith('--') ? (/^--(fg|tx|mu|ac|up|dn|ink|text|txt|sub|dim|t\d|c\d)\b/.test(prop) ? 'fg' : 'bg') : useOf(prop);
+      const use = prop.startsWith('--') ? (/^--(fg|tx|mu|ac|up|dn|ink|text|txt|sub|dim|hlx|rlx|t\d|c\d)\b/.test(prop) ? 'fg' : 'bg') : useOf(prop);
+      if (last.get(wrap.join('@') + '|' + part + '|' + fam(prop)) !== ri) continue;
       got.push(prop + ':' + val.replace(COL, c => { const h = hsl(c); return onColour && use == 'fg' && h && h[2] > .9 ? c : swap(c, use) })) }
-    if (got.length && scope(head).replace(/,/g, '').trim()) { let r = scope(head) + '{' + got.join(';') + '}'; for (const w of [...wrap].reverse()) r = w + '{' + r + '}'; out += r }
-  }
+    const sc = scope(part);
+    if (got.length && sc.trim()) { let r = sc + '{' + got.join(';') + '}'; for (const w of [...wrap].reverse()) r = w + '{' + r + '}'; out += r }
+  } });
   // inside pictures and story mode the page's own colour variables go back to their dark values
   const rootVars = [];
   for (const { head, body, wrap } of rules) if (!wrap.length && /^(:root|html)$/.test(head.trim())) for (const x of decls(body)) { const m = x.match(/^\s*(--[\w-]+)\s*:(.*)$/s); if (m && /#[0-9a-f]{3}|rgba?\(/i.test(m[2])) rootVars.push(m[1] + ':' + m[2].trim()) }

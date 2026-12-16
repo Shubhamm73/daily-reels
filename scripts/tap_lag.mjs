@@ -43,8 +43,8 @@ const lines = [], problems = [];
 const log = s => { lines.push(s); console.log(s); };
 const BUDGET = {tap: 120, slow: .12, switch: 120};
 
-/* phone-grow-test is the same phone with the picture-grow transition forced on (it is off on phone-sized screens), to keep comparing the two */
-for (const [W, H, rate, name, touch, q] of [[390, 844, PCPU, 'phone', true], [390, 844, PCPU, 'phone-grow-test', true, '?perf=grow'], [1024, 768, 4, 'tablet-landscape', true], [1280, 800, 3, 'laptop', false]]) {
+/* phone-grow-test is the same phone with the picture-grow transition forced on (it is off on phone-sized screens), between two plain phone runs so the order of the runs can't favour either */
+for (const [W, H, rate, name, touch, q] of [[390, 844, PCPU, 'phone', true], [390, 844, PCPU, 'phone-grow-test', true, '?perf=grow'], [390, 844, PCPU, 'phone-again', true], [1024, 768, 4, 'tablet-landscape', true], [1280, 800, 3, 'laptop', false]]) {
   const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: touch ? (W < 600 ? 3 : 2) : 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
   await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;
    window.__loaf=[];try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__loaf.push({t:e.startTime,d:e.duration,b:e.blockingDuration,r:e.renderStart?e.startTime+e.duration-e.renderStart:0,sl:e.styleAndLayoutStart?e.startTime+e.duration-e.styleAndLayoutStart:0,s:(e.scripts||[]).map(s=>({d:s.duration,f:s.forcedStyleAndLayoutDuration,inv:s.invoker,fn:s.sourceFunctionName,p:s.sourceCharPosition}))})}).observe({type:'long-animation-frame',buffered:true})}catch(e){}
@@ -102,7 +102,7 @@ for (const [W, H, rate, name, touch, q] of [[390, 844, PCPU, 'phone', true], [39
   { await E(() => { document.scrollingElement.scrollTop = 0; }); await wait(500); const b = await box('article.post .pt, article.post h3, article.post .ph1');
     if (b) { await tapAt(b.x, b.y); await wait(150); await page.screenshot({path: path.join(OUT, `${name}-grow-open-mid.jpg`), type: 'jpeg', quality: 60, scale: 'css'}); await wait(110); await page.screenshot({path: path.join(OUT, `${name}-grow-open-late.jpg`), type: 'jpeg', quality: 60, scale: 'css'}); await wait(600);
       await E(() => { const k = document.querySelector('.dp .back'); k && k.click(); }); await wait(150); await page.screenshot({path: path.join(OUT, `${name}-grow-close-mid.jpg`), type: 'jpeg', quality: 60, scale: 'css'}); await wait(700); }
-    const g = await E(() => +document.querySelector('.dp').dataset.g || 0); log(`      picture grew on ${g} of the opens and closes`); if (!g && !q) problems.push(`${name}: the picture never grew into the story`); }
+    const g = await E(() => +document.querySelector('.dp').dataset.g || 0); log(`      picture grew on ${g} of the opens and closes`); if (!g && (W >= 700 || /grow/.test(q || ''))) problems.push(`${name}: the picture never grew into the story`); }
   /* 3. Lessons: switch tabs both ways, by tap and (touch) by swipe; the list must not be rebuilt */
   await E(() => { const b = [...document.querySelectorAll('[data-f="lessons"]')].find(b => b.offsetParent); b && b.click(); }); await wait(1200);
   await E(() => { window.__mut = 0; window.__mo = new MutationObserver(m => { for (const x of m) window.__mut += x.addedNodes.length; }); window.__mo.observe(document.querySelector('.feedin'), {childList: true}); window.__first = document.querySelector('.feedin .post'); });
