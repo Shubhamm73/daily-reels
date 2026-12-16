@@ -1,7 +1,7 @@
 # Sutras quality rules
 
 The bar every day must clear. `docs/DATA-SPEC.md` says what a day file may contain; this file says what makes a
-day good. The daily run follows `docs/DAILY-EDITION.md` and reads both files fresh on every run. Rules marked **[checked]** are enforced by
+day good. The daily run follows `DAILY-EDITION.md` and reads both files fresh on every run. Rules marked **[checked]** are enforced by
 `scripts/check_day.py` or `scripts/render_check.mjs`; the rest need judgement and are listed again at the end
 under "What the checkers cannot verify".
 

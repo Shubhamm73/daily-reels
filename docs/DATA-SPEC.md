@@ -1,7 +1,7 @@
 # Sutras day-data format (format 2)
 
 Status: **in use from 15 Dec 2026.** This file is the single source of truth for what a day file may contain.
-`docs/QUALITY-RULES.md` says what makes a day good; `docs/DAILY-EDITION.md` is how the daily run makes and publishes one; `scripts/check_day.py` checks a day against both, and
+`docs/QUALITY-RULES.md` says what makes a day good; `DAILY-EDITION.md` is how the daily run makes and publishes one; `scripts/check_day.py` checks a day against both, and
 `scripts/render_check.mjs` checks how every card looks in Chrome. A change to what the app can draw updates
 this file, QUALITY-RULES.md, the checker and `scripts/vocab.json` in the same commit. Section 11 has a full
 worked example of every kind of card.

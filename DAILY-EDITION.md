@@ -1,11 +1,13 @@
 # Making and publishing the daily Sutras edition
 
-This file is the single source of truth for the daily run. Any scheduled run, on any account or tool (a Claude Duet
-routine, Claude Code, or a person), only needs to be told: "Clone github.com/Shubhamm73/sutras and follow
-docs/DAILY-EDITION.md exactly." Everything the run needs is in this repository: this file says what to do and in what
+This file, DAILY-EDITION.md at the root of the repository, is the single source of truth for the daily run. Any
+scheduled run, on any account, any cloud app or any LLM (a Claude Duet routine, Claude Code, another assistant, or a
+person), only needs to be told: "Clone github.com/Shubhamm73/sutras and follow DAILY-EDITION.md at the repo root
+exactly." Everything the run needs is in this repository: this file says what to do and in what
 order; docs/DATA-SPEC.md says what a day file may contain; docs/QUALITY-RULES.md says what makes a day good;
-scripts/check_day.py checks both. Every change to the app that changes what a day may contain updates this file,
-DATA-SPEC.md, QUALITY-RULES.md and the checker in the same commit.
+scripts/check_day.py checks both. FOR ANYONE CHANGING THE APP: every change to the app that changes what a day may contain or how it is published
+updates this file, docs/DATA-SPEC.md, docs/QUALITY-RULES.md and scripts/check_day.py in the same commit, so the next
+run picks it up with no change to any schedule. Never move or rename this file: schedules point at this path.
 
 When: once a day at 6:40 AM IST, so the day is live by about 7:30 AM.
 
