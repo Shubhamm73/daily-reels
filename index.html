@@ -4428,19 +4428,22 @@ const growKF=(a,b)=>{const sx=b.width/a.width,sy=b.height/a.height,same=Math.abs
   :`translate(${(b.left-a.left).toFixed(1)}px,${(b.top+b.height/2-a.top-a.height*s/2).toFixed(1)}px) scale(${s.toFixed(4)})`;return {to,same}};
 const onView=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.top>=-r.height*.25&&r.bottom<=innerHeight+r.height*.25};
 {const _o=open;
+ /* The tap's own frame does only what a plain open does (draw the story page) and starts the black page fading in with
+    its words held back. The picture's copy is made and measured one frame later, so the tap answers as fast as it would
+    with no grow at all; on that frame the post's picture is still in place under the faint page, so nothing jumps. */
  open=function(p,how){const card=vtFrom;vtFrom=null;const f=card&&vtFig(card);growEnd();
   if(!f||state.det||RM.matches||PERF.has('nogrow')||!onScreen(f)){ungrow();_o(p,how);return}
   const a=f.getBoundingClientRect();dp.classList.add('grow');_o(p,how);dp._card=card;
-  const h=heroOf();
-  if(!onView(h)){/* the story's picture is below the fold: slide in as usual */
-   ungrow();dp._card=null;dp.animate([{transform:'translateX(102%)'},{transform:'none'}],{duration:RM.matches?1:420,easing:'cubic-bezier(.2,.8,.2,1)'});return}
-  const b=h.getBoundingClientRect();dp.dataset.g=(+dp.dataset.g||0)+1;
-  const c=growClone(f,a),k=growKF(a,b);f.style.visibility='hidden';h.style.visibility='hidden';
-  const an=[c.animate([{transform:'none',opacity:1},{transform:k.to,opacity:1,offset:.82},{transform:k.to,opacity:0}],{duration:GROW,easing:SMOOTH,fill:'forwards'}),
-   dp.animate([{opacity:0},{opacity:1}],{duration:120,easing:'linear'}),
+  const an=[dp.animate([{opacity:0},{opacity:1}],{duration:120,easing:'linear'}),
    ...[...dp.children].map(x=>x.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:GROW,easing:'ease-out'}))];
-  GR={c,f,h,an,t:setTimeout(growEnd,GROW+120),u:setTimeout(()=>{h.style.visibility=''},GROW*.8)};an[0].onfinish=growEnd}}
-{const _c=closeP;
+  const g=GR={c:null,f:null,h:null,an,t:setTimeout(growEnd,GROW+200)};
+  requestAnimationFrame(()=>{if(GR!==g||!state.det)return;const h=heroOf();
+   if(!onView(h)||!f.isConnected){/* the story's picture is below the fold: slide in as usual */
+    growEnd();dp._card=null;dp.animate([{transform:'translateX(102%)'},{transform:'none'}],{duration:RM.matches?1:400,easing:'cubic-bezier(.2,.8,.2,1)'});return}
+   const b=h.getBoundingClientRect(),k=growKF(a,b),c=growClone(f,a);f.style.visibility='hidden';h.style.visibility='hidden';
+   dp.dataset.g=(+dp.dataset.g||0)+1;
+   const m=c.animate([{transform:'none',opacity:1},{transform:k.to,opacity:1,offset:.82},{transform:k.to,opacity:0}],{duration:GROW,easing:SMOOTH,fill:'forwards'});
+   an.push(m);Object.assign(g,{c,f,h});clearTimeout(g.t);g.t=setTimeout(growEnd,GROW+120);g.u=setTimeout(()=>{h.style.visibility=''},GROW*.8);m.onfinish=growEnd})}}{const _c=closeP;
  closeP=function(silent){const card=dp._card;dp._card=null;growEnd();const h=state.det&&heroOf(),f=card&&card.isConnected&&vtFig(card);
   if(!state.det||!h||!f||RM.matches||PERF.has('nogrow')||dp.classList.contains('drag')||!onScreen(f)||!onView(h)){_c(silent);return}
   const a=h.getBoundingClientRect(),b=f.getBoundingClientRect();
