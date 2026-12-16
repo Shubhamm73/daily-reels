@@ -51,7 +51,7 @@ under "What the checkers cannot verify".
 - Each picture is specific to its story: the place, the people, the object, the number. A G20 picture shows
   the venue, the leaders with their flags and who was missing; it is not a generic "summit" scene.
 - Labels are short (≤ 22 characters), never overlap each other or a figure, and never run outside the frame.
-  **[checked: length, frame and cut-off in Chrome; overlaps between labels are not]**
+  **[checked: length, frame and cut-off in Chrome, and the length of each quad box's text; other overlaps between labels are not]**
 - Since 15 Dec (round 3) the app draws each picture as a line-art news graphic: lines, numbers and line
   icons only, no figures, characters or people (see DATA-SPEC 6.5). Each picture shows one key fact, taken
   from the card's first `facts` pair: make that pair the number that matters most, short enough to read on a

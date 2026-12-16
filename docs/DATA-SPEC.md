@@ -317,7 +317,7 @@ figures" table), `dec` (decimals), `pre` (before a value, such as `$`), `suf` or
 | `stat` | `v`, `l`, `dec`, `pre`, `suf`, `of` (the whole it is part of) | |
 | `steps` | `items` (2–5 strings; "Date: text" for dated steps), `cycle` (true only if the steps loop) | |
 | `spans` | `from`, `to` (YYYY-MM-DD or year), `marks[]`, `note` | `l`, `a`, `b`, `hi`, `f` (ended or planned, drawn grey), `s` (right label) |
-| `quad` | `items` (4) | `l`, `go` (a card key) |
+| `quad` | `items` (4) | `l` short label ≤ 12 (shown in capitals), `v` the big word or value ≤ 8, `s` caption ≤ 24, `go` (a card key, optional). All three text fields are required: each box is a small square, and longer text runs into the next box |
 | `snapshot` | `tiles` (8) | `l`, `v`, `c` (% change), `dec`, `pre`, `suf` |
 
 ### 8.2 How the chart shape is chosen

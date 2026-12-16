@@ -403,6 +403,14 @@ def check_cards(D):
                 for it in (v.get('items') or []):
                     if isinstance(it, dict) and it.get('go') and it['go'] not in keys:
                         D.bad(w, f'quad points at {it["go"]!r}, which is not a card today')
+                    # each box is 148 wide: a short caps label, one big word or value, a short caption (DATA-SPEC 8.1)
+                    if isinstance(it, dict):
+                        for f, lim in (('l', 12), ('v', 8), ('s', 24)):
+                            x = it.get(f)
+                            if not isinstance(x, (str, int, float)) or not str(x).strip():
+                                D.bad(w, f'quad box needs {f!r} (label, big word, caption): {it!r}')
+                            elif len(str(x)) > lim:
+                                D.bad(w, f'quad box {f!r} is {len(str(x))} characters, at most {lim}, or it runs over the next box: {str(x)!r}')
         need_src = kind in ('news', 'markets', 'world')
         check_sources(D, w, c.get('s'), need_src)
         check_sources(D, w + ' dt.s', (c.get('dt') or {}).get('s'), False)
