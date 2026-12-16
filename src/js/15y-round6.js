@@ -33,12 +33,23 @@ const isSun=s=>new Date(s+'T12:00:00').getDay()===0;
 function readDays(){const S=new Set();for(const [d,n] of Object.entries(act))if(n>0)S.add(d);for(const [d,n] of Object.entries(ls.get('dr_done',{})))if(n>0)S.add(d);
  for(const v of Object.values(seen))if(typeof v=='string'&&/^\d{4}-\d\d-\d\d$/.test(v))S.add(v);return S}
 function weekDots(){const S=readDays(),t=today(),m=wkStart(t);return [...Array(7)].map((_,i)=>{const d=addDays(m,i);return {d,on:S.has(d),now:d===t,fut:d>t}})}
-function readLine(){const n=readDays().size,W=weekDots(),k=W.filter(x=>x.on).length;
- return `<span class="drd"><b>${n}</b> ${n==1?'day':'days'} read<i class="wkd" role="img" aria-label="${k} of 7 days this week">${W.map(x=>`<i class="${x.on?'on':''}${x.now?' now':''}${x.fut?' fut':''}" title="${esc(dayName(x.d))}"></i>`).join('')}</i></span>`}
+/* the streak: days in a row with any reading, counted back from today (or from yesterday until today's first story is opened),
+   so it never shows a broken streak in the morning before you've had the chance to read. The longest run is kept beside it. */
+function runs(){const S=readDays(),t=today();let cur=0,d=S.has(t)?t:addDays(t,-1);while(S.has(d)&&cur<3650){cur++;d=addDays(d,-1)}
+ let best=0,run=0,prev='';for(const x of [...S].sort()){run=prev&&addDays(prev,1)===x?run+1:1;prev=x;if(run>best)best=run}return {cur,best:Math.max(best,cur),today:S.has(t)}}
+/* your own week, worked out on this device from what you opened, answered, kept and marked */
+function myWeek(){const t=today(),m=wkStart(t),inW=d=>d&&d>=m&&d<=t,atW=v=>v&&inW(new Date(+(v._at||v._sv||0)+19800e3).toISOString().slice(0,10));
+ const ids=Object.entries(seen).filter(([,d])=>inW(d)).map(([id])=>id),P=ids.map(id=>KN&&KN.get(id)).filter(Boolean);
+ const learn=P.filter(p=>p._k=='lessons'||p._k=='poems'||SUBJ[p.tp]).length,dn=ls.get('dr_done',{});let qz=0;for(const [d,n] of Object.entries(dn))if(inW(d))qz+=+n||0;
+ const T=new Map();for(const p of P){const l=SUBJ[p.tp]||(affOf(p)[0])||(TOP[p._k]||{}).n;if(l)T.set(l,(T.get(l)||0)+1)}
+ const top=[...T].sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+ return {n:ids.length,learn,qz,sv:Object.values(saved).filter(atW).length,hl:Object.values(hls).filter(atW).length,nt:Object.values(notes).filter(atW).length,top,...runs()}}
+function readLine(){const n=readDays().size,W=weekDots(),k=W.filter(x=>x.on).length,R=runs();
+ return `${R.cur>=2?`<span class="dst" title="Longest: ${R.best} days"><b>${R.cur}</b>-day streak</span>`:''}<span class="drd"><b>${n}</b> ${n==1?'day':'days'} read<i class="wkd" role="img" aria-label="${k} of 7 days this week">${W.map(x=>`<i class="${x.on?'on':''}${x.now?' now':''}${x.fut?' fut':''}" title="${esc(dayName(x.d))}"></i>`).join('')}</i></span>`}
 
 /* ---------- 7. notes ---------- */
 const noteOf=id=>{const n=notes[id];return n&&typeof n=='object'&&typeof n._note=='string'?n._note:''};
-function setNote(p,txt){txt=String(txt||'').replace(/\s+/g,' ').trim().slice(0,140);
+function setNote(p,txt){try{SX.idx=null}catch(e){}txt=String(txt||'').replace(/\s+/g,' ').trim().slice(0,140);
  if(txt){const {_rev,_k,_id,_tn,...keep}=p;notes[p.id]={...keep,_note:txt,_at:Date.now()}}else delete notes[p.id];ls.set('dr_notes',notes);return txt}
 const noteLine=p=>{const n=noteOf(p.id);return n?`<p class="unote">${aic('note')}<span>${esc(n)}</span></p>`:''};
 function noteBox(p){const n=noteOf(p.id);return `<div class="dnote">${noteLine(p)}<form class="nform" hidden><input name="n" maxlength="140" autocomplete="off" placeholder="A line for yourself, kept on this device" value="${esc(n)}" aria-label="Your note"><button type="submit">Save</button></form></div>`}
@@ -115,7 +126,11 @@ function digestCard(inArch){const D=weekDays();if(!D.length)return '';const st=w
  return `<section class="wkd-card" data-id="cover"><small>${inArch?'This week':'Sunday · your week'}</small><h3>The week in Sutras</h3>
  ${st?`<button class="wks" data-go="${esc(sid)}"><small>Biggest story${st.n>1?` · followed on ${st.n} days`:''}</small><b>${esc(st.last.c.t)}</b></button>`:''}
  ${mk}${vp?`<button class="wkv" data-go="${esc(vp.id)}"><small>Verse of the week</small><span lang="sa">${esc((vp.vr.dv||[])[0]||'')}</span><cite>${esc(vp.vr.src||'')}</cite></button>`:''}
- <p class="wkr">You read on ${k} of 7 days this week.</p></section>`}
+ ${weekMine()}<p class="wkr">You read on ${k} of 7 days this week.</p></section>`}
+function weekMine(){const w=myWeek();if(!w.n&&!w.qz)return '';const pl=(n,a,b)=>`<b>${n}</b> ${n==1?a:b}`;
+ const cells=[[w.n,'story read','stories read'],[w.learn,'lesson or poem','lessons and poems'],[w.qz,'quiz answer right','quiz answers right'],[w.cur,'day in a row','days in a row']].filter(x=>x[0]>0);
+ const kept=[w.sv&&`saved ${w.sv} ${w.sv==1?'story':'stories'}`,w.hl&&`highlighted ${w.hl} ${w.hl==1?'story':'stories'}`,w.nt&&`wrote ${w.nt} ${w.nt==1?'note':'notes'}`].filter(Boolean),and=kept.length>1?kept.slice(0,-1).join(', ')+' and '+kept[kept.length-1]:kept[0];
+ return `<div class="wkme"><small>Your week</small><div class="wkg">${cells.map(c=>`<span>${pl(...c)}</span>`).join('')}</div>${w.top.length?`<p>Most of your reading: ${w.top.map(esc).join(', ')}.</p>`:''}${kept.length?`<p>You ${esc(and)}.</p>`:''}${w.best>w.cur&&w.best>=3?`<p>Your longest run is ${w.best} days.</p>`:''}</div>`}
 function digestList(){const D=weekDays(),st=weekStory(D);if(!st)return [];const out=[];
  for(const d of D)(d.news||[]).forEach(c=>{const id='n:'+d.date+':'+c.key;const p=KN.get(id);if(!p)return;let r=p,n=0;while(r&&r.fu&&n++<10){if(r.fu.d===st.first.d&&r.fu.k===st.first.c.key){out.push(prep(p));return}r=fuFind(r.fu.d,r.fu.k)}if(id===st.first.id)out.push(prep(p))});return out.reverse()}
 

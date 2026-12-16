@@ -114,6 +114,21 @@ under "What the checkers cannot verify".
 - `hook` is a question or a surprise; `b` explains with one concrete example; `take` is the one line to keep;
   `try` is something to notice or do today. The quiz has one clearly right answer and plausible others.
 - Every lesson topic appears at least once a day; a lesson may build on an earlier one with `ref`. **[checked]**
+- **From 17 Dec, full but brisk** (DATA-SPEC 4 "Lessons, from 17 Dec"). A reader should finish a lesson knowing how
+  the idea works, seeing it in one real case, knowing where people get it wrong, and with a concrete way to use it.
+  Each part says something new: the steps are not a retelling of `b`; the real example is a real case told with
+  enough detail to picture it, not "for example, a company"; Watch out names a real mistake or limit; In your life
+  gives places a reader will actually meet this week. Plain, short sentences: deep, never slow or padded.
+  **[checked: every part present, lengths, an https source; that it is good is not]**
+- **No idea twice, ever** (DATA-SPEC 9.2): no lesson repeats an idea, book or work from any earlier day or a
+  built-in starter lesson, in any topic, except one level deeper with `lv` and `ref`. **[checked: idea words
+  against every earlier idea, key and starter title; a new name for an old idea is not, so read --ideas]**
+- **Economics** (`macro`) explains the whole economy; **Finance** (`fin`) turns between world, country, business
+  and personal and never tells anyone to buy or sell a named product; **Wisdom** (`wis`) is one great work a day,
+  credited (author, title, kind), explained in our own words with at most one short quote, saying what it
+  strengthens in a reader and how to bring it into an ordinary day. Never a work's long passages; never a
+  made-up quote; nothing that glorifies cruelty or despair. **[checked: fields, quote length, no repeat work,
+  author gap, kind turns; that the summary is faithful is not]**
 - **Shastras and Vedas** (`veda`, DATA-SPEC 5.4): one real verse or passage, copied in Devanagari from a source
   and checked against a second, with its transliteration, its meaning and its citation (text, chapter,
   verse). Key Sanskrit or Hindi terms in Devanagari with transliteration and a short meaning, every time.
@@ -217,3 +232,5 @@ These need a careful read by the routine before it saves the day, and by a perso
 5. Whether a chart's numbers are the right ones and its shape is the most honest choice.
 6. Whether the writing is plain, kind and free of loaded words.
 7. Real devices: 120 Hz scrolling, Safari, and a physical S23. The checks run in Chrome at 60 Hz.
+8. Whether a lesson's idea is really new (the same idea under a new name passes the checker), whether its real
+   example is true and told fairly, and whether a Wisdom card's summary, credit, year and quote match the work.

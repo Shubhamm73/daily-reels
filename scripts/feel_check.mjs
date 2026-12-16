@@ -41,7 +41,7 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: touch ? (W < 600 ? 3 : 2) : 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
   await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{localStorage.setItem('dr_kn',JSON.stringify(['x']))}catch(e){}})()`);
   const page = await ctx.newPage();
-  const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message)); page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
+  const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message)); page.on('console', m => { if (m.type() !== 'error') return; /* the day's spoken briefing is made a few minutes after the day is published; until then the app finds none and shows no briefing card */ if (/Failed to load resource/.test(m.text()) && /\/data\/audio\/brief-\d{4}-\d\d-\d\d\.json/.test((m.location() || {}).url || '')) return; errs.push('console: ' + m.text()); });
   await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1800);
   const cdp = await ctx.newCDPSession(page);
   const shot = async (k) => { await page.waitForTimeout(450); await page.screenshot({path: path.join(OUT, `${name}-${k}.jpg`), type: 'jpeg', quality: 62, scale: 'css'}); };

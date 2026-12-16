@@ -15,5 +15,8 @@ if(!window.claude||!window.claude.use){(function(){const LS='dailyreels-profile'
    .then(j=>j||fetch('data/index.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(ix=>{const ds=((ix&&ix.days)||[]).map(x=>x&&x.date).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x||'')).sort();
      return ds.length?fetch('data/day-'+ds[ds.length-1]+'.json',{cache:'no-store'}).then(r=>r.ok?r.json():null):null}).catch(()=>null))
    .then(j=>{if(j)try{localStorage.setItem(LK,JSON.stringify(j))}catch(e){}return j}),
-  new Promise(r=>setTimeout(()=>r(undefined),4500))
+  new Promise(r=>setTimeout(()=>r(undefined),2500)),
+  /* offline first: today's edition already on this phone opens at once; the network copy is checked behind it */
+  new Promise(r=>{try{const j=JSON.parse(localStorage.getItem(LK)||'null'),d=new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4);
+   const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(j&&j.date===iso){window.__drCached=true;r(j)}}catch(e){}})
  ]).catch(()=>undefined).then(j=>{if(j)return j;try{return JSON.parse(localStorage.getItem(LK)||'null')}catch(e){return null}})})()}

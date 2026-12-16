@@ -90,6 +90,15 @@ def main(argv):
              'lv': c.get('lv', 1), 'fx': c.get('fx', '')}
         if c.get('by'):
             e['by'] = c['by']
+        if kind == 'lessons':  # what the no-repeat rule compares against (check_day.check_lessons_deep)
+            if c.get('idea'):
+                e['i'] = c['idea']
+            if c.get('fs'):
+                e['fs'] = c['fs']
+            if isinstance(c.get('wk'), dict):
+                e['wk'] = check_day.work_id(c['wk'])
+                e['wa'] = ' '.join(sorted(check_day.idea_stems(c['wk'].get('a', ''))))
+                e['wkk'] = c['wk'].get('k')
         hist['entries'].append(e)
 
     write(out, text)

@@ -43,14 +43,15 @@ const lines = [], problems = [];
 const log = s => { lines.push(s); console.log(s); };
 const BUDGET = {tap: 120, slow: .12, switch: 120};
 
-for (const [W, H, rate, name, touch] of [[390, 844, PCPU, 'phone', true], [1024, 768, 4, 'tablet-landscape', true], [1280, 800, 3, 'laptop', false]]) {
+/* phone-grow-test is the same phone with the picture-grow transition forced on (it is off on phone-sized screens), to keep comparing the two; phone-light is light mode */
+for (const [W, H, rate, name, touch, q] of [[390, 844, PCPU, 'phone', true], [390, 844, PCPU, 'phone-grow-test', true, '?perf=grow'], [390, 844, PCPU, 'phone-light', true, '?theme=light'], [1024, 768, 4, 'tablet-landscape', true], [1280, 800, 3, 'laptop', false]]) {
   const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: touch ? (W < 600 ? 3 : 2) : 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
   await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;
    window.__loaf=[];try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__loaf.push({t:e.startTime,d:e.duration,b:e.blockingDuration,r:e.renderStart?e.startTime+e.duration-e.renderStart:0,sl:e.styleAndLayoutStart?e.startTime+e.duration-e.styleAndLayoutStart:0,s:(e.scripts||[]).map(s=>({d:s.duration,f:s.forcedStyleAndLayoutDuration,inv:s.invoker,fn:s.sourceFunctionName,p:s.sourceCharPosition}))})}).observe({type:'long-animation-frame',buffered:true})}catch(e){}
    window.__ev=[];try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__ev.push({n:e.name,t:e.startTime,d:e.duration,pd:e.processingEnd-e.processingStart})}).observe({type:'event',durationThreshold:16,buffered:true})}catch(e){}})()`);
   const page = await ctx.newPage();
-  const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message)); page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
-  await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(2500);
+  const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message)); page.on('console', m => { if (m.type() !== 'error') return; /* the day's spoken briefing is made a few minutes after the day is published; until then the app finds none and shows no briefing card */ if (/Failed to load resource/.test(m.text()) && /\/data\/audio\/brief-\d{4}-\d\d-\d\d\.json/.test((m.location() || {}).url || '')) return; errs.push('console: ' + m.text()); });
+  await page.goto(BASE + (q || ''), {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(2500);
   const cdp = await ctx.newCDPSession(page);
   const T = (type, pts) => cdp.send('Input.dispatchTouchEvent', {type, touchPoints: pts});
   const E = (f, a) => page.evaluate(f, a);
@@ -68,7 +69,8 @@ for (const [W, H, rate, name, touch] of [[390, 844, PCPU, 'phone', true], [1024,
   /* time from the finger lifting (or the click) to the first frame where the story page has started to move in (or out) */
   const watchDp = (open) => E((open) => new Promise(res => { const t0 = performance.now(); const dp = document.querySelector('.dp');
     const f = () => { const x = new DOMMatrix(getComputedStyle(dp).transform).m41, w = dp.offsetWidth || innerWidth, vis = getComputedStyle(dp).visibility != 'hidden';
-      const moved = open ? (dp.classList.contains('open') && vis && x < w * .97) : (!dp.classList.contains('open') && (x > 2 || !vis));
+      const op = +getComputedStyle(dp).opacity, g = document.querySelector('.growc'), gm = !!g && getComputedStyle(g).transform != 'none';
+      const moved = open ? (dp.classList.contains('open') && vis && (x < w * .97 || (dp.classList.contains('grow') && (op > .02 || gm)))) : (!dp.classList.contains('open') && (x > 2 || !vis || op < .98 || gm));
       if (moved) res(performance.now() - t0); else if (performance.now() - t0 > 3000) res(-1); else requestAnimationFrame(f); }; requestAnimationFrame(f); }), open);
 
   /* 1. tap a post, the story slides in; back, it slides out. Five different posts. */
@@ -96,19 +98,24 @@ for (const [W, H, rate, name, touch] of [[390, 844, PCPU, 'phone', true], [1024,
   await cpu(rate); await frames();
   { const t = Date.now(); if (touch) while (Date.now() - t < 4000) await drag(W / 2, H * .8, W / 2, H * .3, 200); else while (Date.now() - t < 4000) { await page.mouse.wheel(0, 100); await wait(16); } }
   await wait(300); { const r = await stop(); await cpu(1); const s = sum('feed scroll', r); if (s.slow > BUDGET.slow) problems.push(`${name}: feed scroll ${(s.slow * 100).toFixed(0)}% slow frames`); }
+  /* 1b. one more open and close, not timed: a picture halfway through the grow each way, and how many opens grew */
+  { await E(() => { document.scrollingElement.scrollTop = 0; }); await wait(500); const b = await box('article.post .pt, article.post h3, article.post .ph1');
+    if (b) { await tapAt(b.x, b.y); await wait(150); await page.screenshot({path: path.join(OUT, `${name}-grow-open-mid.jpg`), type: 'jpeg', quality: 60, scale: 'css'}); await wait(110); await page.screenshot({path: path.join(OUT, `${name}-grow-open-late.jpg`), type: 'jpeg', quality: 60, scale: 'css'}); await wait(600);
+      await E(() => { const k = document.querySelector('.dp .back'); k && k.click(); }); await wait(150); await page.screenshot({path: path.join(OUT, `${name}-grow-close-mid.jpg`), type: 'jpeg', quality: 60, scale: 'css'}); await wait(700); }
+    const g = await E(() => +document.querySelector('.dp').dataset.g || 0); log(`      picture grew on ${g} of the opens and closes`); if (!g && (W >= 700 || /perf=grow/.test(q || ''))) problems.push(`${name}: the picture never grew into the story`); }
   /* 3. Lessons: switch tabs both ways, by tap and (touch) by swipe; the list must not be rebuilt */
   await E(() => { const b = [...document.querySelectorAll('[data-f="lessons"]')].find(b => b.offsetParent); b && b.click(); }); await wait(1200);
   await E(() => { window.__mut = 0; window.__mo = new MutationObserver(m => { for (const x of m) window.__mut += x.addedNodes.length; }); window.__mo.observe(document.querySelector('.feedin'), {childList: true}); window.__first = document.querySelector('.feedin .post'); });
   for (const [k, how] of [[1, 'tap'], [0, 'tap'], [1, touch ? 'swipe' : 'tap'], [0, touch ? 'swipe' : 'tap']]) {
     await cpu(rate); await frames();
     const t0 = await E(() => performance.now());
-    if (how == 'tap') { const b = await E(k => { const r = document.querySelector(`.htabs [data-lt="${k}"]`).getBoundingClientRect(); return {x: r.x + r.width / 2, y: r.y + r.height / 2}; }, k); await tapAt(b.x, b.y); }
+    let under = ''; if (how == 'tap') { const b = await E(k => { const r = document.querySelector(`.htabs [data-lt="${k}"]`).getBoundingClientRect(); const x = r.x + r.width / 2, y = r.y + r.height / 2, u = document.elementFromPoint(x, y); return {x, y, u: u ? (u.outerHTML.slice(0, 160) + ' in ' + (u.parentElement && u.parentElement.className)) : 'nothing'}; }, k); under = b.u; await tapAt(b.x, b.y); }
     else { const f = await E(() => { const r = document.querySelector('.feedin').getBoundingClientRect(); return {l: r.left, w: r.width}; }); await drag(f.l + f.w * (k ? .85 : .15), H * .55, f.l + f.w * (k ? .15 : .85), H * .55, 260); }
     await wait(900); const r = await stop(); await cpu(1);
     const s = sum(`lessons ${how} to ${k ? 'Shastras and Vedas' : 'Lessons'}`, r);
     if (s.slow > BUDGET.slow) problems.push(`${name}: lessons ${how} ${(s.slow * 100).toFixed(0)}% slow frames`);
     const on = await E(k => document.querySelector(`.htabs [data-lt="${k}"]`).classList.contains('on'), k);
-    if (!on) problems.push(`${name}: lessons ${how} did not switch`);
+    if (!on) problems.push(`${name}: lessons ${how} to ${k} did not switch (under the finger: ${under})`);
     if (k == 1 && how == 'tap') await page.screenshot({path: path.join(OUT, `${name}-veda.jpg`), type: 'jpeg', quality: 60, scale: 'css'});
   }
   { const m = await E(() => ({mut: window.__mut, same: window.__first === document.querySelector('.feedin .post')})); log(`      lessons switches added ${m.mut} nodes to the list, first post kept: ${m.same}`); if (!m.same) problems.push(`${name}: lessons list was rebuilt on a tab switch`); }

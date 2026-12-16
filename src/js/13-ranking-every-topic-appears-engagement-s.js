@@ -11,6 +11,8 @@ const sk=s=>slug(typeof s=='string'?s:'');
 const sv=(o,dp=0)=>dp>4?null:typeof o=='number'?(Number.isFinite(o)?o:0):typeof o=='string'?o.replace(/[<>"'`\\]/g,'').slice(0,80):Array.isArray(o)?o.slice(0,24).map(x=>sv(x,dp+1)):o&&typeof o=='object'?Object.fromEntries(Object.entries(o).slice(0,20).map(([k,x])=>[k.replace(/\W/g,''),sv(x,dp+1)])):null;
 const san=p=>{p=p&&typeof p=='object'?p:{};const lg=typeof p.key=='string'&&/\s/.test(p.key);return {t:str(p.t,140),when:str(p.when,40),b:str(p.b,460),why:str(p.why,300),key:sk(lg?p.t:p.key),take:str(p.take||(lg?p.key:''),240),sh:str(p.sh,16),hook:str(p.hook,140),try:str(p.try,220),by:str(p.by,60),
  lv:Math.max(1,Math.min(9,+p.lv|0||1)),ref:sk(p.ref),fx:str(p.fx,40).replace(/[^a-z/]/g,''),rev:Math.max(1,+p.rev|0||1),fu:p.fu&&typeof p.fu=='object'&&/^\d{4}-\d\d-\d\d$/.test(p.fu.d)&&typeof p.fu.k=='string'?{d:p.fu.d,k:sk(p.fu.k)}:undefined,
+ idea:str(p.idea,60)||undefined,fs:['world','country','business','personal'].includes(p.fs)?p.fs:undefined,amp:str(p.amp,220)||undefined,
+ wk:p.wk&&typeof p.wk=='object'&&typeof p.wk.w=='string'&&typeof p.wk.a=='string'?{a:str(p.wk.a,60),w:str(p.wk.w,90),k:str(p.wk.k,16),y:typeof p.wk.y=='number'||typeof p.wk.y=='string'?String(p.wk.y).slice(0,6):undefined}:undefined,
  qt:p.qt&&typeof p.qt=='object'&&typeof p.qt.q=='string'&&p.qt.q.trim()?{q:str(p.qt.q,240),by:str(p.qt.by,80)}:undefined,
  lines:Array.isArray(p.lines)?p.lines.slice(0,6).map(l=>str(l,90)):undefined,
  links:Array.isArray(p.links)?p.links.filter(l=>l&&typeof l.to=='string').slice(0,4).map(l=>({to:sk(l.to),r:str(l.r,140),an:!!l.an})):[],

@@ -11,10 +11,10 @@ const X={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0
 const ic=(k,c)=>`<svg class="i${c?' '+c:''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${X[k]||IIC[k]||IIC.target}</svg>`;
 const TOP={news:{n:'World news',h:'news',ac:'#7c9cff',bg2:'#1b2340',bg3:'#121933',ic:'globe'},markets:{n:'Markets',h:'markets',ac:'#3ddc97',bg2:'#13302a',bg3:'#0e211d',ic:'up'},
  world:{n:'World now',h:'worldnow',ac:'#4fd1e8',bg2:'#123038',bg3:'#0c2128',ic:'eye'},lessons:{n:'Lessons',h:'lessons',ac:'#ffc857',bg2:'#33280f',bg3:'#221a0a',ic:'bulb'},poems:{n:'Poetry & shayari',h:'poetry',ac:'#ff7aa8',bg2:'#351a2a',bg3:'#22101b',ic:'heart'}};
-const SUBJ={micro:'Economics',game:'Game theory',psych:'Psychology',pers:'Persuasion',ethics:'Ethics',math:'Math',ml:'Machine learning',philo:'Philosophy',veda:'Shastras and Vedas',cs:'Computing',ai:'AI',power:'Power',hist:'History',money:'Money',stat:'Statistics',bio:'Biology',phys:'Physics'};
+const SUBJ={micro:'Economics',game:'Game theory',psych:'Psychology',pers:'Persuasion',ethics:'Ethics',math:'Math',ml:'Machine learning',philo:'Philosophy',veda:'Shastras and Vedas',macro:'The economy',fin:'Finance',wis:'Wisdom',cs:'Computing',ai:'AI',power:'Power',hist:'History',money:'Money',stat:'Statistics',bio:'Biology',phys:'Physics'};
 const MENU=[['all','For you','home'],['news','News','globe'],['markets','Markets','up'],['world','World now','eye'],['lessons','Lessons','bulb'],['poems','Poems','heart']];
 const TITLE={all:'For you',news:'News',markets:'Markets',world:'World now',lessons:'Lessons',poems:'Poetry',saved:'Saved',you:'You',archive:'Archive'};
-const vars=t=>`--ac:${t.ac};--bg2:${t.bg2};--bg3:${t.bg3};--fg:#eef2f8;--mu:#8b98a5;--up:#00ba7c;--dn:#f4212e`;
+const vars=t=>`--ac:${tc(t.ac)};--bg2:${tc(t.bg2,'bg')};--bg3:${tc(t.bg3,'bg')};--fg:${tc('#eef2f8')};--mu:${tc('#8b98a5')};--up:${tc('#00ba7c')};--dn:${tc('#f4212e')}`;
 /* headline lettering: each card names its style (p.ty), else the story's kind and mood choose one; body text stays in one readable face.
    [face, weight, tracking, size, italic, width, variable-font settings, line height, motion length, stagger, easing] */
 const TY={
@@ -29,8 +29,16 @@ const TY={
  play:["'DR Bricolage','DR Inter',system-ui,sans-serif",740,'-.016em',1.08,'normal','86%','normal',1.16,'.55s','.045s','cubic-bezier(.3,1.6,.5,1)'],
  ink:["'DR Cormorant',Georgia,serif",620,'0em',1.3,'italic','100%','normal',1.18,'1.2s','.09s','ease'],
  atlas:["'DR Anybody','DR Inter',system-ui,sans-serif",720,'-.012em',1.04,'normal','118%','normal',1.18,'.7s','.05s','cubic-bezier(.16,1,.3,1)']};
+/* Lessons tabs (24l): which topics each tab holds, and what it says when it is empty */
+const LTABS=[['Lessons'],['Economics',['micro','macro','money']],['Finance',['fin']],['Wisdom',['wis']],['Shastras and Vedas',['veda']]];
+const ltOf=tp=>{for(let i=1;i<LTABS.length;i++)if(LTABS[i][1].includes(tp))return i;return 0};
+const LTEMPTY=n=>[['All caught up here','New lessons arrive every morning.'],['No economics lessons yet','How the whole economy works, one idea each morning.'],['No finance lessons yet','World, country, business and personal finance, one idea each morning.'],['No Wisdom yet','One great book, novel, life story or essay each morning, credited and explained.'],['No verses yet','Shastras and Vedas posts arrive with each morning’s lessons.']][n]||['All caught up here','New posts arrive every morning.'];
+/* a finance lesson names its side; a Wisdom card its kind of work */
+const FSN={world:'World finance',country:'Country finance',business:'Business finance',personal:'Personal finance'};
+const WKN={book:'Book',novel:'Novel',biography:'Biography',autobiography:'Autobiography',memoir:'Memoir',essay:'Essay',article:'Article',speech:'Speech',letter:'Letter',poem:'Poem',play:'Play',story:'Story',note:'Note',talk:'Talk',diary:'Diary'};
+const subjOf=p=>(p.tp=='fin'&&FSN[p.fs])||(p.tp=='wis'&&p.wk&&WKN[p.wk.k]?'Wisdom · '+WKN[p.wk.k]:'')||SUBJ[p.tp]||'Lesson';
 const tyOf=p=>{if(!p)return 'report';if(TY[p.ty])return p.ty;const k=p._k||grpOf(p);if(k=='poems')return 'ink';
- if(k=='lessons')return ['philo','veda','ethics','hist'].includes(p.tp)?'essay':['math','cs','ml','ai','stat','phys'].includes(p.tp)?'lab':'play';
+ if(k=='lessons')return ['philo','veda','ethics','hist','wis'].includes(p.tp)?'essay':['math','cs','ml','ai','stat','phys'].includes(p.tp)?'lab':'play';
  if(k=='world')return 'atlas';const tn=toneOf(p);
  if(k=='markets')return tn=='grim'||tn=='tense'?'alarm':'ledger';
  return {grim:'elegy',tense:'alarm',hopeful:'warm',upbeat:'bright'}[tn]||'report'};

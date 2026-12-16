@@ -61,6 +61,7 @@ Read these files completely before you write anything. They are part of this fil
 4. The newest three day files in data/ (data/latest.json and the two days before it), in full. Today's day must look and feel like these: the same sections, the same kinds of fields on each kind of card, the same depth, the same calm voice. Do not add a field the recent days and DATA-SPEC don't use, and do not leave out one they all use.
 5. The history files data/history-YYYY-MM.json for the last 60 days (keys, headline fingerprints, the start of each text, verse citations), and the day files of the last 7 days (pictures, charts, scenes, motions). Nothing you write may repeat them (DATA-SPEC section 9).
 6. The built-in starter lessons: the LESSONS list in src/js/03-today-s-content-searched-13-dec-2026-ist.js (each has a title t). They always show in the app, so do not teach any of those ideas again. Choose other ideas.
+7. Everything already taught: run python3 scripts/check_day.py --ideas. It lists every lesson ever published (topic, date, key, idea, headline, and the work for Wisdom cards) and the starter lessons. Read the whole list before choosing today's lessons: no idea, book or work in it is taught again, except one level deeper (lv and ref).
 
 EVERY RULE IN ONE LIST (read before STEP 3, check again before STEP 6)
 This list gathers every rule the app has used since 13 Dec, so nothing is lost between runs. The detail and the
@@ -82,6 +83,11 @@ No repeats, ever (DATA-SPEC 9, QUALITY-RULES 6b and 9)
   headline; no topic reuses yesterday's motion. Never copy yesterday's art, v or detail for a new story.
 - Poems: no poet two days running unless the poem goes deeper on purpose (lv and ref). Verses: no citation from the
   last 60 days.
+- Lessons, from 17 Dec: every lesson names its one idea in idea (1 to 6 words). No idea is ever taught twice, in any
+  topic, on any day, and none repeats a built-in starter lesson; the checker compares idea with every earlier idea,
+  key and starter title. A Wisdom work (author and title) never runs twice, the same author waits 30 days, and the
+  kind of work changes from yesterday's. The one way back to an idea or a work is one level deeper: lv 2 or 3 and
+  ref = the earlier key. Check with python3 scripts/check_day.py --ideas before writing.
 Tone and respect (QUALITY-RULES 3)
 - tone and mood are honest and agree: grim for deaths, disasters and war; tense for conflict and risk; steady for
   routine; hopeful and upbeat only when the facts are good. Markets mood from the real move.
@@ -107,10 +113,29 @@ Writing (DATA-SPEC 3 to 5, QUALITY-RULES 1, 6a, 6b)
 - Every card has its detail frames (dt) where DATA-SPEC asks for them, each adding something new.
 Sections
 - News 8 to 10, markets 5 to 7 (first is the eight-tile snapshot), world 0 to 5 (only when something new happened,
-  never copied forward), lessons 13 to 17 with every topic at least once (micro game psych pers ethics math cs ai
-  ml philo veda), poems 2 to 3.
-- Lessons: one idea, hook, b with one concrete example, take, try, a quiz with one clearly right answer; tied to
-  today's news when the link is honest. None repeats a built-in starter lesson.
+  never copied forward), lessons 14 to 18 from 17 Dec (13 to 17 before) with every topic at least once (micro game
+  psych pers ethics math cs ai ml philo veda macro fin wis), poems 2 to 3.
+- Lessons, from 17 Dec (DATA-SPEC 4 "Lessons" and 11.4): each teaches one idea fully but briskly, never vague or
+  thin, in this order: hook (50 to 109 characters), the idea in plain words (b, 180 to 379, one concrete example),
+  how it works step by step (dt.d: p 220 to 460 and 3 or 4 steps in pts), a real example (dt.e, 180 to 460, from
+  today's news when the link is honest, otherwise a well-known real case with its source), where it goes wrong
+  (dt.m, 100 to 320: the common mistake or the limit), how to use it in life (dt.w: 3 or 4 points of 50 to 130,
+  each a different place), take (50 to 199), try (60 to 159), a quiz with one clearly right answer, idea, and at
+  least one https source in s. The card face stays clean (hook, headline, picture); the depth is in the parts.
+- Economics (tp macro, shown in the Economics tab with micro): the whole economy: growth, inflation, money and
+  interest rates, jobs, trade, budgets and policy. micro stays for everyday choices, prices and markets.
+- Finance (tp fin, its own tab), with fs naming its side: world (global money, currencies, debt, crises), country
+  (a nation's budget, banks, central bank, public debt), business (how firms raise, spend and earn money: cash flow,
+  balance sheets, valuation) or personal (saving, investing, loans, insurance, tax, retirement). Turn between the
+  sides: today's finance lessons are never all on yesterday's side. Never advice to buy or sell a named product.
+- Wisdom (tp wis, its own tab): exactly one great work a day: a self-help book, a great novel, a biography or
+  memoir, an essay or article, a speech, a letter or a short note by a great author, any that gives real insight
+  into life, the world, people or nature. wk credits it: a (author), w (title), k (book novel biography
+  autobiography memoir essay article speech letter poem play story note talk diary) and y (year, optional). Explain
+  it in our own words; at most one short quote in qt (25 words at most, by the author), never long passages. amp
+  says what it strengthens in a reader (60 to 200 characters). dt.d is the big idea, dt.e a scene, story or
+  argument from the work, dt.m where it can mislead, dt.w how to bring it into an ordinary day, try a small step
+  for today. s lists a page about the work read today. Turn between kinds; never the same work twice.
 - Shastras and Vedas (tp veda, shown in their own tab beside Lessons): one real verse in Devanagari copied from one
   source and checked against a second, with transliteration, meaning and citation; key terms explained; never
   invented or misquoted; respectful, not preachy, no claims that a text proves modern science.
@@ -131,15 +156,16 @@ Search widely and read the pages themselves, not search snippets. Note each page
 - Follow-ups: for every story in the last 14 days of day files, check whether it has real news. If it does, write a follow-up card with fu pointing to its latest card, telling only what changed (DATA-SPEC 9.1).
 - Markets: the latest closes for the same eight snapshot tiles the newest day uses (today they are S&P 500, Dow, Nasdaq, Sensex, Nifty 50, Brent, Gold, VIX), each checked against two sources, then the session's real story: the US session, India's session, oil or commodities, big movers, rates or volatility. On a weekend or holiday use the last session, say which day in when, and say so in the note.
 - World now: a world card only when something genuinely new about the big picture happened (it is never copied forward). A day with nothing new has none.
+- Lessons: for each lesson, read a page that explains the idea (and for the real example, the page the example comes from). For Wisdom, read a page about the work itself (its publisher, a library, an encyclopedia or the author's own site) and check the author, title, year and any quoted line against it; quote nothing you have not read on that page today.
 - Shastras and Vedas: one real verse or passage. Copy the Devanagari from one source page and check it character by character against a second; if they differ or can't be read, choose another verse. The citation must not have run in the last 60 days.
 - Poems: original ("Original for Sutras") or truly public domain with the poet named. Never copyrighted lines.
 
 STEP 4. WRITE THE DAY
 Write the whole day to a working file outside the repository first (for example /tmp/day.json). Follow DATA-SPEC and QUALITY-RULES for every field. In particular:
-1. Counts: news 8 to 10 (3 to 5 of them hero cards with composed kit pictures), markets 5 to 7 (the first is the day's snapshot), world 0 to 5, lessons 13 to 17 with every lesson topic at least once (micro game psych pers ethics math cs ai ml philo veda), poems 2 to 3. Keep close to the recent days' mix.
+1. Counts: news 8 to 10 (3 to 5 of them hero cards with composed kit pictures), markets 5 to 7 (the first is the day's snapshot), world 0 to 5, lessons 14 to 18 with every lesson topic at least once (micro game psych pers ethics math cs ai ml philo veda macro fin wis; exactly one wis), poems 2 to 3. Keep close to the recent days' mix.
 2. Every card: a key never used before, a headline with no numbers, sources from pages read today, 1 or 2 key words in b marked with stars, a picture planned from the story's own facts, lettering and motion that fit its tone, and links between related cards. One fact lives in one place on a card.
 3. Tone is honest. Deaths and disasters are grim, quiet and respectful, and show the response, never the hurt. No cheerful scenes, skies, poses or motions on grim or tense cards.
-4. Lessons: one idea each, tied to today's news when there is an honest link, with hook, b, take, try and a quiz with one clearly right answer. A chart with four boxes (quad) has a short label, one big word and a short caption in each box.
+4. Lessons: one idea each, never taught before (check python3 scripts/check_day.py --ideas), tied to today's news when there is an honest link. Every lesson has all its parts, full but brisk: hook, b, dt.d (how it works, with 3 or 4 steps), dt.e (a real example), dt.m (watch out), dt.w (in your life), take, try, a quiz with one clearly right answer, idea and an https source. Economics (macro), Finance (fin, with fs, turning sides) and one Wisdom card (wis, with wk, amp and at most one short quote) every day, as in the list above and DATA-SPEC 11.4, 11.7 and 11.8. A chart with four boxes (quad) has a short label, one big word and a short caption in each box.
 5. Poems in Roman script (Hindi and Urdu in English letters) with word notes; a sad poem ends on reflection, dignity or a small way forward.
 6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway per lesson, the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.
@@ -148,7 +174,7 @@ Write the whole day to a working file outside the repository first (for example 
 STEP 5. CHECK IT UNTIL IT PASSES
 1. Run: python3 scripts/check_day.py --incoming /tmp/day.json
 2. Fix every problem it lists, then run it again. Repeat until it prints PASS. Fix problems by writing better content (a shorter label, a different picture, a new figure, a fresh story), never by removing sources, dropping a required part or weakening a rule.
-3. Then go through QUALITY-RULES "What the checkers cannot verify" yourself, item by item: every number, quote and date matches the page it came from; poems are original or public domain; tone, mood and lettering fit; each picture tells its own story with sensible placement and no labels on top of each other; each chart's numbers and shape are honest; the writing is plain and kind. Read every card once from top to bottom as a reader would.
+3. Then go through QUALITY-RULES "What the checkers cannot verify" yourself, item by item: every number, quote and date matches the page it came from; each lesson idea is truly new (compare with the --ideas list by meaning, not only words) and its real example is true; the Wisdom credit, year and quote match the page about the work; poems are original or public domain; tone, mood and lettering fit; each picture tells its own story with sensible placement and no labels on top of each other; each chart's numbers and shape are honest; the writing is plain and kind. Read every card once from top to bottom as a reader would.
 
 STEP 6. PUBLISH BY PUSHING THE ONE FILE
 1. Copy the passing file to inbox/daily-reels-TODAY.json in your branch made from origin/main, and commit only that file, with the message "Day file for TODAY".

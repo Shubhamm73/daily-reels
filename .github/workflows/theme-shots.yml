@@ -1,0 +1,31 @@
+name: Theme shots
+# Every main screen in light mode and in pure black, at phone, tablet landscape and laptop size, plus the switch.
+# Runs on Claude's work branches and on demand; it changes nothing on main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['index.html', 'scripts/theme_shots.mjs', '.github/workflows/theme-shots.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: theme-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: npm i --no-save --no-audit --no-fund playwright-core
+      - name: Build is current
+        run: node tools/build.mjs --check
+      - name: Theme shots
+        run: node scripts/theme_shots.mjs --out theme-shots
+      - name: Put the shots on this work branch (never on main)
+        if: always() && startsWith(github.ref, 'refs/heads/claude/')
+        run: |
+          git config user.name "theme-shots" && git config user.email "actions@users.noreply.github.com"
+          mkdir -p _theme && rm -f _theme/* && cp theme-shots/* _theme/ 2>/dev/null || true
+          git add _theme && git commit -q -m "Theme shots (work branch only)" && for i in 1 2 3; do git pull -q --rebase origin ${GITHUB_REF#refs/heads/} && git push -q origin HEAD:${GITHUB_REF#refs/heads/} && break; sleep 4; done || true
