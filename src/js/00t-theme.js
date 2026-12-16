@@ -37,4 +37,5 @@ function themeSwap(c, use) {
 return themeSwap})();
 /* the app's own colours set from code (topic colours, picture palettes) go through this when light mode is on */
 const isLt=()=>document.documentElement.classList.contains('lt');
-const tc=(c,use)=>isLt()?themeSwap(c,use||'fg'):c;
+const TCM=new Map();/* each colour's partner is worked out once, then remembered */
+const tc=(c,use)=>{if(!isLt())return c;const k=c+'|'+(use||'fg');let v=TCM.get(k);if(v===undefined){v=themeSwap(c,use||'fg');TCM.set(k,v)}return v};

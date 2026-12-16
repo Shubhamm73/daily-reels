@@ -1654,7 +1654,8 @@ function themeSwap(c, use) {
 return themeSwap})();
 /* the app's own colours set from code (topic colours, picture palettes) go through this when light mode is on */
 const isLt=()=>document.documentElement.classList.contains('lt');
-const tc=(c,use)=>isLt()?themeSwap(c,use||'fg'):c;
+const TCM=new Map();/* each colour's partner is worked out once, then remembered */
+const tc=(c,use)=>{if(!isLt())return c;const k=c+'|'+(use||'fg');let v=TCM.get(k);if(v===undefined){v=themeSwap(c,use||'fg');TCM.set(k,v)}return v};
 
 /* ---------- standalone web app: daily data from JSON files beside the page, your progress kept on this device ---------- */
 if(!window.claude||!window.claude.use){(function(){const LS='dailyreels-profile',no={exists:false,data:()=>null};
@@ -4555,10 +4556,10 @@ function growClone(f,r){const c=f.cloneNode(true);c.classList.add('growc');c.rem
  c.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:40;pointer-events:none;transform-origin:0 0;will-change:transform,opacity`;
  c.querySelectorAll('svg').forEach(s=>{try{s.pauseAnimations()}catch(e){}});document.body.appendChild(c);return c}
 /* the first grow would otherwise pay for its code and layers on the tap: rehearse it once, unseen, while the app is idle */
-/* the picture grows into the story at every size. In the slowed-down phone test the story starts to move about 100 ms after the
-   tap with the grow, against about 140 ms without it, because the grow answers in the first frame and builds the page in the next.
-   ?perf=nogrow turns it off to compare */
-const growOK=()=>!RM.matches&&!PERF.has('nogrow');
+/* the picture grows into the story on tablet and laptop. On phone-sized screens it stays off: in the phone test slowed 6x the
+   story starts to move about as soon either way (about 100 to 140 ms), but with the grow the longest frame of the open was about
+   117 to 133 ms against 67 to 100 ms without, a small hitch. ?perf=grow turns it on to test, ?perf=nogrow turns it off */
+const growOK=()=>!RM.matches&&!PERF.has('nogrow')&&(Math.min(innerWidth,screen.width||innerWidth)>=700||PERF.has('grow'));
 setTimeout(()=>idle(()=>{try{if(!growOK()||state.det)return;const f=vtFig(fin.querySelector('.post'));if(!f)return;
  const c=growClone(f,f.getBoundingClientRect());c.style.opacity='0';c.style.visibility='hidden';
  const m=c.animate([{transform:'none'},{transform:'translate(1px,1px) scale(1.01)'}],{duration:16});growKF(f.getBoundingClientRect(),f.getBoundingClientRect());
