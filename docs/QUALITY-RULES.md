@@ -1,7 +1,7 @@
 # Sutras quality rules
 
 The bar every day must clear. `docs/DATA-SPEC.md` says what a day file may contain; this file says what makes a
-day good. The daily refresh reads both files fresh on every run. Rules marked **[checked]** are enforced by
+day good. The daily run follows `docs/DAILY-EDITION.md` and reads both files fresh on every run. Rules marked **[checked]** are enforced by
 `scripts/check_day.py` or `scripts/render_check.mjs`; the rest need judgement and are listed again at the end
 under "What the checkers cannot verify".
 
@@ -144,8 +144,8 @@ under "What the checkers cannot verify".
 
 - A story that moves on gets a follow-up card with `fu` pointing to its last card, telling only what is new.
   Checked: the earlier card exists within 14 days and no figure is repeated.
-- The `listen` script is Hinglish (Devanagari Hindi with English words in Roman), in chapter order, under
-  6 minutes, every figure taken from the card it reads. Checked. Not checked: that it sounds natural and kind;
+- The `listen` script is Hinglish (Devanagari Hindi with English words in Roman), in chapter order, 5 to 6
+  minutes when read (about 650 to 760 words; Shubham, 16 Dec), every figure taken from the card it reads. Checked. Not checked: that it sounds natural and kind;
   read it aloud in your head once.
 
 ## 10. On screen

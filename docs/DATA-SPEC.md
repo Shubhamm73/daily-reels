@@ -1,7 +1,7 @@
 # Sutras day-data format (format 2)
 
 Status: **in use from 15 Dec 2026.** This file is the single source of truth for what a day file may contain.
-`docs/QUALITY-RULES.md` says what makes a day good; `scripts/check_day.py` checks a day against both, and
+`docs/QUALITY-RULES.md` says what makes a day good; `docs/DAILY-EDITION.md` is how the daily run makes and publishes one; `scripts/check_day.py` checks a day against both, and
 `scripts/render_check.mjs` checks how every card looks in Chrome. A change to what the app can draw updates
 this file, QUALITY-RULES.md, the checker and `scripts/vocab.json` in the same commit. Section 11 has a full
 worked example of every kind of card.
@@ -1068,8 +1068,10 @@ A Shastras and Vedas lesson: the verse in Devanagari with its transliteration an
 
 ## 12. Listen mode script: `listen` (round 6, from 16 Dec)
 
-Optional, top level. The app's "Today's briefing" reads it aloud, under 6 minutes (about 900 words), and lights
-up each card while its part plays. Without it, `make_briefing.py` builds a plainer script from the cards.
+Top level; every day from 17 Dec has one. The app's "Today's briefing" reads it aloud and lights up each card while
+its part plays. **Length: 5 to 6 minutes when read (Shubham, 16 Dec), about 650 to 760 words of `say` in all**; the voice
+reads about 135 words a minute plus a short pause between parts (16 Dec: 573 words in 17 parts ran 4 min 23 s; 15 Dec:
+739 words in 21 parts ran 5 min 24 s). The checker estimates the time and refuses a script outside 4 min 50 s to 6 min 10 s. Without it, `make_briefing.py` builds a plainer script from the cards.
 
 ```json
 "listen": {"parts": [
@@ -1085,7 +1087,7 @@ up each card while its part plays. Without it, `make_briefing.py` builds a plain
   market and tech words stay English. Never write Hindi in Roman letters (the voice cannot read it). An English
   poem is quoted in English, a Hindi one in Devanagari.
 - **Chapters, in this order:** `open` (greeting, weekday and date in words, what's ahead, no figures), `news`
-  (biggest first, 2-3 sentences each), `markets` (about a minute), `world` (one or two, optional), `lessons`
+  (biggest first, 2-4 sentences each, every news card), `markets` (about a minute), `world` (one or two, optional), `lessons`
   (one takeaway each), `poems` (shayari and poetry: the lines, then a line on what they mean), `verse` (the
   meaning of the day's shloka and how to use it in daily life; the app reads the shloka itself from `vr.dv`,
   slowly, before this part, so `say` never retypes it), `close`. A chapter may be skipped, never reordered.
