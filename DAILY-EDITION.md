@@ -62,6 +62,69 @@ Read these files completely before you write anything. They are part of this fil
 5. The history files data/history-YYYY-MM.json for the last 60 days (keys, headline fingerprints, the start of each text, verse citations), and the day files of the last 7 days (pictures, charts, scenes, motions). Nothing you write may repeat them (DATA-SPEC section 9).
 6. The built-in starter lessons: the LESSONS list in src/js/03-today-s-content-searched-13-dec-2026-ist.js (each has a title t). They always show in the app, so do not teach any of those ideas again. Choose other ideas.
 
+EVERY RULE IN ONE LIST (read before STEP 3, check again before STEP 6)
+This list gathers every rule the app has used since 13 Dec, so nothing is lost between runs. The detail and the
+exact limits live in docs/DATA-SPEC.md and docs/QUALITY-RULES.md; where this list and those files differ, the
+stricter one wins. Never weaken a rule to make a day pass.
+Facts and sources
+- Every news, market and world fact is real, current, from a page read today, with https sources in s (and dt.s).
+  No invented number, quote, date, source or link. Market figures checked against two sources. One side's claim is
+  reported as that side's claim. Dates and times in IST unless the story says otherwise.
+No repeats, ever (DATA-SPEC 9, QUALITY-RULES 6b and 9)
+- A key never used before in any data/history-*.json. A headline shares no more than 4 fingerprint words with any
+  earlier one. No story, teaching, verse, poem or world card from the last 60 days is written again, in any topic.
+- A covered idea comes back only to go deeper: lv is the earlier lv plus 1, ref is the earlier key, and the hook
+  says what is new ("Last time: X. Here is where it breaks."). Never re-teach the same level.
+- A story that moved on gets a follow-up card (fu = its latest card within 14 days) telling only what changed,
+  with no figure repeated. Two stories on the same event are merged into one card.
+- Within a day: no two cards share a picture, composed scene, chart or whole motion; a preset scene on at most 2
+  cards; no figure or story told on two cards. Across the last 7 days: no identical picture, scene, chart or
+  headline; no topic reuses yesterday's motion. Never copy yesterday's art, v or detail for a new story.
+- Poems: no poet two days running unless the poem goes deeper on purpose (lv and ref). Verses: no citation from the
+  last 60 days.
+Tone and respect (QUALITY-RULES 3)
+- tone and mood are honest and agree: grim for deaths, disasters and war; tense for conflict and risk; steady for
+  routine; hopeful and upbeat only when the facts are good. Markets mood from the real move.
+- Grim and tense cards: no cheerful scene, sky, pose, prop or motion, soft motion only, quiet lettering, show the
+  response (rescuers, aid), never the hurt. No gore, no jokes, no loaded words, no sides.
+- No person or likeness of a real person in any picture; leaders appear only as a label and a flag.
+Pictures, charts, lettering and motion (DATA-SPEC 5 to 8, QUALITY-RULES 4 to 6)
+- Original art only, drawn from the app's kit: no photos, logos, copied art, X or Twitter branding, and no owl.
+  Every news, markets and poem card has art planned from its own facts; 3 to 5 hero news cards get composed
+  pictures. Labels short, inside the frame, never on top of each other.
+- Charts: one idea, 2 to 6 items, honest shape, forecasts dashed, a caption with the unit, real numbers only.
+  Each box of a four-box chart (quad): label 12 characters at most, big word 8, caption 24.
+- Lettering ty fits the tone; no two neighbouring cards in the same style unless the day runs out of fitting ones.
+- fx varies: no part equal to the card before it, at least 7 entrances and 6 backgrounds a day, no topic reuses
+  yesterday's fx. Poems use soft motion only.
+Writing (DATA-SPEC 3 to 5, QUALITY-RULES 1, 6a, 6b)
+- Headlines say what happened, with no numbers, no questions on news, no exclamation marks, no ALL CAPS.
+- Plain words a 16-year-old follows; jargon explained in the same sentence. Plain text only: no HTML, no < > ` or
+  backslashes; curly quotes, balanced.
+- 1 or 2 key words in b marked with stars. One fact lives in one place on a card. Quotes word for word from a page
+  read today and listed in s.
+- Every news card links to at least one other card today; a link that is your own analysis carries an:1.
+- Every card has its detail frames (dt) where DATA-SPEC asks for them, each adding something new.
+Sections
+- News 8 to 10, markets 5 to 7 (first is the eight-tile snapshot), world 0 to 5 (only when something new happened,
+  never copied forward), lessons 13 to 17 with every topic at least once (micro game psych pers ethics math cs ai
+  ml philo veda), poems 2 to 3.
+- Lessons: one idea, hook, b with one concrete example, take, try, a quiz with one clearly right answer; tied to
+  today's news when the link is honest. None repeats a built-in starter lesson.
+- Shastras and Vedas (tp veda, shown in their own tab beside Lessons): one real verse in Devanagari copied from one
+  source and checked against a second, with transliteration, meaning and citation; key terms explained; never
+  invented or misquoted; respectful, not preachy, no claims that a text proves modern science.
+- Poems in Roman script (Hindi and Urdu in English letters) with word notes, original ("Original for Sutras") or
+  truly public domain with the poet and years. Never copyrighted lines. Never glorify despair, self-harm or giving
+  up; a sad poem ends on reflection, dignity or a small way forward.
+Spoken briefing (DATA-SPEC 12)
+- Required every day: 5 to 6 minutes when read (about 650 to 760 words), Hinglish, chapters in order, every figure
+  from the card it reads. The checker rejects shorter or longer.
+Checks and publishing
+- scripts/check_day.py until PASS, then the hand checks in QUALITY-RULES "What the checkers cannot verify".
+- Publish only by adding inbox/daily-reels-TODAY.json (STEP 6). The workflow checks again, opens every card at
+  phone, tablet landscape and laptop size, and puts it live. Never edit data/, the app or past days by hand.
+
 STEP 3. RESEARCH TODAY
 Search widely and read the pages themselves, not search snippets. Note each page's https address as you read it; those go in the card's s.
 - News: the day's most important stories across regions (Americas, Europe, Middle East, Africa, South Asia with India whenever relevant, East Asia and Pacific) and themes (economy, tech and AI, science, climate, health). Pick stories a thoughtful friend would want to know. Merge two stories on the same event into one card.
