@@ -2,6 +2,9 @@
 # 1. A push of inbox/daily-reels-YYYY-MM-DD.json to any branch publishes that day at once, after the checker
 #    and a render check of every card of the day in Chrome. This is the main way in.
 # 2. Backup: the schedule fetches the day from the Drive inbox, from 7:05 AM IST with retries until 9:49 AM.
+# A planned redo of today (DAILY-EDITION "Redo of today"): push the inbox file with [redo] in the commit message.
+# It replaces today only, never a past day, and the spoken briefing is made again.
+# A rehearsal never comes here: rehearsal/daily-reels-*.json runs "Rehearse a day", which publishes nothing.
 # It changes only files under data/ (and removes the inbox file from main), never overwrites a past day,
 # and publishes nothing that fails the checker. Whichever way brings the day first wins; the other then stops.
 name: Import today's feed
@@ -9,7 +12,8 @@ name: Import today's feed
 on:
   push:
     paths:
-      - 'inbox/daily-reels-*.json'
+      # exactly inbox/daily-reels-YYYY-MM-DD.json: a name like daily-reels-2026-12-17-test.json never publishes
+      - 'inbox/daily-reels-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json'
   schedule:
     # GitHub starts scheduled runs late or skips them when it is busy (it skipped both on 16 Dec), so there are
     # several tries at odd minutes; a run after the day is published just stops.
@@ -55,7 +59,7 @@ jobs:
         run: |
           # the inbox file this push added or changed (newest date if several), else the newest one on the branch
           F=$(jq -r '[.commits[]? | (.added[]?, .modified[]?)] | map(select(test("^inbox/daily-reels-[0-9]{4}-[0-9]{2}-[0-9]{2}[.]json$"))) | sort | last // empty' "$GITHUB_EVENT_PATH")
-          [ -n "$F" ] && [ -f "$F" ] || F=$(ls inbox/daily-reels-*.json 2>/dev/null | sort | tail -1)
+          [ -n "$F" ] && [ -f "$F" ] || F=$(ls inbox/daily-reels-*.json 2>/dev/null | grep -E '^inbox/daily-reels-[0-9]{4}-[0-9]{2}-[0-9]{2}[.]json$' | sort | tail -1)
           if [ -z "$F" ] || [ ! -f "$F" ]; then echo "::error::This push has no inbox/daily-reels-YYYY-MM-DD.json file."; exit 1; fi
           D=$(basename "$F" .json); D=${D#daily-reels-}
           cp "$F" /tmp/incoming.json
@@ -66,6 +70,8 @@ jobs:
 
       - name: Pick the day
         id: day
+        env:
+          REDO: ${{ contains(github.event.head_commit.message, '[redo]') && 'yes' || 'no' }}
         run: |
           D="${{ steps.pushed.outputs.date }}"
           [ -z "$D" ] && D="${{ github.event.inputs.date }}"
@@ -75,6 +81,7 @@ jobs:
           if [ "${{ github.event.schedule }}" = '19 4 * * *' ] || [ "${{ github.event_name }}" != schedule ]; then LAST=yes; fi
           echo "last=$LAST" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event.inputs.test }}" = true ]; then echo "done=no" >> "$GITHUB_OUTPUT"; echo "Inbox test for $D: nothing will be published.";
+          elif [ -f "data/day-$D.json" ] && [ "${{ github.event_name }}" = push ] && [ "$REDO" = yes ]; then echo "done=no" >> "$GITHUB_OUTPUT"; echo "redo=yes" >> "$GITHUB_OUTPUT"; echo "Planned redo of $D: it replaces today only.";
           elif [ -f "data/day-$D.json" ]; then echo "done=yes" >> "$GITHUB_OUTPUT"; echo "$D is already published."; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
 
       - name: Fetch it from the Drive inbox
@@ -104,7 +111,7 @@ jobs:
 
       - name: Check and add the day
         if: steps.go.outputs.go == 'yes'
-        run: python3 scripts/import_day.py /tmp/incoming.json
+        run: python3 scripts/import_day.py /tmp/incoming.json ${{ steps.day.outputs.redo == 'yes' && '--redo' || '' }}
 
       - name: Every card of the day renders cleanly
         # pushed days only: whoever pushed can fix the file and push again. The Drive backup keeps checker-only.
@@ -132,12 +139,13 @@ jobs:
           git config user.name "daily-reels-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -rf node_modules
-          git add data/
+          git add data/   # also stages removals, such as a redo's old spoken briefing
           # a day pushed to main leaves no inbox file behind
           if [ "${{ github.event_name }}" = push ] && [ "${{ github.ref }}" = refs/heads/main ]; then git rm -q --ignore-unmatch "inbox/daily-reels-$D.json"; fi
           if git diff --cached --name-only | grep -qv '^\(data\|inbox\)/'; then echo "::error::Refusing to commit anything outside data/."; exit 1; fi
           if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
-          if [ "${{ steps.go.outputs.go }}" = yes ]; then git commit -q -m "Feed for $D"; else git commit -q -m "Inbox: $D was already published"; fi
+          if [ "${{ steps.day.outputs.redo }}" = yes ]; then git commit -q -m "Feed for $D (redo)";
+          elif [ "${{ steps.go.outputs.go }}" = yes ]; then git commit -q -m "Feed for $D"; else git commit -q -m "Inbox: $D was already published"; fi
           git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
 
       - name: Confirm the live site shows the day

@@ -332,7 +332,9 @@ cards stay varied, and start to show when the app learns them. Grim cards and an
 - background: `orbs aurora grid rays dots waves stars silk`
 - headline: `rise blur slide scale drop skew flip`
 
-Poems use soft parts only. No part equal to the same part on the card before it in the same list; no topic reuses yesterday's `fx`; at least
+**Soft motion** means only these parts: entrance `rise slide iris curtain unfold`, background
+`aurora silk stars waves orbs`, headline `rise blur slide`. From 18 Dec poems, grim and tense cards and `elegy`, `ink`
+and `essay` lettering use soft motion only (checked). No part equal to the same part on the card before it in the same list; no topic reuses yesterday's `fx`; at least
 7 entrances and 6 backgrounds used per day. Item 5 may add parts; it adds them here.
 
 ## 8. Charts: `v`
@@ -419,7 +421,13 @@ When a story from the last 14 days has real news, the new card says so with `fu`
    push to `main`. The push starts `.github/workflows/import-day.yml` at once. It takes the pushed file, works on
    `main`, and runs steps 3 and 4 below, plus `scripts/render_check.mjs` for that day at 390x844, 1024x768 and
    1440x900 before anything goes live. A failed run publishes nothing; fix the file and push it again. A day
-   pushed to `main` leaves no inbox file behind. The routine changes no other file.
+   pushed to `main` leaves no inbox file behind. The routine changes no other file. Only the exact name
+   `inbox/daily-reels-YYYY-MM-DD.json` starts it.
+   - **Rehearsal (never publishes):** the same file pushed as `rehearsal/daily-reels-YYYY-MM-DD.json` on a branch
+     `rehearse/...` runs `.github/workflows/rehearse-day.yml`: the checker and the render check in its own copy, no
+     commit, no push. Delete the branch afterwards.
+   - **Redo of today (planned):** the inbox file pushed with `[redo]` in the commit message replaces today (never a
+     past day) through `import_day.py --redo`, which also removes today's old briefing so it is made again.
 2. **Backup: the Drive inbox.** A routine that cannot push writes the same file, named `daily-reels-YYYY-MM-DD.json`,
    into the Drive folder **Daily reels inbox**, which is shared "anyone with the link can view" (nothing in it is
    private). The same workflow runs at 7:05 AM IST and retries at odd minutes until 9:49 AM IST (GitHub starts
@@ -1282,6 +1290,9 @@ reads about 135 words a minute plus a short pause between parts (16 Dec: 573 wor
   slowly, before this part, so `say` never retypes it), `close`. A chapter may be skipped, never reordered.
 - Every part but `open` and `close` names its card in `to`; each card at most once; a `verse` part points to a
   Shastras and Vedas card. 4-40 parts.
+- **Which lessons (from 18 Dec, checked):** the `lessons` chapter covers exactly 5 lessons: the `macro`, `fin` and
+  `wis` lessons and the two others most tied to today's news (else the first non-veda lessons in the day's order).
+  The `veda` lesson is read only in the `verse` chapter.
 - **Figures only from the card it names**, and only as the card has them (494.33 may be spoken as 494, never as
   500). Write numbers as digits; the voice reads them in Hindi. No *markup*, no links. Each `say` is 1-700 characters.
 - Spoken, not read: short sentences, warm and calm, no "breaking", no exclamation marks in grim news. The

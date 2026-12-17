@@ -56,13 +56,17 @@ STEP 1. START FROM THE REPOSITORY AS IT IS NOW
 1. Get a fresh copy of main: git fetch origin main, then work on a new branch made from origin/main.
 2. Read the latest commits: git log --oneline -20 origin/main. Other people and runs also commit here (app changes, a day published another way). Build on what is there.
 3. If data/day-TODAY.json already exists on origin/main, or inbox/daily-reels-TODAY.json already exists there, stop. Say nothing.
+   The one exception is a planned redo: the person who started you asked, in their own words for this run, to redo
+   today's edition. Then follow REDO OF TODAY below. A redo is never for a past day, and never your own idea.
+4. If the person who started you asked for a test, a trial or a rehearsal, follow REHEARSAL below: it publishes
+   nothing, so do it whether or not today is already out.
 
 STEP 2. READ THE APP'S RULES, IN FULL, EVERY RUN
 Read these files completely before you write anything. They are part of this file: what a day file contains and how it looks is set there; what you may change and how you publish is set here.
 1. docs/DATA-SPEC.md: every field, limit and format the app can show. Section 11 has one real card of each kind: copy the shape, never the words.
 2. docs/QUALITY-RULES.md: what makes a day good, the tone and picture rules, and the list "What the checkers cannot verify", which is yours to check by hand.
 3. The top of scripts/check_day.py (its usage and the counts it enforces).
-4. The newest three day files in data/ (data/latest.json and the two days before it), in full. Today's day must look and feel like these: the same sections, the same kinds of fields on each kind of card, the same depth, the same calm voice. Do not add a field the recent days and DATA-SPEC don't use, and do not leave out one they all use.
+4. The newest three day files in data/ (data/latest.json and the two days before it), in full, for the voice, depth and mix: today's day must feel like these. The shape (which fields each kind of card has) comes from docs/DATA-SPEC.md and scripts/check_day.py, never from an older day: a day made before a field was added simply lacks it (for example days before 17 Dec have no macro, fin or wis lessons, no fs, wk or amp and no deep lesson parts). So use every field DATA-SPEC and the checker ask for today, copy the shape of the newest day that has them (data/latest.json), and never add a field DATA-SPEC does not list.
 5. The history files data/history-YYYY-MM.json for the last 60 days (keys, headline fingerprints, the start of each text, verse citations), and the day files of the last 7 days (pictures, charts, scenes, motions). Nothing you write may repeat them (DATA-SPEC section 9).
 6. The built-in starter lessons: the LESSONS list in src/js/03-today-s-content-searched-13-dec-2026-ist.js (each has a title t). They always show in the app, so do not teach any of those ideas again. Choose other ideas.
 7. Everything already taught: run python3 scripts/check_day.py --ideas. It lists every lesson ever published (topic, date, key, idea, headline, and the work for Wisdom cards) and the starter lessons. Read the whole list before choosing today's lessons: no idea, book or work in it is taught again, except one level deeper (lv and ref).
@@ -75,6 +79,25 @@ Facts and sources
 - Every news, market and world fact is real, current, from a page read today, with https sources in s (and dt.s).
   No invented number, quote, date, source or link. Market figures checked against two sources. One side's claim is
   reported as that side's claim. Dates and times in IST unless the story says otherwise.
+- "Read today" means you opened the page itself today, at the publisher's own https address, and read it. A search
+  snippet, an AI summary, a cached copy (Google cache), an archive copy (web.archive.org, archive.ph and the like),
+  a reader or translate proxy or a page you read on an earlier day does not count, and never goes in s. A
+  publisher's own AMP or print page counts. If the only way to read a page is a copy, use another source. The
+  checker refuses cache, archive and proxy addresses.
+- Market figures, which number wins (from 18 Dec; the checker compares every snapshot tile with yesterday's from
+  19 Dec):
+  1. Each tile keeps the same instrument every day: S&P 500, Dow, Nasdaq Composite, Sensex, Nifty 50 and VIX are
+     the official closing level of the last session; Brent is the ICE front-month futures settlement in $ a
+     barrel; Gold is the COMEX front-month (most active) futures settlement in $ an ounce. Never spot gold, an
+     intraday price or a "last" price for one tile on one day and a settlement on another.
+  2. c is the percent change from the previous official close or settlement, which must equal the move from the
+     level on yesterday's tile (within 0.15 points). If it doesn't, one of the two figures is the wrong kind.
+  3. Two sources agree when they show the same figure to the tile's decimals (gold to the dollar). If two
+     sources disagree, read a third: the figure two of them share wins. The exchange or index provider's own
+     page (S&P Dow Jones Indices, Nasdaq, BSE, NSE, ICE, CME, Cboe) beats a news site, a news wire (AP, Reuters)
+     beats an aggregator, and a page that names the session date and says "close" or "settle" beats one that
+     doesn't. If no two agree, choose another source pair; never average.
+  4. The source the tile figures come from is listed first in the snapshot's s.
 No repeats, ever (DATA-SPEC 9, QUALITY-RULES 6b and 9)
 - A key never used before in any data/history-*.json. A headline shares no more than 4 fingerprint words with any
   earlier one. No story, teaching, verse, poem or world card from the last 60 days is written again, in any topic.
@@ -95,7 +118,7 @@ No repeats, ever (DATA-SPEC 9, QUALITY-RULES 6b and 9)
 Tone and respect (QUALITY-RULES 3)
 - tone and mood are honest and agree: grim for deaths, disasters and war; tense for conflict and risk; steady for
   routine; hopeful and upbeat only when the facts are good. Markets mood from the real move.
-- Grim and tense cards: no cheerful scene, sky, pose, prop or motion, soft motion only, quiet lettering, show the
+- Grim and tense cards: no cheerful scene, sky, pose, prop or motion, soft motion only (defined below), quiet lettering, show the
   response (rescuers, aid), never the hurt. No gore, no jokes, no loaded words, no sides.
 - No person or likeness of a real person in any picture; leaders appear only as a label and a flag.
 Pictures, charts, lettering and motion (DATA-SPEC 5 to 8, QUALITY-RULES 4 to 6)
@@ -106,7 +129,9 @@ Pictures, charts, lettering and motion (DATA-SPEC 5 to 8, QUALITY-RULES 4 to 6)
   Each box of a four-box chart (quad): label 12 characters at most, big word 8, caption 24.
 - Lettering ty fits the tone; no two neighbouring cards in the same style unless the day runs out of fitting ones.
 - fx varies: no part equal to the card before it, at least 7 entrances and 6 backgrounds a day, no topic reuses
-  yesterday's fx. Poems use soft motion only.
+  yesterday's fx. Soft motion means fx uses only these parts: entrance rise, slide, iris, curtain or unfold;
+  background aurora, silk, stars, waves or orbs; headline rise, blur or slide. Poems, grim and tense cards and
+  cards in elegy, ink or essay lettering use soft motion only (the checker enforces it from 18 Dec).
 Writing (DATA-SPEC 3 to 5, QUALITY-RULES 1, 6a, 6b)
 - Headlines say what happened, with no numbers, no questions on news, no exclamation marks, no ALL CAPS.
 - Plain words a 16-year-old follows; jargon explained in the same sentence. Plain text only: no HTML, no < > ` or
@@ -141,7 +166,7 @@ Sections
   argument from the work, dt.m where it can mislead, dt.w how to bring it into an ordinary day, try a small step
   for today. s lists a page about the work read today. Turn between kinds; never the same work twice.
 - Shastras and Vedas (tp veda, shown in their own tab beside Lessons): one real verse in Devanagari copied from one
-  source and checked against a second, with transliteration, meaning and citation; key terms explained; never
+  source and checked against a second (exactly how: STEP 3), with transliteration, meaning and citation; key terms explained; never
   invented or misquoted; respectful, not preachy, no claims that a text proves modern science.
 - Poems in Roman script (Hindi and Urdu in English letters) with word notes, original ("Original for Sutras") or
   truly public domain with the poet and years. Never copyrighted lines. Never glorify despair, self-harm or giving
@@ -149,19 +174,25 @@ Sections
 Spoken briefing (DATA-SPEC 12)
 - Required every day: 5 to 6 minutes when read (about 650 to 760 words), Hinglish, chapters in order, every figure
   from the card it reads. The checker rejects shorter or longer.
+- Not every lesson fits in 5 to 6 minutes, so the lessons chapter covers exactly 5 lessons, one takeaway each, in
+  the day's order: the Economics (macro) lesson, the Finance (fin) lesson, the Wisdom (wis) lesson, and the two
+  other lessons most clearly tied to today's news (if fewer than two are, the first lessons in the day's order that
+  are not veda). The Shastras and Vedas lesson is read in the verse chapter, never here. The checker enforces
+  this from 18 Dec.
 Checks and publishing
 - scripts/check_day.py until PASS, then the hand checks in QUALITY-RULES "What the checkers cannot verify".
 - Publish only by adding inbox/daily-reels-TODAY.json (STEP 6). The workflow checks again, opens every card at
   phone, tablet landscape and laptop size, and puts it live. Never edit data/, the app or past days by hand.
 
 STEP 3. RESEARCH TODAY
-Search widely and read the pages themselves, not search snippets. Note each page's https address as you read it; those go in the card's s.
+Search widely and read the pages themselves, not search snippets, cached or archive copies (see "Read today" in the rule list). Note each page's https address as you read it; those go in the card's s.
 - News: the day's most important stories across regions (Americas, Europe, Middle East, Africa, South Asia with India whenever relevant, East Asia and Pacific) and themes (economy, tech and AI, science, climate, health). Pick stories a thoughtful friend would want to know. Merge two stories on the same event into one card.
 - Follow-ups: for every story in the last 14 days of day files, check whether it has real news. If it does, write a follow-up card with fu pointing to its latest card, telling only what changed (DATA-SPEC 9.1).
-- Markets: the latest closes for the same eight snapshot tiles the newest day uses (today they are S&P 500, Dow, Nasdaq, Sensex, Nifty 50, Brent, Gold, VIX), each checked against two sources, then the session's real story: the US session, India's session, oil or commodities, big movers, rates or volatility. On a weekend or holiday use the last session, say which day in when, and say so in the note.
+- Markets: the latest closes for the same eight snapshot tiles the newest day uses (today they are S&P 500, Dow, Nasdaq, Sensex, Nifty 50, Brent, Gold, VIX), each checked against two sources and picked by "Market figures, which number wins" in the rule list, then the session's real story: the US session, India's session, oil or commodities, big movers, rates or volatility. On a weekend or holiday use the last session, say which day in when, and say so in the note.
 - World now: a world card only when something genuinely new about the big picture happened (it is never copied forward). A day with nothing new has none.
 - Lessons: for each lesson, read a page that explains the idea (and for the real example, the page the example comes from). For Wisdom, read a page about the work itself (its publisher, a library, an encyclopedia or the author's own site) and check the author, title, year and any quoted line against it; quote nothing you have not read on that page today.
 - Shastras and Vedas: one real verse or passage. Copy the Devanagari from one source page and check it character by character against a second; if they differ or can't be read, choose another verse. The citation must not have run in the last 60 days.
+  "Copy exactly" works like this. The first page in s is the canonical text: prefer a scholarly or trust edition (for example gitasupersite.iitk.ac.in, sanskritdocuments.org, wikisource.org, a temple or math's own site) over a blog. Copy its letters exactly, in NFC Unicode, and use its punctuation. Differences with the second page that do not count: the danda and double danda (। ॥) and where they sit, verse numbers such as ॥१॥, spaces and line breaks, hyphens and zero-width joiners. Every other difference counts and means choose another verse: any letter, vowel sign, virama (्), anusvara (ं), chandrabindu (ँ), visarga (ः), nukta or avagraha (ऽ). The transliteration in tr follows the canonical page's letters.
 - Poems: original ("Original for Sutras") or truly public domain with the poet named. Never copyrighted lines.
 
 STEP 4. WRITE THE DAY
@@ -171,7 +202,7 @@ Write the whole day to a working file outside the repository first (for example 
 3. Tone is honest. Deaths and disasters are grim, quiet and respectful, and show the response, never the hurt. No cheerful scenes, skies, poses or motions on grim or tense cards.
 4. Lessons: one idea each, never taught before (check python3 scripts/check_day.py --ideas), tied to today's news when there is an honest link. Every lesson has all its parts, full but brisk: hook, b, dt.d (how it works, with 3 or 4 steps), dt.e (a real example), dt.m (watch out), dt.w (in your life), take, try, a quiz with one clearly right answer, idea and an https source. Economics (macro), Finance (fin, with fs, turning sides) and one Wisdom card (wis, with wk, amp and at most one short quote) every day, as in the list above and DATA-SPEC 11.4, 11.7 and 11.8. A chart with four boxes (quad) has a short label, one big word and a short caption in each box.
 5. Poems in Roman script (Hindi and Urdu in English letters) with word notes; a sad poem ends on reflection, dignity or a small way forward.
-6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway per lesson, the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6.
+6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.
 8. Save it as compact JSON: UTF-8, keys sorted, separators "," and ":", no trailing newline. For example: python3 -c "import json;d=json.load(open('/tmp/day.json'));open('/tmp/day.json','w').write(json.dumps(d,ensure_ascii=False,separators=(',',':'),sort_keys=True))"
 
@@ -190,6 +221,33 @@ STEP 7. WATCH IT GO LIVE, AND FIX IT IF IT DOESN'T
 2. If it succeeded: git fetch origin main and confirm data/day-TODAY.json now exists on origin/main. Then check the spoken briefing: it runs after the import (allow up to 15 minutes); see https://api.github.com/repos/Shubhamm73/sutras/actions/workflows/briefing.yml/runs?per_page=3, and when it has succeeded data/audio/brief-TODAY.mp3 exists on origin/main. If both are fine, you are done: say nothing.
 3. If it failed: read the failed job's log (https://api.github.com/repos/Shubhamm73/sutras/actions/runs/RUN_ID/jobs, then the job's page at https://github.com/Shubhamm73/sutras/actions/runs/RUN_ID; the raw log at .../actions/jobs/JOB_ID/logs needs a GitHub sign-in) and find the lines that say REFUSED, FAIL or error. They name the card and the problem (for example text cut off or a label outside its picture at one screen size). Fix the file, run the checker again until PASS, then commit and push the changed file again the same way. The workflow only starts when the file's contents change. Try at most 3 times in all.
 4. If the import ran but says the day was already published, someone else published today first. Stop and say nothing.
+
+REHEARSAL (A TEST RUN THAT NEVER PUBLISHES)
+Use this when the person who started you asks for a test, a trial or a rehearsal. Do STEP 1 to STEP 5 as usual,
+then, instead of STEP 6:
+1. Never write anything under inbox/ for a rehearsal, under any name. Only the exact name
+   inbox/daily-reels-YYYY-MM-DD.json publishes, but any other file there still leaves clutter or a failed run.
+2. Without push access: the checker passing in STEP 5 is the rehearsal. Give the person the file, named
+   daily-reels-TODAY.json, and say it was a rehearsal and nothing was published.
+3. With push access, for the full check in Chrome too: make a branch named rehearse/TODAY from origin/main, add the
+   file as rehearsal/daily-reels-TODAY.json (that folder only), commit it alone with the message "Rehearsal for
+   TODAY" and push that branch (never main). The workflow "Rehearse a day" runs the checker and opens every card at
+   phone, tablet landscape and laptop size, in its own copy, and publishes nothing. Read its result as in STEP 7
+   (head_sha of your commit, run name "Rehearse a day"). Then delete the branch: git push origin --delete
+   rehearse/TODAY.
+4. Tell one line: "Sutras rehearsal (DATE): passed, nothing was published." or, if it failed, what failed.
+
+REDO OF TODAY (A PLANNED REPLACEMENT)
+Only when the person who started you asked, in their own words for this run, to redo today's edition, and only for
+TODAY (never a past day; the workflow and scripts/import_day.py refuse a past day).
+1. Do STEP 2 to STEP 5 as usual. The new day must pass the checker on its own: new keys, nothing repeated from
+   earlier days. (The day it replaces does not count as an earlier day.)
+2. Publish as STEP 6 with one change: the commit message is "Redo day file for TODAY [redo]". The text [redo] is
+   what makes the workflow replace today; without it, a day already published is left alone. It replaces
+   data/day-TODAY.json and data/latest.json, swaps today's entries in data/index.json and the history file, and
+   removes today's old spoken briefing so "Make the spoken briefing" makes the new one.
+3. Watch it as STEP 7; the publishing commit is then "Feed for TODAY (redo)". Tell one line when it is live (a redo
+   is asked for, so say it is done).
 
 WHEN TO TELL, AND WHAT
 Say nothing on success. Otherwise tell exactly one short line, then stop:

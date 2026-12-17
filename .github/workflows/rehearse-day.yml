@@ -1,0 +1,63 @@
+# Rehearse a day: the same checks as "Import today's feed" (the checker, then every card of the day in Chrome at
+# phone, tablet landscape and laptop size), and it publishes nothing: it never commits, never pushes and never
+# touches data/ or the live site. Push rehearsal/daily-reels-YYYY-MM-DD.json to a branch named rehearse/<anything>
+# (never main), read this run's result, then delete the branch. See DAILY-EDITION.md, "Rehearsal".
+name: Rehearse a day
+
+on:
+  push:
+    paths:
+      - 'rehearsal/daily-reels-*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rehearse-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Take the rehearsal file
+        id: f
+        run: |
+          F=$(jq -r '[.commits[]? | (.added[]?, .modified[]?)] | map(select(test("^rehearsal/daily-reels-[0-9]{4}-[0-9]{2}-[0-9]{2}[.]json$"))) | sort | last // empty' "$GITHUB_EVENT_PATH")
+          [ -n "$F" ] && [ -f "$F" ] || F=$(ls rehearsal/daily-reels-*.json 2>/dev/null | grep -E '^rehearsal/daily-reels-[0-9]{4}-[0-9]{2}-[0-9]{2}[.]json$' | sort | tail -1)
+          if [ -z "$F" ] || [ ! -f "$F" ]; then echo "::error::No rehearsal/daily-reels-YYYY-MM-DD.json file in this push."; exit 1; fi
+          D=$(basename "$F" .json); D=${D#daily-reels-}
+          cp "$F" /tmp/incoming.json
+          python3 -c "import json,sys;d=json.load(open('/tmp/incoming.json'));sys.exit(0 if d.get('date')=='$D' else 'The file is named for $D but its date field says '+str(d.get('date')))"
+          echo "date=$D" >> "$GITHUB_OUTPUT"
+          echo "Rehearsing $F from ${GITHUB_REF#refs/heads/}: nothing will be published."
+          # rehearse against main as it is now, so the no-repeat checks see every published day
+          git fetch -q --depth=1 origin main && git checkout -q -B rehearse FETCH_HEAD
+
+      - name: The checker, and the day added in this run's own copy only
+        env:
+          D: ${{ steps.f.outputs.date }}
+        run: |
+          if [ -f "data/day-$D.json" ]; then python3 scripts/import_day.py /tmp/incoming.json --today "$D" --redo
+          else python3 scripts/import_day.py /tmp/incoming.json --today "$D"; fi
+
+      - name: Every card of the day renders cleanly
+        env:
+          D: ${{ steps.f.outputs.date }}
+        run: |
+          npm i --no-save --no-audit --no-fund --no-package-lock jsdom playwright-core pngjs >/dev/null
+          node scripts/render_check.mjs --day "$D" --size 390x844 --size 1024x768 --size 1440x900 --out /tmp/render-check
+          echo "REHEARSAL PASSED for $D. Nothing was published."
+
+      - name: Keep the render check screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rehearsal-render-check
+          path: /tmp/render-check/
+          retention-days: 7
+          if-no-files-found: ignore

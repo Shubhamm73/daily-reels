@@ -31,7 +31,8 @@ under "What the checkers cannot verify".
 
 - `tone` matches the story honestly: `grim` for deaths and disasters, `tense` for conflict and risk,
   `steady` for routine, `hopeful` and `upbeat` only when the news is genuinely good.
-- Grim and tense cards get no cheerful scenes, skies, poses or parts, and soft motion only. The checker also
+- Grim and tense cards get no cheerful scenes, skies, poses or parts, and soft motion only (DATA-SPEC 7 lists the
+  soft parts; checked from 18 Dec, for poems too). The checker also
   checks that `tone` and `mood` agree (a grim story is never `up`, an upbeat market is never `down`).
   **[checked]**
 - Deaths, disasters and violence: name the place and the number, show the response (rescuers, aid), never
@@ -223,7 +224,9 @@ The headline treatment is the lettering (`ty`, chosen by tone unless set) plus t
 These need a careful read by the routine before it saves the day, and by a person when something looks off:
 
 1. Whether a fact, number, quote or date is true, current and matches its source. The checker only sees that
-   sources exist and are https links.
+   sources exist, are https links and are not cached or archived copies. For market tiles, follow DAILY-EDITION
+   "Market figures, which number wins"; the checker only sees that each tile's change agrees with yesterday's tile.
+   For a shloka, follow DAILY-EDITION STEP 3 "Copy exactly" (which differences between two sources count).
 2. Whether a poem is really original or public domain, and whether a quoted line is attributed correctly.
 3. Whether the tone, mood and lettering fit the story, beyond the hard rules (no cheerful parts on grim cards).
 4. Whether a picture tells this story well: right place, right people, sensible placement. render_check finds

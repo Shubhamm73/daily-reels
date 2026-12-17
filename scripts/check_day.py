@@ -45,6 +45,14 @@ CHEERFUL_SCENES = {'deal', 'summit', 'peace', 'duo', 'meet', 'space', 'bubbles'}
 CHEERFUL_PARTS = {'dove'}
 CHEERFUL_POSES = {'cheer', 'wave'}
 CALM_HEADLINES = {'rise', 'blur', 'slide'}
+# "Soft motion" (DATA-SPEC 7): from SOFT_FROM, poems, grim and tense cards and reflective lettering use only these parts
+SOFT_FROM = '2026-12-18'
+SOFT_ENTRANCES = {'rise', 'slide', 'iris', 'curtain', 'unfold'}
+SOFT_BACKGROUNDS = {'aurora', 'silk', 'stars', 'waves', 'orbs'}
+# A source must be the page itself, read live today: never a cache, archive or reader copy (DAILY-EDITION STEP 3)
+CACHE_HOST = re.compile(r'^https://(?:[^/]*\.)?(?:web\.archive\.org|archive\.(?:ph|today|is|li|vn|md)|webcache\.googleusercontent\.com|'
+                        r'cachedview\.[a-z]+|[^/]*\.cdn\.ampproject\.org|[^/]*\.translate\.goog|r\.jina\.ai|12ft\.io|'
+                        r'removepaywall\.com|archive\.org/wayback)(?:[/:?#]|$)', re.I)
 ENTRANCES = 'rise zoom iris tilt slide flip curtain drop swirl unfold'.split()
 BACKGROUNDS = 'orbs aurora grid rays dots waves stars silk'.split()
 PLACEHOLDER = re.compile(r'\b(TODO|TBD|FIXME|XXX)\b|lorem ipsum|\{\{|\}\}|\[insert|\?\?\?')
@@ -211,6 +219,8 @@ def check_sources(D, w, lst, need):
             D.bad(w, f'bad source entry {s!r}')
         elif not re.fullmatch(r'https://[^\s/]+\.[^\s]+', s[1]):
             D.bad(w, f'source is not an https link: {s[1]}')
+        elif CACHE_HOST.match(s[1]):
+            D.bad(w, f'source {s[1]} is a cached or archived copy; give the publisher’s own page, read live today')
 
 
 def check_art(D, kind, w, c):
@@ -382,9 +392,13 @@ def check_cards(D):
                 D.bad(w, f'fx background {b!r} unknown')
             if h not in VOCAB['headlineFx']:
                 D.bad(w, f'fx headline {h!r} is not one the app draws')
-            calm = kind == 'poems' or tone == 'grim' or c.get('ty') in ('elegy', 'ink', 'essay')
+            soft_day = str(D.d.get('date', '')) >= SOFT_FROM
+            calm = kind == 'poems' or tone == 'grim' or c.get('ty') in ('elegy', 'ink', 'essay') or (soft_day and tone == 'tense')
             if calm and h not in CALM_HEADLINES:
                 D.bad(w, f'grief, poems and reflective lettering use calm headline motion ({", ".join(sorted(CALM_HEADLINES))}), not {h!r}')
+            if calm and soft_day and (e not in SOFT_ENTRANCES or b not in SOFT_BACKGROUNDS):
+                D.bad(w, f'soft motion only on poems, grim and tense cards and reflective lettering: entrance one of '
+                         f'{", ".join(sorted(SOFT_ENTRANCES))}, background one of {", ".join(sorted(SOFT_BACKGROUNDS))}; not {fx!r}')
             entr.add(e)
             back.add(b)
         prop = c.get('prop')
@@ -1184,6 +1198,11 @@ LISTEN_WPS = 2.3    # words a second, the measured pace of the spoken briefing (
 LISTEN_MIN = 290    # seconds: 5 to 6 minutes (Shubham, 16 Dec), with a little room either way
 LISTEN_MAX = 370
 LISTEN_FROM = '2026-12-17'  # first day the length rule and a listen script are required
+BRIEF_LESSONS_FROM = '2026-12-18'  # from here the lessons chapter covers exactly BRIEF_LESSONS lessons (DATA-SPEC 12)
+BRIEF_LESSONS = 5
+BRIEF_LESSON_MUST = ('macro', 'fin', 'wis')
+SNAP_FROM = '2026-12-19'  # from here each snapshot tile's change agrees with yesterday's tile (DAILY-EDITION market rule)
+SNAP_TOL = 0.15           # percentage points, for rounding
 FU_DAYS = 14
 FU_KIND = {'news': 'news', 'markets': 'markets', 'world': 'world'}
 
@@ -1275,6 +1294,17 @@ def check_listen(D):
         D.bad('listen', 'starts with an open part and ends with a close part')
     if not any(isinstance(p, dict) and p.get('ch') == 'verse' for p in P) and any(c.get('tp') == 'veda' for _, _, c in cards(d)):
         D.bad('listen', 'has no verse part though the day has a Shastras and Vedas card')
+    if str(d.get('date', '')) >= BRIEF_LESSONS_FROM:
+        les = [p.get('to') for p in P if isinstance(p, dict) and p.get('ch') == 'lessons' and p.get('to') in byk]
+        tps = [byk[k][1].get('tp') for k in les]
+        if len(set(les)) != BRIEF_LESSONS:
+            D.bad('listen', f'the lessons chapter covers {len(set(les))} lessons; it covers exactly {BRIEF_LESSONS}: the Economics, '
+                            f'Finance and Wisdom lessons and the two most tied to today\'s news (DATA-SPEC 12)')
+        for t in BRIEF_LESSON_MUST:
+            if t not in tps:
+                D.bad('listen', f'the lessons chapter must include the day\'s {t} lesson')
+        if 'veda' in tps:
+            D.bad('listen', 'the Shastras and Vedas lesson is read in the verse chapter, not the lessons chapter')
     est = words / LISTEN_WPS + 0.6 * len(P)
     if str(d.get('date', '')) >= LISTEN_FROM:
         if not LISTEN_MIN <= est <= LISTEN_MAX:
@@ -1282,6 +1312,46 @@ def check_listen(D):
                             f'so write about {int((LISTEN_MIN + 10 - 0.6 * len(P)) * LISTEN_WPS)} to {int((LISTEN_MAX - 15 - 0.6 * len(P)) * LISTEN_WPS)} words (DATA-SPEC 12)')
     elif est > 360 * 1.12:
         D.bad('listen', f'about {round(est)} s when read; keep it under 360 s')
+
+
+def check_snapshot_vs_yesterday(D):
+    """Each snapshot tile's change (c) is the move from the level on yesterday's tile, so every day uses the same
+    instrument and the same kind of close for each tile (DAILY-EDITION, market figures). A tile whose level is the same
+    as yesterday's (no new session: weekend or holiday) is left alone."""
+    d = D.d
+    ds = str(d.get('date', ''))
+    if ds < SNAP_FROM:
+        return
+    try:
+        yd = (date.fromisoformat(ds) - timedelta(days=1)).isoformat()
+    except ValueError:
+        return
+    yp = os.path.join(DATA, f'day-{yd}.json')
+    if not os.path.exists(yp) or os.path.abspath(yp) == os.path.abspath(D.path):
+        return
+
+    def tiles(day):
+        for c in (day.get('markets') or [])[:1]:
+            v = c.get('v') if isinstance(c, dict) else None
+            if isinstance(v, dict) and v.get('k') == 'snapshot':
+                return {t.get('l'): t for t in v.get('tiles') or [] if isinstance(t, dict)}
+        return {}
+    try:
+        y = tiles(json.load(open(yp, encoding='utf-8')))
+    except Exception:
+        return
+    for l, t in tiles(d).items():
+        p = y.get(l)
+        try:
+            v, c, pv = float(t['v']), float(t['c']), float(p['v'])
+        except (TypeError, KeyError, ValueError):
+            continue
+        if not pv or v == pv:
+            continue
+        implied = (v / pv - 1) * 100
+        if abs(implied - c) > SNAP_TOL:
+            D.bad(f'markets[0] tile {l}', f'change {c:+.2f}% does not match the move from yesterday\'s tile ({pv} to {v} is '
+                                         f'{implied:+.2f}%); use the same instrument and the same official close as yesterday')
 
 
 def check_follow_ups(D):
@@ -1361,6 +1431,7 @@ def check(path, raw=None):
     check_one_place(D)
     check_no_repeats(D)
     check_listen(D)
+    check_snapshot_vs_yesterday(D)
     check_follow_ups(D)
     check_against_past(D)
     check_lessons_deep(D)

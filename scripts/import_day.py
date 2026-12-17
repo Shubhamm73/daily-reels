@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Add one new day to data/ after it passes scripts/check_day.py.
 
-Usage: python3 scripts/import_day.py <incoming-day.json> [--today YYYY-MM-DD]
+Usage: python3 scripts/import_day.py <incoming-day.json> [--today YYYY-MM-DD] [--redo]
 
 It refuses, and changes nothing, when:
 - the incoming day fails the checker;
 - a file for that date already exists (a past day is never overwritten);
 - the date is not newer than the newest day already published;
 - the date is not today or yesterday in India (IST), so a stale or future file never goes out.
+--redo (a planned redo, DAILY-EDITION "Redo of today"): replaces the day only when it is today in India and the
+newest published day. Its old entries leave data/index.json and data/history-YYYY-MM.json and its old spoken
+briefing (data/audio/brief-DATE.*) is removed, so the briefing is made again. A past day is still never replaced.
 On success it writes data/day-DATE.json and data/latest.json (byte-identical), appends the day to
 data/index.json and every non-world card to data/history-YYYY-MM.json, and prints "IMPORTED DATE".
 Standard library only.
@@ -56,18 +59,25 @@ def main(argv):
     if not isinstance(ds, str):
         fail('the incoming day has no date')
     out = os.path.join(DATA, f'day-{ds}.json')
-    if os.path.exists(out):
-        fail(f'{ds} is already published; a past day is never overwritten')
+    redo = '--redo' in argv
     days = sorted(glob.glob(os.path.join(DATA, 'day-*.json')))
     newest = os.path.basename(days[-1])[4:14] if days else '0000-00-00'
-    if ds <= newest:
-        fail(f'{ds} is not newer than the newest published day {newest}')
     try:
         dd = datetime.strptime(ds, '%Y-%m-%d').date()
     except ValueError:
         fail(f'date {ds!r} is not YYYY-MM-DD')
-    if not (today - timedelta(days=1) <= dd <= today):
-        fail(f'{ds} is not today or yesterday in India ({today})')
+    if redo:
+        if dd != today:
+            fail(f'a redo replaces only today in India ({today}); {ds} is a past day and is never overwritten')
+        if not os.path.exists(out) or ds != newest:
+            fail(f'a redo replaces a published today; {ds} is not the newest published day ({newest})')
+    else:
+        if os.path.exists(out):
+            fail(f'{ds} is already published; a past day is never overwritten (a planned redo of today uses --redo)')
+        if ds <= newest:
+            fail(f'{ds} is not newer than the newest published day {newest}')
+        if not (today - timedelta(days=1) <= dd <= today):
+            fail(f'{ds} is not today or yesterday in India ({today})')
     text = compact(d)
     D = check_day.check(out, text)
     if not check_day.report(D):
@@ -76,12 +86,16 @@ def main(argv):
     # index.json
     ip = os.path.join(DATA, 'index.json')
     idx = json.load(open(ip, encoding='utf-8'))
+    if redo:
+        idx['days'] = [e for e in idx.get('days', []) if e.get('date') != ds]
     if any(e.get('date') == ds for e in idx.get('days', [])):
         fail(f'index.json already lists {ds}')
     idx.setdefault('days', []).append(dict(sorted({'date': ds, **{k: len(d.get(k) or []) for k in check_day.KINDS}}.items())))
     # history
     hp = os.path.join(DATA, f'history-{ds[:7]}.json')
     hist = json.load(open(hp, encoding='utf-8')) if os.path.exists(hp) else {'month': ds[:7], 'entries': []}
+    if redo:
+        hist['entries'] = [e for e in hist.get('entries', []) if e.get('d') != ds]
     for kind, i, c in check_day.cards(d):
         if kind == 'world':
             continue
@@ -105,7 +119,10 @@ def main(argv):
     write(os.path.join(DATA, 'latest.json'), text)
     write(ip, json.dumps(idx, ensure_ascii=False))
     write(hp, json.dumps(hist, ensure_ascii=False))
-    print(f'IMPORTED {ds}')
+    if redo:
+        for f in glob.glob(os.path.join(DATA, 'audio', f'brief-{ds}.*')):
+            os.remove(f)
+    print(f'{"REDONE" if redo else "IMPORTED"} {ds}')
     return 0
 
 
