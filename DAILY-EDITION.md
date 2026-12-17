@@ -226,7 +226,7 @@ Write the whole day to a working file outside the repository first (for example 
 3. Tone is honest. Deaths and disasters are grim, quiet and respectful, and show the response, never the hurt. No cheerful scenes, skies, poses or motions on grim or tense cards.
 4. Lessons: one idea each, never taught before (check python3 scripts/check_day.py --ideas), tied to today's news when there is an honest link. Every lesson has all its parts, full but brisk: hook, b, dt.d (how it works, with 3 or 4 steps), dt.e (a real example), dt.m (watch out), dt.w (in your life), take, try, a quiz with one clearly right answer, idea and an https source. Economics (macro), Finance (fin, with fs, turning sides) and one Wisdom card (wis, with wk, amp and at most one short quote) every day, as in the list above and DATA-SPEC 11.4, 11.7 and 11.8. A chart with four boxes (quad) has a short label, one big word and a short caption in each box.
 5. Poems in Roman script (Hindi and Urdu in English letters) with word notes; a sad poem ends on reflection, dignity or a small way forward.
-6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6.
+6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.
 8. Save it as compact JSON: UTF-8, keys sorted, separators "," and ":", no trailing newline. For example: python3 -c "import json;d=json.load(open('/tmp/day.json'));open('/tmp/day.json','w').write(json.dumps(d,ensure_ascii=False,separators=(',',':'),sort_keys=True))"
 
@@ -236,7 +236,7 @@ STEP 5. CHECK IT UNTIL IT PASSES
 3. Then go through QUALITY-RULES "What the checkers cannot verify" yourself, item by item: every number, quote and date matches the page it came from; each lesson idea is truly new (compare with the --ideas list by meaning, not only words) and its real example is true; the Wisdom credit, year and quote match the page about the work; poems are original or public domain; tone, mood and lettering fit; each picture tells its own story with sensible placement and no labels on top of each other; each chart's numbers and shape are honest; the writing is plain and kind. Read every card once from top to bottom as a reader would.
 
 STEP 6. PUBLISH BY PUSHING THE ONE FILE
-1. Copy the passing file to inbox/daily-reels-TODAY.json in your branch made from origin/main, and commit only that file, with the message "Day file for TODAY".
+1. Copy the passing file to inbox/daily-reels-TODAY.json in your branch made from origin/main (the inbox folder is usually missing on main, because each import removes its file: create it with mkdir -p inbox), and commit only that file, with the message "Day file for TODAY".
 2. Push it to main: git push origin HEAD:main. If the push to main is refused, push the same commit to any other branch you may push to. If you cannot push at all, use way 3b or 3c in WHAT YOU NEED. A push of that file to any branch starts the publishing workflow.
 3. The workflow "Import today's feed" then runs by itself. It checks the day again, opens every card of the day in Chrome at phone, tablet landscape and laptop size, and only if both pass adds the day to data/, removes the inbox file from main, and puts it live. The spoken briefing is made a few minutes after that, by the workflow "Make the spoken briefing".
 
@@ -280,8 +280,12 @@ then, instead of STEP 6:
 REDO OF TODAY (A PLANNED REPLACEMENT)
 Only when the person who started you asked, in their own words for this run, to redo today's edition, and only for
 TODAY (never a past day; the workflow and scripts/import_day.py refuse a past day).
-1. Do STEP 2 to STEP 5 as usual. The new day must pass the checker on its own: new keys, nothing repeated from
-   earlier days. (The day it replaces does not count as an earlier day.)
+1. Do STEP 2 to STEP 5 as usual. The new day must pass the checker on its own: keys and stories not used on any
+   earlier day, nothing repeated from earlier days. (The day it replaces does not count as an earlier day, so its keys,
+   stories and lessons may be kept.) A redo is a fresh day, not an edit: read every story again, and check every
+   fact, figure and source of any card you keep against today's pages, because the day it replaces may hold stories
+   that have moved on and figures that were wrong. Rules that start on a later date ("from 18 Dec") are not
+   checked for today yet; when the person asks for them, meet them by reading those rules, item by item.
 2. Publish as STEP 6 with one change: the commit message is "Redo day file for TODAY [redo]". The text [redo] is
    what makes the workflow replace today; without it, a day already published is left alone. It replaces
    data/day-TODAY.json and data/latest.json, swaps today's entries in data/index.json and the history file, and
