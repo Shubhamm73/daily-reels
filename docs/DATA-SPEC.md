@@ -371,7 +371,7 @@ figures" table), `dec` (decimals), `pre` (before a value, such as `$`), `suf` or
 | `steps` | `items` (2–5 strings; "Date: text" for dated steps), `cycle` (true only if the steps loop) | |
 | `spans` | `from`, `to` (YYYY-MM-DD or year), `marks[]`, `note` | `l`, `a`, `b`, `hi`, `f` (ended or planned, drawn grey), `s` (right label) |
 | `quad` | `items` (4) | `l` short label ≤ 12 (shown in capitals), `v` the big word or value ≤ 8, `s` caption ≤ 24, `go` (a card key, optional). All three text fields are required: each box is a small square, and longer text runs into the next box |
-| `snapshot` | `tiles` (8) | `l`, `v`, `c` (% change), `dec`, `pre`, `suf` |
+| `snapshot` | `tiles` (8) | `l`, `v`, `c` (% change), `dec`, `pre`, `suf`, `x` (from 18 Dec, checked: the two pages the figure was read on, `[[publisher, https address, figure], [publisher, https address, figure]]`, two different sites, both agreeing with `v`; the app does not draw it, DAILY-EDITION "Market figures" item 5) |
 
 ### 8.2 How the chart shape is chosen
 
@@ -435,6 +435,8 @@ When a story from the last 14 days has real news, the new card says so with `fu`
      commit, no push. Delete the branch afterwards.
    - **Redo of today (planned):** the inbox file pushed with `[redo]` in the commit message replaces today (never a
      past day) through `import_day.py --redo`, which also removes today's old briefing so it is made again.
+   - **Correction of a published day (by hand, on the person's ask):** `import_day.py --correct` replaces any
+     published day, keeping every key it had; no workflow runs it. Steps: AGENTS.md "If something breaks".
 2. **Backup: the Drive inbox.** A routine that cannot push writes the same file, named `daily-reels-YYYY-MM-DD.json`,
    into the Drive folder **Daily reels inbox**, which is shared "anyone with the link can view" (nothing in it is
    private). The same workflow runs at 7:05 AM IST and retries at odd minutes until 9:49 AM IST (GitHub starts

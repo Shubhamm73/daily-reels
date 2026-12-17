@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Add one new day to data/ after it passes scripts/check_day.py.
 
-Usage: python3 scripts/import_day.py <incoming-day.json> [--today YYYY-MM-DD] [--redo]
+Usage: python3 scripts/import_day.py <incoming-day.json> [--today YYYY-MM-DD] [--redo | --correct]
 
 It refuses, and changes nothing, when:
 - the incoming day fails the checker;
@@ -11,6 +11,12 @@ It refuses, and changes nothing, when:
 --redo (a planned redo, DAILY-EDITION "Redo of today"): replaces the day only when it is today in India and the
 newest published day. Its old entries leave data/index.json and data/history-YYYY-MM.json and its old spoken
 briefing (data/audio/brief-DATE.*) is removed, so the briefing is made again. A past day is still never replaced.
+--correct (AGENTS.md "If something breaks": a published day with a wrong fact): replaces any published day,
+past or today, only when run by hand on the person's own ask, never by a workflow or the daily run. The corrected
+day keeps every key the published day had (later days link to them), must pass the checker by its own date's
+rules, and data/latest.json changes only when it is the newest day. Its old spoken briefing is removed; make it
+again with the workflow "Make the spoken briefing" (run it by hand with that date). Then run
+python3 scripts/check_day.py --all: every later day must still pass.
 On success it writes data/day-DATE.json and data/latest.json (byte-identical), appends the day to
 data/index.json and every non-world card to data/history-YYYY-MM.json, and prints "IMPORTED DATE".
 Standard library only.
@@ -60,13 +66,23 @@ def main(argv):
         fail('the incoming day has no date')
     out = os.path.join(DATA, f'day-{ds}.json')
     redo = '--redo' in argv
+    correct = '--correct' in argv
+    if redo and correct:
+        fail('use --redo or --correct, not both')
     days = sorted(glob.glob(os.path.join(DATA, 'day-*.json')))
     newest = os.path.basename(days[-1])[4:14] if days else '0000-00-00'
     try:
         dd = datetime.strptime(ds, '%Y-%m-%d').date()
     except ValueError:
         fail(f'date {ds!r} is not YYYY-MM-DD')
-    if redo:
+    if correct:
+        if not os.path.exists(out):
+            fail(f'{ds} is not published; --correct only replaces a published day')
+        old = json.load(open(out, encoding='utf-8'))
+        gone = sorted({c['key'] for _, _, c in check_day.cards(old)} - {c.get('key') for _, _, c in check_day.cards(d)})
+        if gone:
+            fail(f'a correction keeps every key of the published day; missing: {", ".join(gone[:6])}')
+    elif redo:
         if dd != today:
             fail(f'a redo replaces only today in India ({today}); {ds} is a past day and is never overwritten')
         if not os.path.exists(out) or ds != newest:
@@ -86,15 +102,16 @@ def main(argv):
     # index.json
     ip = os.path.join(DATA, 'index.json')
     idx = json.load(open(ip, encoding='utf-8'))
-    if redo:
+    if redo or correct:
         idx['days'] = [e for e in idx.get('days', []) if e.get('date') != ds]
     if any(e.get('date') == ds for e in idx.get('days', [])):
         fail(f'index.json already lists {ds}')
     idx.setdefault('days', []).append(dict(sorted({'date': ds, **{k: len(d.get(k) or []) for k in check_day.KINDS}}.items())))
+    idx['days'].sort(key=lambda e: e.get('date', ''))
     # history
     hp = os.path.join(DATA, f'history-{ds[:7]}.json')
     hist = json.load(open(hp, encoding='utf-8')) if os.path.exists(hp) else {'month': ds[:7], 'entries': []}
-    if redo:
+    if redo or correct:
         hist['entries'] = [e for e in hist.get('entries', []) if e.get('d') != ds]
     for kind, i, c in check_day.cards(d):
         if kind == 'world':
@@ -116,13 +133,14 @@ def main(argv):
         hist['entries'].append(e)
 
     write(out, text)
-    write(os.path.join(DATA, 'latest.json'), text)
+    if ds >= newest:
+        write(os.path.join(DATA, 'latest.json'), text)
     write(ip, json.dumps(idx, ensure_ascii=False))
     write(hp, json.dumps(hist, ensure_ascii=False))
-    if redo:
+    if redo or correct:
         for f in glob.glob(os.path.join(DATA, 'audio', f'brief-{ds}.*')):
             os.remove(f)
-    print(f'{"REDONE" if redo else "IMPORTED"} {ds}')
+    print(f'{"REDONE" if redo else "CORRECTED" if correct else "IMPORTED"} {ds}')
     return 0
 
 

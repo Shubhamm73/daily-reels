@@ -6,6 +6,13 @@ Usage:
   python3 scripts/check_day.py --incoming /tmp/new-day.json  # a day about to be added
   python3 scripts/check_day.py --all                         # every day in data/
   python3 scripts/check_day.py --ideas                       # every lesson idea and work already taught
+  python3 scripts/check_day.py --as-of 2026-12-19 --incoming /tmp/new-day.json
+        # also apply every rule that starts on or before that date (a rule "from 19 Dec" checked on a 17 Dec day)
+  python3 scripts/check_day.py --all-rules --incoming /tmp/new-day.json   # apply every dated rule, whatever the date
+
+Dated rules: a rule added after days were already published starts on a date (the *_FROM constants below and
+DEEP), so every published day still passes --all. A day is checked by the rules in force on its own date, unless
+--as-of or --all-rules is given. --as-of only adds rules; it never drops one. Never use it with --all.
 
 Exits 0 when the day passes, 1 with a numbered list of problems otherwise.
 What the app can draw is read from scripts/vocab.json, which scripts/vocab.cjs writes from the built app,
@@ -1202,6 +1209,8 @@ BRIEF_LESSONS_FROM = '2026-12-18'  # from here the lessons chapter covers exactl
 BRIEF_LESSONS = 5
 BRIEF_LESSON_MUST = ('macro', 'fin', 'wis')
 SNAP_FROM = '2026-12-19'  # from here each snapshot tile's change agrees with yesterday's tile (DAILY-EDITION market rule)
+# It starts a day after the market rule itself (18 Dec) because the comparison needs yesterday's tile made by the same rule.
+XCHECK_FROM = '2026-12-18'  # from here every snapshot tile names the two sources its figure was checked against (x)
 SNAP_TOL = 0.15           # percentage points, for rounding
 FU_DAYS = 14
 FU_KIND = {'news': 'news', 'markets': 'markets', 'world': 'world'}
@@ -1352,6 +1361,49 @@ def check_snapshot_vs_yesterday(D):
         if abs(implied - c) > SNAP_TOL:
             D.bad(f'markets[0] tile {l}', f'change {c:+.2f}% does not match the move from yesterday\'s tile ({pv} to {v} is '
                                          f'{implied:+.2f}%); use the same instrument and the same official close as yesterday')
+
+
+def check_snapshot_sources(D):
+    """From XCHECK_FROM every snapshot tile carries x: the two pages its figure was read from today, each as
+    [publisher, https address, the figure on that page], from two different sites, both agreeing with v
+    (DAILY-EDITION market rule 3). On 17 Dec a gold tile was read from a page that showed a different figure from
+    the official settlement; naming both readings makes the hand cross-check visible and checkable."""
+    d = D.d
+    if str(d.get('date', '')) < XCHECK_FROM:
+        return
+    m = (d.get('markets') or [None])[0]
+    v = m.get('v') if isinstance(m, dict) else None
+    if not isinstance(v, dict) or v.get('k') != 'snapshot':
+        return
+    for t in v.get('tiles') or []:
+        if not isinstance(t, dict):
+            continue
+        w = f'markets[0] tile {t.get("l")}'
+        x = t.get('x')
+        if not isinstance(x, list) or len(x) != 2 or not all(isinstance(e, list) and len(e) == 3 for e in x):
+            D.bad(w, 'needs x: the two pages its figure was checked against, as [publisher, https address, figure on '
+                     'that page] (DAILY-EDITION market rule 3, DATA-SPEC 8.1)')
+            continue
+        hosts = []
+        for e in x:
+            name, url, fig = e
+            if not isinstance(name, str) or not name.strip() or not isinstance(url, str) or not url.startswith('https://'):
+                D.bad(w, f'x entry {e!r} needs a publisher name and an https address')
+                continue
+            if CACHE_HOST.match(url):
+                D.bad(w, f'x address {url} is a cache, archive or proxy copy; read the page itself')
+            hosts.append(re.sub(r'^www\.', '', url.split('/')[2].lower()))
+            try:
+                tv, fv, dec = float(t.get('v')), float(fig), int(t.get('dec') or 0)
+            except (TypeError, ValueError):
+                D.bad(w, f'x entry for {name} needs the figure that page shows, as a number')
+                continue
+            tol = max(10 ** -dec, 0.0005 * abs(tv))
+            if abs(fv - tv) > tol + 1e-9:
+                D.bad(w, f'{name} shows {fv} but the tile says {tv}: read a third source and use the figure two of them '
+                         f'share (DAILY-EDITION market rule 3)')
+        if len(hosts) == 2 and hosts[0] == hosts[1]:
+            D.bad(w, 'the two x sources are the same site; check the figure against a second, different site')
 
 
 # ---------- insight on the card face (Shubham, 17 Dec: cards other than markets felt vague and shallow) ----------
@@ -1522,6 +1574,7 @@ def check(path, raw=None):
     check_no_repeats(D)
     check_listen(D)
     check_snapshot_vs_yesterday(D)
+    check_snapshot_sources(D)
     check_insight(D)
     check_follow_ups(D)
     check_against_past(D)
@@ -1543,7 +1596,37 @@ def report(D):
     return False
 
 
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM')
+
+
+def apply_rules_as_of(day):
+    """--as-of DAY: every dated rule that starts on or before DAY applies to the days checked in this run."""
+    g = globals()
+    on = [n for n in DATED if g[n] <= day]
+    for n in on:
+        g[n] = '0000-00-00'
+    return on
+
+
 def main(argv):
+    argv = list(argv)
+    if '--all-rules' in argv or '--as-of' in argv:
+        if '--all-rules' in argv:
+            argv.remove('--all-rules')
+            day = '9999-12-31'
+        else:
+            i = argv.index('--as-of')
+            day = argv[i + 1] if i + 1 < len(argv) else ''
+            del argv[i:i + 2]
+            try:
+                date.fromisoformat(day)
+            except ValueError:
+                print('--as-of needs a date, YYYY-MM-DD')
+                return 2
+        if argv[:1] == ['--all']:
+            print('--as-of and --all-rules are for one new day, never --all: published days keep the rules of their own date')
+            return 2
+        print('Also applying dated rules: ' + (', '.join(apply_rules_as_of(day)) or 'none'))
     if not argv or argv[0] in ('-h', '--help'):
         print(__doc__)
         return 2

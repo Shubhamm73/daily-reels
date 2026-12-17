@@ -85,8 +85,9 @@ Facts and sources
   a reader or translate proxy or a page you read on an earlier day does not count, and never goes in s. A
   publisher's own AMP or print page counts. If the only way to read a page is a copy, use another source. The
   checker refuses cache, archive and proxy addresses.
-- Market figures, which number wins (from 18 Dec; the checker compares every snapshot tile with yesterday's from
-  19 Dec):
+- Market figures, which number wins. These rules apply from 18 Dec. The checker enforces item 5 from 18 Dec and
+  item 2 from 19 Dec, because comparing with yesterday's tile only works once yesterday's tile was made by the same
+  rules; on 18 Dec you meet item 2 by reading it.
   1. Each tile keeps the same instrument every day: S&P 500, Dow, Nasdaq Composite, Sensex, Nifty 50 and VIX are
      the official closing level of the last session; Brent is the ICE front-month futures settlement in $ a
      barrel; Gold is the COMEX front-month (most active) futures settlement in $ an ounce. Never spot gold, an
@@ -99,6 +100,16 @@ Facts and sources
      beats an aggregator, and a page that names the session date and says "close" or "settle" beats one that
      doesn't. If no two agree, choose another source pair; never average.
   4. The source the tile figures come from is listed first in the snapshot's s.
+  5. Every tile names the two pages you read its figure on, in x (DATA-SPEC 8.1): [publisher, https address, the
+     figure that page shows], from two different sites. Both must agree with v (within half a unit of the tile's
+     last decimal, or 0.05 percent, whichever is larger), or the checker refuses the day. The best pages for each
+     tile, in order: S&P 500 and Dow: S&P Dow Jones Indices, then AP or Reuters; Nasdaq Composite: Nasdaq, then AP
+     or Reuters; Sensex: BSE, then a business paper (Business Standard, Mint, Economic Times, Moneycontrol);
+     Nifty 50: NSE, then the same papers; Brent: ICE, then Reuters or a paper that says "settled"; Gold: CME Group
+     (COMEX gold futures settlement), then Reuters, Kitco or a paper that says "settled"; VIX: Cboe, then a news
+     wire. A quote page's live or "last" price is not a close or a settlement: on 17 Dec one page's gold figure was
+     about $20 away from the official settlement, and only a second source showed it. If the exchange's own page will not load, two other
+     good sources that name the session and say "close" or "settle" will do.
 No repeats, ever (DATA-SPEC 9, QUALITY-RULES 6b and 9)
 - A key never used before in any data/history-*.json. A headline shares no more than 4 fingerprint words with any
   earlier one. No story, teaching, verse, poem or world card from the last 60 days is written again, in any topic.
@@ -210,6 +221,12 @@ Checks and publishing
 
 STEP 3. RESEARCH TODAY
 Search widely and read the pages themselves, not search snippets, cached or archive copies (see "Read today" in the rule list). Note each page's https address as you read it; those go in the card's s.
+- When a page will not load (blocked, paywalled, empty), read the same story at another trusted publisher instead,
+  never a copy (see "Read today"). Good ones that usually load: AP News, Reuters, BBC News, NPR, Al Jazeera, The
+  Guardian, DW, France 24, CNBC, Axios; for India The Hindu, Indian Express, Hindustan Times, NDTV, Mint, Business
+  Standard, Economic Times, Moneycontrol, and the government's PIB press releases; for science and health Nature
+  News, Science, WHO and the agency's own press release. A government, court, company or agency's own statement
+  is the best source of all for what it says. Two publishers that both report the same fact is better than one.
 - News: the day's most important stories across regions (Americas, Europe, Middle East, Africa, South Asia with India whenever relevant, East Asia and Pacific) and themes (economy, tech and AI, science, climate, health). Pick stories a thoughtful friend would want to know. Merge two stories on the same event into one card.
 - Follow-ups: for every story in the last 14 days of day files, check whether it has real news. If it does, write a follow-up card with fu pointing to its latest card, telling only what changed (DATA-SPEC 9.1).
 - Markets: the latest closes for the same eight snapshot tiles the newest day uses (today they are S&P 500, Dow, Nasdaq, Sensex, Nifty 50, Brent, Gold, VIX), each checked against two sources and picked by "Market figures, which number wins" in the rule list, then the session's real story: the US session, India's session, oil or commodities, big movers, rates or volatility. On a weekend or holiday use the last session, say which day in when, and say so in the note.
@@ -233,7 +250,22 @@ Write the whole day to a working file outside the repository first (for example 
 STEP 5. CHECK IT UNTIL IT PASSES
 1. Run: python3 scripts/check_day.py --incoming /tmp/day.json
 2. Fix every problem it lists, then run it again. Repeat until it prints PASS. Fix problems by writing better content (a shorter label, a different picture, a new figure, a fresh story), never by removing sources, dropping a required part or weakening a rule.
-3. Then go through QUALITY-RULES "What the checkers cannot verify" yourself, item by item: every number, quote and date matches the page it came from; each lesson idea is truly new (compare with the --ideas list by meaning, not only words) and its real example is true; the Wisdom credit, year and quote match the page about the work; poems are original or public domain; tone, mood and lettering fit; each picture tells its own story with sensible placement and no labels on top of each other; each chart's numbers and shape are honest; the writing is plain and kind. Read every card once from top to bottom as a reader would.
+3. Run it once more as it will be checked from later dates too, and fix anything it lists, so tomorrow's rules
+   never catch you out: python3 scripts/check_day.py --all-rules --incoming /tmp/day.json (it applies every dated
+   rule whatever today's date; a rule that compares with yesterday may still list a tile whose yesterday was made
+   by older rules: then check that tile by hand instead, as "Market figures" says).
+4. Market cross-check, by hand, before the other hand checks: for each of the 8 tiles, write down for
+   yourself the instrument, the session date, the kind of figure (close or settlement), and the figure each of
+   the two x pages shows. Any tile where the kind is wrong (a live price, spot instead of futures) or the session
+   is not the last completed one is fixed before you go on, even if the checker passed.
+5. Then go through QUALITY-RULES "What the checkers cannot verify" yourself, item by item: every number, quote and date matches the page it came from; each lesson idea is truly new (compare with the --ideas list by meaning, not only words) and its real example is true; the Wisdom credit, year and quote match the page about the work; poems are original or public domain; tone, mood and lettering fit; each picture tells its own story with sensible placement and no labels on top of each other; each chart's numbers and shape are honest; the writing is plain and kind. Read every card once from top to bottom as a reader would.
+6. Seeing the pictures: you do not need Chrome or any browser. The publishing workflow (STEP 6.3) opens every card
+   of the day in Chrome at phone, tablet landscape and laptop size and refuses the day if any text is cut off or a
+   label falls outside its picture, so the publishing run is the preview: read its result in STEP 7. If you have
+   Chrome and Node, you may look first: npm i --no-save playwright-core pngjs, then
+   node scripts/render_check.mjs --day TODAY --size 390x844 --size 1024x768 --size 1440x900 --out /tmp/shots (it reads
+   the day from data/: for a new day, make a throwaway copy of the repository, run
+   python3 scripts/import_day.py /tmp/day.json in it, then the render check there, and never push that copy).
 
 STEP 6. PUBLISH BY PUSHING THE ONE FILE
 1. Copy the passing file to inbox/daily-reels-TODAY.json in your branch made from origin/main (the inbox folder is usually missing on main, because each import removes its file: create it with mkdir -p inbox), and commit only that file, with the message "Day file for TODAY".
@@ -245,6 +277,14 @@ STEP 7. WATCH IT GO LIVE, AND FIX IT IF IT DOESN'T
 2. If it succeeded: git fetch origin main and confirm data/day-TODAY.json now exists on origin/main. Then check the spoken briefing: it runs after the import (allow up to 15 minutes); see https://api.github.com/repos/Shubhamm73/sutras/actions/workflows/briefing.yml/runs?per_page=3, and when it has succeeded data/audio/brief-TODAY.mp3 exists on origin/main. If both are fine, you are done: say nothing.
 3. If it failed: read the failed job's log (https://api.github.com/repos/Shubhamm73/sutras/actions/runs/RUN_ID/jobs, then the job's page at https://github.com/Shubhamm73/sutras/actions/runs/RUN_ID; the raw log at .../actions/jobs/JOB_ID/logs needs a GitHub sign-in) and find the lines that say REFUSED, FAIL or error. They name the card and the problem (for example text cut off or a label outside its picture at one screen size). Fix the file, run the checker again until PASS, then commit and push the changed file again the same way. The workflow only starts when the file's contents change. Try at most 3 times in all.
 4. If the import ran but says the day was already published, someone else published today first. Stop and say nothing.
+5. If the run failed for a reason that is not the day file (the log shows a network error, a timeout, "npm" or
+   Chrome failing to start, or GitHub having trouble), run it again without changing the file: with write access,
+   gh api -X POST repos/Shubhamm73/sutras/actions/runs/RUN_ID/rerun-failed-jobs (or the button "Re-run failed
+   jobs" on the run's page). That counts as one of your 3 tries. If no run started at all after your push, check
+   the file's name is exactly inbox/daily-reels-TODAY.json. If the whole morning run never happened (no day by
+   9 AM IST), anyone can make the day later the same day with the one-line prompt at the top of this file: the
+   publishing workflow takes today's day at any hour until midnight IST. Fixing a day after it is live, or
+   undoing a change, is in AGENTS.md "If something breaks".
 
 STEP 8. REVIEW YOUR OWN RUN AS A NEWCOMER, AND FIX THE RULES' WORDING
 After the day is live (or after you stopped), look back at this run as someone who knew nothing about Sutras and
@@ -285,7 +325,12 @@ TODAY (never a past day; the workflow and scripts/import_day.py refuse a past da
    stories and lessons may be kept.) A redo is a fresh day, not an edit: read every story again, and check every
    fact, figure and source of any card you keep against today's pages, because the day it replaces may hold stories
    that have moved on and figures that were wrong. Rules that start on a later date ("from 18 Dec") are not
-   checked for today yet; when the person asks for them, meet them by reading those rules, item by item.
+   checked for today by default; when the person asks for them, run the checker with them switched on as well:
+   python3 scripts/check_day.py --as-of THAT_DATE --incoming /tmp/day.json (or --all-rules for every dated rule).
+   Markets in a redo: use the same sessions the morning edition used, the last sessions that had closed or
+   settled by 6:40 AM IST TODAY, even if the redo runs in the evening and a newer session has closed since (for
+   example India's market closes at 3:30 PM IST). Never use a session that is still trading. Tomorrow's edition
+   then moves on to the next session, so its changes still match today's tiles.
 2. Publish as STEP 6 with one change: the commit message is "Redo day file for TODAY [redo]". The text [redo] is
    what makes the workflow replace today; without it, a day already published is left alone. It replaces
    data/day-TODAY.json and data/latest.json, swaps today's entries in data/index.json and the history file, and

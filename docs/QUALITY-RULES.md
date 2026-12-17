@@ -115,6 +115,9 @@ stock phrases ("raises the stakes", "remains to be seen", "is being watched", "a
   comparison, a timeline), `why` why it matters, `dt.d` background, `dt.n` extra numbers, `dt.w` what to
   watch, `take` the line to keep.
 - Across the day the markets snapshot holds the closing levels; no figure or story is told on two cards.
+- Each snapshot tile names in `x` the two pages its figure was read on today, from two sites that agree
+  (checked from 18 Dec). Agreeing is not enough by itself: both must show the same kind of figure, the official
+  close or settlement of the last completed session, never a live or "last" price (DAILY-EDITION "Market figures").
   **[checked]**
 - Across days nothing repeats in any topic (Shubham, 15 Dec): a story, teaching, verse or world card that ran
   in the last 60 days is not written again. A story that moved on gets a new card about what changed.
