@@ -1,9 +1,10 @@
 # Making and publishing the daily Sutras edition
 
 This file, DAILY-EDITION.md at the root of the repository, is the single source of truth for the daily run. Any
-scheduled run, on any account, any cloud app or any LLM (a Claude Duet routine, Claude Code, another assistant, or a
-person), only needs to be told: "Clone github.com/Shubhamm73/sutras and follow DAILY-EDITION.md at the repo root
-exactly." Everything the run needs is in this repository: this file says what to do and in what
+scheduled run, on any account, any cloud app or any LLM (a scheduled routine, a coding agent, a chat assistant, or a
+person), only needs this one line:
+"Make today's edition of the Sutras app: clone https://github.com/Shubhamm73/sutras and follow DAILY-EDITION.md at the repo root exactly, from start to finish."
+Everything the run needs is in this repository: this file says what to do and in what
 order; docs/DATA-SPEC.md says what a day file may contain; docs/QUALITY-RULES.md says what makes a day good;
 scripts/check_day.py checks both. FOR ANYONE CHANGING THE APP: every change to the app that changes what a day may contain or how it is published
 updates this file, docs/DATA-SPEC.md, docs/QUALITY-RULES.md and scripts/check_day.py in the same commit, so the next
@@ -14,8 +15,11 @@ When: once a day at 6:40 AM IST, so the day is live by about 7:30 AM. Any run at
 WHAT YOU NEED
 This file is written for any AI assistant, agent or person, on any account. Nothing here depends on one product.
 1. Web search and the ability to read web pages, for today's real news, markets and sources.
-2. A way to read this repository: git clone https://github.com/Shubhamm73/sutras (it is public), or read the files
-   on github.com.
+2. A way to read this repository: git clone https://github.com/Shubhamm73/sutras (it is public). With no git, read
+   any file at https://raw.githubusercontent.com/Shubhamm73/sutras/main/PATH (for example .../main/DAILY-EDITION.md)
+   and list a folder at https://api.github.com/repos/Shubhamm73/sutras/contents/FOLDER (for example data); no
+   sign-in is needed for either. With no Python, the lessons already taught are the "lessons" cards (tp, idea, wk) in
+   the day files data/day-*.json and every key, title and citation in data/history-YYYY-MM.json.
 3. A way to add one file to the repository, any one of these, best first:
    a. git with push access: commit the file and git push (STEP 6).
    b. The GitHub REST API with a token that can write to the repository: PUT
