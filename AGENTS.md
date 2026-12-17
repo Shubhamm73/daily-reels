@@ -21,7 +21,7 @@ While you change it
    what the app can draw, run node scripts/vocab.cjs to update scripts/vocab.json.
 
 Before you push
-6. Run the checks: node tools/build.mjs --check, node scripts/vocab.cjs --check and
+6. Run the checks (first, once: npm i --no-save jsdom playwright-core pngjs): node tools/build.mjs --check, node scripts/vocab.cjs --check and
    python3 scripts/check_day.py --all (every published day must still pass).
 7. Smoothness is non-negotiable (CHECKLIST.md, standing rule): every tap, swipe, screen and transition the change
    touches is checked on screen at phone, tablet landscape and laptop sizes and timed (scripts/feel_check.mjs,
