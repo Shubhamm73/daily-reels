@@ -1354,6 +1354,96 @@ def check_snapshot_vs_yesterday(D):
                                          f'{implied:+.2f}%); use the same instrument and the same official close as yesterday')
 
 
+# ---------- insight on the card face (Shubham, 17 Dec: cards other than markets felt vague and shallow) ----------
+# The timeline shows a news or world card as: headline, the FIRST SENTENCE of b, the picture, and up to 3 fact
+# tiles; a lesson as: hook and headline. That face must carry the substance (DAILY-EDITION "Insight on every card").
+INSIGHT_FROM = '2026-12-18'
+FACE_MIN, FACE_MAX = 90, 240
+WHY_MIN = 80
+GENERIC = re.compile(r"remains? to be seen|time will tell|only time will|raises? the stakes|could have (?:wide|far)[- ]?\w* ?implications|"
+                     r"(?:is|are|being) (?:closely )?watched|watched closely|a sign of the times|significant development|"
+                     r"important development|underscores? the|highlights? the (?:importance|need)|sends? a (?:strong )?message|"
+                     r"a reminder that|in a major move|it is worth noting|game[- ]changer|amid growing|"
+                     r"all eyes (?:are|will be) on|in the spotlight|"
+                     r"marks a (?:new|major) (?:chapter|milestone)|a new era|more than meets the eye", re.I)
+# teasers hold back the point; the face gives it (headline, hook and the face line only)
+TEASER = re.compile(r"read on\b|find out (?:why|how|what)|here'?s (?:why|how|what)|you won'?t believe|what happens next|"
+                    r"the answer may surprise|keep reading|stay tuned", re.I)
+
+
+def face_sents(t):
+    """The app's own sentence split (src/js/12-overlays..., sents), so the checker sees the face line the reader sees."""
+    x = str(t or '').strip()
+    x = re.sub(r'(\d)\.(\d)', '\\1\u2024\\2', x)
+    x = re.sub(r'\b(U\.S|U\.K|U\.N|e\.g|i\.e|vs|Mr|Mrs|Ms|Dr|St|No|Inc|Ltd|Co)\.', lambda m: m.group(0).replace('.', '\u2024'), x)
+    if not x:
+        return []
+    out = [z.replace('\u2024', '.').strip() for z in (re.findall(r'[^.!?]+(?:[.!?]+["”’)]?|$)', x) or [x])]
+    m = []
+    for q in [z for z in out if z]:
+        if m and (len(q) < 28 or re.match(r'^[a-z]', q)):
+            m[-1] += ' ' + q
+        else:
+            m.append(q)
+    return m
+
+
+def _words(t):
+    return {w for w in WORD.findall(str(t).lower()) if len(w) > 2 and w not in STOP}
+
+
+def check_insight(D):
+    d = D.d
+    if str(d.get('date', '')) < INSIGHT_FROM:
+        return
+    for kind, i, c in cards(d):
+        w = where(kind, i, c)
+        for path, t in walk_strings(c):
+            if re.sub(r'\[\d+\]', '', path.split('.')[-1]) in ('k', 'key', 'p', 'f', 'set', 'sky', 's', 'fx', 'ty', 'tp', 'tone', 'mood', 'ic', 'prop', 'to', 'ref'):
+                continue
+            m = GENERIC.search(t)
+            if m:
+                D.bad(w, f'{path}: “{m.group(0)}” is a stock phrase that says nothing; state the fact or what it means instead')
+        for f in ('t', 'hook'):
+            m = TEASER.search(str(c.get(f) or ''))
+            if m:
+                D.bad(w, f'{f}: “{m.group(0)}” teases instead of telling; give the point itself on the card face')
+        if kind in ('news', 'world'):
+            face = (face_sents(c.get('b')) or [''])[0]
+            m = TEASER.search(face)
+            if m:
+                D.bad(w, f'b: “{m.group(0)}” teases instead of telling; give the point itself on the card face')
+            if not FACE_MIN <= len(face) <= FACE_MAX:
+                D.bad(w, f'the first sentence of b is the line the timeline shows ({len(face)} characters); it gives the concrete '
+                         f'what, who and how much in {FACE_MIN} to {FACE_MAX} characters')
+            facts = c.get('facts') or []
+            if not (isinstance(facts, list) and 2 <= len(facts) <= 3):
+                D.bad(w, 'a news or world card shows 2 or 3 fact tiles under its picture (the key numbers and names a reader takes away)')
+            elif not any(re.search(r'\d', str(f[1])) for f in facts if isinstance(f, list) and len(f) > 1):
+                D.bad(w, 'at least one fact tile carries a figure (an amount, a count, a date or a share)')
+            why = c.get('why')
+            if not (isinstance(why, str) and len(why) >= WHY_MIN):
+                D.bad(w, f'why says what the story means and for whom, in {WHY_MIN} to 259 characters')
+            v = c.get('v')
+            if isinstance(v, dict) and v.get('k') == 'stat' and v.get('of') is None:
+                D.bad(w, 'a lone stat chart tells the reader little; show the figure against something (of, bars, split, line, '
+                         'steps with figures) so the chart explains the story')
+            a = c.get('art')
+            if isinstance(a, dict) and a.get('s') == 'kit':
+                text = ' '.join(str(x) for x in (c.get('t'), c.get('b'), c.get('why'), c.get('facts'), c.get('dt')))
+                tw = _words(text)
+                labels = [str(p.get('l')) for p in a.get('parts') or [] if isinstance(p, dict) and p.get('l')]
+                good = [l for l in labels if _words(l) & tw or re.search(r'\d', l)]
+                if len(good) < 2:
+                    D.bad(w, 'a composed picture explains the story: at least 2 parts carry labels taken from the story’s own facts '
+                             '(who, what, how many), not just flags and figures')
+        if kind == 'lessons':
+            hook = str(c.get('hook', ''))
+            ss = face_sents(hook)
+            if ss and all(x.rstrip('"”’)').endswith('?') for x in ss):
+                D.bad(w, 'the hook is the lesson’s face: state the insight itself (one plain claim), not only a question')
+
+
 def check_follow_ups(D):
     d = D.d
     ds = d.get('date')
@@ -1432,6 +1522,7 @@ def check(path, raw=None):
     check_no_repeats(D)
     check_listen(D)
     check_snapshot_vs_yesterday(D)
+    check_insight(D)
     check_follow_ups(D)
     check_against_past(D)
     check_lessons_deep(D)

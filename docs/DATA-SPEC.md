@@ -242,6 +242,13 @@ shown properly every time.
 
 ## 6. Pictures: `art`
 
+**The card face (from 18 Dec, checked).** In the timeline a news or world card shows its headline, the first
+sentence of `b`, the picture and up to 3 `facts` tiles; a lesson shows `hook` and `t`. So on news and world cards:
+the first sentence of `b` is 90 to 240 characters, `facts` has 2 or 3 tiles (at least one with a figure), `why` is
+at least 80 characters, a `kit` picture has at least 2 parts whose `l` labels come from the story's facts, and a
+`stat` chart carries `of` or another chart kind is used. A lesson `hook` is never only a question. See
+QUALITY-RULES 1a.
+
 ### 6.1 Preset scenes (works today)
 `{ "s": <scene>, ...parameters, "tag": <short label on the picture>, "cap": <one-line description, used as alt text> }`
 

@@ -17,6 +17,17 @@ under "What the checkers cannot verify".
   "Fed makes a move"; the figure goes in the text, picture or strip. No clickbait, no questions as headlines on
   news, no exclamation marks.
 
+## 1a. Insight on the card face (from 18 Dec) **[checked]**
+
+Every card teaches before it is tapped, as market cards do. For news and world the face is the headline, the
+first sentence of `b`, the picture and the fact tiles; for a lesson it is the hook and headline. The face line
+gives the concrete what, who, where and how much (90 to 240 characters); 2 or 3 fact tiles with at least one
+figure; `why` (at least 80 characters) says what it means and for whom; a composed picture labels at least 2
+parts with the story's own facts so it reads as a diagram of what happened; a chart sets the key figure against
+something (never a lone number about a side detail); a lesson hook states the insight, not only a question. No
+stock phrases ("raises the stakes", "remains to be seen", "is being watched", "a reminder that") and no teasers
+("read on", "here's why"). DAILY-EDITION.md "Insight on every card" has the full list and what went wrong on 17 Dec.
+
 ## 2. Facts and sources
 
 - Every news, market and world fact is real and current, from pages actually read that day, with https
