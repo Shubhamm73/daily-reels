@@ -9,6 +9,7 @@ order; docs/DATA-SPEC.md says what a day file may contain; docs/QUALITY-RULES.md
 scripts/check_day.py checks both. FOR ANYONE CHANGING THE APP: every change to the app that changes what a day may contain or how it is published
 updates this file, docs/DATA-SPEC.md, docs/QUALITY-RULES.md and scripts/check_day.py in the same commit, so the next
 run picks it up with no change to any schedule. Never move or rename this file: schedules point at this path.
+Anyone changing the app (not making a day) starts with AGENTS.md at the repo root (CLAUDE.md is the same file).
 
 When: once a day at 6:40 AM IST, so the day is live by about 7:30 AM. Any run at any time of the same day works too.
 
