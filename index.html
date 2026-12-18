@@ -676,8 +676,9 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .post.kq .pt .kw{animation:none}
 @media (prefers-reduced-motion:reduce){.kw{animation:none!important}}
 /* ---------- item 5: calm motion ---------- */
-/* while a full story is open, the feed behind it holds still */
-body.pg .feed .md :not(.see,.see *),body.pg .feed .md .fx::before,body.pg .feed .md .fx::after{animation-play-state:paused!important}
+/* while a full story is open, the feed behind it holds still. Plain picture text has no motion of its own, so it is left
+   out: restyling every label made each drawn picture lay its text out again on every story open and close (Tap lag) */
+body.pg .feed .md :not(text:not([class]),tspan,.see,.see *),body.pg .feed .md .fx::before,body.pg .feed .md .fx::after{animation-play-state:paused!important}
 /* a light press on every tappable control, so a tap always answers */
 :is(.act,.hb,.prog button,.vzb,.achips button,.bnav button,.side .it,.quiz button,.mact button,.isb button,.box .qgo,.lk){transition:background-color .2s,color .2s,border-color .2s,scale .14s var(--ease)}
 :is(.act,.hb,.prog button,.vzb,.achips button,.bnav button,.side .it,.quiz button:not([disabled]),.mact button,.isb button,.box .qgo):active{scale:.94}
