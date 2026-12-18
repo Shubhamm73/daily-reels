@@ -10,6 +10,10 @@ on:
         description: Only this day (YYYY-MM-DD); empty means every day
         required: false
         default: ''
+      size:
+        description: 'Render only these sizes while fixing, e.g. 390x844 (space-separated); empty means phone and laptop'
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -36,9 +40,11 @@ jobs:
       - name: Every card renders cleanly
         env:
           DAY: ${{ github.event.inputs.day }}
+          SIZE: ${{ github.event.inputs.size }}
         run: |
-          if [ -n "$DAY" ]; then node scripts/render_check.mjs --day "$DAY" --out render-check
-          else node scripts/render_check.mjs --out render-check; fi
+          a=(); for d in $DAY; do a+=(--day "$d"); done
+          for z in $SIZE; do a+=(--size "$z"); done
+          node scripts/render_check.mjs "${a[@]}" --out render-check
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v4

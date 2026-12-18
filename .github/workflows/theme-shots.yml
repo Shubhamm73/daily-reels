@@ -17,14 +17,26 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Which parts run
+        # while fixing, a commit message with [part: feel,render] (any of feel, scroll, render, tap, theme, or none) runs only those parts;
+        # by hand, the part input does the same; no tag and no input runs everything (the full run before main)
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+          PICK: ''
+          EVENT: ${{ github.event_name }}
+        run: |
+          p="${PICK:-all}"
+          if [ "$EVENT" = push ]; then t=$(printf '%s' "$MSG" | grep -oiE '\[part: *[a-z, ]+\]' | head -1 | sed -E 's/\[[Pp][Aa][Rr][Tt]: *//; s/\]//'); p="${t:-all}"; fi
+          p=$(printf '%s' "$p" | tr -d ' ' | tr 'A-Z' 'a-z'); echo "PART=,$p," >> "$GITHUB_ENV"; echo "Parts: $p"
       - name: Tools
         run: npm i --no-save --no-audit --no-fund playwright-core
       - name: Build is current
         run: node tools/build.mjs --check
       - name: Theme shots
+        if: (env.PART == ',all,' || contains(env.PART, ',theme,'))
         run: node scripts/theme_shots.mjs --out theme-shots
       - name: Put the shots on this work branch (never on main)
-        if: always() && startsWith(github.ref, 'refs/heads/claude/')
+        if: always() && startsWith(github.ref, 'refs/heads/claude/') && (env.PART == ',all,' || contains(env.PART, ',theme,'))
         run: |
           git config user.name "theme-shots" && git config user.email "actions@users.noreply.github.com"
           mkdir -p _theme && rm -f _theme/* && cp theme-shots/* _theme/ 2>/dev/null || true

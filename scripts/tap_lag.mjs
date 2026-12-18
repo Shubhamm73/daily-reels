@@ -42,9 +42,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const lines = [], problems = [];
 const log = s => { lines.push(s); console.log(s); };
 const BUDGET = {tap: 120, slow: .12, switch: 120};
+/* --size phone,laptop runs only those screens (a part run while fixing); with no --size every screen runs */
+const ONLY = arg('--size', '').split(',').map(x => x.trim()).filter(Boolean);
 
 /* phone-grow-test is the same phone with the picture-grow transition forced on (it is off on phone-sized screens), to keep comparing the two; phone-light is light mode */
 for (const [W, H, rate, name, touch, q] of [[390, 844, PCPU, 'phone', true], [390, 844, PCPU, 'phone-grow-test', true, '?perf=grow'], [390, 844, PCPU, 'phone-light', true, '?theme=light'], [1024, 768, 4, 'tablet-landscape', true], [1280, 800, 3, 'laptop', false]]) {
+  if (ONLY.length && !ONLY.includes(name)) continue;
   const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: touch ? (W < 600 ? 3 : 2) : 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
   /* the same order of posts on every run: For you shuffles per app session (dr_shuf), so a fixed seed keeps runs comparable */
   await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}
