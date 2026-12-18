@@ -154,6 +154,22 @@ Shubham, 18 Dec: Simple, Standard and Expert on every card, news included, with 
   the card in a list shows the first sentence of the chosen telling. The default level is under You, Settings, and a
   choice made on one card is kept for that card (src/js/15v-levels.js, 24v-levels.js).
 
+### 3.4 Where else the app shows a card's fields (app only, from 19 Dec; no new field)
+Nothing new goes in a day file for these; they reuse fields already described, so write those fields to stand alone.
+- `take` (or a news card's `why`) can show on its own as "One line to carry" at the end of today's For you, under
+  "A good place to stop": the line of the last card read today, else of the first news card.
+- A timeless card's `ask.q` can show the evening before as "Tomorrow", and that card comes first in For you the next
+  day until it is read. Only library cards are chosen.
+- `go`, `links`, `ref` and `fu` (and shared words) are the ideas a story connects to. In the story's text, the first
+  mention of each connected idea's short name (`sh`, else `idea`) is underlined; a tap shows its headline and first
+  line with "Go deeper". Once a day, "Remember this?" in For you brings back a card read on an earlier day that one of
+  today's connects to, with the `go` reason (`w`) as the link.
+- Between 10 pm and 5 am (the reader's clock), For you leaves out markets cards and grim news (the disaster area)
+  unless the reader taps "Show everything tonight"; You, Settings, "Calmer after 10 pm" turns this off.
+- Every card in a list has a ⋯ (also a right-click, or More in the long-press peek): its reading level, Not for me
+  (hidden from every list but History, Saved, Liked and Notes; kept on the device, dr_hid), Share and Copy text.
+  src/js/24y-more.js.
+
 ## 4. Fields by kind
 
 **News and markets**: `when`, `hook` <110, `b` <380, `why` <260, `facts` (≤3 pairs, label ≤14, value ≤12),

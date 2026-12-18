@@ -52,6 +52,8 @@ Where things live
 - Read and seen: a post opened past 1.5 seconds in focus is "seen" (dr_seen); a post read to its end or marked
   read is "read" (dr_read). Home shows only unread posts, shuffled once per app open; History shows every post by
   day with a Read badge. src/js/12-overlays…js (markSeen, markRead), 18-what-goes-in-each-list.js (compose).
+- The ⋯ sheet, Not for me (dr_hid), underlined ideas in a story, Remember this?, the end of For you and calmer
+  after 10 pm: src/js/24y-more.js (DATA-SPEC 3.4); scripts/feel_check.mjs taps each of them.
 - Publishing: .github/workflows/import-day.yml runs scripts/import_day.py; a day file sent as a pull request is
   checked by check-day-pr.yml; a rehearsal by rehearse-day.yml; the spoken briefing:
   .github/workflows/briefing.yml runs scripts/make_briefing.py; checks on every push to main: checks.yml.

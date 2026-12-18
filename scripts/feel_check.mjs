@@ -114,6 +114,34 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
     await E(() => history.back()); await wait(900);
     if (await E(() => document.querySelector('.dp').classList.contains('open'))) problems.push(`${name}: back at the start of the trail did not close the story`);
   });
+  /* item 105: the ⋯ sheet, Not for me with Undo, and a peek on an idea inside a story */
+  await E(() => scrollTo(0, 0)); await wait(500);
+  await run('open ⋯ sheet', async () => { await tap('article.post .pmo'); await wait(550); });
+  if (!(await E(() => !!document.querySelector('.msh.on')))) problems.push(`${name}: the ⋯ on a card did not open its sheet`);
+  if (await E(() => !!document.querySelector('.dp.open'))) { problems.push(`${name}: the ⋯ on a card opened the story`); await page.keyboard.press('Escape'); await wait(600); }
+  await shot('12d-more-sheet');
+  await run('close ⋯ sheet', async () => { if (touch) await tap('.msh .mcl'); else await page.keyboard.press('Escape'); await wait(450); });
+  if (await E(() => !!document.querySelector('.msh.on'))) problems.push(`${name}: the ⋯ sheet did not close`);
+  { const id = await E(() => document.querySelector('article.post').dataset.id);
+    await tap('article.post .pmo'); await wait(500);
+    await run('not for me', async () => { await tap('.msh [data-mo="hide"]'); await wait(800); });
+    const h = await E(id => ({gone: !document.querySelector(`article.post[data-id="${CSS.escape(id)}"]`), kept: !!JSON.parse(localStorage.getItem('dr_hid') || '{}')[id]}), id);
+    if (!h.gone || !h.kept) problems.push(`${name}: Not for me did not hide the card (gone ${h.gone}, kept ${h.kept})`);
+    await shot('12e-not-for-me'); await tap('.toast .tu'); await wait(600);
+    if (!(await E(id => !!document.querySelector(`article.post[data-id="${CSS.escape(id)}"]`) && !JSON.parse(localStorage.getItem('dr_hid') || '{}')[id], id))) problems.push(`${name}: Undo did not bring the hidden card back`); }
+  { let found = false; const ids = await E(() => [...document.querySelectorAll('.feedin > article.post')].slice(0, 8).map(e => e.dataset.id));
+    for (const id of ids) { if (!(await tap(`article.post[data-id="${id}"] .ph1`))) continue; await wait(1500);
+      if (await E(() => !!document.querySelector('.dp.open .go[data-ik]'))) { found = true;
+        await run('idea peek', async () => { await tap('.dp .go[data-ik]'); await wait(450); });
+        if (!(await E(() => !!document.querySelector('.ipk.on')))) problems.push(`${name}: tapping an underlined idea did not show its peek`);
+        await shot('12f-idea-peek');
+        const id0 = await E(() => document.querySelector('.dp').dataset.id);
+        await run('idea go deeper', async () => { await tap('.ipk .ipg'); await wait(1300); });
+        if (await E(id0 => document.querySelector('.dp').dataset.id === id0, id0)) problems.push(`${name}: Go deeper in an idea peek did not open the idea`);
+        await E(() => history.back()); await wait(900); }
+      await page.keyboard.press('Escape'); await wait(700); if (await E(() => document.querySelector('.dp').classList.contains('open'))) { await E(() => history.back()); await wait(800); }
+      if (found) break; }
+    if (!found) console.log(`NOTE ${name}: none of the first cards had an underlined idea in its story`); }
   /* Explore on the phone; the side menu on tablet and laptop */
   await E(() => { const x = [...document.querySelectorAll('[data-f="explore"]')].find(b => b.offsetParent); x && x.click(); }); await wait(900); await shot('12c-explore');
   /* lessons tabs */
@@ -139,6 +167,22 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   for (const e of errs) problems.push(`${name}: ${e}`);
   await ctx.close();
 }
+/* item 105: after 10 pm For you is calmer and the screen warmer (phone only); a card read on an earlier day may come back */
+{ const lib = JSON.parse(fs.readFileSync(path.join(ROOT, 'lib/timeless.json'), 'utf8')).cards || [];
+  const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 3, hasTouch: true, isMobile: true, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
+  const old = {}; for (const c of lib) old['t:' + c.key] = Date.parse(`${NEWEST}T08:00:00+05:30`) - 864e5;
+  await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T23:10:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}try{localStorage.setItem('dr_kn',JSON.stringify(['x']));if(!localStorage.getItem('dr_read'))localStorage.setItem('dr_read',${JSON.stringify(JSON.stringify(old))})}catch(e){}})()`);
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(4500);
+  const st = await page.evaluate(() => ({late: document.documentElement.classList.contains('late'), calm: !!document.querySelector('.calm'), mk: document.querySelectorAll('article.post.ar-mkt').length, recall: !!document.querySelector('.rcl')}));
+  if (!st.late) problems.push('late phone: the screen did not turn warmer after 10 pm');
+  if (st.mk) problems.push(`late phone: For you still shows ${st.mk} market posts after 10 pm`);
+  console.log(`NOTE late phone: calm note ${st.calm ? 'shown' : 'not needed (nothing to hold back)'}, Remember this? ${st.recall ? 'shown' : 'not shown'}`);
+  await page.screenshot({path: path.join(OUT, 'phone-18-late.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
+  if (st.recall) { await page.evaluate(() => document.querySelector('.rcl').scrollIntoView({block: 'center'})); await wait(500); await page.evaluate(() => document.querySelector('.rcl .rcq').click()); await wait(400); await page.screenshot({path: path.join(OUT, 'phone-19-remember.jpg'), type: 'jpeg', quality: 62, scale: 'css'}); }
+  if (st.calm) { await page.evaluate(() => document.querySelector('.calm .cmb').click()); await wait(700); if (await page.evaluate(() => !!document.querySelector('.calm'))) problems.push('late phone: Show everything tonight did not bring the posts back'); }
+  for (const e of errs) problems.push('late phone: ' + e);
+  await ctx.close(); }
 await browser.close(); server.close();
 let miss = 0;
 for (const r of results) { const bad = r.p95 > 34 || r.slow > 0.15; if (bad) miss++;

@@ -281,6 +281,9 @@ Sections
   ran before, not one in lib/timeless.json (python3 scripts/check_day.py --keys lists the keys taken). A disputed
   story or word origin is called disputed. They mix into For you, and once the day is read the feed keeps going
   with them.
+- Lines that show on their own (DATA-SPEC 3.4): a card's `take` (and a news card's `why`) can appear alone as "One
+  line to carry" at the end of For you, and a connected idea's `sh` is what gets underlined in a story's text. So a
+  take or why makes sense without its card, and an `sh` is the short name a reader would actually write.
 - Reading levels, from 19 Dec (DATA-SPEC 3.3, QUALITY-RULES 4d): every news, markets, world, lessons and timeless
   card has rl {s, x}, the reader's Simple and Expert next to b (Standard). s: the same point in everyday words,
   short sentences, no figure b lacks. x: what a specialist adds (the mechanism, the right terms, the number that
