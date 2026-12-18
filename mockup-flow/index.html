@@ -76,7 +76,7 @@ aside.side{display:none}
 .wc:hover{border-color:var(--ac,#1d9bf0);color:var(--ac,#1d9bf0)}
 .pic{border:1px solid var(--l);border-radius:16px;overflow:hidden;margin:4px 0 10px;background:linear-gradient(160deg,#0d1014,#07080a);position:relative}
 .pic svg{display:block;width:100%;height:auto}
-.pic .cap{position:absolute;left:12px;bottom:8px;color:var(--g);font-size:11px}
+.pic .cap{padding:0 12px 10px;color:var(--g);font-size:11px}
 /* curiosity card */
 .qcard{border:1px solid var(--l);border-radius:18px;padding:16px 16px 14px;margin:4px 0 10px;background:radial-gradient(120% 90% at 0 0,color-mix(in srgb,var(--ac) 18%,transparent),transparent 60%),#0a0b0d}
 .qcard .qq{font-family:'DR Fraunces',Georgia,serif;font-size:23px;line-height:28px;font-weight:600;letter-spacing:-.01em}
@@ -329,7 +329,7 @@ input[type=range]{width:100%;accent-color:#1d9bf0}
     <!-- YOU -->
     <section class="scr" id="s-you">
       <header class="top"><div class="tb"><h1>You</h1></div></header>
-      <div class="note"><b>You</b> holds everything personal, all on this phone only: your map of ideas, your mix, saved trails, saved, liked, notes, highlights, and settings. The quiet record (days, cards, trails) lives here instead of on the home page, with no targets.</div>
+      <div class="note"><b>You</b> holds everything personal: your map of ideas, your mix, saved trails, saved, liked, notes, highlights, and settings. The quiet record (days, cards, trails) lives here instead of on the home page, with no targets. Signed in, it all syncs across your devices and stays private to you; signed out, it stays on this phone.</div>
       <div id="signbox"></div>
       <div class="sect" style="display:flex;gap:18px;color:var(--g);font-size:14px"><div><b style="color:var(--t);font-size:17px">4</b> days this week</div><div><b style="color:var(--t);font-size:17px">63</b> ideas met</div><div><b style="color:var(--t);font-size:17px">2</b> trails</div></div>
       <div id="yourows"></div>
@@ -575,17 +575,17 @@ let tlim='0';const life=new Set(['Savings and investing','Work in tech']);
 function renderFeed(){const f=document.getElementById('feed');let items=FEED.filter(it=>filt=='all'||kindOf(it)==filt||it.k=='end');const n={'2':6,'10':13,'20':22}[tlim];if(n)items=items.slice(0,n).concat([{k:'tend'}]);f.innerHTML=items.map(card).join('')}
 document.getElementById('chips').innerHTML=FILTERS.map(([k,l])=>`<button class="chip${k=='all'?' on':''}" data-f="${k}">${l}</button>`).join('');
 /* ---------- rabbit hole ---------- */
-let trail=[];const lvl={};const saved=[['gulf-tankers-1218','risk-premium','x-war-insurance','x-lloyds','x-large-numbers'],['confirmation-bias','x-wason','x-wald']];
-const visited=new Set(['gulf-tankers-1218','risk-premium','x-war-insurance','x-lloyds','x-large-numbers','confirmation-bias','x-wason','x-wald','supply-elasticity','asato-ma-sadgamaya','ecb-third-hike','real-interest-rate','duterte-convicted','rule-of-law']);
+let trail=[];const lvl={};const saved=[['gulf-tankers-1218','risk-premium','x-war-insurance','x-lloyds','law-of-large-numbers'],['confirmation-bias','x-wason','x-wald']];
+const opened=new Set();const visited=new Set(['gulf-tankers-1218','risk-premium','x-war-insurance','x-lloyds','law-of-large-numbers','confirmation-bias','x-wason','x-wald','supply-elasticity','asato-ma-sadgamaya','ecb-third-hike','real-interest-rate','duterte-convicted','rule-of-law']);
 function tcardHTML(k){const c=C[k]||{};const a=ac(k);let body='';
  if(c.vr)body=`<div class="verse" style="margin-top:4px"><div class="dv">${c.vr.dv.join('<br>')}</div><div class="tr">${esc(c.vr.en)}</div><div class="src">${esc(c.vr.src)}</div></div>`;
  else if(c.lines)body=`<div class="poem">${c.lines.map(esc).join('<br>')}</div>`;
  else if(c.quote)body=`<div class="qt">${esc(c.quote)}</div><div class="qby">${esc(c.by)}</div>`;
  return `<div class="tcard" style="--ac:${a}"><div class="ty">${TPN[c.tp]||''}${c.sec=='timeless'?' · timeless':''}</div><h2>${esc(c.idea?c.idea[0].toUpperCase()+c.idea.slice(1):(c.sh&&c.sec!='news'&&c.sec!='markets'?c.t:c.t))}</h2><p class="hk">${esc(c.hook||'')}</p>${body}${LV[k]?`<div class="lvseg" data-lv="${k}">${['simple','standard','expert'].map(l=>`<button data-l="${l}" class="${(lvl[k]||'standard')==l?'on':''}">${l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div>`:''}<div class="bd">${fmt(LV[k]&&lvl[k]&&lvl[k]!='standard'?LV[k][lvl[k]]:first(c.b,3),k)}</div>${c.take?`<div class="keep"><span class="l">Keep this</span>${esc(c.take)}</div>`:''}${(()=>{const i=ARC.parts.findIndex(p=>p[0]==k);if(i<0)return '';return `<div class="keep" style="border-color:#2f3336"><span class="l">Series · ${ARC.name}</span>${ARC.parts.map((p,j)=>`<div style="font-weight:${j==i?800:500};color:${j==i?'var(--t)':'var(--g)'};font-size:14px">${j+1}. ${esc(p[1])} <span style="color:var(--g);font-weight:400">· ${p[2]}</span></div>`).join('')}</div>`})()}</div>
- <div class="next" style="--ac:${a}"><div class="l">${ic('trail')}Wander on</div>${(GO[k]||[]).map(t=>{const d=C[t]||{};return `<button class="nx" data-to="${t}" style="--ac:${ac(t)}"><span class="d"></span><span class="tx"><div class="a">${TPN[d.tp]||''}${visited.has(t)?' · seen':''}</div><div class="b">${esc(nm(t))}</div><div class="c">${esc(d.hook||first(d.b,1))}</div></span>${ic('ch')}</button>`}).join('')}</div>
+ <div class="next" style="--ac:${a}"><div class="l">${ic('trail')}Wander on</div>${(GO[k]||[]).map(t=>{const d=C[t]||{};return `<button class="nx" data-to="${t}" style="--ac:${ac(t)}"><span class="d"></span><span class="tx"><div class="a">${TPN[d.tp]||''}${opened.has(t)?' · seen':''}</div><div class="b">${esc(nm(t))}</div><div class="c">${esc(d.hook||first(d.b,1))}</div></span>${ic('ch')}</button>`}).join('')}</div>
  <div class="tbtns">${c.sec!='timeless'?`<button class="p" data-open="${k}">${ic('open')}Read all of it</button>`:''}<button>${ic('heart')}Like</button><button data-share="${k}">${ic('share')}Share</button></div>
  ${c.s?`<div class="srcs">Sources: ${c.s.map(s=>esc(s[0])).join(' · ')}</div>`:''}`}
-function renderTrail(){const k=trail[trail.length-1];document.getElementById('crumbs').innerHTML=trail.map((t,i)=>`${i?'<span class="sep">›</span>':''}<button data-crumb="${i}" class="${i==trail.length-1?'cur':''}">${esc(nm(t))}</button>`).join('');const b=document.getElementById('tbody');b.innerHTML=tcardHTML(k);b.scrollTop=0;const cr=document.getElementById('crumbs');cr.scrollLeft=cr.scrollWidth;visited.add(k)}
+function renderTrail(){const k=trail[trail.length-1];document.getElementById('crumbs').innerHTML=trail.map((t,i)=>`${i?'<span class="sep">›</span>':''}<button data-crumb="${i}" class="${i==trail.length-1?'cur':''}">${esc(nm(t))}</button>`).join('');const b=document.getElementById('tbody');b.innerHTML=tcardHTML(k);b.scrollTop=0;opened.add(k);const cr=document.getElementById('crumbs');cr.scrollLeft=cr.scrollWidth;visited.add(k)}
 function openTrail(k,from){if(!document.body.classList.contains('trailopen')){trail=from?[from,k]:[k]}else{const i=trail.indexOf(k);if(i>=0)trail=trail.slice(0,i+1);else trail.push(k)}document.body.classList.add('trailopen');document.getElementById('trail').classList.add('on');document.getElementById('scrim').classList.add('on');renderTrail()}
 function closeTrail(){document.body.classList.remove('trailopen');document.getElementById('trail').classList.remove('on');document.getElementById('scrim').classList.remove('on')}
 document.getElementById('tclose').onclick=closeTrail;document.getElementById('scrim').onclick=closeTrail;
