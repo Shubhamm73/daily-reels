@@ -85,6 +85,7 @@ draw as an icon, a poem motif the app cannot draw and a quad caption that would 
 cannot judge: whether `see` is true to the chart and is the most useful thing to say, rather than a caption that
 could sit under any story. The reviewer scores that (section 12; a `see` that fits any story is a 2), and the
 writer looks at the pictures with `node scripts/picture_sheet.cjs` before saving the day.
+A card field the app does not keep (vocab `cardFields`) is refused too, because it would never be drawn.
 
 ## 5. Charts and numbers
 

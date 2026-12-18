@@ -55,6 +55,10 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 | `s` | sources `[[name, https url], ...]` from pages actually read that day |
 | `see` | from 19 Dec, checked (section 6.7): one plain sentence, 40 to 110 characters, drawn on the picture: what the picture shows and what that means for this card. No digits, no question, not the headline again |
 
+Only the fields named in this spec reach the screen: the app keeps the card fields listed in `scripts/vocab.json`
+`cardFields` when a day loads and drops any other. From 19 Dec the checker refuses a card with a field outside that
+list, so a new field is added to the app first (AGENTS.md).
+
 ## 4. Fields by kind
 
 **News and markets**: `when`, `hook` <110, `b` <380, `why` <260, `facts` (≤3 pairs, label ≤14, value ≤12),

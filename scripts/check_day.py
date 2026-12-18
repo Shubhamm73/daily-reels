@@ -1651,8 +1651,13 @@ def check_picture(D):
         return
     line_charts = set(VOCAB.get('lineCharts') or [])
     motifs = set(VOCAB.get('poemMotifs') or [])
+    fields = set(VOCAB.get('cardFields') or [])
     for kind, i, c in cards(d):
         w = where(kind, i, c)
+        lost = sorted(set(c) - fields) if fields else []
+        if lost:
+            D.bad(w, f'the app drops these fields when it loads the day, so they never show: {", ".join(lost)} '
+                     '(a new card field must be added to san() in src/js/13-ranking…js; vocab cardFields)')
         see = c.get('see')
         if not isinstance(see, str) or not see.strip():
             D.bad(w, 'see is missing: one plain sentence on the picture saying what it shows and what that means (DATA-SPEC 6.7)')

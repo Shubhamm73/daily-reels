@@ -39,6 +39,11 @@ Where things live
   also need @resvg/resvg-js, npm i --no-save jsdom @resvg/resvg-js). The app's code is wrapped in one block, so
   nothing in it is global: a script that needs an app function reaches it through a globalThis hook in
   src/js/24z-vocab.js (DR_VOCAB, DR_PICTURE). Add a hook there rather than copying app code into a script.
+- A new card field needs two places in the app, not one: the code that draws it, and san() in
+  src/js/13-ranking…js, which keeps only the fields it names when a day loads and silently drops the rest.
+  scripts/vocab.json cardFields lists what san() keeps, and check_day.py fails a day (from 19 Dec) that uses
+  any other field. A picture test that feeds raw day JSON to DR_PICTURE skips san(), so also check a field
+  shows in the loaded feed.
 - Read and seen: a post opened past 1.5 seconds in focus is "seen" (dr_seen); a post read to its end or marked
   read is "read" (dr_read). Home shows only unread posts, shuffled once per app open; History shows every post by
   day with a Read badge. src/js/12-overlays…js (markSeen, markRead), 18-what-goes-in-each-list.js (compose).

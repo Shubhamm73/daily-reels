@@ -3353,7 +3353,7 @@ function rankLearn(items){const by={};items.forEach(p=>(by[p.tp]=by[p.tp]||[]).p
 const str=(s,n)=>typeof s=='string'?s.slice(0,n):'';
 const sk=s=>slug(typeof s=='string'?s:'');
 const sv=(o,dp=0)=>dp>4?null:typeof o=='number'?(Number.isFinite(o)?o:0):typeof o=='string'?o.replace(/[<>"'`\\]/g,'').slice(0,80):Array.isArray(o)?o.slice(0,24).map(x=>sv(x,dp+1)):o&&typeof o=='object'?Object.fromEntries(Object.entries(o).slice(0,20).map(([k,x])=>[k.replace(/\W/g,''),sv(x,dp+1)])):null;
-const san=p=>{p=p&&typeof p=='object'?p:{};const lg=typeof p.key=='string'&&/\s/.test(p.key);return {t:str(p.t,140),when:str(p.when,40),b:str(p.b,460),why:str(p.why,300),key:sk(lg?p.t:p.key),take:str(p.take||(lg?p.key:''),240),sh:str(p.sh,16),hook:str(p.hook,140),try:str(p.try,220),by:str(p.by,60),
+const san=p=>{p=p&&typeof p=='object'?p:{};const lg=typeof p.key=='string'&&/\s/.test(p.key);return {t:str(p.t,140),when:str(p.when,40),b:str(p.b,460),why:str(p.why,300),key:sk(lg?p.t:p.key),take:str(p.take||(lg?p.key:''),240),see:str(p.see,120),sh:str(p.sh,16),hook:str(p.hook,140),try:str(p.try,220),by:str(p.by,60),
  lv:Math.max(1,Math.min(9,+p.lv|0||1)),ref:sk(p.ref),fx:str(p.fx,40).replace(/[^a-z/]/g,''),rev:Math.max(1,+p.rev|0||1),fu:p.fu&&typeof p.fu=='object'&&/^\d{4}-\d\d-\d\d$/.test(p.fu.d)&&typeof p.fu.k=='string'?{d:p.fu.d,k:sk(p.fu.k)}:undefined,
  idea:str(p.idea,60)||undefined,fs:['world','country','business','personal'].includes(p.fs)?p.fs:undefined,amp:str(p.amp,220)||undefined,
  wk:p.wk&&typeof p.wk=='object'&&typeof p.wk.w=='string'&&typeof p.wk.a=='string'?{a:str(p.wk.a,60),w:str(p.wk.w,90),k:str(p.wk.k,16),y:typeof p.wk.y=='number'||typeof p.wk.y=='string'?String(p.wk.y).slice(0,6):undefined}:undefined,
@@ -5062,7 +5062,7 @@ document.addEventListener('pointerdown',e=>{if(!railRes.hidden&&!e.target.closes
 /* switching between phone, tablet and laptop with search open keeps the results */
 addEventListener('resize',()=>{if(SX.open)requestAnimationFrame(()=>{sxDraw();sxLine(false)})},{passive:true});
 /* What the app can draw, read by scripts/vocab.cjs so the day checker always matches the app. */
-globalThis.DR_VOCAB=()=>({scenes:Object.keys(SC).filter(k=>k!='line'),poemScenes:Object.keys(SP),kitSets:Object.keys(KSET),kitSkies:Object.keys(KSKY),kitParts:Object.keys(KP),charts:Object.keys(V),chartForms:Object.keys(CF),ty:Object.keys(TY),headlineFx:HDS.slice(),props:PROPS.slice(),icons:Object.keys(IIC),tones:Object.keys(TPAL),poemMotifs:Object.keys(LPOEM),lineCharts:Object.keys(LCH).filter(k=>!['icon','trolley','crowd'].includes(k))});
+globalThis.DR_VOCAB=()=>({cardFields:Object.keys(san({})),scenes:Object.keys(SC).filter(k=>k!='line'),poemScenes:Object.keys(SP),kitSets:Object.keys(KSET),kitSkies:Object.keys(KSKY),kitParts:Object.keys(KP),charts:Object.keys(V),chartForms:Object.keys(CF),ty:Object.keys(TY),headlineFx:HDS.slice(),props:PROPS.slice(),icons:Object.keys(IIC),tones:Object.keys(TPAL),poemMotifs:Object.keys(LPOEM),lineCharts:Object.keys(LCH).filter(k=>!['icon','trolley','crowd'].includes(k))});
 /* one card's timeline picture as SVG, for scripts/picture_sheet.cjs (no browser needed) */
 globalThis.DR_PICTURE=p=>{prep(p);return mainArt(p)};
 
