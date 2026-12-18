@@ -39,7 +39,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const results = [], problems = [];
 for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 768, 3, 'tablet-landscape', true], [1280, 800, 2, 'laptop', false]]) {
   const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: touch ? (W < 600 ? 3 : 2) : 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
-  await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{localStorage.setItem('dr_kn',JSON.stringify(['x']))}catch(e){}})()`);
+  /* the same order of posts on every run: For you shuffles per app session (dr_shuf), so a fixed seed keeps runs comparable */
+  await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}try{localStorage.setItem('dr_kn',JSON.stringify(['x']))}catch(e){}})()`);
   const page = await ctx.newPage();
   const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message)); page.on('console', m => { if (m.type() !== 'error') return; /* the day's spoken briefing is made a few minutes after the day is published; until then the app finds none and shows no briefing card */ if (/Failed to load resource/.test(m.text()) && /\/data\/audio\/brief-\d{4}-\d\d-\d\d\.json/.test((m.location() || {}).url || '')) return; errs.push('console: ' + m.text()); });
   await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1800);

@@ -10,7 +10,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;hdrS
  if(stale())fetch('data/latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const d=j&&clean(j);if(!newer(d))return;
   if(PG.scrollTop<10&&!state.det){adopt(d);render();rail()}else{pending=d;newp.hidden=false}}).catch(()=>{});
  else if(PG.scrollTop<10&&!state.det&&$('.brief .bold'))render(true)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(curP){logView(curP,performance.now()-t0);t0=performance.now()}ls.set('dr_prof',prof);ls.set('dr_seen',seen);flush()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(curP){logView(curP,performance.now()-t0);t0=performance.now()}ls.set('dr_prof',prof);ls.set('dr_seen',seen);ls.set('dr_read',rd);flush()}});
 r6init();lay();
 if(window.__drBoot){window.__drBoot.then(j=>{const d=j&&clean(j);if(newer(d))adopt(d)}).catch(()=>{}).finally(first)}else first();
 /* a weak signal may have opened an older saved day: once the network answers in full, today's edition takes its place */

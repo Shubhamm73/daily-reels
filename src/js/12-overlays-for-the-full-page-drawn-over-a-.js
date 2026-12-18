@@ -78,7 +78,7 @@ const sents=t=>{const x=String(t||'').trim().replace(/(\d)\.(\d)/g,'$1\u2024$2')
 const NUMRE=/(?:(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.? )?(?:[$€£₹¥]\s?)?\d(?:[\d,]*\d)?(?:\.\d+)?(?:[–-]\d(?:[\d,]*\d)?(?:\.\d+)?)?(?:\s?(?:%|percent|per cent|bn|billion|million|trillion|lakh|crore|km|kg|GW|MW|bps|pts|points|x|×|°C|years?|months?|weeks?|days?|hours?))?(?![\w])/gi;
 const hl=t=>{const s=String(t??'');let o='',i=0;for(const m of s.matchAll(/\*([^*\n]{1,60})\*|“([^”\n]{6,240})”/g)){o+=hlN(s.slice(i,m.index));o+=m[1]!=null?`<mark class="ky">${hlN(m[1])}</mark>`:`<span class="iq">“${hlN(m[2])}”</span>`;i=m.index+m[0].length}return o+hlN(s.slice(i))};
 const hlN=t=>{const s=String(t??'');let o='',i=0;for(const m of s.matchAll(NUMRE)){const pv=s[m.index-1]||'';if(/[\w.-]/.test(pv)&&/\d/.test(m[0][0]))continue;o+=esc(s.slice(i,m.index))+'<b class="nm">'+esc(m[0])+'</b>';i=m.index+m[0].length}return o+esc(s.slice(i))};
-let saved=ls.get('dr_saved',{}),liked=ls.get('dr_liked',{}),seen=ls.get('dr_seen',{}),rev=ls.get('dr_rev',{}),act=ls.get('dr_act',{});
+let saved=ls.get('dr_saved',{}),liked=ls.get('dr_liked',{}),seen=ls.get('dr_seen',{}),rd=ls.get('dr_read',{}),rev=ls.get('dr_rev',{}),act=ls.get('dr_act',{});
 let prof=ls.get('dr_prof',null);if(!prof||typeof prof!='object'||!prof.t)prof={t:{},c:{},fx:{},miss:{},mast:{},deep:{}};
 ['c','fx','miss','mast','deep'].forEach(k=>{if(!prof[k]||typeof prof[k]!='object')prof[k]={}});
 const GOAL=5;
@@ -88,13 +88,16 @@ const tstat=tp=>prof.t[tp]||(prof.t[tp]={v:0,dw:0,s:0,dp:0,r:0,w:0,sk:0});
 function weight(tp){const s=prof.t[tp];if(!s||!s.v)return 1;const avg=s.dw/s.v/1000;
  return Math.max(.6,Math.min(2.4,.6+Math.min(avg,45)/30+(1.5*s.s+s.dp+.5*s.r+.5*s.w)/s.v-.8*s.sk/s.v))}
 const brief=p=>({k:p.key||'',t:String(p.t||'').slice(0,80),tp:p.tp,at:today()});
-let saveT;const persist=()=>{clearTimeout(saveT);saveT=setTimeout(()=>idle(()=>{ls.set('dr_prof',prof);ls.set('dr_seen',seen);ls.set('dr_rev',rev);ls.set('dr_act',act)}),600);sync()};
+let saveT;const persist=()=>{clearTimeout(saveT);saveT=setTimeout(()=>idle(()=>{ls.set('dr_prof',prof);ls.set('dr_seen',seen);ls.set('dr_read',rd);ls.set('dr_rev',rev);ls.set('dr_act',act)}),600);sync()};
 const idle=f=>'requestIdleCallback' in window?requestIdleCallback(f,{timeout:1500}):setTimeout(f,1);
 function trimC(){const ks=Object.keys(prof.c);if(ks.length>500)ks.slice(0,ks.length-500).forEach(k=>delete prof.c[k])}
 function logView(p,ms,fx){if(!p||!p.tp)return;const s=tstat(p.tp);s.v++;s.dw+=Math.min(ms,90000);if(ms<1500)s.sk++;
  const c=prof.c[p.id]||(prof.c[p.id]={...brief(p),d:0,v:0});c.d+=Math.min(ms,90000);c.v++;trimC();
  if(fx){const f=prof.fx[fx]||(prof.fx[fx]={n:0,dw:0});f.n++;f.dw+=Math.min(ms,90000)}persist()}
 function markSeen(p){if(!p||seen[p.id])return;seen[p.id]=today();act[today()]=(act[today()]||0)+1;persist()}
+/* read (Shubham, 18 Dec): a post read to its end, or marked read, leaves the For you list for good; History keeps it by day.
+   seen (above) only means it was on screen a moment. dr_read holds {id: time read}. */
+function markRead(p,on=true){if(!p)return false;const was=!!rd[p.id];if(on){if(was)return false;rd[p.id]=Date.now();markSeen(p)}else{if(!was)return false;delete rd[p.id]}persist();return true}
 const LT=Object.keys(T).filter(k=>!['news','markets','world','poem'].includes(k));
 const AT=['news','world','markets',...LT,'poem'];
 const mkId=(pre,d,p,i)=>pre+':'+(p.key||(d+':'+i));

@@ -2,6 +2,7 @@
 // Every rule that sets a colour gets a twin under html.lt with that colour turned into its light-mode partner:
 // black surfaces become white, light text becomes near-black ink (the X light palette), white glows become soft
 // grey shades, and bright accents are darkened just enough to read on white. Rules without colours are left alone.
+// Text on a fixed bright fill (a yellow pill, a blue chip) keeps its dark-mode colour, white or black, because the fill stays.
 import {readFileSync} from 'node:fs';
 // the colour partners live in the app itself (src/js/00t-theme.js), so the page and this build use one rule
 const here = new URL('../src/js/00t-theme.js', import.meta.url);
@@ -72,13 +73,14 @@ export function light(css) {
     for (const part of parts(head)) {
     const got = [];
     const fills = decls(body).map(x => x.match(/^\s*(background(-color)?)\s*:(.*)$/s)).filter(Boolean).flatMap(m => m[3].match(COL) || []);
+    const fixed = !decls(body).some(x => /^\s*background(-color)?\s*:.*var\(/s.test(x)); // a fill set by a variable can change in light mode
     const onColour = fills.some(c => { const h = hsl(c); return h && h[3] > .5 && h[1] > .35 && h[2] > .25 && h[2] < .7 });
     for (const x of decls(body)) { const m = x.match(/^\s*(--[\w-]+|[\w-]+)\s*:(.*)$/s); if (!m) continue; const [, prop, val0] = m; const val = val0.trim();
       if (/^animation(-name)?$/.test(prop)) { if (last.get(wrap.join('@') + '|' + part + '|' + fam(prop)) !== ri) continue; let hit = false; const v = val.replace(/[\w-]+/g, w => kf.has(w) ? (hit = true, w + '-lt') : w); if (hit) got.push(prop + ':' + v); continue }
       COL.lastIndex = 0; if (!COL.test(val)) continue; COL.lastIndex = 0;
       const use = prop.startsWith('--') ? (/^--(fg|tx|mu|ac|up|dn|ink|text|txt|sub|dim|hlx|rlx|t\d|c\d)\b/.test(prop) ? 'fg' : 'bg') : useOf(prop);
       if (last.get(wrap.join('@') + '|' + part + '|' + fam(prop)) !== ri) continue;
-      got.push(prop + ':' + val.replace(COL, c => { const h = hsl(c); return onColour && use == 'fg' && h && h[2] > .9 ? c : swap(c, use) })) }
+      got.push(prop + ':' + val.replace(COL, c => { const h = hsl(c); return onColour && use == 'fg' && h && (h[2] > .9 || (h[2] < .1 && fixed)) ? c : swap(c, use) })) }
     const sc = scope(part);
     if (got.length && sc.trim()) { let r = sc + '{' + got.join(';') + '}'; for (const w of [...wrap].reverse()) r = w + '{' + r + '}'; out += r }
   } });

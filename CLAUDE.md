@@ -32,7 +32,21 @@ Where things live
   in DAILY-EDITION.md ("Sections" and STEP 4.1), then node tools/build.mjs to rebuild index.html.
 - What a day may hold and how cards draw: docs/DATA-SPEC.md; the timeline card: src/js/16-a-post-in-the-timeline.js;
   the full story: src/js/17-*.js and 20-full-page.js; pictures: 09k-kit-composed-pictures.js, 15-*.js; charts:
-  10-chart-forms.js; the offline copy: sw.js (its version V, now dr-v12).
+  10-chart-forms.js; the offline copy: sw.js (its version V, now dr-v12). The card's picture is drawn by
+  SC.line in src/js/15t-line-kit.js (lineFor turns a card into it); every card's `see` line and its chart or
+  diagram live there (DATA-SPEC 6.7), and check_day.py see_room must match the room it gives `see`.
+- Seeing pictures without a browser: node scripts/picture_sheet.cjs DAY_OR_FILE [OUT_DIR] (needs jsdom; PNG sheets
+  also need @resvg/resvg-js, npm i --no-save jsdom @resvg/resvg-js). The app's code is wrapped in one block, so
+  nothing in it is global: a script that needs an app function reaches it through a globalThis hook in
+  src/js/24z-vocab.js (DR_VOCAB, DR_PICTURE). Add a hook there rather than copying app code into a script.
+- A new card field needs two places in the app, not one: the code that draws it, and san() in
+  src/js/13-ranking…js, which keeps only the fields it names when a day loads and silently drops the rest.
+  scripts/vocab.json cardFields lists what san() keeps, and check_day.py fails a day (from 19 Dec) that uses
+  any other field. A picture test that feeds raw day JSON to DR_PICTURE skips san(), so also check a field
+  shows in the loaded feed.
+- Read and seen: a post opened past 1.5 seconds in focus is "seen" (dr_seen); a post read to its end or marked
+  read is "read" (dr_read). Home shows only unread posts, shuffled once per app open; History shows every post by
+  day with a Read badge. src/js/12-overlays…js (markSeen, markRead), 18-what-goes-in-each-list.js (compose).
 - Publishing: .github/workflows/import-day.yml runs scripts/import_day.py; a day file sent as a pull request is
   checked by check-day-pr.yml; a rehearsal by rehearse-day.yml; the spoken briefing:
   .github/workflows/briefing.yml runs scripts/make_briefing.py; checks on every push to main: checks.yml.
@@ -45,7 +59,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never
@@ -105,7 +119,10 @@ data/ by hand: every fix is a new commit.
   must still pass), commit only the changes under data/ with the message "Correct day DATE: what changed", push
   to main and confirm "Checks". Then remake that day's spoken briefing: run "Make the spoken briefing" by hand
   with that date (gh api -X POST repos/Shubhamm73/sutras/actions/workflows/briefing.yml/dispatches -f ref=main
-  -f inputs[date]=DATE). Today's edition can instead be redone the normal way (DAILY-EDITION "Redo of today").
+  -f inputs[date]=DATE). If the correction leaves every card's `listen` part and the day's spoken words exactly as
+  they were (for example it only adds `see` or a chart), the briefing is still right: put its files back with
+  git checkout -- data/audio/ before you commit instead of remaking it (that costs the owner's Gemini key).
+  Today's edition can instead be redone the normal way (DAILY-EDITION "Redo of today").
 - The spoken briefing failed: run "Make the spoken briefing" by hand with the date, as above. The day still shows
   without it.
 
