@@ -224,10 +224,10 @@ const lPoemMotif=o=>{const m=String(o.m||'').toLowerCase(),T=(o.words||'').toLow
  return LPOEM[m]?m:/diya|deep|lamp|lau|flame|candle/.test(T)?'lamp':/sun|light|din\b|subah|morning/.test(m+' '+T)?'sun':/moon|chaand|chand/.test(m+' '+T)?'moon':/star|tare|night|raat/.test(m+' '+T)?'stars':/heart|dil|love|prem|ishq/.test(m+' '+T)?'heart':/phone|call/.test(m+' '+T)?'phone':/cloud|rain|bird|sky|baadal/.test(m+' '+T)?'cloud':'waves'};
 
 /* ---- the picture's point (see, DATA-SPEC 6.7): what a reader takes from the picture, in one plain sentence ---- */
-const lSee=(t,x,y,w,max,fs,d)=>{const L=lWrap('',fs,w,max),lh=Math.round(fs*1.28);
- return {h:L.length*lh,s:L.map((u,i)=>lT(x,y+i*lh,u,{fs,fw:700,a:'start',mw:w})).join('')}};
-/* the see line is drawn still, not faded in: a fading text block repaints the whole picture every frame while a story
-   slides in or the feed scrolls (Tap lag measured it), and the sentence is there to be read, not watched */
+const lSee=(t,x,y,w,max,fs)=>{const L=lWrap(t||'',fs,w,max),lh=Math.round(fs*1.28);
+ return {h:L.length*lh,s:L.length?`<text class="see" text-anchor="start" font-weight="700" fill="var(--fg)" font-family="${LFF}">${L.map((u,i)=>{u=unmk(u);return `<tspan x="${l1(x)}" y="${l1(y+i*lh)}" font-size="${aFs(u,fs,w,LFF)}">${ae(u)}</tspan>`}).join('')}</text>`:''}};
+/* the see line is one still text, not a fade per line: a fading or restyled text block makes the picture lay its text out
+   again, which Tap lag measured on every story open and close (the covered feed's pause rule skips .see for that reason) */
 
 /* ---- one picture ---- */
 SC.line=o=>{const hero=o.vb==HERO_VB,top=hero?-40:0,H=hero?240:200,dy=hero?-20:0,s=hsh(o.id||o.cap||'x'),flip=o.k!='lesson'&&o.k!='poem'&&s%3==1;
