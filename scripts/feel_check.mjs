@@ -452,6 +452,54 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     await wide('after all of it');
     for (const e of errs) problems.push(`home ${name}: ${e}`);
     await ctx.close(); } }
+/* The last mockup promises (18 Dec night): pacing on For you, Calm motion, the reading line on a long story, Start a rabbit
+   hole and Ideas map on Explore, and saved trails, at phone, tablet landscape and laptop; nothing may scroll sideways */
+for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'tablet-landscape', true], [1280, 800, 'laptop', false]]) {
+  const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
+  await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}})()`);
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  const E = (f, a) => page.evaluate(f, a), S = k => page.screenshot({path: path.join(OUT, `${name}-47-${k}.jpg`), type: 'jpeg', quality: 62, scale: 'css'});
+  const wide = async what => { const o = await E(() => document.documentElement.scrollWidth - innerWidth); if (o > 1) problems.push(`finish ${name} ${what}: the page runs ${o}px past the screen sideways`); };
+  await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(2500);
+  const pc = await E(() => { const P = window.DR_PACE ? window.DR_PACE() : null; if (!P) return null; const e = P.findIndex(x => x[3]), L = P.slice(0, e < 0 ? P.length : e); let r = 0, g = 0, l = 0;
+    for (let i = 0; i < L.length; i++) { if (!L[i][1]) l++; if (i >= 2 && L[i][1] && L[i - 1][1] && L[i - 2][1]) r++; if (i >= 1 && L[i - 1][2] && L[i][1]) g++; } return {r, g, l}; });
+  if (!pc) problems.push(`finish ${name}: the pacing hook DR_PACE is missing`);
+  else if (pc.l >= 2) { if (pc.r) problems.push(`finish ${name}: For you shows three hard-news cards in a row ${pc.r} time(s)`); if (pc.g) problems.push(`finish ${name}: hard news follows a sombre story ${pc.g} time(s)`); }
+  await E(() => document.querySelector('[data-f="explore"]').click()); await wait(600);
+  const xs = await E(() => ({n: document.querySelectorAll('.xrh .lk[data-hopen]').length, map: !!document.querySelector('.xmap')}));
+  if (!xs.n) problems.push(`finish ${name}: Explore has no Start a rabbit hole ideas`); if (!xs.map) problems.push(`finish ${name}: Explore has no Ideas map`);
+  await E(() => { const x = document.querySelector('.xrh'); if (x) x.scrollIntoView({block: 'center'}); }); await wait(300); await S('explore'); await wide('on Explore');
+  if (xs.n) { await E(() => document.querySelector('.xrh .lk').click()); await wait(900);
+    if (!(await E(() => !!document.querySelector('.dp.open .dhd .rdl')))) problems.push(`finish ${name}: a story has no reading line`);
+    const rl = await E(() => new Promise(res => { const b = document.querySelector('.dp.open .dbody'); if (!b) return res(null); const long = b.scrollHeight > b.clientHeight * 2.5; b.scrollTop = (b.scrollHeight - b.clientHeight) / 2;
+      setTimeout(() => { const l = document.querySelector('.dp .rdl'); res({long, on: document.querySelector('.dp').classList.contains('rlong'), t: l ? getComputedStyle(l).transform : ''}); }, 400); }));
+    if (rl && rl.long && !rl.on) problems.push(`finish ${name}: the reading line does not show on a long story`);
+    if (rl && rl.long && !/matrix\(0\.[3-7]/.test(rl.t)) problems.push(`finish ${name}: halfway down a long story the reading line reads ${rl.t}`);
+    const lw = await E(() => { const p = document.querySelector('.dp.open .dbody .lvt'); if (!p) return 0; const fs = parseFloat(getComputedStyle(p).fontSize); return p.getBoundingClientRect().width / (fs * 0.5); });
+    if (W >= 1024 && lw > 80) problems.push(`finish ${name}: story lines are about ${Math.round(lw)} letters wide, more than about 65`);
+    await S('reading-line'); await wide('in a story');
+    const wk = await E(() => { const w = document.querySelector('.dp.open .wlk[data-wk]'); if (!w) return 0; w.click(); return 1; });
+    if (!wk) console.log(`NOTE finish ${name}: the opened idea has no Wander on`);
+    else { await wait(1200); const sv = await E(() => { const b = document.querySelector('.dp.open .wts'); if (!b) return null; b.click(); return JSON.parse(localStorage.getItem('dr_trails') || '[]').length; });
+      if (sv === null) problems.push(`finish ${name}: the trail bar has no Save trail`); else if (sv !== 1) problems.push(`finish ${name}: Save trail kept ${sv} trails, not 1`);
+      await S('trail'); await wide('with the trail bar');
+      await E(() => history.back()); await wait(500); await E(() => history.back()); await wait(700); } }
+  await E(() => { const m = document.querySelector('.xmap'); if (m) m.click(); }); await wait(600);
+  if (!(await E(() => { const t = document.querySelector('.ytabs [data-yt="map"]'); return !!t && (t.getAttribute('aria-selected') == 'true' || !!document.querySelector('.kmb')); }))) problems.push(`finish ${name}: Ideas map did not open You, Map`);
+  await E(() => document.querySelector('.ytabs [data-yt="saved"]').click()); await wait(500);
+  if (await E(() => JSON.parse(localStorage.getItem('dr_trails') || '[]').length)) {
+    if (!(await E(() => document.querySelectorAll('.trls .trlw').length))) problems.push(`finish ${name}: You, Saved does not list the saved trail`);
+    else { await S('trails'); await wide('on Saved with a trail'); const t0 = await E(() => new Promise(res => { const t = performance.now(); document.querySelector('.trlw').click(); requestAnimationFrame(() => requestAnimationFrame(() => res(performance.now() - t))); }));
+      if (t0 > 250) problems.push(`finish ${name}: opening a saved trail took ${Math.round(t0)} ms`); await wait(800);
+      if (!(await E(() => document.querySelectorAll('.dp.open .wtr [data-wt]').length))) problems.push(`finish ${name}: a saved trail opened without its trail bar`);
+      await E(() => history.back()); await wait(500); await E(() => history.back()); await wait(700); } }
+  await E(() => document.querySelector('.ytabs [data-yt="set"]').click()); await wait(500);
+  const cm = await E(() => { const b = document.querySelector('[data-set="cm"]'); if (!b) return null; b.click(); return {on: document.documentElement.classList.contains('cm'), kept: !!(JSON.parse(localStorage.getItem('dr_set') || '{}').cm)}; });
+  if (!cm) problems.push(`finish ${name}: Settings has no Calm motion switch`); else if (!cm.on || !cm.kept) problems.push(`finish ${name}: Calm motion did not switch on and stay on`);
+  else { await page.reload({waitUntil: 'networkidle'}); await wait(1500); if (!(await E(() => document.documentElement.classList.contains('cm')))) problems.push(`finish ${name}: Calm motion was off again after a reload`); }
+  await S('calm'); await wide('after all of it');
+  for (const e of errs) problems.push(`finish ${name}: ${e}`);
+  await ctx.close(); }
 await browser.close(); server.close();
 let miss = 0;
 for (const r of results) { const bad = r.p95 > 34 || r.slow > 0.15; if (bad) miss++;

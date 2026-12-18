@@ -291,6 +291,11 @@ whether the page truly says it; the reviewer and the writer's own read decide th
   For you for good and lives in History under its day. News, markets and world stories never carry over as their own
   post; a follow-up chip on a newer card still opens the earlier story. Read state is per person: on the device when
   signed out, synced when signed in. **[checked by feel_check]**
+- Pacing: For you never shows three hard-news cards in a row, and hard news never follows a Sombre story; so a day
+  needs lighter cards to place between them, and every card's `tone` must be honest. **[checked by feel_check]**
+- Explore offers rabbit holes to start and the Ideas map; long stories show a reading line; story text keeps to about
+  65 letters a line on a wide screen; trails can be saved and walked again; Calm motion stops every loop and stays
+  on after a reload. None of it may scroll sideways. **[checked by feel_check]**
 
 ## 11. Good and bad, by example
 

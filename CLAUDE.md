@@ -58,6 +58,9 @@ Where things live
 - For you's filter chips, The thread, Back again, the big-number, question, quote and glossed-verse looks and the
   Wait, what? facts (`wow`, DATA-SPEC 3.9): src/js/24yi-home.js with src/css/30h-home.css; check_day.py check_wow
   (WOW_FROM).
+- Pacing on For you (no three hard-news cards in a row, lighter after Sombre): src/js/24yhp-pace.js, with the
+  DR_PACE hook in 24z-vocab.js. Calm motion, the reading line, Start a rabbit hole and Ideas map on Explore, saved
+  trails (dr_trails) and the laptop line length: src/js/24yj-finish.js with src/css/30j-finish.css (DATA-SPEC 3.4).
 - Both sides (`sides`, DATA-SPEC 3.5) and series (`arc`, 3.6): src/js/24ya-sides-series.js with
   src/css/30a-sides-series.css; check_day.py check_sides and check_arcs (SIDES_FROM, ARC_FROM).
 - The map of what was read (You, Map), Your week in ideas (the Sunday card) and Share as a picture:

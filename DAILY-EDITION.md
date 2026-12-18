@@ -172,6 +172,8 @@ Tone and respect (QUALITY-RULES 3)
 - tone and mood are honest and agree: grim for deaths, disasters and war; tense for conflict and risk; steady for
   routine; hopeful and upbeat only when the facts are good. Markets mood from the real move, and a market card's
   mood is only up, down or flat (tense and neutral are news moods).
+  The app paces For you by tone (never three hard-news cards in a row, a lighter card after a grim one), so a
+  wrong tone puts the day in the wrong order too.
 - Grim and tense cards: no cheerful scene, sky, pose, prop or motion, soft motion only (defined below), quiet lettering, show the
   response (rescuers, aid), never the hurt. No gore, no jokes, no loaded words, no sides.
 - No person or likeness of a real person in any picture; leaders appear only as a label and a flag.

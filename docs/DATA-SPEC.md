@@ -201,6 +201,15 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   Show me in place, showing `q.o[q.a]` and `q.w`; a Wisdom card with `qt` shows it as a quote with the author from
   `wk`; a verse's words that match its `sk` can be tapped for their meaning. So write `sh`, `r`, `take`, `q.w`, `qt`
   and `sk` to stand alone.
+- Pacing (src/js/24yhp-pace.js): For you never shows three hard-news cards in a row (a news or world story whose tone
+  is not good news or hopeful), and after a Sombre story the next card is a lighter one; lighter cards are pulled
+  forward, nothing is dropped, and the cards carried from earlier days keep their order. So set `tone` honestly: it
+  decides the order as well as the label.
+- Explore shows Start a rabbit hole (up to four unread ideas, each with at least two ideas leading on from it through
+  the links of 9.2 and its topic) and Ideas map (opens You, Map). A story longer than about two and a half screens
+  has a thin reading line under its top bar; on a wide screen story text keeps to about 65 letters a line. Save trail
+  on the trail bar keeps the ideas walked through (dr_trails, synced when signed in) and You, Saved lists them under
+  Trails. You, Settings has Calm motion: pictures draw once and then stay still, nothing loops (src/js/24yj-finish.js).
 
 ### 3.5 Both sides: `sides` (from 19 Dec, checked)
 
