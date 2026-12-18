@@ -261,6 +261,19 @@ for (const [W, H] of SIZES) {
                   const hitAt = x => document.elementsFromPoint(x, y).length;
                   return `dpr ${devicePixelRatio}; vv ${visualViewport && visualViewport.width}x${visualViewport && visualViewport.scale}; html ${f(document.documentElement)}; body ${f(document.body)}; col ${f(document.querySelector('.col'))}; dp ${f(document.querySelector('.dp.open'))}; dbody ${f(document.querySelector('.dp.open .dbody'))}; bar ${f(document.querySelector('.dp.open .prog'))}; hits at 370/374/374.25/374.5/380: ${[370, 374, 374.25, 374.5, 380].map(hitAt).join('/')}`; }, clip.y + (ys[0] || 0) + 0.5);
                 console.log(`OVER-BAR-GEO ${geo}`);
+                /* which part of the section makes the difference: hide one child at a time and look at the same pixels */
+                const kids = await s.evaluate(sec => { const c = getComputedStyle(sec), r = sec.getBoundingClientRect();
+                  return {me: `section ${r.top.toFixed(2)}-${r.bottom.toFixed(2)} bg ${c.backgroundColor} sh ${c.boxShadow} ol ${c.outlineStyle} ${c.outlineWidth} tf ${c.transform} pos ${c.position} z ${c.zIndex} wc ${c.willChange} ct ${c.contain} cv ${c.contentVisibility}`,
+                    n: sec.children.length, list: [...sec.children].map(e => { const r = e.getBoundingClientRect(), k = getComputedStyle(e); return `${e.tagName.toLowerCase()}.${String(e.className).split(' ')[0]} ${r.top.toFixed(1)}-${r.bottom.toFixed(1)} ${r.left.toFixed(1)}-${r.right.toFixed(1)} sh ${k.boxShadow} tf ${k.transform} pos ${k.position}`; })}; });
+                const culprit = [];
+                for (let k = 0; k < Math.min(kids.n, 12); k++) {
+                  await s.evaluate((sec, k) => sec.children[k].style.visibility = 'hidden', k);
+                  const a3 = PNG.sync.read(await page.screenshot({clip}));
+                  await s.evaluate((sec, k) => sec.children[k].style.visibility = '', k);
+                  let d = 0; for (let q = 0; q < a1.data.length; q += 4) if (Math.abs(a1.data[q] - a3.data[q]) + Math.abs(a1.data[q + 1] - a3.data[q + 1]) + Math.abs(a1.data[q + 2] - a3.data[q + 2]) > 24) d++;
+                  culprit.push(`${k}:${d}`);
+                }
+                console.log(`OVER-BAR-KIDS ${kids.me}\n    children: ${kids.list.join(' | ')}\n    pixels changed when each child is hidden: ${culprit.join(' ')}`);
                 console.log(`OVER-BAR-HIT shown:\n    ${await probe(false)}\n  hidden:\n    ${await probe(true)}`);
                 const tagd = `over-bar-${String(n).padStart(2, '0')}-${off}`;
                 for (const [nm, a] of [['a', a1], ['b', a2]]) fs.writeFileSync(path.join(dir, `${tagd}-${nm}.png`), PNG.sync.write(a));
