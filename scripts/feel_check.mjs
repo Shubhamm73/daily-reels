@@ -113,7 +113,8 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
     await E(() => history.back()); await wait(900);
     const bk = await E(() => ({open: document.querySelector('.dp').classList.contains('open'), id: document.querySelector('.dp').dataset.id}));
     if (!bk.open || bk.id !== id0) problems.push(`${name}: back did not step back along the trail`);
-    await E(() => history.back()); await wait(900);
+    /* with the story already shut, Back would leave the app and end the check, so only step back while it is open */
+    if (bk.open) { await E(() => history.back()); await wait(900); }
     if (await E(() => document.querySelector('.dp').classList.contains('open'))) problems.push(`${name}: back at the start of the trail did not close the story`);
   });
   /* item 105: the ⋯ sheet, Not for me with Undo, and a peek on an idea inside a story */
