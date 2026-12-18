@@ -183,7 +183,8 @@ Nothing new goes in a day file for these; they reuse fields already described, s
 - You keeps its settings (text size, reading level, light mode, sound, calmer after 10 pm, install, Fresh install and
   the account) in a tab of their own, the last one, drawn as a cog with no word, so Saved, Liked, Notes and
   Highlights start right under the tabs. Nothing in the app scrolls sideways: a story's buttons share its width, each
-  an icon over a short word. src/js/24yg-fit.js, src/css/30f-fit.css.
+  an icon over a short word. You's tabs sit in a grid of four, two rows, every label whole. A story's part tabs that don't fit one row wrap as chips
+  and no longer stick to the top. src/js/24yg-fit.js, src/css/30f-fit.css.
 
 - Unread lessons and poems from earlier days stay on For you until read (18 Dec, app only): after today's posts,
   under "Still unread from earlier days", newest day first, each card's time reading "From 17 Dec". News, markets

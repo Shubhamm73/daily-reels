@@ -83,8 +83,9 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   /* nothing runs past the screen sideways: the page, the story, and the story's row of buttons */
   const side = async (what) => { const o = await E(() => { const d = document.querySelector('.dp.open .dbody'), a = d && d.querySelector('.dacts'), vw = innerWidth, sc = document.scrollingElement;
       const r = a ? Math.max(...[...a.children].map(b => b.getBoundingClientRect().right)) - d.getBoundingClientRect().right : 0;
-      return {page: Math.max(sc.scrollWidth - vw, document.body.scrollWidth - vw), story: d ? d.scrollWidth - d.clientWidth : 0, row: r}; });
-    if (o.page > 1 || o.story > 1 || o.row > 1) problems.push(`${name} ${what}: runs past the screen sideways (page ${o.page}px, story ${o.story}px, buttons ${Math.round(o.row)}px)`); };
+      const pg = d && d.querySelector('.prog');
+      return {page: Math.max(sc.scrollWidth - vw, document.body.scrollWidth - vw), story: d ? d.scrollWidth - d.clientWidth : 0, row: r, parts: pg ? pg.scrollWidth - pg.clientWidth : 0}; });
+    if (o.page > 1 || o.story > 1 || o.row > 1 || o.parts > 1) problems.push(`${name} ${what}: runs past the screen sideways (page ${o.page}px, story ${o.story}px, buttons ${Math.round(o.row)}px, part tabs ${o.parts}px)`); };
   await side('a news story');
   await run('story mode', async () => { await tap('.dp .cgo'); await wait(2600); });
   await shot('08-story-mode');
@@ -174,6 +175,9 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   /* the app rows: Fresh install asks for a second tap first (the reload itself is not run here) */
   /* Settings is its own tab on You, drawn as a cog; the lists start right under the tabs */
   if (!(await E(() => { const t = document.querySelector('.ytabs [data-yt="set"]'); if (!t || !t.querySelector('svg')) return false; const r = t.getBoundingClientRect(), p = t.parentElement.getBoundingClientRect(); return r.right <= p.right + 1 && r.left >= p.left - 1 && !document.querySelector('.you .setr'); }))) problems.push(`${name}: You has no cog tab in view at the end of its tabs, or settings still sit above the lists`);
+  /* every tab on You shows whole, with no sideways scroll in the tab row (his ask, 18 Dec night) */
+  { const yt = await E(() => { const r = document.querySelector('.ytabs'); if (!r) return null; const R = r.getBoundingClientRect(); return {over: r.scrollWidth - r.clientWidth, cut: [...r.children].filter(b => { const x = b.getBoundingClientRect(); return x.left < R.left - 1 || x.right > R.right + 1 || b.scrollWidth > b.clientWidth + 1; }).map(b => b.textContent.trim() || b.dataset.yt)}; });
+    if (yt && (yt.over > 1 || yt.cut.length)) problems.push(`${name}: You's tabs scroll sideways or cut ${yt.cut.join(', ') || 'a label'} short`); }
   await E(() => { const b = document.querySelector('[data-yt="set"]'); b && b.click(); }); await wait(700); await shot('15a-you-settings');
   if (!(await E(() => !!document.querySelector('.yset [data-set="lt"]')))) problems.push(`${name}: the cog tab on You does not show the settings`);
   { const r = await E(() => { const b = document.querySelector('[data-app="fresh"]'); if (!b) return null; b.scrollIntoView({block: 'center'}); const t0 = b.querySelector('small').textContent; b.click(); return {t0, t1: b.querySelector('small').textContent, inst: !!document.querySelector('[data-app="inst"]')}; });

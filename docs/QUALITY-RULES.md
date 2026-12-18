@@ -299,6 +299,8 @@ whether the page truly says it; the reviewer and the writer's own read decide th
 - A story left half-read comes back under Pick up where you left off and opens where it was left; the ⋯ sheet says
   why the card is on For you; on a laptop the j, k and o keys move through and open cards. **[checked by feel_check]**
 - The installed app's shortcuts (Listen, Saved, Search) open their place and leave a clean address. **[checked by feel_check]**
+- Nothing in the app scrolls sideways at phone, tablet or laptop size: not the page, not a story's buttons or its part
+  tabs, not You's tabs, and every tab label shows whole. **[checked by feel_check]**
 
 ## 11. Good and bad, by example
 

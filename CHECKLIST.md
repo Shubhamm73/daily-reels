@@ -233,6 +233,9 @@ Built in this order, each part live only after its checks pass: layout and rabbi
 
 - [ ] 123. Upgrade beyond the mockup: app shortcuts. Press and hold the installed Sutras icon for Listen to today, Saved posts or Search (manifest shortcuts, ./?go=). The offline copy moves to dr-v15 so installed apps pick up the new manifest. Checked by feel_check on laptop (?go=saved opens You, Saved; ?go=search opens Search).
 
+- [ ] 124. Polish: You's tabs (Saved, Liked, Notes, Highlights, Map, Your mix, the cog) sat in one row that scrolled sideways on a phone, cutting Highlights to "Highl". Now a grid of four in two rows, every label whole, at every size. feel_check fails if the row scrolls or a label is cut.
+- [ ] 125. Polish: a story's part tabs (What happened, What to watch, Wander on...) scrolled sideways on a phone and cut the last one short. When they don't fit one row they now wrap as chips and stop sticking to the top; the reading line still shows how far you are. feel_check fails if they scroll sideways. Also: Markets now on the laptop's right column was drawn as an empty box (closing levels live only in the snapshot card now); it now shows only when it has something to list.
+
 ## Every promise, one by one (his ask, 18 Dec night: "create a checklist so you don't miss anything")
 Checked against the mockup (mockup-flow/, both rounds), its "What's cut, what's new" page, the ten extra ideas and his asks on 18 Dec. Live = on the site now; Tonight = built and checked on the work branch, going live in tonight's release (ticked once it is live); Dropped or Skipped = his call or a rule, with the reason.
 
