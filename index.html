@@ -4893,9 +4893,11 @@ function toggleRead(p,b){const on=!rd[p.id];markRead(p,on);rdBtns(p);hdrStats();
  else toast(on?'Marked as read':'Marked as unread')}
 /* reading to the end of the full story */
 let rdIO=null,rdT=0;
-{const _o=open;open=function(p,how){_o(p,how);rdIO&&rdIO.disconnect();clearTimeout(rdT);if(!p||rd[p.id])return;const t0=performance.now(),body=dp.querySelector('.dbody'),S=dp.querySelectorAll('.dsec'),last=S[S.length-1];if(!body||!last)return;
+/* the watch starts after the slide-in, so opening a story does no extra work in the frames that move it */
+{const _o=open;open=function(p,how){_o(p,how);rdIO&&rdIO.disconnect();rdIO=null;clearTimeout(rdT);if(!p||rd[p.id])return;const t0=performance.now();
  const mark=()=>{if(state.det!==p||rd[p.id])return;markRead(p);rdBtns(p);rdIO&&rdIO.disconnect()};
- rdIO=new IntersectionObserver(es=>{const e=es[es.length-1];clearTimeout(rdT);if(!e.isIntersecting)return;const left=READ_MS-(performance.now()-t0);if(left<=0)mark();else rdT=setTimeout(mark,left)},{root:body,threshold:.5});rdIO.observe(last)}}
+ rdT=setTimeout(()=>{if(state.det!==p||rd[p.id])return;const body=dp.querySelector('.dbody'),S=dp.querySelectorAll('.dsec'),last=S[S.length-1];if(!body||!last)return;
+  rdIO=new IntersectionObserver(es=>{const e=es[es.length-1];clearTimeout(rdT);if(!e.isIntersecting)return;const left=READ_MS-(performance.now()-t0);if(left<=0)mark();else rdT=setTimeout(mark,left)},{root:body,threshold:.5});rdIO.observe(last)},700)}}
 {const _c=closeP;closeP=function(silent){const p=state.det;rdIO&&rdIO.disconnect();clearTimeout(rdT);_c(silent);if(p&&rd[p.id]&&state.f==='all'&&LIST.some(x=>x.id===p.id))setTimeout(()=>{if(!state.det)dropCard(p)},420)}}
 /* a new order when the app comes back after a long time away, if the reader is near the top */
 {let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}
