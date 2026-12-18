@@ -211,7 +211,9 @@ for (const [W, H] of SIZES) {
                 const r = sec.getBoundingClientRect(), b = bar.getBoundingClientRect();
                 sc.scrollTop += r.top - b.bottom + Math.min(r.height * off, 400);
                 const b2 = bar.getBoundingClientRect();
-                return b2.height < 4 ? null : {x: Math.max(0, b2.left), y: Math.max(0, b2.top), width: Math.min(innerWidth, b2.right) - Math.max(0, b2.left), height: b2.height};
+                /* whole pixels only, inside the bar: a picture taken from half a pixel blends that pixel with what lies beside the bar */
+                const x0 = Math.ceil(Math.max(0, b2.left)), y0 = Math.ceil(Math.max(0, b2.top)), x1 = Math.floor(Math.min(innerWidth, b2.right)), y1 = Math.floor(b2.bottom);
+                return y1 - y0 < 4 ? null : {x: x0, y: y0, width: x1 - x0, height: y1 - y0};
               }, off);
               if (!clip) continue;
               await page.waitForTimeout(60);
