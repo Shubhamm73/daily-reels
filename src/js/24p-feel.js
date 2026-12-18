@@ -271,8 +271,8 @@ function ctxRestore(){const c=ls.get('dr_ctx',null);if(!c||c.d!==state.data.date
 function skelPosts(n){let h='';for(let i=0;i<n;i++)h+=`<div class="skp" aria-hidden="true"><i class="sa"></i><div><i class="s1"></i><i class="s2"></i><i class="s3"></i>${i%2?'':'<i class="sf"></i>'}</div></div>`;return h}
 
 /* ---- the end of For you: a calm moment with a one-line recap of the day ---- */
-function caughtUp(list,sub){const r=act[today()]||0,n=list.length,w=weekDots().filter(x=>x.on).length,k={};for(const p of list){const x=p._k||'news';k[x]=(k[x]||0)+1}
- const parts=[['news','news'],['markets','markets'],['world','world'],['lessons','lessons'],['poems','poems']].filter(([x])=>k[x]).map(([x,l])=>k[x]+' '+l);
+function caughtUp(list,sub){const r=act[today()]||0,n=list.length,w=weekDots().filter(x=>x.on).length,k={};let cy=0;for(const p of list){if(CY.has(p.id)){cy++;continue}const x=p._k||'news';k[x]=(k[x]||0)+1}
+ const parts=[['news','news'],['markets','markets'],['world','world'],['lessons','lessons'],['poems','poems']].filter(([x])=>k[x]).map(([x,l])=>k[x]+' '+l);if(cy)parts.push(cy+' from earlier days');
  return `<div class="cup" role="note"><i class="cupi">${ic('chk')}</i><b>You’re all caught up</b><p>${esc(parts.join(' · '))}${r?` · you read ${r} today`:''}${w>1?` · ${w} days this week`:''}</p><span>${esc(sub)}</span></div>`}
 
 /* after each list is drawn: fresh dots */

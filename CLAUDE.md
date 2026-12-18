@@ -50,8 +50,9 @@ Where things live
 - Reading levels (DATA-SPEC 3.3): `rl` {s, x} beside `b`; the app side is src/js/15v-levels.js (bOf, the level
   of a card) and 24v-levels.js (the switch on a card's page, the default under You); checked by check_levels.
 - Read and seen: a post opened past 1.5 seconds in focus is "seen" (dr_seen); a post read to its end or marked
-  read is "read" (dr_read). Home shows only unread posts, shuffled once per app open; History shows every post by
-  day with a Read badge. src/js/12-overlays…js (markSeen, markRead), 18-what-goes-in-each-list.js (compose).
+  read is "read" (dr_read). Home shows only unread posts, shuffled once per app open, then every unread lesson
+  and poem from earlier days ("From 17 Dec"; never news); History shows every post by day with a Read badge.
+  src/js/12-overlays…js (markSeen, markRead), 18-what-goes-in-each-list.js (compose, CY), 24yh-carry.js.
 - The ⋯ sheet, Not for me (dr_hid), underlined ideas in a story, Remember this?, the end of For you and calmer
   after 10 pm: src/js/24y-more.js (DATA-SPEC 3.4); scripts/feel_check.mjs taps each of them.
 - Both sides (`sides`, DATA-SPEC 3.5) and series (`arc`, 3.6): src/js/24ya-sides-series.js with

@@ -34,7 +34,7 @@ const tselB=()=>{const l=tlimGet();return `<div class="tsel" role="group" aria-l
    time limit ends the list early at a good place to stop */
 {const _c=compose;compose=function(){const r=_c();if(state.f!=='all')return r;XSET.clear();
  const off=p=>p.tp&&mixOf(p.tp)=='off';r.list=r.list.filter(p=>!off(p));r.seenL=r.seenL.filter(p=>!off(p));
- const fixed=p=>p._rev||(typeof TZ!='undefined'&&p.id===TZ.id)||(p.v&&p.v.k=='snapshot');
+ const fixed=p=>CY.has(p.id)||p._rev||(typeof TZ!='undefined'&&p.id===TZ.id)||(p.v&&p.v.k=='snapshot');
  const idx=[],mv=[];r.list.forEach((p,i)=>{if(!fixed(p)){idx.push(i);mv.push(p)}});
  if(mv.length>1){const W=mv.map(p=>p.tp?mixW(p.tp)||1:1),avg=W.reduce((a,b)=>a+b,0)/W.length||1;
   const ord=mv.map((p,i)=>[p,(i+1)*avg/W[i],i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);

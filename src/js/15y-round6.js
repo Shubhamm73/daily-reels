@@ -70,8 +70,11 @@ function fwdOf(p){if(!p||!p.key||!p.d)return null;let best=null;for(const q of K
 function fuTag(p){if(!p.fu)return '';const m=fuMine(p);
  return `<button class="fu" data-fu="${esc(p.fu.d+'|'+p.fu.k)}">${aic('up')}<span>${m?`Update on a story you ${m}`:`Follows ${esc(dayName(p.fu.d))}’s story`}</span></button>`}
 function fwdTag(p){const q=fwdOf(p);if(!q)return '';return `<button class="fu fwd${seen[q.id]?'':' new'}" data-go="${esc(q.id)}">${aic('spark')}<span>${seen[q.id]?'Update':'New update'} · ${esc(dayName(q.d))}</span></button>`}
-function fuBanners(p){const q=fwdOf(p),b=p.fu?fuFind(p.fu.d,p.fu.k):null;let h='';
- if(b)h+=`<button class="fuban" data-go="${esc(b.id)}">${aic('up')}<span><small>The story so far · ${esc(dayName(b.d))}</small><b>${esc(b.t)}</b></span></button>`;
+/* the whole story so far: walk back up to four earlier parts, oldest first, each a row to open (18 Dec) */
+function fuChain(b){const c=[];let x=b;while(x&&c.length<4&&!c.includes(x)){c.unshift(x);x=x.fu?fuFind(x.fu.d,x.fu.k):null}return {c,more:!!x}}
+function fuBanners(p){const q=fwdOf(p),b=p.fu?fuFind(p.fu.d,p.fu.k):null;let h='';const ch=b?fuChain(b):{c:[]};
+ if(ch.c.length>1)h+=`<div class="fuch" role="group" aria-label="The story so far"><small>${aic('up')}The story so far · ${ch.c.length} earlier parts${ch.more?', and more before':''}</small>${ch.c.map((x,i)=>`<button class="fucr${i==ch.c.length-1?' last':''}" data-go="${esc(x.id)}"><i>${esc(dayName(x.d))}</i><b>${esc(x.t)}</b></button>`).join('')}</div>`;
+ else if(b)h+=`<button class="fuban" data-go="${esc(b.id)}">${aic('up')}<span><small>The story so far · ${esc(dayName(b.d))}</small><b>${esc(b.t)}</b></span></button>`;
  else if(p.fu)h+=`<button class="fuban" data-fu="${esc(p.fu.d+'|'+p.fu.k)}">${aic('up')}<span><small>The story so far</small><b>Open ${esc(dayName(p.fu.d))}’s card</b></span></button>`;
  if(q)h+=`<button class="fuban fw" data-go="${esc(q.id)}">${aic('spark')}<span><small>What happened next · ${esc(dayName(q.d))}</small><b>${esc(q.t)}</b></span></button>`;
  return h?`<div class="fubans">${h}</div>`:''}

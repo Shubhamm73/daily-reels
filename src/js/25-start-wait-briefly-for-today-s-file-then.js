@@ -21,7 +21,9 @@ setTimeout(()=>{if(!stale()||!navigator.onLine)return;fetch('data/latest.json?t=
  if(pf){profReady=true;if(pf.exists&&!Object.keys(prof.t).length){const t=(pf.data()||{}).topics||{};for(const [k,s] of Object.entries(t))if(AT.includes(k)&&s)prof.t[k]={v:+s.views||0,dw:(+s.sec||0)*1000,s:+s.saves||0,dp:+s.deeper||0,r:+s.right||0,w:+s.wrong||0,sk:+s.skips||0}}}
  if(ix&&ix.exists){const days=(ix.data()||{}).days;if(Array.isArray(days))state.index=days.filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date)).slice(-400).map(x=>({date:x.date}))}
  const d=snap&&snap.exists?clean(snap.data()):null;
- const past=state.index.map(x=>x.date).filter(x=>x!==(d||state.data).date&&x!==state.data.date).sort().reverse().slice(0,7);await Promise.all(past.map(loadDay));try{r6days()}catch(e){}
+ /* the last week always; older days only while one of their lessons or poems is unread (For you carries those) */
+ const past=state.index.map(x=>x.date).filter(x=>x!==(d||state.data).date&&x!==state.data.date).sort().reverse().filter((x,i)=>i<7||!CDONE[x]);
+ for(let i=0;i<past.length;i+=6)await Promise.all(past.slice(i,i+6).map(loadDay));try{cdoneUpdate()}catch(e){}try{r6days()}catch(e){}
  if(newer(d)){if(PG.scrollTop<10&&!state.det){adopt(d);render();rail()}else{pending=d;newp.hidden=false}}
  else if(!state.det&&(state.f=='archive'||PG.scrollTop<10))render(true);
  if(profReady)sync()}catch(e){}})();

@@ -22,6 +22,12 @@ function lists(){const m=known();KN=m;const all=[...m.values()].map(prep);byKey=
  return {m,all,td,news:td.filter(p=>p.tp=='news'),mk:td.filter(p=>p.tp=='markets'),wd:td.filter(p=>p.tp=='world'),learn:all.filter(p=>(p.q||p.tp=='poem'||p._tl)&&!aside(p))}}
 /* saved posts, the one saved most recently first (each save keeps its own time) */
 const savedList=all=>marked(saved,all);
+/* posts carried over from an earlier edition into today's For you (compose fills it); a day whose lessons and poems are
+   all read is remembered on this device (dr_cdone) so the app stops fetching it at every open */
+const CY=new Set(),CDONE=ls.get('dr_cdone',{});
+const cyDay=d=>{const m=/^\d{4}-(\d\d)-(\d\d)$/.exec(d||'');return m?(+m[2])+' '+MON[+m[1]-1]:''};
+function cdoneUpdate(){const t0=state.data.date||today();let ch=0;for(const [d,day] of Object.entries(state.days)){if(!day||d>=t0||CDONE[d])continue;
+  const P=dayPosts(day).filter(p=>!p._tl&&!['news','markets','world'].includes(p.tp));if(P.length&&P.every(p=>rd[p.id])){CDONE[d]=1;ch=1}}if(ch)ls.set('dr_cdone',CDONE)}
 /* the You page (top-bar person icon): one tab per list kept on this device. To add a section later, add a row here. */
 const YOU_TABS=[['saved','Saved','mark',null],['liked','Liked','heartf',null]];
 /* Settings sits in its own tab, drawn as a cog (24yg-fit.js adds it last), so the lists start right under the tabs */
@@ -52,8 +58,15 @@ function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let he
      come only while never opened, after today's (so the list does not fill with every day's lessons) */
   const tdi=new Set(Lx.td.map(p=>p.id)),mU=mk.filter(unread),snap=mU.filter(p=>p.v&&p.v.k=='snapshot');
   const q={N:mineFirst(shuf(news.filter(unread))),W:mineFirst(shuf(wd.filter(unread))),M:[...snap,...shuf(mU.filter(p=>!snap.includes(p)))],R:due.filter(unread),
-   L:[...shuf(learn.filter(p=>tdi.has(p.id)&&unread(p)&&!rev[p.id])),...shuf(learn.filter(p=>!tdi.has(p.id)&&!p._tl&&fresh(p)&&unread(p)&&!rev[p.id]))]};
+   L:shuf(learn.filter(p=>tdi.has(p.id)&&unread(p)&&!rev[p.id]))};
   const pat='NLMLNWLRNLMLNWLL';let i=0;while(Object.values(q).some(x=>x.length)){const k=pat[i++%pat.length];if(q[k].length)list.push(q[k].shift())}
+  /* then every unread lesson, verse and poem from earlier editions, newest day first, until it is read (his ask, 18 Dec);
+     news, markets and world stories never carry over (DATA-SPEC 3.4). The built-in starter lessons come last, while
+     never opened. */
+  CY.clear();const t0=state.data.date||today(),old=learn.filter(p=>!tdi.has(p.id)&&!p._tl&&p.d&&p.d<t0&&unread(p)&&!rev[p.id]),byD={};
+  for(const p of old)(byD[p.d]=byD[p.d]||[]).push(p);
+  for(const d of Object.keys(byD).sort().reverse())for(const p of shuf(byD[d])){CY.add(p.id);list.push(p)}
+  list.push(...shuf(learn.filter(p=>!tdi.has(p.id)&&!p._tl&&!p.d&&fresh(p)&&unread(p)&&!rev[p.id])));
   head=listenCard()+(isSun(today())&&state.data.date>=addDays(today(),-1)?digestCard():'')+briefCard(news.filter(unread))+verseCard()}
  return {head,list,seenL,Lx}}
 function archHead(all){const days=[...new Set([state.data.date,...state.index.map(x=>x.date)].filter(Boolean))].sort().reverse();

@@ -261,6 +261,8 @@ Sections
 - News 8 to 10, markets 5 to 7 (first is the eight-tile snapshot), world 0 to 5 (only when something new happened,
   never copied forward), lessons 14 to 18 from 17 Dec (13 to 17 before) with every topic at least once (micro game
   psych pers ethics math cs ai ml philo veda macro fin wis), poems 2 to 3.
+- Lessons and poems stay on For you until each reader reads them, days later if need be ("From 17 Dec"; DATA-SPEC
+  3.4), so write them to read well on any later day: no "today" or "this morning" in a lesson or poem.
 - Lessons, from 17 Dec (DATA-SPEC 4 "Lessons" and 11.4): each teaches one idea fully but briskly, never vague or
   thin, in this order: hook (50 to 109 characters), the idea in plain words (b, 180 to 379, one concrete example),
   how it works step by step (dt.d: p 220 to 460 and 3 or 4 steps in pts), a real example (dt.e, 180 to 460, from

@@ -375,6 +375,34 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
       if (u.origin !== SB || u.searchParams.get('provider') !== 'google' || u.searchParams.get('redirect_to') !== BASE) problems.push(`${name}: Sign in with Google went to ${u.origin}${u.pathname} (redirect ${u.searchParams.get('redirect_to')})`); }
     for (const e of errs) problems.push(`mix ${name}: ${e}`);
     await ctx.close(); } }
+/* unread lessons, verses and poems from earlier days stay on For you under "Still unread from earlier days", each
+   marked "From 17 Dec"; no news, markets or world story carries over; one read in its story is gone after a reload */
+for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'tablet-landscape', true], [1280, 800, 'laptop', false]]) {
+  const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
+  await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}try{localStorage.setItem('dr_kn',JSON.stringify(['x']))}catch(e){}})()`);
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  const E = (f, a) => page.evaluate(f, a);
+  await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(2500);
+  const c = await E(newest => { const feed = document.querySelector('.feedin'), hd = feed && feed.querySelector('.cyhd'), A = [...(feed ? feed.querySelectorAll(':scope > article.post') : [])];
+    const old = A.filter(a => { const m = /^[nm]:(\d{4}-\d\d-\d\d):/.exec(a.dataset.id); return m && m[1] !== newest; }).map(a => a.dataset.id);
+    if (!hd) return {hd: false, old}; const after = A.filter(a => hd.compareDocumentPosition(a) & 4), car = after.filter(a => /^From /.test((a.querySelector('.wh') || {}).textContent || ''));
+    return {hd: true, old, n: car.length, first: car[0] && car[0].dataset.id, when: car[0] && car[0].querySelector('.wh').textContent, news: car.filter(a => /^[nmw]:/.test(a.dataset.id)).map(a => a.dataset.id)}; }, NEWEST);
+  if (c.old.length) problems.push(`carry ${name}: news or markets from an earlier day shows on For you (${c.old.slice(0, 3).join(', ')})`);
+  if (!c.hd) problems.push(`carry ${name}: For you has no "Still unread from earlier days" run, though earlier editions have unread lessons`);
+  else { if (!c.n) problems.push(`carry ${name}: no card under "Still unread from earlier days" says which day it is from`);
+    if (c.news.length) problems.push(`carry ${name}: a news, markets or world story carried over (${c.news.slice(0, 3).join(', ')})`);
+    if (c.when && !/^From \d{1,2} [A-Z][a-z]{2}$/.test(c.when)) problems.push(`carry ${name}: the day label reads "${c.when}", not like "From 17 Dec"`);
+    await E(() => document.querySelector('.cyhd').scrollIntoView({block: 'start'})); await wait(500);
+    await page.screenshot({path: path.join(OUT, `${name}-45-carried.jpg`), type: 'jpeg', quality: 62, scale: 'css'});
+    if (c.first) { await E(id => document.querySelector(`.feedin article.post[data-id="${CSS.escape(id)}"] h3`).click(), c.first); await wait(900);
+      if (!(await E(() => !!document.querySelector('.dp.open .act.rd')))) problems.push(`carry ${name}: a carried post's story has no Read button`);
+      else { await E(() => { const b = document.querySelector('.dp.open .act.rd'); if (b.getAttribute('aria-pressed') !== 'true') b.click(); }); await wait(400); await E(() => history.back()); await wait(700);
+        await page.reload({waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(2500);
+        const st = await E(id => ({on: !!document.querySelector(`.feedin article.post[data-id="${CSS.escape(id)}"]`), rd: id in JSON.parse(localStorage.getItem('dr_read') || '{}')}), c.first);
+        if (!st.rd) problems.push(`carry ${name}: Read on a carried post did not mark it read`);
+        else if (st.on) problems.push(`carry ${name}: a carried post marked read still shows on For you`); } } }
+  for (const e of errs) problems.push(`carry ${name}: ${e}`);
+  await ctx.close(); }
 await browser.close(); server.close();
 let miss = 0;
 for (const r of results) { const bad = r.p95 > 34 || r.slow > 0.15; if (bad) miss++;

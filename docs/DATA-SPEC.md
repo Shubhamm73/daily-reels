@@ -184,6 +184,13 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   Highlights start right under the tabs. Nothing in the app scrolls sideways: a story's buttons share its width, each
   an icon over a short word. src/js/24yg-fit.js, src/css/30f-fit.css.
 
+- Unread lessons and poems from earlier days stay on For you until read (18 Dec, app only): after today's posts,
+  under "Still unread from earlier days", newest day first, each card's time reading "From 17 Dec". News, markets
+  and world stories show on For you only on their own day. So write every lesson, verse and poem to read well days
+  later: no "today" or "this morning" in it. The app loads the last week of day files at every open, and an older
+  day only while one of its lessons or poems is unread on that device (dr_cdone remembers days fully read).
+  src/js/18-what-goes-in-each-list.js (compose, CY), 24yh-carry.js, src/css/30g-carry.css.
+
 ### 3.5 Both sides: `sides` (from 19 Dec, checked)
 
 Shubham, 18 Dec (mockup "Both sides"): one hard question a story raises, the strongest case each way, and the
@@ -684,6 +691,10 @@ When a story from the last 14 days has real news, the new card says so with `fu`
   why or facts (years aside); the checker refuses it. The app shows it as an update linked to the first card,
   and tells readers who liked or saved the first card that it has news.
 - Link to the most recent card in the chain (if 13 Dec led to 14 Dec, the 15 Dec card follows 14 Dec).
+- The follow-up's story page shows "The story so far": one row for the earlier card, or, when the chain is longer,
+  up to four earlier parts, oldest first, each with its day and headline and each opening its card (18 Dec, app
+  only: src/js/15y-round6.js fuChain). "What happened next" opens a later card. The older card never returns to
+  For you as its own post (3.4).
 
 ## 10. How a new day is published
 

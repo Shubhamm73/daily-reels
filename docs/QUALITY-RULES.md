@@ -275,6 +275,12 @@ reviewer reads it as part of the card.
   that day and every later one, and stays in History by day and under History's Read chip; the check button
   undoes it. Marking from For you folds the card away calmly (a fade, then its space closes) with an Undo. The
   unread posts come in a new order each time the app is opened, and the order holds while it stays open.
+- Unread posts from earlier days stay on For you (Shubham, 18 Dec), from the first edition on, with no limit: after
+  today's posts comes "Still unread from earlier days", then every unread lesson (Shastras and Vedas included) and
+  poem from an earlier edition, newest day first, each labelled with its day ("From 17 Dec"). Read one and it leaves
+  For you for good and lives in History under its day. News, markets and world stories never carry over as their own
+  post; a follow-up chip on a newer card still opens the earlier story. Read state is per person: on the device when
+  signed out, synced when signed in. **[checked by feel_check]**
 
 ## 11. Good and bad, by example
 
