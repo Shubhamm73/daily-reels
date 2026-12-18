@@ -5,7 +5,9 @@
    once the story is already closed. */
 let ovOn=null;
 function ovPush(k){if(ovOn)return;try{history.pushState({dr:1,ov:k,srch:SX.open?1:undefined},'',location.href);ovOn=k}catch(e){ovOn=null}}
-const ovOpen=()=>msh.classList.contains('on')||ipk.classList.contains('on');
+/* other layers register here: {k, on: is it showing, close} (the commute sheet and the briefing player, 24yd) */
+const OVX=[];
+const ovOpen=()=>msh.classList.contains('on')||ipk.classList.contains('on')||OVX.some(o=>o.on());
 let ovSkip=false;
 /* a story opened from search keeps search under it when Back skips a step */
 {const _o=open;open=function(p,how){_o(p,how);if(SX.open&&state.det)try{const h=history.state;if(h&&h.dr&&!h.srch)history.replaceState({...h,srch:1},'',location.href)}catch(e){}}}
@@ -17,7 +19,7 @@ const ovNext=()=>setTimeout(()=>{if(ovDead()){ovSkip=true;try{history.back()}cat
 {const _c=mshClose;mshClose=function(){_c();if(ovOn=='msh'){ovOn=null;ovNext()}}}
 {const _h=ipkHide;ipkHide=function(){_h();if(ovOn=='ipk'){ovOn=null;ovNext()}}}
 {const _l=lbPop;lbPop=function(){if(ovSkip){ovSkip=false;return true}
- if(ovOn&&ovOpen()){const k=ovOn;ovOn=null;if(k=='msh')mshClose();else ipkHide();ovNext();return true}
+ if(ovOn&&ovOpen()){const k=ovOn;ovOn=null;if(k=='msh')mshClose();else if(k=='ipk')ipkHide();else{const o=OVX.find(o=>o.k==k);o&&o.close()}ovNext();return true}
  const r=_l();ovNext();return r}}
 
 /* text size: Standard, Larger, Largest for the posts and the story page; kept on the device (dr_tsz) */

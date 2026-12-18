@@ -225,6 +225,30 @@ A short series of lessons that build on each other over a few days, one part a d
 - On screen: "Series · name · part i of n" with dots above the headline, in a list and on the story page; the story
   page has a part "The series" listing the parts on hand (tap one to go there) and the next part's title.
 
+### 3.7 Commute voice: data/audio/commute-DATE.json (made on GitHub, nothing to write)
+
+"Play my feed" (Listen, or the briefing player) reads the unread posts of For you aloud in English, one after another.
+After a day goes live, the workflow "Commute voice" (.github/workflows/commute.yml, scripts/make_commute.py) reads
+each news, markets, world, lesson and timeless card with Chatterbox Turbo, a free open model run on the GitHub
+runner (no account, key or secret). Poems and Shastras and Vedas cards are not read. What it says for a card: `t`,
+the standard `b`, then "Why it matters:" and `why` (or `take`), with `*` marks, links and Devanagari left out, cut at
+a sentence end near 900 characters. So `t`, `b` and `why` must read well aloud with nothing on screen: no "see the
+chart", no symbol that only makes sense printed. The MP3s go on a GitHub release named commute-DATE (outside the git
+history) and are deleted after 14 days. The manifest committed to data/audio/ is:
+
+| Field | What it holds |
+|---|---|
+| `date` | The day |
+| `voice` | "Chatterbox Turbo" |
+| `base` | The release's download address, ending in / |
+| `keep_days` | 14; the app ignores an older manifest |
+| `src` | A short hash of the words read, so a redo of the day makes the voice again |
+| `cards` | `key` to {`f`: file name under base, `dur`: seconds} |
+
+A card with no file, or a file that won't load, is read by the phone's own voice. The listener picks how long it
+plays (2, 10 or 20 minutes or no limit, dr_cmt; the card in progress finishes) and whether it starts by itself when
+the briefing ends (dr_cmaft). A card heard to its end counts as read. src/js/24yd-commute.js.
+
 ## 4. Fields by kind
 
 **News and markets**: `when`, `hook` <110, `b` <380, `why` <260, `facts` (≤3 pairs, label ≤14, value ≤12),

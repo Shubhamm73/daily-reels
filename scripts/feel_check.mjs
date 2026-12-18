@@ -255,6 +255,36 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
     await page.screenshot({path: path.join(OUT, 'phone-27-text-larger.jpg'), type: 'jpeg', quality: 62, scale: 'css'}); }
   for (const e of errs) problems.push('back and size: ' + e);
   await ctx.close(); }
+/* item 107: Play my feed. Every card of the newest day is pointed at that day's briefing MP3 (a stand-in for the
+   Chatterbox files on the release), then Listen, Play my feed, Play, Back to the small player, Stop */
+{ const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 3, hasTouch: true, isMobile: true, serviceWorkers: 'block'});
+  const dayJ = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', `day-${NEWEST}.json`), 'utf8')), cards = {};
+  for (const k of ['news', 'markets', 'world', 'lessons', 'timeless']) for (const c of dayJ[k] || []) if (c.key) cards[c.key] = {f: `brief-${NEWEST}.mp3`, dur: 30};
+  await ctx.route(new RegExp(`/data/audio/commute-${NEWEST}\\.json`), route => route.fulfill({json: {date: NEWEST, voice: 'test', base: 'data/audio/', keep_days: 99999, cards}}));
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1200);
+  await page.evaluate(() => { const b = [...document.querySelectorAll('[data-f="listen"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
+  if (await page.evaluate(() => !!document.querySelector('.lsh.open .lcm'))) { await page.evaluate(() => document.querySelector('.lsh .lcm').click()); await wait(900); }
+  else await page.evaluate(() => { if (!document.querySelector('.cms.on')) { const b = [...document.querySelectorAll('[data-f="listen"]')].find(b => b.offsetParent); b && b.click(); } }); 
+  await wait(400);
+  if (!(await page.evaluate(() => !!document.querySelector('.cms.on')))) problems.push('play my feed: the sheet did not open from Listen');
+  else { await page.screenshot({path: path.join(OUT, 'phone-28-play-my-feed.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
+    const go = await page.evaluate(() => { const b = document.querySelector('.cms .cmgo'); b && b.click(); return !!b; });
+    if (!go) console.log('NOTE play my feed: nothing unread to play');
+    else { await page.waitForFunction(() => { const b = document.querySelector('.cms .cmbig'); return b && b.getAttribute('aria-label') === 'Pause'; }, null, {timeout: 6000}).catch(() => {});
+      const st = await page.evaluate(() => ({pause: (document.querySelector('.cms .cmbig') || {}).getAttribute?.('aria-label'), now: (document.querySelector('.cmnow b') || {}).textContent || '', marked: !!document.querySelector('.post.cmon')}));
+      if (st.pause !== 'Pause') problems.push('play my feed: Play did not start the audio');
+      console.log(`NOTE play my feed: now reading "${st.now.slice(0, 60)}", card marked in the feed: ${st.marked}`);
+      await wait(600); await page.screenshot({path: path.join(OUT, 'phone-29-feed-playing.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
+      await page.goBack().catch(() => {}); await wait(700);
+      const b = await page.evaluate(() => ({sheet: document.querySelector('.cms').classList.contains('on'), mini: !document.querySelector('.cmm').hidden, app: !!document.querySelector('article.post')}));
+      if (b.sheet) problems.push('play my feed: Back did not close the sheet'); if (!b.app) problems.push('play my feed: Back left the app');
+      if (!b.mini) problems.push('play my feed: no small player after the sheet closed');
+      await page.screenshot({path: path.join(OUT, 'phone-30-feed-mini.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
+      await page.evaluate(() => document.querySelector('.cmm .cmpb').click()); await wait(300); await page.evaluate(() => document.querySelector('.cmm .cmxb').click()); await wait(400);
+      if (await page.evaluate(() => !document.querySelector('.cmm').hidden)) problems.push('play my feed: Stop left the small player up'); } }
+  for (const e of errs) problems.push('play my feed: ' + e);
+  await ctx.close(); }
 await browser.close(); server.close();
 let miss = 0;
 for (const r of results) { const bad = r.p95 > 34 || r.slow > 0.15; if (bad) miss++;

@@ -55,6 +55,9 @@ This file is written for any AI assistant, agent or person, on any account. Noth
 5. Nothing for the spoken briefing audio. You only write the listen script inside the day file. GitHub makes the
    audio by itself after the day goes live (the workflow "Make the spoken briefing"); no tool, key or account of yours
    is needed for it. If the audio step fails, the day still shows; say so as WHEN TO TELL, AND WHAT says.
+   The same holds for the commute voice (DATA-SPEC 3.7): GitHub reads each English card's t, b and why aloud
+   afterwards (the workflow "Commute voice"), so write them to read well aloud too: no "see the chart" and no
+   symbol that only makes sense on screen. Nothing else to do; if that workflow fails, the phone's voice reads them.
 6. Reading GitHub Actions results (STEP 7): the repository is public, so plain HTTPS reads work with no sign-in, for
    example https://api.github.com/repos/Shubhamm73/sutras/actions/runs?per_page=5 (gh api or curl both work).
 In this file TODAY means today's date in India as YYYY-MM-DD, and "tell" means tell the person or schedule that started

@@ -61,6 +61,10 @@ Where things live
 - Back closes the ⋯ sheet and the idea peek before the story under them, and Text size (Standard, Larger, Largest,
   dr_tsz): src/js/24yc-back-size.js with src/css/30c-size.css (DATA-SPEC 3.4). A new layer that opens over a story
   takes a history step the same way (ovPush) so Back never skips past it or leaves the app.
+- Play my feed (commute mode, DATA-SPEC 3.7): src/js/24yd-commute.js with src/css/30d-commute.css; the voice is made
+  by .github/workflows/commute.yml with scripts/make_commute.py (Chatterbox Turbo on the runner, MP3s on a release
+  commute-DATE kept 14 days, data/audio/commute-DATE.json committed). A push to a claude/ branch that changes either
+  makes a test release (commute-test) and commits nothing.
 - Publishing: .github/workflows/import-day.yml runs scripts/import_day.py; a day file sent as a pull request is
   checked by check-day-pr.yml; a rehearsal by rehearse-day.yml; the spoken briefing:
   .github/workflows/briefing.yml runs scripts/make_briefing.py; checks on every push to main: checks.yml.
