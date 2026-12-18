@@ -32,7 +32,7 @@ Where things live
   in DAILY-EDITION.md ("Sections" and STEP 4.1), then node tools/build.mjs to rebuild index.html.
 - What a day may hold and how cards draw: docs/DATA-SPEC.md; the timeline card: src/js/16-a-post-in-the-timeline.js;
   the full story: src/js/17-*.js and 20-full-page.js; pictures: 09k-kit-composed-pictures.js, 15-*.js; charts:
-  10-chart-forms.js; the offline copy: sw.js (its version V, now dr-v14). The card's picture is drawn by
+  10-chart-forms.js; the offline copy: sw.js (its version V, now dr-v15). The card's picture is drawn by
   SC.line in src/js/15t-line-kit.js (lineFor turns a card into it); every card's `see` line and its chart or
   diagram live there (DATA-SPEC 6.7), and check_day.py see_room must match the room it gives `see`.
 - Seeing pictures without a browser: node scripts/picture_sheet.cjs DAY_OR_FILE [OUT_DIR] (needs jsdom; PNG sheets
@@ -61,7 +61,8 @@ Where things live
 - Pacing on For you (no three hard-news cards in a row, lighter after Sombre): src/js/24yhp-pace.js, with the
   DR_PACE hook in 24z-vocab.js. Calm motion, the reading line, Start a rabbit hole and Ideas map on Explore, saved
   trails (dr_trails) and the laptop line length: src/js/24yj-finish.js with src/css/30j-finish.css (DATA-SPEC 3.4).
-  Pick up where you left off (dr_half), Why this card? in the ⋯ sheet and the laptop keys: src/js/24yk-upgrades.js.
+  Pick up where you left off (dr_half), Why this card? in the ⋯ sheet and the laptop keys, and the
+  app shortcuts (manifest.webmanifest, ?go=): src/js/24yk-upgrades.js.
 - Both sides (`sides`, DATA-SPEC 3.5) and series (`arc`, 3.6): src/js/24ya-sides-series.js with
   src/css/30a-sides-series.css; check_day.py check_sides and check_arcs (SIDES_FROM, ARC_FROM).
 - The map of what was read (You, Map), Your week in ideas (the Sunday card) and Share as a picture:
@@ -150,7 +151,7 @@ data/ by hand: every fix is a new commit.
   node tools/build.mjs --check and python3 scripts/check_day.py --all, push to main and confirm "Checks" and
   "pages build and deployment" pass. Phones fetch the page and the day files fresh whenever they are online, so
   they get the fix on their next open; only if the broken change touched icons, fonts or other files the offline
-  copy keeps (sw.js, "saved copy first") raise V in sw.js by one (dr-v14 to dr-v15) in the same fix.
+  copy keeps (sw.js, "saved copy first") raise V in sw.js by one (dr-v15 to dr-v16) in the same fix.
 - A day already live has a wrong fact, figure or source: only on the person's own ask. Write the corrected day in
   a working file (keep every card's key), then on a fresh copy of main:
   python3 scripts/import_day.py /tmp/day.json --correct, then python3 scripts/check_day.py --all (every later day

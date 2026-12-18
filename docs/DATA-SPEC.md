@@ -214,6 +214,8 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   three days with how far you got (dr_half, on the device), and opens at the same spot. The ⋯ sheet says in one line
   why a card is on For you. On a laptop, j and k move card by card, o or Enter opens, l likes, s saves, / searches and
   ? lists the keys (src/js/24yk-upgrades.js). The card's `sh` names it in Pick up where you left off.
+- App shortcuts: press and hold the installed app's icon for Listen to today, Saved posts or Search
+  (manifest.webmanifest `shortcuts`, opening ./?go=listen|saved|search; 24yk-upgrades.js opens the place and tidies the address).
 
 ### 3.5 Both sides: `sides` (from 19 Dec, checked)
 

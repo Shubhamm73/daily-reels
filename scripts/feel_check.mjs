@@ -508,6 +508,15 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
   if (!cm) problems.push(`finish ${name}: Settings has no Calm motion switch`); else if (!cm.on || !cm.kept) problems.push(`finish ${name}: Calm motion did not switch on and stay on`);
   else { await page.reload({waitUntil: 'networkidle'}); await wait(1500); if (!(await E(() => document.documentElement.classList.contains('cm')))) problems.push(`finish ${name}: Calm motion was off again after a reload`); }
   await S('calm'); await wide('after all of it');
+  if (!touch) { /* the app shortcuts in the manifest: ?go=saved opens You, Saved; ?go=search opens Search; the address is tidied */
+    const mf = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
+    if (!(mf.shortcuts || []).some(x => x.url === './?go=saved')) problems.push(`finish ${name}: the manifest has no Saved shortcut`);
+    await page.goto(BASE + '?go=saved', {waitUntil: 'networkidle'}); await wait(1800);
+    const gs = await E(() => ({saved: (document.querySelector('.ytabs [data-yt="saved"]') || {getAttribute: () => ''}).getAttribute('aria-selected') == 'true', q: location.search}));
+    if (!gs.saved) problems.push(`finish ${name}: the Saved shortcut did not open You, Saved`); if (/go=/.test(gs.q)) problems.push(`finish ${name}: the Saved shortcut left ?go= in the address`);
+    await page.goto(BASE + '?go=search', {waitUntil: 'networkidle'}); await wait(1800);
+    if (!(await E(() => { const x = document.querySelector('.sx'); return !!x && !x.hidden; }))) problems.push(`finish ${name}: the Search shortcut did not open Search`);
+    await S('shortcut-search'); }
   for (const e of errs) problems.push(`finish ${name}: ${e}`);
   await ctx.close(); }
 await browser.close(); server.close();

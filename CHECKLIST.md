@@ -231,6 +231,8 @@ Built in this order, each part live only after its checks pass: layout and rabbi
 - [ ] 121. Upgrade: Why this card? One line in the ⋯ sheet saying why a card is on For you (today's news, carried over, outside your usual, a topic you asked for more of or often finish, timeless).
 - [ ] 122. Upgrade: keys on a laptop (j, k, o or Enter, l, s, /, ?).
 
+- [ ] 123. Upgrade beyond the mockup: app shortcuts. Press and hold the installed Sutras icon for Listen to today, Saved posts or Search (manifest shortcuts, ./?go=). The offline copy moves to dr-v15 so installed apps pick up the new manifest. Checked by feel_check on laptop (?go=saved opens You, Saved; ?go=search opens Search).
+
 ## Every promise, one by one (his ask, 18 Dec night: "create a checklist so you don't miss anything")
 Checked against the mockup (mockup-flow/, both rounds), its "What's cut, what's new" page, the ten extra ideas and his asks on 18 Dec. Live = on the site now; Tonight = built and checked on the work branch, going live in tonight's release (ticked once it is live); Dropped or Skipped = his call or a rule, with the reason.
 
