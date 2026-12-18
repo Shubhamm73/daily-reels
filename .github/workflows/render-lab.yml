@@ -1,0 +1,19 @@
+name: Render lab
+# temporary, work branch only: the render check for one day at phone size, to trace one problem quickly; removed before release
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/render_check.mjs', '.github/workflows/render-lab.yml']
+concurrency:
+  group: render-lab-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: npm i --no-save --no-audit --no-fund playwright-core pngjs
+      - name: Render check, 17 Dec, phone
+        run: node scripts/render_check.mjs --day 2026-12-17 --size 390x844 --out /tmp/rl

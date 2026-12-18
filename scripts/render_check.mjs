@@ -253,6 +253,10 @@ for (const [W, H] of SIZES) {
                   const out = ys.slice(0, 3).map(y => `y${y}: ` + document.elementsFromPoint(x, y).slice(0, 7).map(e => { const c = getComputedStyle(e), r = e.getBoundingClientRect();
                     return `${e.tagName.toLowerCase()}${e.className && typeof e.className == 'string' ? '.' + e.className.trim().split(/\s+/).slice(0, 3).join('.') : ''}[${r.left.toFixed(2)}-${r.right.toFixed(2)} ${r.top.toFixed(1)}-${r.bottom.toFixed(1)} bg ${c.backgroundColor} bd ${c.borderRightWidth} ${c.borderRightColor} sh ${c.boxShadow} op ${c.opacity} z ${c.zIndex} pos ${c.position}]`; }).join(' / '));
                   sec.style.visibility = ''; return out.join('\n    '); }, [hid, clip.x + bx[0] + 0.5, ys.map(y => clip.y + y + 0.5)]);
+                const geo = await page.evaluate(y => { const f = e => { if (!e) return '-'; const r = e.getBoundingClientRect(), c = getComputedStyle(e); return `${r.left.toFixed(3)}-${r.right.toFixed(3)} x ${r.top.toFixed(3)}-${r.bottom.toFixed(3)} pe ${c.pointerEvents} ov ${c.overflow} bg ${c.backgroundColor} bdr ${c.borderRightWidth} ${c.borderRightColor}`; };
+                  const hitAt = x => document.elementsFromPoint(x, y).length;
+                  return `dpr ${devicePixelRatio}; vv ${visualViewport && visualViewport.width}x${visualViewport && visualViewport.scale}; html ${f(document.documentElement)}; body ${f(document.body)}; col ${f(document.querySelector('.col'))}; dp ${f(document.querySelector('.dp.open'))}; dbody ${f(document.querySelector('.dp.open .dbody'))}; bar ${f(document.querySelector('.dp.open .prog'))}; hits at 370/374/374.25/374.5/380: ${[370, 374, 374.25, 374.5, 380].map(hitAt).join('/')}`; }, clip.y + (ys[0] || 0) + 0.5);
+                console.log(`OVER-BAR-GEO ${geo}`);
                 console.log(`OVER-BAR-HIT shown:\n    ${await probe(false)}\n  hidden:\n    ${await probe(true)}`);
                 const tagd = `over-bar-${String(n).padStart(2, '0')}-${off}`;
                 for (const [nm, a] of [['a', a1], ['b', a2]]) fs.writeFileSync(path.join(dir, `${tagd}-${nm}.png`), PNG.sync.write(a));
