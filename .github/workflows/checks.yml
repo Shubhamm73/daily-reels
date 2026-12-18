@@ -1,5 +1,5 @@
 name: Checks
-# Runs on every push to main and on demand: the build is current, the vocabulary list is current,
+# Runs on every push to main and on demand: AGENTS.md and CLAUDE.md match, the build is current, the vocabulary list is current,
 # every day file passes the day checker, and every card renders cleanly in Chrome at phone and laptop size.
 on:
   push:
@@ -23,6 +23,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Tools
         run: npm i --no-save --no-audit --no-fund jsdom playwright-core pngjs
+      - name: AGENTS.md and CLAUDE.md are the same
+        run: cmp AGENTS.md CLAUDE.md
       - name: Build is current
         run: node tools/build.mjs --check
       - name: Vocabulary is current

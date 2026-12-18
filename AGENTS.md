@@ -1,7 +1,7 @@
 # Read this first: working on Sutras
 
-For any AI, agent or person, on any account, who changes anything in this repository. (CLAUDE.md holds the same
-text, for tools that read that name.) If you were only asked to make today's daily edition, follow
+For any AI, agent or person, on any account, who changes anything in this repository. (AGENTS.md and CLAUDE.md hold
+the same text, for tools that read either name.) If you were only asked to make today's daily edition, follow
 DAILY-EDITION.md instead; this file is for changes to the app, its rules or its workflows.
 
 Before you change anything
@@ -17,6 +17,10 @@ While you change it
    same commit, so the next morning's run follows it with nothing else to change. Never weaken a rule to make a day
    pass, and never edit a published day in data/ by hand.
 4. Never move or rename DAILY-EDITION.md: every daily run and the one-line prompt point at that path.
+4a. Any AI, on any account, must be able to make the day and upgrade the app from this repository alone. Never
+   add a step, file or rule that needs one AI provider's account, subscription, app, project, scheduler, connector
+   or key. Anything that runs on its own runs in GitHub Actions; a secret lives only in the repository's secrets.
+   Keep the START HERE block at the top of DAILY-EDITION.md (the one-line prompts and what a tool needs) true.
 5. The app's code is in src/. After a change run node tools/build.mjs and commit index.html with it. If you change
    what the app can draw, run node scripts/vocab.cjs to update scripts/vocab.json.
 
@@ -29,7 +33,8 @@ Where things live
 - What a day may hold and how cards draw: docs/DATA-SPEC.md; the timeline card: src/js/16-a-post-in-the-timeline.js;
   the full story: src/js/17-*.js and 20-full-page.js; pictures: 09k-kit-composed-pictures.js, 15-*.js; charts:
   10-chart-forms.js; the offline copy: sw.js (its version V, now dr-v12).
-- Publishing: .github/workflows/import-day.yml runs scripts/import_day.py; the spoken briefing:
+- Publishing: .github/workflows/import-day.yml runs scripts/import_day.py; a day file sent as a pull request is
+  checked by check-day-pr.yml; the spoken briefing:
   .github/workflows/briefing.yml runs scripts/make_briefing.py; checks on every push to main: checks.yml.
 
 New rules and their start dates
@@ -40,6 +45,19 @@ New rules and their start dates
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never
   earlier. Add it to DATED in check_day.py so --as-of and --all-rules switch it on. A new required topic or field
   works the same way (see DEEP and NEW_TOPICS). Never move a start date later to let a day pass.
+
+Upgrading safely: rules every change follows
+- One change, one commit, rules included. A change to the app, its rules or its publishing updates, in the same
+  commit, every file that describes or checks it: DAILY-EDITION.md, docs/DATA-SPEC.md, docs/QUALITY-RULES.md and
+  scripts/check_day.py (and scripts/import_day.py or a workflow when publishing changes). Every check in the
+  checker has its rule written in the docs, and QUALITY-RULES.md marks the rules it checks [checked].
+- Never weaken a rule. A change may add a rule or make one stricter, never loosen one: no higher or lower limit
+  that lets more through, no check removed, skipped, turned into a warning or switched off, no start date moved
+  later, no "must" turned into "should", and no published day changed to make it pass. If a day fails, fix the
+  day. If a rule is truly wrong, ask the owner first and name the rule and the reason in the commit message.
+- The checker is the gate. python3 scripts/check_day.py --all must pass, with the checks in 6 below, before every
+  push. If it fails, don't push: fix the change, or revert it.
+- AGENTS.md and CLAUDE.md stay word for word the same: change both in the same commit. Checks fails if they differ.
 
 Before you push
 6. Run the checks (first, once: npm i --no-save jsdom playwright-core pngjs): node tools/build.mjs --check, node scripts/vocab.cjs --check and

@@ -423,13 +423,17 @@ When a story from the last 14 days has real news, the new card says so with `fu`
 
 ## 10. How a new day is published
 
-1. **Main way in (from 17 Dec): a push.** The daily routine writes the day as `inbox/daily-reels-YYYY-MM-DD.json`
+1. **Main way in (from 17 Dec): a push.** The daily run (any AI tool on any account, or a person) writes the day as `inbox/daily-reels-YYYY-MM-DD.json`
    (this format, compact JSON) and pushes that one file to the repo: to `main`, or to its own branch if it may not
    push to `main`. The push starts `.github/workflows/import-day.yml` at once. It takes the pushed file, works on
    `main`, and runs steps 3 and 4 below, plus `scripts/render_check.mjs` for that day at 390x844, 1024x768 and
    1440x900 before anything goes live. A failed run publishes nothing; fix the file and push it again. A day
-   pushed to `main` leaves no inbox file behind. The routine changes no other file. Only the exact name
+   pushed to `main` leaves no inbox file behind. The run changes no other file. Only the exact name
    `inbox/daily-reels-YYYY-MM-DD.json` starts it.
+   - **Pull request (a tool with no write access, from 18 Dec):** a pull request from a fork that adds only
+     `inbox/daily-reels-YYYY-MM-DD.json` runs `.github/workflows/check-day-pr.yml`: it refuses a pull request that
+     changes any other file, then runs the checker and the render check against `main` with read-only access and
+     publishes nothing. When the owner merges it, the merge is a push to `main` and publishes as above.
    - **Rehearsal (never publishes):** the same file pushed as `rehearsal/daily-reels-YYYY-MM-DD.json` on a branch
      `rehearse/...` runs `.github/workflows/rehearse-day.yml`: the checker and the render check in its own copy, no
      commit, no push. Delete the branch afterwards.
@@ -437,7 +441,8 @@ When a story from the last 14 days has real news, the new card says so with `fu`
      past day) through `import_day.py --redo`, which also removes today's old briefing so it is made again.
    - **Correction of a published day (by hand, on the person's ask):** `import_day.py --correct` replaces any
      published day, keeping every key it had; no workflow runs it. Steps: AGENTS.md "If something breaks".
-2. **Backup: the Drive inbox.** A routine that cannot push writes the same file, named `daily-reels-YYYY-MM-DD.json`,
+2. **Older backup: the Drive inbox.** DAILY-EDITION.md no longer uses it; a run that cannot push uses a token, a pull
+   request or an upload instead. A routine that cannot push writes the same file, named `daily-reels-YYYY-MM-DD.json`,
    into the Drive folder **Daily reels inbox**, which is shared "anyone with the link can view" (nothing in it is
    private). The same workflow runs at 7:05 AM IST and retries at odd minutes until 9:49 AM IST (GitHub starts
    scheduled runs late or skips them when busy; it skipped the first two on 16 Dec). It runs

@@ -1,0 +1,75 @@
+# Check a day file in a pull request: for a run that cannot push and has no token (DAILY-EDITION.md, WHAT YOU NEED
+# way 3c). Someone forks the repository, adds only inbox/daily-reels-YYYY-MM-DD.json and opens a pull request into
+# main. This runs the same checks as "Import today's feed" (the checker, then every card of the day in Chrome at phone,
+# tablet landscape and laptop size) and publishes nothing: read-only access, no secrets, no commit, no push.
+# The checker and the render check come from main, never from the pull request. The day goes live only when the
+# owner merges: the merge is a push of the inbox file to main, which runs "Import today's feed" and checks it again.
+name: Check a day file in a pull request
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'inbox/**'
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: check-day-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: The pull request adds exactly one day file and nothing else
+        id: f
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" > /tmp/files.json
+          N=$(jq length /tmp/files.json)
+          F=$(jq -r '.[0].filename' /tmp/files.json)
+          S=$(jq -r '.[0].status' /tmp/files.json)
+          if [ "$N" != 1 ] || ! echo "$F" | grep -qE '^inbox/daily-reels-[0-9]{4}-[0-9]{2}-[0-9]{2}[.]json$' || [ "$S" = removed ]; then
+            echo "::error::A day-file pull request changes exactly one file, inbox/daily-reels-YYYY-MM-DD.json, and nothing else. This one changes: $(jq -r '[.[].filename] | join(", ")' /tmp/files.json)"; exit 1
+          fi
+          D=$(basename "$F" .json); D=${D#daily-reels-}
+          echo "file=$F" >> "$GITHUB_OUTPUT"; echo "date=$D" >> "$GITHUB_OUTPUT"
+
+      - name: Main as it is now, and the day file from the pull request
+        env:
+          F: ${{ steps.f.outputs.file }}
+          D: ${{ steps.f.outputs.date }}
+          RAW: ${{ github.event.pull_request.head.repo.full_name }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git clone -q --depth=1 --branch main "https://github.com/$GITHUB_REPOSITORY" sutras
+          # only the data file is taken from the pull request; it is read as data, never run
+          curl -fsSL "https://raw.githubusercontent.com/$RAW/$SHA/$F" -o /tmp/incoming.json
+          python3 -c "import json,sys;d=json.load(open('/tmp/incoming.json'));sys.exit(0 if d.get('date')=='$D' else 'The file is named for $D but its date field says '+str(d.get('date')))"
+
+      - name: The checker, and the day added in this run's own copy only
+        working-directory: sutras
+        run: python3 scripts/import_day.py /tmp/incoming.json
+
+      - name: Every card of the day renders cleanly
+        working-directory: sutras
+        env:
+          D: ${{ steps.f.outputs.date }}
+        run: |
+          npm i --no-save --no-audit --no-fund --no-package-lock jsdom playwright-core pngjs >/dev/null
+          node scripts/render_check.mjs --day "$D" --size 390x844 --size 1024x768 --size 1440x900 --out /tmp/render-check
+          echo "PASSED for $D. Nothing was published; merging this pull request publishes the day."
+
+      - name: Keep the render check screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-render-check
+          path: /tmp/render-check/
+          retention-days: 14
