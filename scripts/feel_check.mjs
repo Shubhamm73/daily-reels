@@ -359,6 +359,7 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
     if (!(await E(() => !!document.querySelector('.acb [data-ac="in"]')))) problems.push(`${name}: no Sign in with Google on the You page`);
     else { await E(() => document.querySelector('.acb').scrollIntoView({block: 'center'})); await wait(300); await S('signed-out'); }
     /* back from Google: the address is cleaned at once, the reader is signed in and the first sync saves the mix */
+    await go('all'); await wait(500); /* the app reopens on the section it was left on */
     await page.goto(`${BASE}?signin=1#access_token=test-token&refresh_token=test-refresh&expires_in=3600&token_type=bearer`, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(2500);
     if (/access_token|refresh_token/.test(page.url())) problems.push(`${name}: the sign-in token stayed in the address`);
     const acct = await E(() => JSON.parse(localStorage.getItem('dr_acct') || 'null'));
