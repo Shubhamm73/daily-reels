@@ -198,8 +198,6 @@ for (const [W, H] of SIZES) {
           /* the story finishes a few parts a moment after it opens (Wander on, the underlined ideas): look at it once they are in */
           await page.waitForFunction(() => !document.querySelector('.dp.open .wono'), null, {timeout: 3000}).catch(() => {});
           await page.waitForTimeout(Math.max(0, 750 - (Date.now() - opened)));
-          if (process.env.RC_GEO) console.log(`GEO ${size} ${day} ${name}: ` + await page.evaluate(() => { const d = document.documentElement, cs = getComputedStyle(d), dp = document.querySelector('.dp.open'), r = dp && dp.getBoundingClientRect();
-            return `root ${d.clientWidth}/${innerWidth} html.${d.className.split(' ').join('.')} ov ${cs.overflowY} gutter ${cs.scrollbarGutter} doc h ${d.scrollHeight} body ${document.body.className} --cw ${getComputedStyle(document.querySelector('.device')).getPropertyValue('--cw')} dp ${r && r.left.toFixed(2)}-${r && r.right.toFixed(2)}`; }));
           const secs = await page.$$('.dp.open .dsec');
           for (const s of secs) {
             await s.scrollIntoViewIfNeeded(); await page.waitForTimeout(120);
@@ -236,54 +234,29 @@ for (const [W, H] of SIZES) {
               const barNow = () => page.evaluate(() => { const b = document.querySelector('.dp.open .prog'), r = b && b.getBoundingClientRect();
                 return b ? `${b.children.length} chips, scrolled ${b.scrollLeft}, ${r.left.toFixed(2)} to ${r.right.toFixed(2)}, ${document.querySelectorAll('.dp.open .dsec').length} sections, page at ${(document.querySelector('.dp.open .dbody') || {}).scrollTop}` : ''; });
               const before = await barNow();
-              const a0 = PNG.sync.read(await page.screenshot({clip}));
               const a1 = PNG.sync.read(await page.screenshot({clip}));
               await s.evaluate(sec => sec.style.visibility = 'hidden');
               const a2 = PNG.sync.read(await page.screenshot({clip}));
               await s.evaluate(sec => sec.style.visibility = '');
+              await page.waitForTimeout(60);
+              /* the section shown again, after a repaint: a pixel counts only if it differs from the hidden picture both
+                 before and after (a section that really reaches the bar does so every time; Chrome can redraw the bar's
+                 last pixel column at the gutter a shade lighter on any repaint, with nothing over it) */
+              const a3 = PNG.sync.read(await page.screenshot({clip}));
               const after = await barNow();
-              let diff = 0, bx = [1e9, 1e9, -1, -1];
-              for (let k = 0; k < a1.data.length; k += 4) if (Math.abs(a1.data[k] - a2.data[k]) + Math.abs(a1.data[k + 1] - a2.data[k + 1]) + Math.abs(a1.data[k + 2] - a2.data[k + 2]) > 24) {
+              const dif = (p, q, k) => Math.abs(p.data[k] - q.data[k]) + Math.abs(p.data[k + 1] - q.data[k + 1]) + Math.abs(p.data[k + 2] - q.data[k + 2]) > 24;
+              let diff = 0, flick = 0, bx = [1e9, 1e9, -1, -1];
+              for (let k = 0; k < a1.data.length; k += 4) if (dif(a1, a2, k)) {
+                if (!dif(a3, a2, k)) { flick++; continue; }
                 diff++; const i = k / 4, x = i % a1.width, y = Math.floor(i / a1.width); bx = [Math.min(bx[0], x), Math.min(bx[1], y), Math.max(bx[2], x), Math.max(bx[3], y)]; }
+              if (flick) console.log(`render: ${size} ${day} ${name}: ${flick} bar pixels changed with a repaint alone, not counted`);
               if (diff > 12) {
                 /* say where: the box of changed pixels (CSS px from the bar's top left) and what the page has at its middle */
                 const sc = a1.width / clip.width, mx = clip.x + (bx[0] + bx[2]) / 2 / sc, my = clip.y + (bx[1] + bx[3]) / 2 / sc;
                 const at = await page.evaluate(([x, y]) => document.elementsFromPoint(x, y).slice(0, 5).map(e => e.tagName.toLowerCase() + (e.className && typeof e.className == 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : '')).join(' > '), [mx, my]);
-                /* what else: did the bar change with nothing changed (a0 to a1)? the colours, the layers' edges, and pictures kept */
-                let still = 0; for (let k = 0; k < a0.data.length; k += 4) if (Math.abs(a0.data[k] - a1.data[k]) + Math.abs(a0.data[k + 1] - a1.data[k + 1]) + Math.abs(a0.data[k + 2] - a1.data[k + 2]) > 24) still++;
-                const pk = ((bx[1] + bx[3]) >> 1) * a1.width + bx[0], rgb = (a, i) => `${a.data[i * 4]},${a.data[i * 4 + 1]},${a.data[i * 4 + 2]}`;
-                const edges = await page.evaluate(([x, y]) => { const f = n => n.toFixed(3), q = e => { const r = e.getBoundingClientRect(); return `${e.tagName.toLowerCase()}${e.className && typeof e.className == 'string' ? '.' + e.className.trim().split(/\s+/)[0] : ''} ${f(r.left)}-${f(r.right)}`; };
-                  const dp = document.querySelector('.dp.open'), cs = dp && getComputedStyle(dp);
-                  return `inner ${innerWidth}, root ${document.documentElement.clientWidth}, --cw ${cs && cs.getPropertyValue('--cw')}, dp transform ${cs && cs.transform}; at ${x + 0.5}: ` + document.elementsFromPoint(Math.min(x + 0.5, innerWidth - 1), Math.max(1, y)).slice(0, 8).map(q).join(' | '); }, [clip.x + bx[0] / sc, my]);
-                const ys = []; for (let y = bx[1]; y <= bx[3]; y++) { const i = y * a1.width + bx[0]; if (Math.abs(a1.data[i * 4] - a2.data[i * 4]) > 8) ys.push(y); }
-                const probe = hid => s.evaluate((sec, [hid, x, ys]) => { if (hid) sec.style.visibility = 'hidden';
-                  const out = ys.slice(0, 3).map(y => `y${y}: ` + document.elementsFromPoint(x, y).slice(0, 7).map(e => { const c = getComputedStyle(e), r = e.getBoundingClientRect();
-                    return `${e.tagName.toLowerCase()}${e.className && typeof e.className == 'string' ? '.' + e.className.trim().split(/\s+/).slice(0, 3).join('.') : ''}[${r.left.toFixed(2)}-${r.right.toFixed(2)} ${r.top.toFixed(1)}-${r.bottom.toFixed(1)} bg ${c.backgroundColor} bd ${c.borderRightWidth} ${c.borderRightColor} sh ${c.boxShadow} op ${c.opacity} z ${c.zIndex} pos ${c.position}]`; }).join(' / '));
-                  sec.style.visibility = ''; return out.join('\n    '); }, [hid, clip.x + bx[0] + 0.5, ys.map(y => clip.y + y + 0.5)]);
-                const geo = await page.evaluate(y => { const f = e => { if (!e) return '-'; const r = e.getBoundingClientRect(), c = getComputedStyle(e); return `${r.left.toFixed(3)}-${r.right.toFixed(3)} x ${r.top.toFixed(3)}-${r.bottom.toFixed(3)} pe ${c.pointerEvents} ov ${c.overflow} bg ${c.backgroundColor} bdr ${c.borderRightWidth} ${c.borderRightColor}`; };
-                  const hitAt = x => document.elementsFromPoint(x, y).length;
-                  return `dpr ${devicePixelRatio}; vv ${visualViewport && visualViewport.width}x${visualViewport && visualViewport.scale}; html ${f(document.documentElement)}; body ${f(document.body)}; col ${f(document.querySelector('.col'))}; dp ${f(document.querySelector('.dp.open'))}; dbody ${f(document.querySelector('.dp.open .dbody'))}; bar ${f(document.querySelector('.dp.open .prog'))}; hits at 370/374/374.25/374.5/380: ${[370, 374, 374.25, 374.5, 380].map(hitAt).join('/')}`; }, clip.y + (ys[0] || 0) + 0.5);
-                console.log(`OVER-BAR-GEO ${geo}`);
-                /* which part of the section makes the difference: hide one child at a time and look at the same pixels */
-                const kids = await s.evaluate(sec => { const c = getComputedStyle(sec), r = sec.getBoundingClientRect();
-                  return {me: `section ${r.top.toFixed(2)}-${r.bottom.toFixed(2)} bg ${c.backgroundColor} sh ${c.boxShadow} ol ${c.outlineStyle} ${c.outlineWidth} tf ${c.transform} pos ${c.position} z ${c.zIndex} wc ${c.willChange} ct ${c.contain} cv ${c.contentVisibility}`,
-                    n: sec.children.length, list: [...sec.children].map(e => { const r = e.getBoundingClientRect(), k = getComputedStyle(e); return `${e.tagName.toLowerCase()}.${String(e.className).split(' ')[0]} ${r.top.toFixed(1)}-${r.bottom.toFixed(1)} ${r.left.toFixed(1)}-${r.right.toFixed(1)} sh ${k.boxShadow} tf ${k.transform} pos ${k.position}`; })}; });
-                const culprit = [];
-                for (let k = 0; k < Math.min(kids.n, 12); k++) {
-                  await s.evaluate((sec, k) => sec.children[k].style.visibility = 'hidden', k);
-                  const a3 = PNG.sync.read(await page.screenshot({clip}));
-                  await s.evaluate((sec, k) => sec.children[k].style.visibility = '', k);
-                  let d = 0; for (let q = 0; q < a1.data.length; q += 4) if (Math.abs(a1.data[q] - a3.data[q]) + Math.abs(a1.data[q + 1] - a3.data[q + 1]) + Math.abs(a1.data[q + 2] - a3.data[q + 2]) > 24) d++;
-                  culprit.push(`${k}:${d}`);
-                }
-                console.log(`OVER-BAR-KIDS ${kids.me}\n    children: ${kids.list.join(' | ')}\n    pixels changed when each child is hidden: ${culprit.join(' ')}`);
-                console.log(`OVER-BAR-HIT shown:\n    ${await probe(false)}\n  hidden:\n    ${await probe(true)}`);
                 const tagd = `over-bar-${String(n).padStart(2, '0')}-${off}`;
                 for (const [nm, a] of [['a', a1], ['b', a2]]) fs.writeFileSync(path.join(dir, `${tagd}-${nm}.png`), PNG.sync.write(a));
-                const cols = []; for (let y = bx[1]; y <= bx[3]; y += 4) { const row = []; for (let x = Math.max(0, bx[0] - 3); x <= Math.min(a1.width - 1, bx[2] + 1); x++) { const i = y * a1.width + x; row.push(`${x}:${rgb(a1, i)}/${rgb(a2, i)}`); } cols.push(`y${y} ` + row.join(' ')); }
-                const wide = await s.evaluate(sec => [...sec.querySelectorAll('*')].map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.right > innerWidth - 17 && r.width > 0).slice(0, 8).map(([e, r]) => { const c = getComputedStyle(e); return `${e.tagName.toLowerCase()}${e.className && typeof e.className == 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : ''} ${r.left.toFixed(2)}-${r.right.toFixed(2)} pos ${c.position} tf ${c.transform} wc ${c.willChange} ov ${c.overflow}`; }).join(' | ') + ` || section ${sec.getBoundingClientRect().right.toFixed(2)} sw ${sec.scrollWidth} cw ${sec.clientWidth}`);
-                console.log(`OVER-BAR ${size} ${day} ${name}: same picture twice differs by ${still}; colour shown ${rgb(a1, pk)}, hidden ${rgb(a2, pk)}; ${edges}\n  pixels shown/hidden: ${cols.join('; ')}\n  near the right edge: ${wide}`);
-                hit.push(`${diff} pixels of the section (at ${Math.round(bx[0] / sc)},${Math.round(bx[1] / sc)} to ${Math.round(bx[2] / sc)},${Math.round(bx[3] / sc)} in the bar, under: ${at}; offset ${off}; clip ${clip.x.toFixed(2)}+${clip.width.toFixed(2)}; bar ${before}${after !== before ? '; then ' + after : ''})`); }
+                hit.push(`${diff} pixels of the section (at ${Math.round(bx[0] / sc)},${Math.round(bx[1] / sc)} to ${Math.round(bx[2] / sc)},${Math.round(bx[3] / sc)} in the bar, under: ${at}; offset ${off}; bar ${before}${after !== before ? '; then ' + after : ''})`); }
             }
             const h4 = await s.evaluate(e => (e.querySelector('h4')?.textContent || '').trim());
             if (hit.length) at('over-tab-bar', `${hit[0]} show on top of or through the tab bar`, `story, ${h4}`);
