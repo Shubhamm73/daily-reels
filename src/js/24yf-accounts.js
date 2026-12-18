@@ -14,7 +14,7 @@ function acHdr(auth){const c=acCfg();const h={apikey:c.key,'Content-Type':'appli
 async function acJSON(r){let j=null;try{j=await r.json()}catch(e){}return j}
 function acTake(j){if(!j||!j.access_token)return false;AC.s={...(AC.s||{}),at:j.access_token,rt:j.refresh_token||(AC.s&&AC.s.rt),exp:Date.now()+((+j.expires_in||3600)-60)*1000};acSave();return true}
 async function acUser(){const c=acCfg();const r=await fetch(c.url+'/auth/v1/user',{headers:acHdr(true)});if(!r.ok)throw new Error('user '+r.status);const u=await acJSON(r)||{},m=u.user_metadata||{};
- AC.s={...AC.s,id:u.id,email:u.email||'',name:m.full_name||m.name||''};acSave()}
+ AC.s={...AC.s,id:u.id,email:u.email||'',name:m.full_name||m.name||''};acSave();acHaveAll()}
 async function acFresh(){if(!AC.s)return false;if(AC.s.exp>Date.now())return true;if(!AC.s.rt)return false;const c=acCfg();
  const r=await fetch(c.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:acHdr(false),body:JSON.stringify({refresh_token:AC.s.rt})});
  if(r.status==400||r.status==401){AC.s=null;acSave();AC.err='Your sign-in ended. Sign in again to keep syncing.';return false}if(!r.ok)throw new Error('refresh '+r.status);return acTake(await acJSON(r))}
@@ -29,15 +29,17 @@ async function acSignOut(){const c=acCfg(),s=AC.s;AC.s=null;acSave();AC.err='';t
 const ACK={dr_saved:'ids',dr_liked:'ids',dr_notes:'ids',dr_hl:'ids',dr_hid:'ids',dr_read:'ids',dr_seen:'ids',dr_rev:'ids',dr_lean:'ids',
  dr_act:'max',dr_done:'max',dr_prof:'prof',dr_walk:'walk',dr_mix:'whole',dr_verse:'whole'};
 let acSM=ls.get('dr_sm',null);if(!acSM||typeof acSM!='object')acSM={m:{},w:{}};if(!acSM.m)acSM.m={};if(!acSM.w)acSM.w={};
-const acHave={};for(const k in ACK)if(ACK[k]=='ids'){const v=ls.get(k,{});acHave[k]=new Set(v&&typeof v=='object'?Object.keys(v):[])}
+const acHave={},acHaveAll=()=>{for(const k in ACK)if(ACK[k]=='ids'){const v=ls.get(k,{});acHave[k]=new Set(v&&typeof v=='object'?Object.keys(v):[])}};
 let acSMT=0;const acSMsave=()=>{clearTimeout(acSMT);acSMT=setTimeout(()=>ls.set('dr_sm',acSM),400)};
 function acPrune(){const now=Date.now(),A=30*864e5,D=90*864e5;for(const k in acSM.m){const m=acSM.m[k];for(const id in m){const [t,a]=m[id];if(now-t>(a?A:D))delete m[id]}}}
 /* every save of a travelling key notes what changed, then asks for a sync a little later */
 const ACRAW=ls.set.bind(ls);
-ls.set=function(k,v){ACRAW(k,v);const kind=ACK[k];if(!kind)return;const now=Date.now();
+/* signed out, nothing is noted (no work on each save); signing in takes the lists as they stand (acHaveAll) */
+ls.set=function(k,v){ACRAW(k,v);const kind=ACK[k];if(!kind||!acIn())return;const now=Date.now();
  if(kind=='ids'&&v&&typeof v=='object'){const was=acHave[k]||new Set(),is=new Set(Object.keys(v)),m=acSM.m[k]||(acSM.m[k]={});
   for(const id of is)if(!was.has(id))m[id]=[now,1];for(const id of was)if(!is.has(id))m[id]=[now,0];acHave[k]=is}
- else acSM.w[k]=now;acSMsave();if(acIn()){AC.dirty=true;clearTimeout(AC.t);AC.t=setTimeout(()=>acSync(),20000)}};
+ else acSM.w[k]=now;acSMsave();AC.dirty=true;clearTimeout(AC.t);AC.t=setTimeout(()=>acSync(),20000)};
+if(acIn())acHaveAll();
 function acLocal(){const v={};for(const k in ACK){const x=ls.get(k,null);if(x!=null)v[k]=x}return {v,m:acSM.m,w:acSM.w}}
 const isObj=x=>x&&typeof x=='object'&&!Array.isArray(x);
 function acMergeIds(a,b,ma,mb){const out={},m={},ids=new Set([...Object.keys(a||{}),...Object.keys(b||{}),...Object.keys(ma||{}),...Object.keys(mb||{})]);
