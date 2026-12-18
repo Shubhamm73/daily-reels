@@ -36,7 +36,8 @@ jobs:
           echo "date=$D" >> "$GITHUB_OUTPUT"
           echo "Rehearsing $F from ${GITHUB_REF#refs/heads/}: nothing will be published."
           # rehearse against main as it is now, so the no-repeat checks see every published day
-          git fetch -q --depth=1 origin main && git checkout -q -B rehearse FETCH_HEAD
+          # detached: a local branch named "rehearse" cannot exist beside the pushed branch rehearse/DATE
+          git fetch -q --depth=1 origin main && git checkout -q --detach FETCH_HEAD
 
       - name: The checker, and the day added in this run's own copy only
         env:
