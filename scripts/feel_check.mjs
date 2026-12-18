@@ -403,6 +403,55 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
         else if (st.on) problems.push(`carry ${name}: a carried post marked read still shows on For you`); } } }
   for (const e of errs) problems.push(`carry ${name}: ${e}`);
   await ctx.close(); }
+/* For you as the mockup showed it: filter chips, a Wait, what? fact (a stand-in on the newest day, which has none yet),
+   The thread, Back again (a liked card from an earlier day, already read), a question card's Show me in place and a
+   verse's tappable words, at phone, tablet landscape and laptop; nothing may scroll sideways */
+{ const prev = [...(index.days || []).map(d => d.date || d)].sort().filter(d => d < NEWEST).pop();
+  let likedId = null, likedT = '';
+  try { const pd = JSON.parse(fs.readFileSync(path.join(ROOT, `data/day-${prev}.json`), 'utf8')); const L = (pd.lessons || []).find(l => l.key); if (L) { likedId = 'x:' + L.key; likedT = L.t; } } catch (e) {}
+  for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'tablet-landscape', true], [1280, 800, 'laptop', false]]) {
+    const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
+    await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}try{localStorage.setItem('dr_kn',JSON.stringify(['x']));${likedId ? `if(!localStorage.getItem('dr_liked'))localStorage.setItem('dr_liked',JSON.stringify({${JSON.stringify(likedId)}:{t:${JSON.stringify(likedT)},take:'A test line for Back again.',tp:'psych',d:'${prev}',_at:Date.now()-4*864e5}}));if(!localStorage.getItem('dr_read'))localStorage.setItem('dr_read',JSON.stringify({${JSON.stringify(likedId)}:Date.now()-4*864e5}));` : ''}}catch(e){}})()`);
+    await ctx.route(/\/data\/(day-[\d-]+|latest)\.json/, async route => { const r = await route.fetch(); let j; try { j = await r.json(); } catch (e) { return route.fulfill({response: r}); }
+      if (j && j.date === NEWEST && !j.wow) j.wow = [{t: 'A test fact for the feel check: octopuses have three hearts, and two of them stop while they swim.', why: 'The third heart keeps blood moving to the body, so swimming tires them fast.', s: ['Smithsonian Ocean', 'https://ocean.si.edu/ocean-life/invertebrates/octopuses']}];
+      route.fulfill({response: r, json: j}); });
+    const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    const E = (f, a) => page.evaluate(f, a), S = k => page.screenshot({path: path.join(OUT, `${name}-46-${k}.jpg`), type: 'jpeg', quality: 62, scale: 'css'});
+    await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(2500);
+    const wide = async what => { const o = await E(() => document.documentElement.scrollWidth - innerWidth); if (o > 1) problems.push(`home ${name} ${what}: the page runs ${o}px past the screen sideways`); };
+    const chips = await E(() => [...document.querySelectorAll('.ffc [data-ff]')].map(b => b.dataset.ff));
+    for (const k of ['all', 'news', 'markets', 'ideas', 'verses', 'timeless', 'wow']) if (!chips.includes(k)) problems.push(`home ${name}: no "${k}" filter chip at the top of For you`);
+    await S('chips'); await wide('with the chips');
+    const pick = async k => { const t0 = await E(k => new Promise(res => { const b = document.querySelector(`.ffc [data-ff="${k}"]`); if (!b) return res(-1); const t = performance.now(); b.click(); requestAnimationFrame(() => requestAnimationFrame(() => res(performance.now() - t))); }), k); await wait(400); if (t0 > 250) problems.push(`home ${name}: the ${k} chip took ${t0.toFixed(0)} ms to show its list (over 250)`); return t0; };
+    if (chips.includes('news')) { await pick('news'); const ids = await E(() => [...document.querySelectorAll('.feedin > article.post')].map(a => a.dataset.id));
+      if (!ids.length) problems.push(`home ${name}: the News chip shows nothing`); else if (ids.some(id => !/^[nw]:/.test(id))) problems.push(`home ${name}: the News chip shows a post that is not news (${ids.find(id => !/^[nw]:/.test(id))})`);
+      await S('news-chip'); await wide('on the News chip'); }
+    if (chips.includes('wow')) { await pick('wow'); if (!(await E(() => document.querySelectorAll('.feedin .wowc').length))) problems.push(`home ${name}: the Wait, what? chip shows no fact`); await S('wow-chip'); }
+    if (chips.includes('all')) { await pick('all'); if (!(await E(() => document.querySelectorAll('.feedin > article.post').length > 10))) problems.push(`home ${name}: All did not bring the whole feed back`); }
+    if (!(await E(() => !!document.querySelector('.feedin > .wowc')))) problems.push(`home ${name}: today's Wait, what? fact does not show on For you`);
+    const th = await E(() => { const b = document.querySelector('.feedin > .brc'); if (!b) return null; b.scrollIntoView({block: 'center'}); return b.querySelectorAll('[data-hopen]').length; });
+    if (th === null) console.log(`NOTE home ${name}: no The thread box (no news card of the day links to a lesson)`);
+    else { await wait(300); await S('thread'); if (th !== 2) problems.push(`home ${name}: The thread box should open the story and the idea (found ${th} buttons)`); }
+    if (likedId) { const bk = await E(() => { const b = document.querySelector('.feedin > .bkc'); if (!b) return false; b.scrollIntoView({block: 'center'}); return true; });
+      if (!bk) problems.push(`home ${name}: no Back again card for a card liked four days ago`);
+      else { await wait(300); await S('back-again'); await E(() => document.querySelector('.feedin > .bkc').click()); await wait(900);
+        if (!(await E(() => !!document.querySelector('.dp.open')))) problems.push(`home ${name}: tapping Back again opened nothing`); else { await E(() => history.back()); await wait(700); } } }
+    const qc = await E(() => { const c = document.querySelector('.feedin .qcard'); if (!c) return null; c.scrollIntoView({block: 'center'}); return c.closest('article').querySelectorAll('.act.qz').length; });
+    if (qc === null) console.log(`NOTE home ${name}: no question card`);
+    else { if (qc) problems.push(`home ${name}: a question card has two Show me buttons`); await wait(300);
+      await E(() => document.querySelector('.feedin .qcard .showme').click()); await wait(400);
+      const st = await E(() => ({shown: !document.querySelector('.feedin .qcard .aa[hidden]') || !!document.querySelector('.feedin .qcard .aa:not([hidden])'), open: !!document.querySelector('.dp.open')}));
+      if (!st.shown) problems.push(`home ${name}: Show me on a question card did not show the answer`); if (st.open) { problems.push(`home ${name}: Show me on a question card opened the story`); await E(() => history.back()); await wait(600); }
+      await S('question-card'); }
+    const gl = await E(() => { const w = document.querySelector('.feedin .glw'); if (!w) return null; w.scrollIntoView({block: 'center'}); w.click(); return 1; });
+    if (gl === null) console.log(`NOTE home ${name}: no verse with tappable words today`);
+    else { await wait(400); const st = await E(() => ({b: (document.querySelector('.feedin .glb') || {}).textContent || '', open: !!document.querySelector('.dp.open')}));
+      if (!st.b) problems.push(`home ${name}: tapping a verse word showed no meaning`); if (st.open) { problems.push(`home ${name}: tapping a verse word opened the story`); await E(() => history.back()); await wait(600); }
+      await S('verse-word'); }
+    if (!(await E(() => document.querySelectorAll('.feedin .bign').length))) console.log(`NOTE home ${name}: no big-number card today`);
+    await wide('after all of it');
+    for (const e of errs) problems.push(`home ${name}: ${e}`);
+    await ctx.close(); } }
 await browser.close(); server.close();
 let miss = 0;
 for (const r of results) { const bad = r.p95 > 34 || r.slow > 0.15; if (bad) miss++;

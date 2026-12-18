@@ -261,6 +261,8 @@ Sections
 - News 8 to 10, markets 5 to 7 (first is the eight-tile snapshot), world 0 to 5 (only when something new happened,
   never copied forward), lessons 14 to 18 from 17 Dec (13 to 17 before) with every topic at least once (micro game
   psych pers ethics math cs ai ml philo veda macro fin wis), poems 2 to 3.
+- Wait, what?, from 20 Dec (DATA-SPEC 3.9, QUALITY-RULES 4h): 1 or 2 surprising true facts in wow, each with why,
+  its own source page read today and, when it belongs to a card of the day, that card's key k.
 - Lessons and poems stay on For you until each reader reads them, days later if need be ("From 17 Dec"; DATA-SPEC
   3.4), so write them to read well on any later day: no "today" or "this morning" in a lesson or poem.
 - Lessons, from 17 Dec (DATA-SPEC 4 "Lessons" and 11.4): each teaches one idea fully but briskly, never vague or
@@ -371,6 +373,7 @@ Write the whole day to a working file outside the repository first (for example 
 5a. Timeless cards (DATA-SPEC 3.2): key, tp, sh, t, hook, b with one *key phrase*, take, see, 1 to 3 sources, go and rl; ask {q, a} on at least one; v only when a chart truly helps. No other field, no digits in t or see.
 5b. Reading levels (DATA-SPEC 3.3): write rl {s, x} for every news, markets, world, lessons and timeless card once its b is final: s simple (100 to 320 characters, at most 40 longer than b, about 12 words a sentence), x expert (220 to 600, at least 40 longer than b). Write them last, after the card's other parts, so they repeat nothing that already sits there.
 5c. Both sides (DATA-SPEC 3.5): on 1 or 2 news or world cards write sides {q, yes: {l, pts: [2]}, no: {l, pts: [2]}}: q 30 to 140 characters ending in ?, labels 3 to 28 characters, points 40 to 170 characters, no figures or stars, sides about equal in length. A lesson in a series carries arc (DATA-SPEC 3.6). Where a card plainly touches money, tech, business, health, exams, home or travel, add mine {area: one line} (DATA-SPEC 3.8); leave it out where the link would be a stretch.
+5d. Wait, what? (DATA-SPEC 3.9), from 20 Dec: wow [{t, why, s: ["Source", "https://..."], k}] with 1 or 2 facts: t 60 to 220 characters, why 40 to 240, each from its own page read today, k only when it belongs to a card of the day, and no figure a card already gives.
 6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.
 8. self (from 19 Dec): leave it for STEP 5.6, after the checks; the checker reminds you if it is missing.

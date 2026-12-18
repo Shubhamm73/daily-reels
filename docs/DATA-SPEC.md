@@ -26,13 +26,14 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 ```
 { "fmt": 2, "date": "2026-12-15", "updated": "2026-12-15T06:55:00+05:30", "note": "...",
   "news": [8–10], "markets": [5–7], "world": [0–5], "lessons": [14–18 from 17 Dec; 13–17 before], "poems": [2–3],
-  "timeless": [7–10 from 19 Dec] }
+  "timeless": [7–10 from 19 Dec], "wow": [1–2 from 20 Dec] }
 ```
 
 - `fmt` — 2 for this format. Every published day is format 2 (13 and 14 Dec were redrawn on 15 Dec).
 - `updated` — IST, `+05:30`.
 - `timeless` — from 19 Dec, required: 7 to 10 short sourced cards that never go out of date (section 3.2).
 - `note` — one line on the day, < 200 characters.
+- `wow` — from 20 Dec, required: 1 or 2 "Wait, what?" facts (section 3.9).
 - `self` (from 19 Dec, required) — the writer's own score of the day against the gold cards in `docs/GOLD.md`:
   `{"story": 4, "picture": 5, "depth": 4, "hinglish": 5, "verse": 5, "weak": "..."}`. Each point is a whole number
   1–5 for the day as a whole (5 = as good as the gold card of its kind); every point must be at least 4, or the
@@ -190,6 +191,16 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   later: no "today" or "this morning" in it. The app loads the last week of day files at every open, and an older
   day only while one of its lessons or poems is unread on that device (dr_cdone remembers days fully read).
   src/js/18-what-goes-in-each-list.js (compose, CY), 24yh-carry.js, src/css/30g-carry.css.
+- For you, as the mockup showed it (18 Dec, app only; src/js/24yi-home.js, src/css/30h-home.css):
+  filter chips at the top (All, News, Markets, Ideas, Verses & poems, Timeless, Wait, what?; the last only when a
+  day has `wow`); The thread, a box after the first of today's news or world cards whose `links` name a lesson of
+  today, joining the story (`sh`) to the idea (`t`) with the link's reason `r`; Back again, once a day, a card the
+  reader liked at least two days ago (not shown in the last week), with its `take` and their note; one news card in
+  three whose first fact is a figure leads with it big and the number strip keeps the rest (so the fact is still in
+  one place); one lesson in three (not Wisdom or Shastras and Vedas) asks its question `q.q` first on the card with
+  Show me in place, showing `q.o[q.a]` and `q.w`; a Wisdom card with `qt` shows it as a quote with the author from
+  `wk`; a verse's words that match its `sk` can be tapped for their meaning. So write `sh`, `r`, `take`, `q.w`, `qt`
+  and `sk` to stand alone.
 
 ### 3.5 Both sides: `sides` (from 19 Dec, checked)
 
@@ -273,6 +284,28 @@ and theme stay per device. It syncs 3 seconds after opening, 20 seconds after a 
 coming back to the app and when back online; You shows the last sync, Sync now, Sign out and Delete synced copy.
 The project address and publishable key are in src/js/24yf-accounts.js (ACC_CFG; public by design, protected by
 the row rules). Setting it up again: docs/ACCOUNTS.md. src/js/00b-account-return.js, src/js/24yf-accounts.js.
+
+### 3.9 Wait, what? facts: `wow` (from 20 Dec, checked)
+
+One or two surprising, true facts a day, a list beside the cards. For you shows them as their own boxes between posts
+(the first after the fourth post, the second after the eleventh), and the "Wait, what?" chip lists every one on the
+device, newest first. They show on their own day only, like news.
+
+```json
+"wow": [{"t": "Octopuses have three hearts, and two of them stop while the animal swims, so most of them crawl.",
+         "why": "The third heart keeps blood moving to the body; swimming tires them fast.",
+         "s": ["Smithsonian Ocean", "https://ocean.si.edu/ocean-life/invertebrates/octopuses"],
+         "k": "octopus-hearts"}]
+```
+
+- `t` (60 to 220 characters): the fact, plainly, in one or two sentences, the kind that makes a reader say "wait,
+  what?". True and checked, never a myth, a rounded legend or a figure without a source.
+- `why` (40 to 240): why it is so, or why it matters; never t again in other words.
+- `s`: ["Source name", "https://the page that says it"], read today; each fact its own page.
+- `k` (optional): the key of a card of the same day that the fact belongs to; For you shows "Read the story".
+- A fact never repeats a figure a card of the day already gives (5.2, one fact one place): pick a different fact
+  or let the card keep it. check_day.py check_wow (WOW_FROM); --live opens its page too. The app keeps it in
+  clean() (src/js/13-ranking…js) and draws it in src/js/24yi-home.js.
 
 ## 4. Fields by kind
 

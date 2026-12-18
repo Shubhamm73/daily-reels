@@ -207,7 +207,7 @@ def check_day_fields(D):
         n = len(d.get(kind) or [])
         if not lo <= n <= hi:
             D.bad('day', f'{kind} has {n} cards; allowed {lo}-{hi}')
-    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', 'self', 'timeless', *KINDS}
+    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', 'self', 'timeless', 'wow', *KINDS}
     if extra:
         D.bad('day', f'unknown top-level fields: {", ".join(sorted(extra))}')
 
@@ -1877,6 +1877,9 @@ def check_live(D, fetch=None):
         for u in card_urls(c):
             if u not in urls:
                 urls.append(u)
+    for u in wow_urls(d):
+        if u not in urls:
+            urls.append(u)
     with ThreadPoolExecutor(12) as ex:
         res = dict(zip(urls, ex.map(fetch, urls)))
     n_ok = sum(1 for s, _ in res.values() if s == 'ok')
@@ -1896,6 +1899,9 @@ def check_live(D, fetch=None):
             if dts and (day - max(dts)).days > FRESH_DAYS:
                 D.bad(w, f'its newest source page is dated {max(dts).isoformat()}, more than {FRESH_DAYS} days before {ds}; a story '
                          f'rests on at least one page from the last {FRESH_DAYS} days')
+    for i, u in wow_urls(d, True):
+        if res[u][0] == 'gone':
+            D.bad(f'wow[{i}]', f'source {u} does not open (page not found); give a page that exists, read today')
     print(f'--live: {len(urls)} source pages; {n_ok} opened, {n_unknown} could not be read from here (blocked or slow, not '
           f'held against the day)')
 
@@ -1942,6 +1948,7 @@ def check(path, raw=None):
     check_sides(D)
     check_arcs(D)
     check_mine(D)
+    check_wow(D)
     return D
 
 
@@ -2448,6 +2455,77 @@ def check_mine(D):
             D.bad(where(kind, i, c), p)
 
 
+# ---------- Wait, what? (`wow`, DATA-SPEC 3.9): one or two surprising true facts a day, each with its source ----------
+# From WOW_FROM every day has 1 or 2; a day before it may have them, checked the same way. A fact never repeats a
+# figure that a card of the day already gives (each fact in one place).
+WOW_FROM = '2026-12-20'
+WOW_N = (1, 2)
+WOW_T = (60, 220)
+WOW_WHY = (40, 240)
+
+
+def wow_urls(d, numbered=False):
+    out = []
+    for i, w in enumerate(d.get('wow') or [] if isinstance(d.get('wow'), list) else []):
+        s = w.get('s') if isinstance(w, dict) else None
+        if isinstance(s, list) and len(s) == 2 and isinstance(s[1], str) and s[1].startswith('https://'):
+            out.append((i, s[1]) if numbered else s[1])
+    return out
+
+
+def card_figures(c):
+    txt = ' '.join(str(x) for x in [c.get('t', ''), c.get('b', ''), c.get('why', ''), c.get('hook', ''),
+                                     json.dumps(c.get('facts') or [], ensure_ascii=False)])
+    return {m for m in re.findall(r'\d[\d,.]*\d|\d', txt) if not re.fullmatch(r'(19|20)\d\d', m)}
+
+
+def check_wow(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    W = d.get('wow')
+    if W is None:
+        if ds >= WOW_FROM:
+            D.bad('wow', f'a day from {WOW_FROM} has 1 or 2 "Wait, what?" facts in `wow` (DATA-SPEC 3.9)')
+        return
+    if not isinstance(W, list) or not WOW_N[0] <= len(W) <= WOW_N[1]:
+        D.bad('wow', f'wow is a list of {WOW_N[0]} or {WOW_N[1]} facts (DATA-SPEC 3.9)')
+        return
+    keys = {c.get('key'): c for _, _, c in all_cards(d) if isinstance(c, dict) and c.get('key')}
+    figs = set()
+    for c in keys.values():
+        figs |= card_figures(c)
+    seen = set()
+    for i, w in enumerate(W):
+        at = f'wow[{i}]'
+        if not isinstance(w, dict):
+            D.bad(at, 'each wow fact is {"t", "why", "s", "k"?}')
+            continue
+        extra = set(w) - {'t', 'why', 's', 'k'}
+        if extra:
+            D.bad(at, f'unknown fields: {", ".join(sorted(extra))}')
+        t, why, s = w.get('t'), w.get('why'), w.get('s')
+        if not isinstance(t, str) or not WOW_T[0] <= len(t.strip()) <= WOW_T[1]:
+            D.bad(at, f't is the surprising fact in one or two sentences, {WOW_T[0]} to {WOW_T[1]} characters')
+        if not isinstance(why, str) or not WOW_WHY[0] <= len(why.strip()) <= WOW_WHY[1]:
+            D.bad(at, f'why says in plain words why it is true or why it matters, {WOW_WHY[0]} to {WOW_WHY[1]} characters')
+        if isinstance(t, str) and isinstance(why, str) and t.strip().lower() == why.strip().lower():
+            D.bad(at, 'why repeats t; say something new')
+        if not (isinstance(s, list) and len(s) == 2 and all(isinstance(x, str) and x.strip() for x in s)
+                and s[1].startswith('https://')):
+            D.bad(at, 's is ["Source name", "https://the page that says it"]')
+        elif s[1] in seen:
+            D.bad(at, 'the two facts cite the same page; each has its own')
+        else:
+            seen.add(s[1])
+        k = w.get('k')
+        if k is not None and k not in keys:
+            D.bad(at, f'k {k!r} is not the key of a card in this day')
+        if isinstance(t, str):
+            rep = sorted(f for f in set(re.findall(r'\d[\d,.]*\d|\d', t)) if f in figs and not re.fullmatch(r'(19|20)\d\d', f) and len(f) > 1)
+            if rep:
+                D.bad(at, f'repeats {", ".join(rep)} from a card of the day; each fact lives in one place')
+
+
 def list_keys():
     """every key a card's go may point at: python3 scripts/check_day.py --keys"""
     for e in sorted(history_entries(), key=lambda e: (str(e.get('d')), str(e.get('k')))):
@@ -2470,7 +2548,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM')
 
 
 def apply_rules_as_of(day):

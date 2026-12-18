@@ -55,6 +55,9 @@ Where things live
   src/js/12-overlays…js (markSeen, markRead), 18-what-goes-in-each-list.js (compose, CY), 24yh-carry.js.
 - The ⋯ sheet, Not for me (dr_hid), underlined ideas in a story, Remember this?, the end of For you and calmer
   after 10 pm: src/js/24y-more.js (DATA-SPEC 3.4); scripts/feel_check.mjs taps each of them.
+- For you's filter chips, The thread, Back again, the big-number, question, quote and glossed-verse looks and the
+  Wait, what? facts (`wow`, DATA-SPEC 3.9): src/js/24yi-home.js with src/css/30h-home.css; check_day.py check_wow
+  (WOW_FROM).
 - Both sides (`sides`, DATA-SPEC 3.5) and series (`arc`, 3.6): src/js/24ya-sides-series.js with
   src/css/30a-sides-series.css; check_day.py check_sides and check_arcs (SIDES_FROM, ARC_FROM).
 - The map of what was read (You, Map), Your week in ideas (the Sunday card) and Share as a picture:
@@ -82,7 +85,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never

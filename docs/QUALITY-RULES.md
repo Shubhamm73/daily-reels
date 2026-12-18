@@ -158,6 +158,16 @@ refuses an area outside money, tech, biz, health, exams, home and travel, more t
 under 20 or over 160 characters or on more than one line. What it cannot judge: whether the link is honest; the
 reviewer reads it as part of the card.
 
+## 4h. Wait, what? (from 20 Dec) **[checked]**
+
+One or two surprising true facts a day (DATA-SPEC 3.9): wow [{t, why, s, k?}]. Each is the kind of fact a curious
+reader repeats at dinner, true and sourced from a page read today, never a myth, a half-truth or a rounded legend.
+why says why it is so or why it matters, in new words. The checker refuses a day from 20 Dec without 1 or 2, a
+fact under 60 or over 220 characters, a why under 40 or over 240 or equal to the fact, a source that is not
+["name", "https://..."], two facts on the same page, a k that names no card of the day, and a figure that a card
+of the day already gives; --live refuses a page that is not found. What it cannot judge: whether it surprises and
+whether the page truly says it; the reviewer and the writer's own read decide that.
+
 ## 5. Charts and numbers
 
 - Readable at a glance on a phone: one idea per chart, 2 to 6 bars, labels that fit. **[checked]**
