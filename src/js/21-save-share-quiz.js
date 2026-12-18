@@ -12,12 +12,16 @@ function toggleLike(p,b){let add=false;if(liked[p.id])delete liked[p.id];else{co
 async function share(p){const url=location.origin+location.pathname+'#p='+encodeURIComponent(p.id),text=p.t+(p.lines?'\n\n'+p.lines.join('\n')+'\n— '+(p.by||''):'')+(p.b&&!p.lines?'\n\n'+unmk(sents(p.b)[0]):'');
  try{if(navigator.share){await navigator.share({title:p.t,text,url});return}}catch(e){if(e&&e.name=='AbortError')return}
  try{await navigator.clipboard.writeText(text+'\n\n'+url);toast('Copied to share')}catch(e){toast('Sharing isn’t allowed here')}}
-function answer(b){const qz=b.closest('.quiz'),p=state.det;if(!qz||!p||!p.q||qz.classList.contains('done'))return;qz.classList.add('done');const i=+b.dataset.i,r=i===p.q.a;
- b.classList.add(r?'ok':'no');if(!r)qz.querySelectorAll('button')[p.q.a].classList.add('ok');
- qz.querySelector('.ex').innerHTML=`<b>${r?'Right.':'Not quite.'}</b> ${esc(p.q.w||'')}${r?'':' <i>It will come back for review tomorrow.</i>'}`;
+/* Show me (his pick, 18 Dec: no quiz that feels like school): think first, tap Show me to see the answer and why,
+   then say whether you had it. "I knew it" counts as right; "Not yet" brings the idea back for review tomorrow. */
+function answer(b){const qz=b.closest('.quiz'),p=state.det;if(!qz||!p||!p.q)return;
+ if(b.classList.contains('qshow')){if(qz.classList.contains('shown'))return;qz.classList.add('shown','done');const li=qz.querySelectorAll('.qo li')[p.q.a];if(li)li.classList.add('ok');
+  qz.querySelector('.ex').innerHTML=esc(p.q.w||'');b.remove();const k=qz.querySelector('.qk');if(k)k.hidden=false;buzz(6);return}
+ const k=b.closest('.qk');if(!k||!b.dataset.k||qz.classList.contains('told'))return;qz.classList.add('told');const r=b.dataset.k==='1';
+ k.innerHTML=`<span>${r?'Nice. It counts toward today.':'It will come back for review tomorrow.'}</span>`;
  const s=tstat(p.tp);
  if(r){s.r++;prof.mast[p.id]=brief(p);delete prof.miss[p.id];const d=ls.get('dr_done',{});d[today()]=(d[today()]||0)+1;ls.set('dr_done',d);
   if(rev[p.id]){const n=(rev[p.id].n||1)+1;if(n>3)delete rev[p.id];else rev[p.id]={n,due:addDays(today(),[0,1,3,7][n])}}
-  if(d[today()]===GOAL)setTimeout(()=>toast('Daily goal reached: '+GOAL+' right today'),900)}
+  if(d[today()]===GOAL)setTimeout(()=>toast(GOAL+' ideas you knew today'),900)}
  else{s.w++;prof.miss[p.id]=brief(p);delete prof.mast[p.id];rev[p.id]={n:1,due:addDays(today(),1)}}
  persist();hdrStats()}

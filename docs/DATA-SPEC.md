@@ -173,6 +173,11 @@ world story has no world cards; the app shows an empty World list.
 and for Wisdom "From the work" and "Where it can mislead". The card in the list stays clean: subject, hook,
 headline and picture; the depth is on the lesson's page. Lessons a day: 14 to 18 from 17 Dec (13 to 17 before).
 
+On screen the quiz `q` is "Show me" (his pick, 18 Dec, in place of a test): under "Think first" the question and its
+options sit as a plain list; Show me marks the right one and shows `q.w`, then the reader says "I knew it" (counts
+toward the day, like a right answer did) or "Not yet" (the idea comes back for review tomorrow). The data is the
+same: `q` `{q, o, a, w}` with one clearly right answer, so `w` must explain why it is right in its own words.
+
 **Economics (`macro`, from 17 Dec)**: the whole economy: growth, inflation, money and interest rates, jobs, trade,
 budgets and policy. Shown in the Economics tab with `micro` (everyday choices, prices and markets). At least one a day.
 

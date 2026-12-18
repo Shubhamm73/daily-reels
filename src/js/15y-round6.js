@@ -128,7 +128,7 @@ function digestCard(inArch){const D=weekDays();if(!D.length)return '';const st=w
  ${mk}${vp?`<button class="wkv" data-go="${esc(vp.id)}"><small>Verse of the week</small><span lang="sa">${esc((vp.vr.dv||[])[0]||'')}</span><cite>${esc(vp.vr.src||'')}</cite></button>`:''}
  ${weekMine()}<p class="wkr">You read on ${k} of 7 days this week.</p></section>`}
 function weekMine(){const w=myWeek();if(!w.n&&!w.qz)return '';const pl=(n,a,b)=>`<b>${n}</b> ${n==1?a:b}`;
- const cells=[[w.n,'story read','stories read'],[w.learn,'lesson or poem','lessons and poems'],[w.qz,'quiz answer right','quiz answers right'],[w.cur,'day in a row','days in a row']].filter(x=>x[0]>0);
+ const cells=[[w.n,'story read','stories read'],[w.learn,'lesson or poem','lessons and poems'],[w.qz,'idea you knew','ideas you knew'],[w.cur,'day in a row','days in a row']].filter(x=>x[0]>0);
  const kept=[w.sv&&`saved ${w.sv} ${w.sv==1?'story':'stories'}`,w.hl&&`highlighted ${w.hl} ${w.hl==1?'story':'stories'}`,w.nt&&`wrote ${w.nt} ${w.nt==1?'note':'notes'}`].filter(Boolean),and=kept.length>1?kept.slice(0,-1).join(', ')+' and '+kept[kept.length-1]:kept[0];
  return `<div class="wkme"><small>Your week</small><div class="wkg">${cells.map(c=>`<span>${pl(...c)}</span>`).join('')}</div>${w.top.length?`<p>Most of your reading: ${w.top.map(esc).join(', ')}.</p>`:''}${kept.length?`<p>You ${esc(and)}.</p>`:''}${w.best>w.cur&&w.best>=3?`<p>Your longest run is ${w.best} days.</p>`:''}</div>`}
 function digestList(){const D=weekDays(),st=weekStory(D);if(!st)return [];const out=[];
