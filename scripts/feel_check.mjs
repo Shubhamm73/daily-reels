@@ -398,7 +398,7 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     if (c.when && !/^From \d{1,2} [A-Z][a-z]{2}$/.test(c.when)) problems.push(`carry ${name}: the day label reads "${c.when}", not like "From 17 Dec"`);
     await E(() => document.querySelector('.cyhd').scrollIntoView({block: 'start'})); await wait(500);
     await page.screenshot({path: path.join(OUT, `${name}-45-carried.jpg`), type: 'jpeg', quality: 62, scale: 'css'});
-    if (c.first) { await E(id => document.querySelector(`.feedin article.post[data-id="${CSS.escape(id)}"] h3`).click(), c.first); await wait(900);
+    if (c.first) { await E(id => { const a = document.querySelector(`.feedin article.post[data-id="${CSS.escape(id)}"]`); (a.querySelector('h3') || a.querySelector('.ptx') || a.querySelector('p') || a).click(); }, c.first); await wait(900);
       if (!(await E(() => !!document.querySelector('.dp.open .act.rd')))) problems.push(`carry ${name}: a carried post's story has no Read button`);
       else { await E(() => { const b = document.querySelector('.dp.open .act.rd'); if (b.getAttribute('aria-pressed') !== 'true') b.click(); }); await wait(400); await E(() => history.back()); await wait(700);
         await page.reload({waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(2500);
