@@ -35,3 +35,7 @@
 .bnav [data-f="you"].dot::after{content:"";position:absolute;top:12px;left:calc(50% + 6px);width:8px;height:8px;border-radius:50%;background:#1d9bf0;box-shadow:0 0 0 2px #000}
 /* the phone's top bar: You is in the bottom menu and past days are in Explore */
 .vph .hdr .hb.you,.vph .hdr .hb.ar{display:none}
+/* the You page: install and fresh install */
+.sapp .sai{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--xb,#1d9bf0);background:#1d9bf01f}
+.sapp .sai svg{width:18px;height:18px}
+.snote{padding:4px 16px 16px;font-size:13px;line-height:1.4;color:var(--xg)}

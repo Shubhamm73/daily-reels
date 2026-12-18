@@ -127,6 +127,10 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   /* You page with the two switches */
   await E(() => { const b = [...document.querySelectorAll('[data-f="you"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
   await shot('15-you-switches');
+  /* the app rows: Fresh install asks for a second tap first (the reload itself is not run here) */
+  { const r = await E(() => { const b = document.querySelector('[data-app="fresh"]'); if (!b) return null; b.scrollIntoView({block: 'center'}); const t0 = b.querySelector('small').textContent; b.click(); return {t0, t1: b.querySelector('small').textContent, inst: !!document.querySelector('[data-app="inst"]')}; });
+    if (!r) problems.push(`${name}: no Fresh install row on the You page`); else if (r.t0 === r.t1) problems.push(`${name}: Fresh install did not ask for a second tap`);
+    await wait(200); await shot('15b-you-app-rows'); await wait(4300); }
   /* the end of For you */
   await E(() => { const b = [...document.querySelectorAll('[data-f="all"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
   await E(() => { const c = document.querySelector('.cup'); if (c) c.scrollIntoView({block: 'center'}); }); await wait(900); await shot('16-caught-up');
