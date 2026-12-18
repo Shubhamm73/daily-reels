@@ -587,6 +587,8 @@ function tcardHTML(k){const c=C[k]||{};const a=ac(k);let body='';
  ${c.s?`<div class="srcs">Sources: ${c.s.map(s=>esc(s[0])).join(' · ')}</div>`:''}`}
 function renderTrail(){const k=trail[trail.length-1];document.getElementById('crumbs').innerHTML=trail.map((t,i)=>`${i?'<span class="sep">›</span>':''}<button data-crumb="${i}" class="${i==trail.length-1?'cur':''}">${esc(nm(t))}</button>`).join('');const b=document.getElementById('tbody');b.innerHTML=tcardHTML(k);b.scrollTop=0;opened.add(k);const cr=document.getElementById('crumbs');cr.scrollLeft=cr.scrollWidth;visited.add(k)}
 function openTrail(k,from){if(!document.body.classList.contains('trailopen')){trail=from?[from,k]:[k]}else{const i=trail.indexOf(k);if(i>=0)trail=trail.slice(0,i+1);else trail.push(k)}document.body.classList.add('trailopen');document.getElementById('trail').classList.add('on');document.getElementById('scrim').classList.add('on');renderTrail()}
+function placeTrail(){const t=document.getElementById('trail'),side=document.getElementById('side');const want=innerWidth>=1180?side:document.body;if(t.parentNode!==want)want.appendChild(t)}
+addEventListener('resize',placeTrail);placeTrail();
 function closeTrail(){document.body.classList.remove('trailopen');document.getElementById('trail').classList.remove('on');document.getElementById('scrim').classList.remove('on')}
 document.getElementById('tclose').onclick=closeTrail;document.getElementById('scrim').onclick=closeTrail;
 document.getElementById('tback').onclick=()=>{if(trail.length>1){trail.pop();renderTrail()}else closeTrail()};
