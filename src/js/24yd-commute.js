@@ -88,7 +88,7 @@ function cmUI(){const open=cms.classList.contains('on');cmm.hidden=!(CM.q.length
  if(open){const n=cms.querySelector('.cmnow');
   if(CM.on&&n){const pg=n.querySelector('.cmpg');n.innerHTML=cmNowHTML();if(pg)n.appendChild(pg)}
   else if(CM.on!==!!n){const sc=cms.querySelector('.msc'),y=sc?sc.scrollTop:0;cms.innerHTML=cmSheet();const c=cms.querySelector('.msc');c.style.transition='none';c.scrollTop=y}}
- const lm=$('.lmini');if(lm&&CM.q.length&&!(LX.a&&!LX.a.paused))lm.hidden=true;cmState()}
+ const lm=$('.lmini:not(.cmm)');if(lm&&CM.q.length&&!(LX.a&&!LX.a.paused))lm.hidden=true;cmState()}
 cms.addEventListener('click',e=>{const T=e.target;if(T===cms){cmClose();return}e.stopPropagation();
  if(T.closest('[data-cmc]')){cmClose();return}
  if(T.closest('.cmgo')){buzz(8);cmStart();cmUI();return}

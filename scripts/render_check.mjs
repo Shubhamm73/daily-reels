@@ -229,6 +229,7 @@ for (const [W, H] of SIZES) {
               const barNow = () => page.evaluate(() => { const b = document.querySelector('.dp.open .prog'), r = b && b.getBoundingClientRect();
                 return b ? `${b.children.length} chips, scrolled ${b.scrollLeft}, ${r.left.toFixed(2)} to ${r.right.toFixed(2)}, ${document.querySelectorAll('.dp.open .dsec').length} sections, page at ${(document.querySelector('.dp.open .dbody') || {}).scrollTop}` : ''; });
               const before = await barNow();
+              const a0 = PNG.sync.read(await page.screenshot({clip}));
               const a1 = PNG.sync.read(await page.screenshot({clip}));
               await s.evaluate(sec => sec.style.visibility = 'hidden');
               const a2 = PNG.sync.read(await page.screenshot({clip}));
@@ -241,6 +242,15 @@ for (const [W, H] of SIZES) {
                 /* say where: the box of changed pixels (CSS px from the bar's top left) and what the page has at its middle */
                 const sc = a1.width / clip.width, mx = clip.x + (bx[0] + bx[2]) / 2 / sc, my = clip.y + (bx[1] + bx[3]) / 2 / sc;
                 const at = await page.evaluate(([x, y]) => document.elementsFromPoint(x, y).slice(0, 5).map(e => e.tagName.toLowerCase() + (e.className && typeof e.className == 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : '')).join(' > '), [mx, my]);
+                /* what else: did the bar change with nothing changed (a0 to a1)? the colours, the layers' edges, and pictures kept */
+                let still = 0; for (let k = 0; k < a0.data.length; k += 4) if (Math.abs(a0.data[k] - a1.data[k]) + Math.abs(a0.data[k + 1] - a1.data[k + 1]) + Math.abs(a0.data[k + 2] - a1.data[k + 2]) > 24) still++;
+                const pk = ((bx[1] + bx[3]) >> 1) * a1.width + bx[0], rgb = (a, i) => `${a.data[i * 4]},${a.data[i * 4 + 1]},${a.data[i * 4 + 2]}`;
+                const edges = await page.evaluate(([x, y]) => { const f = n => n.toFixed(3), q = e => { const r = e.getBoundingClientRect(); return `${e.tagName.toLowerCase()}${e.className && typeof e.className == 'string' ? '.' + e.className.trim().split(/\s+/)[0] : ''} ${f(r.left)}-${f(r.right)}`; };
+                  const dp = document.querySelector('.dp.open'), cs = dp && getComputedStyle(dp);
+                  return `inner ${innerWidth}, root ${document.documentElement.clientWidth}, --cw ${cs && cs.getPropertyValue('--cw')}, dp transform ${cs && cs.transform}; at ${x + 0.5}: ` + document.elementsFromPoint(x + 0.5, y).slice(0, 8).map(q).join(' | '); }, [clip.x + bx[0] / sc, my]);
+                const tagd = `over-bar-${String(n).padStart(2, '0')}-${off}`;
+                for (const [nm, a] of [['a', a1], ['b', a2]]) fs.writeFileSync(path.join(dir, `${tagd}-${nm}.png`), PNG.sync.write(a));
+                console.log(`OVER-BAR ${size} ${day} ${name}: same picture twice differs by ${still}; colour shown ${rgb(a1, pk)}, hidden ${rgb(a2, pk)}; ${edges}`);
                 hit.push(`${diff} pixels of the section (at ${Math.round(bx[0] / sc)},${Math.round(bx[1] / sc)} to ${Math.round(bx[2] / sc)},${Math.round(bx[3] / sc)} in the bar, under: ${at}; offset ${off}; clip ${clip.x.toFixed(2)}+${clip.width.toFixed(2)}; bar ${before}${after !== before ? '; then ' + after : ''})`); }
             }
             const h4 = await s.evaluate(e => (e.querySelector('h4')?.textContent || '').trim());
