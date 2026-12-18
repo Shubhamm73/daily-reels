@@ -522,6 +522,7 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     if (!(await E(() => { const x = document.querySelector('.sx'); return !!x && !x.hidden; }))) problems.push(`finish ${name}: the Search shortcut did not open Search`);
     await S('shortcut-search'); }
   for (const e of errs) problems.push(`finish ${name}: ${e}`);
+  console.log(`DONE finish ${name}: pacing, pick up, why this card${touch ? '' : ', keys, shortcuts'}, Explore, reading line, trails, Calm motion`);
   await ctx.close(); }
 await browser.close(); server.close();
 let miss = 0;

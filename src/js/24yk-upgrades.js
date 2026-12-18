@@ -58,7 +58,7 @@ addEventListener('keydown',e=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.al
    shortcuts open ./?go=listen|saved|search, and this opens that place once the day is on screen, then tidies the address */
 {const _f=first;first=function(){const r=_f.apply(this,arguments);try{const g=new URLSearchParams(location.search).get('go');
  if(g){history.replaceState(history.state,'',location.pathname+location.hash);
-  setTimeout(()=>{if(g==='saved'){state.yt='saved';setF('you')}else if(g==='search')openSearch('');else if(g==='listen'){const b=document.querySelector('[data-f="listen"]');b&&b.click()}},60)}}catch(e){}return r}}
+  setTimeout(()=>{if(g==='saved'){if(state.det)closeP(true);state.yt='saved';if(state.f==='you')render();else setF('you')}else if(g==='search')openSearch('');else if(g==='listen'){const b=document.querySelector('[data-f="listen"]');b&&b.click()}},60)}}catch(e){}return r}}
 /* a story's part tabs never scroll sideways: when they don't fit one row they wrap as chips (class tall, 30f-fit.css) */
 function progFit(){const pr=dp.querySelector('.prog');if(!pr)return;pr.classList.remove('tall');if(pr.scrollWidth>pr.clientWidth+1)pr.classList.add('tall')}
 {const _o=open;open=function(){const r=_o.apply(this,arguments);try{progFit()}catch(e){}return r}}
