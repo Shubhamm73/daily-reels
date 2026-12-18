@@ -44,6 +44,9 @@ Where things live
   scripts/vocab.json cardFields lists what san() keeps, and check_day.py fails a day (from 19 Dec) that uses
   any other field. A picture test that feeds raw day JSON to DR_PICTURE skips san(), so also check a field
   shows in the loaded feed.
+- Timeless cards (DATA-SPEC 3.2): each day's `timeless` list and the starter library lib/timeless.json, checked by
+  scripts/check_library.py (--live opens every source); the app side is src/js/24t-timeless.js (the endless tail of
+  For you, the Lessons tab "Timeless", the "Show me" answer). Adding library cards is an upgrade like any other.
 - Read and seen: a post opened past 1.5 seconds in focus is "seen" (dr_seen); a post read to its end or marked
   read is "read" (dr_read). Home shows only unread posts, shuffled once per app open; History shows every post by
   day with a Read badge. src/js/12-overlays…js (markSeen, markRead), 18-what-goes-in-each-list.js (compose).
@@ -59,7 +62,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never
@@ -80,8 +83,8 @@ Upgrading safely: rules every change follows
 - AGENTS.md and CLAUDE.md stay word for word the same: change both in the same commit. Checks fails if they differ.
 
 Before you push
-6. Run the checks (first, once: npm i --no-save jsdom playwright-core pngjs): node tools/build.mjs --check, node scripts/vocab.cjs --check and
-   python3 scripts/check_day.py --all (every published day must still pass).
+6. Run the checks (first, once: npm i --no-save jsdom playwright-core pngjs): node tools/build.mjs --check, node scripts/vocab.cjs --check,
+   python3 scripts/check_day.py --all (every published day must still pass) and python3 scripts/check_library.py.
 7. Smoothness is non-negotiable (CHECKLIST.md, standing rule): every tap, swipe, screen and transition the change
    touches is checked on screen at phone, tablet landscape and laptop sizes and timed (scripts/feel_check.mjs,
    scripts/scroll_perf.mjs, scripts/render_check.mjs) before it goes live. If it isn't smooth, it doesn't ship.

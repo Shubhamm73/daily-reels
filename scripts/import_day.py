@@ -29,7 +29,7 @@ import check_day  # noqa: E402
 
 DATA = check_day.DATA
 IST = timezone(timedelta(hours=5, minutes=30))
-HIST_KIND = {'news': 'news', 'markets': 'markets', 'lessons': 'lesson', 'poems': 'poem'}
+HIST_KIND = {'news': 'news', 'markets': 'markets', 'lessons': 'lesson', 'poems': 'poem', 'timeless': 'timeless'}
 
 
 def fail(msg):
@@ -113,7 +113,7 @@ def main(argv):
     hist = json.load(open(hp, encoding='utf-8')) if os.path.exists(hp) else {'month': ds[:7], 'entries': []}
     if redo or correct:
         hist['entries'] = [e for e in hist.get('entries', []) if e.get('d') != ds]
-    for kind, i, c in check_day.cards(d):
+    for kind, i, c in check_day.all_cards(d):
         if kind == 'world':
             continue
         e = {'k': c['key'], 'kind': HIST_KIND[kind], 'tp': c['tp'], 't': c['t'],

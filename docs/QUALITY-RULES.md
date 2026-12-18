@@ -98,6 +98,21 @@ same idea twice or the card itself, a `w` outside 20 to 80 characters, a questio
 3.1). What it cannot judge: whether each idea is one a curious reader would want next and whether `w` tells them
 truly what they will find. The reviewer scores that under depth (section 12).
 
+## 4c. Timeless cards keep the feed going (from 19 Dec) **[checked]**
+
+Shubham, 18 Dec: an endless feed that replaces scrolling and leaves you wiser, never forced. Each day adds 7 to 10
+timeless cards (history, how things work, big ideas, true stories, nature, words) and the starter library
+`lib/timeless.json` keeps For you going after the day is read (DATA-SPEC 3.2). A good one opens on a real surprise,
+tells it with names and dates in under a minute, and leaves one line worth keeping. The checker refuses a day
+without 7 to 10, with fewer than 4 topics, with two of one topic side by side or with no `ask` card; and a card
+with a field outside the list, a part outside its length, a digit in `t` or `see`, not exactly one key phrase, an
+`ask` that is not a question or whose answer is copied from `b`, no `see` or one that won't fit the picture, a
+stock phrase or teaser, no source or a cache copy, or a key or headline already used on an earlier day or in the
+library. `scripts/check_library.py` holds the library to the same rules, at least 120 cards, every topic at least
+10 percent, at least 10 percent with `ask`; with `--live` it opens every source. What it cannot judge: whether each
+claim matches its sources and whether a legend or disputed origin is called disputed. The reviewer scores that
+under story (section 12), and the writer checks it by hand.
+
 ## 5. Charts and numbers
 
 - Readable at a glance on a phone: one idea per chart, 2 to 6 bars, labels that fit. **[checked]**
@@ -313,3 +328,5 @@ the reviewer (section 12) judges items 3 to 6 and 8 too, but it cannot open sour
 7. Real devices: 120 Hz scrolling, Safari, and a physical S23. The checks run in Chrome at 60 Hz.
 8. Whether a lesson's idea is really new (the same idea under a new name passes the checker), whether its real
    example is true and told fairly, and whether a Wisdom card's summary, credit, year and quote match the work.
+9. Whether a timeless card (section 4c) is true to its sources, really new (the same idea under new words passes the
+   checker) and calls a legend or disputed origin disputed. The same goes for every card added to lib/timeless.json.

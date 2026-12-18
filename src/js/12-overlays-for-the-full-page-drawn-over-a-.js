@@ -98,7 +98,8 @@ function markSeen(p){if(!p||seen[p.id])return;seen[p.id]=today();act[today()]=(a
 /* read (Shubham, 18 Dec): a post read to its end, or marked read, leaves the For you list for good; History keeps it by day.
    seen (above) only means it was on screen a moment. dr_read holds {id: time read}. */
 function markRead(p,on=true){if(!p)return false;const was=!!rd[p.id];if(on){if(was)return false;rd[p.id]=Date.now();markSeen(p)}else{if(!was)return false;delete rd[p.id]}persist();return true}
-const LT=Object.keys(T).filter(k=>!['news','markets','world','poem'].includes(k));
+const TLT=['hist','how','big','story','nature','words'];/* timeless topics: only in a day's timeless list and the library (DATA-SPEC 3.2) */
+const LT=Object.keys(T).filter(k=>!['news','markets','world','poem',...TLT].includes(k));
 const AT=['news','world','markets',...LT,'poem'];
 const mkId=(pre,d,p,i)=>pre+':'+(p.key||(d+':'+i));
 function dayPosts(d){if(!d)return [];const dt=d.date||'';
@@ -106,7 +107,8 @@ function dayPosts(d){if(!d)return [];const dt=d.date||'';
   ...(d.markets||[]).map((p,i)=>({...p,tp:'markets',d:dt,id:'m:'+dt+':'+(p.key||i)})),
   ...(d.world||[]).map((p,i)=>({...p,tp:'world',d:dt,id:'w:'+(p.key||dt+i)+':'+(p.rev||1)})),
   ...(d.lessons||[]).map((p,i)=>({...p,d:dt,id:mkId('x',dt,p,i)})),
-  ...(d.poems||[]).map((p,i)=>({...p,tp:'poem',d:dt,id:mkId('x',dt,p,i)}))]}
+  ...(d.poems||[]).map((p,i)=>({...p,tp:'poem',d:dt,id:mkId('x',dt,p,i)})),
+  ...(d.timeless||[]).map((p,i)=>({...p,d:dt,_tl:1,id:mkId('t',dt,p,i)}))]}
 const BASE=[...LESSONS.map((p,i)=>({...p,take:p.take||p.key,key:slug(p.t),id:'l'+i})),...POEMS.map((p,i)=>({...p,tp:'poem',take:p.take||p.key,key:slug(p.t),id:'p'+i}))];
 function known(){const m=new Map(),add=p=>{if(!m.has(p.id))m.set(p.id,p)};dayPosts(state.data).forEach(add);
  Object.keys(state.days).sort().reverse().forEach(k=>dayPosts(state.days[k]).forEach(add));BASE.forEach(add);

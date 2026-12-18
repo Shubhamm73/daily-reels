@@ -1,0 +1,22 @@
+name: Library sources
+# When the timeless library (lib/timeless.json) changes, open every source page it cites (DATA-SPEC 3.2).
+# A page that is not found fails the run; fix the card or its source in a new commit.
+on:
+  push:
+    paths: ['lib/**', 'scripts/check_library.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: library-sources-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: The library passes its checker
+        run: python3 scripts/check_library.py
+      - name: Every source page opens
+        run: python3 scripts/check_library.py --live

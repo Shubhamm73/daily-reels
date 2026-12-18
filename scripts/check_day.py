@@ -99,6 +99,14 @@ def cards(d):
                 yield kind, i, c
 
 
+def all_cards(d):
+    """the day's cards and its timeless cards (DATA-SPEC 3.2)"""
+    yield from cards(d)
+    for i, c in enumerate(d.get('timeless') or []):
+        if isinstance(c, dict):
+            yield 'timeless', i, c
+
+
 def where(kind, i, c):
     return f'{kind}[{i}] {c.get("key", "?")}'
 
@@ -199,7 +207,7 @@ def check_day_fields(D):
         n = len(d.get(kind) or [])
         if not lo <= n <= hi:
             D.bad('day', f'{kind} has {n} cards; allowed {lo}-{hi}')
-    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', 'self', *KINDS}
+    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', 'self', 'timeless', *KINDS}
     if extra:
         D.bad('day', f'unknown top-level fields: {", ".join(sorted(extra))}')
 
@@ -1865,7 +1873,7 @@ def check_live(D, fetch=None):
     day = date.fromisoformat(ds)
     fetch = fetch or fetch_page
     urls = []
-    for _, _, c in cards(d):
+    for _, _, c in all_cards(d):
         for u in card_urls(c):
             if u not in urls:
                 urls.append(u)
@@ -1873,7 +1881,7 @@ def check_live(D, fetch=None):
         res = dict(zip(urls, ex.map(fetch, urls)))
     n_ok = sum(1 for s, _ in res.values() if s == 'ok')
     n_unknown = sum(1 for s, _ in res.values() if s == 'unknown')
-    for kind, i, c in cards(d):
+    for kind, i, c in all_cards(d):
         w = where(kind, i, c)
         for u in card_urls(c):
             if res[u][0] == 'gone':
@@ -1929,6 +1937,7 @@ def check(path, raw=None):
     check_gate(D)
     check_picture(D)
     check_go(D)
+    check_timeless(D)
     return D
 
 
@@ -1945,13 +1954,15 @@ def check_go(D):
     ds = str(d.get('date', ''))
     if ds < GO_FROM:
         return
-    today = {c.get('key') for _, _, c in cards(d) if c.get('key')}
+    today = {c.get('key') for _, _, c in all_cards(d) if c.get('key')}
     hist = {e.get('k'): e for e in history_entries(before=ds) if e.get('k')}
     for e in history_entries():
         if e.get('d') == 'starter' and e.get('k'):
             hist.setdefault(e['k'], e)
+    for e in library_cards():
+        hist.setdefault(e['key'], e)
     used = {}
-    for kind, i, c in cards(d):
+    for kind, i, c in all_cards(d):
         w = where(kind, i, c)
         go = c.get('go')
         if not isinstance(go, list) or not 2 <= len(go) <= 3:
@@ -1973,7 +1984,7 @@ def check_go(D):
                 beyond = True
                 used[to] = used.get(to, 0) + 1
             else:
-                D.bad(w, f'go to {to!r}: not a card today, on an earlier day or in the built-in lessons (python3 scripts/check_day.py --keys)')
+                D.bad(w, f'go to {to!r}: not a card today, on an earlier day, in the built-in lessons or in lib/timeless.json (python3 scripts/check_day.py --keys)')
             seen.add(to)
             if not isinstance(why, str) or not why.strip():
                 D.bad(w, f'go to {to!r} needs w: what the reader finds there')
@@ -1986,20 +1997,171 @@ def check_go(D):
                 m = rx.search(why)
                 if m:
                     D.bad(w, f'go w uses {what}: {m.group(0)!r}')
-            tgt = hist.get(to) or next((x for _, _, x in cards(d) if x.get('key') == to), None)
+            tgt = hist.get(to) or next((x for _, _, x in all_cards(d) if x.get('key') == to), None)
             if tgt and str(tgt.get('t', '')).strip().lower() == why.strip().lower():
                 D.bad(w, 'go w only repeats the headline it points at; say what the reader finds there')
         if not beyond:
-            D.bad(w, 'go needs at least one idea from an earlier day or the built-in lessons, not only today')
+            D.bad(w, 'go needs at least one idea from an earlier day, the built-in lessons or the timeless library, not only today')
     for to, n in used.items():
         if n > GO_MAX_IN:
             D.bad('day', f'{n} cards send readers to {to!r}; at most {GO_MAX_IN}, so the onward ideas spread out')
+
+
+# ---------- timeless cards (Shubham, 18 Dec: "an endless timeless feed", about 8 a day) ----------
+# DATA-SPEC 3.2, QUALITY-RULES 4c, DAILY-EDITION "Timeless cards". From TIMELESS_FROM a day has `timeless`: 7 to 10
+# short cards that never go out of date (a true story, how something works, a big idea, a word's history), in at least
+# 4 of the timeless topics, never two of the same topic in a row, at least one an "ask" card (a question first, the
+# answer behind Show me). Each is new: its key and its idea are in no earlier day, the built-in lessons or the starter
+# library lib/timeless.json, which scripts/check_library.py checks with the same card rules.
+TIMELESS_FROM = '2026-12-19'
+TIMELESS_COUNT = (7, 10)
+TIMELESS_TOPICS = ('hist', 'how', 'big', 'story', 'nature', 'words')
+TL_MIN_TOPICS = 4
+TL_FIELDS = {'key', 'tp', 'sh', 't', 'hook', 'b', 'take', 'see', 's', 'go', 'ask', 'v'}
+TL_LIMITS = {'sh': (3, 16), 't': (12, 89), 'hook': (40, 109), 'b': (160, 379), 'take': (20, 150), 'ask.q': (15, 150), 'ask.a': (15, 200)}
+LIBRARY = os.path.join(ROOT, 'lib', 'timeless.json')
+KEY_RX = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
+
+
+def library_cards():
+    try:
+        return [c for c in json.load(open(LIBRARY, encoding='utf-8')).get('cards', []) if isinstance(c, dict) and c.get('key')]
+    except FileNotFoundError:
+        return []
+
+
+def timeless_card_problems(c):
+    """the rules every timeless card meets, in a day file or in the library; a list of problems"""
+    out = []
+    lost = sorted(set(c) - TL_FIELDS)
+    if lost:
+        out.append(f'fields a timeless card does not have: {", ".join(lost)} (DATA-SPEC 3.2)')
+    k = c.get('key')
+    if not isinstance(k, str) or not KEY_RX.match(k) or not 3 <= len(k) <= 60:
+        out.append(f'key {k!r}: lower-case words joined by hyphens, 3 to 60 characters')
+    if c.get('tp') not in TIMELESS_TOPICS:
+        out.append(f'tp {c.get("tp")!r} is not a timeless topic ({", ".join(TIMELESS_TOPICS)})')
+    for f, (lo, hi) in TL_LIMITS.items():
+        a, _, b = f.partition('.')
+        v = (c.get(a) or {}).get(b) if b else c.get(a)
+        if b and not c.get(a):
+            continue
+        if not isinstance(v, str) or not v.strip():
+            out.append(f'{f} is missing')
+        elif not lo <= len(UNMK.sub(r'\1', v)) <= hi:
+            n = len(UNMK.sub(r'\1', v))
+            out.append(f'{f} is {n} characters; {lo} to {hi}')
+    t = str(c.get('t') or '')
+    if re.search(r'\d', t):
+        out.append('t has a digit; headlines carry no numbers (QUALITY-RULES 1)')
+    b = str(c.get('b') or '')
+    if len(UNMK.findall(b)) != 1:
+        out.append('b marks exactly one key phrase with *stars* (DATA-SPEC 5.1)')
+    if '*' in str(c.get('hook') or '') + t + str(c.get('take') or ''):
+        out.append('stars go only in b')
+    ask = c.get('ask')
+    if ask is not None:
+        if not isinstance(ask, dict) or set(ask) != {'q', 'a'}:
+            out.append('ask is {q, a}: the question, and the answer behind Show me')
+        elif not str(ask.get('q', '')).rstrip().endswith('?'):
+            out.append('ask.q is a question and ends with ?')
+        elif str(ask.get('a', '')).strip().lower() in b.lower():
+            out.append('ask.a is already in b word for word; the answer says it in its own words')
+    see = c.get('see')
+    if not isinstance(see, str) or not see.strip():
+        out.append('see is missing: one plain sentence the picture shows, what the card means (DATA-SPEC 6.7)')
+    else:
+        if not SEE_MIN <= len(see) <= SEE_MAX:
+            out.append(f'see is {len(see)} characters; {SEE_MIN} to {SEE_MAX}')
+        if re.search(r'\d', see) or '?' in see:
+            out.append('see has no digits and asks no question')
+        v = c.get('v')
+        fs, wd, mx = (13.5, 200, 6) if not v else see_room('lessons', c)
+        if len(wrap_lines(see, fs, wd)) > mx:
+            out.append(f'see needs more than {mx} lines on the picture, so the app cuts it')
+        if v is not None:
+            lc = set(VOCAB.get('lineCharts') or [])
+            if not isinstance(v, dict) or v.get('k') not in lc:
+                out.append(f'v is a chart the app draws ({", ".join(sorted(lc))}), or leave v out')
+    for f in ('t', 'hook', 'b', 'take', 'see'):
+        for rx, what in ((GENERIC, 'an empty stock phrase'), (TEASER, 'a teaser')):
+            m = rx.search(str(c.get(f) or ''))
+            if m:
+                out.append(f'{f} uses {what}: {m.group(0)!r}')
+    for f in ('sh', 't', 'hook', 'b', 'take', 'see'):
+        m = BAD_CHARS.search(str(c.get(f) or '')) or PLACEHOLDER.search(str(c.get(f) or ''))
+        if m:
+            out.append(f'{f} has {m.group(0)!r}: plain text only, curly quotes and no placeholders')
+    srcs = c.get('s')
+    if not isinstance(srcs, list) or not 1 <= len(srcs) <= 3:
+        out.append('s needs 1 to 3 sources [name, https address]')
+    else:
+        seen_u = set()
+        for x in srcs:
+            if not (isinstance(x, list) and len(x) == 2 and isinstance(x[0], str) and x[0].strip()
+                    and isinstance(x[1], str) and x[1].startswith('https://')):
+                out.append(f'source {x!r} must be [name, https address]')
+            elif CACHE_HOST.match(x[1]):
+                out.append(f'source {x[1]} is a cache or archive copy; give the page itself')
+            elif x[1] in seen_u:
+                out.append(f'source {x[1]} is named twice')
+            else:
+                seen_u.add(x[1])
+    return out
+
+
+def check_timeless(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    T = d.get('timeless')
+    if T is None:
+        if ds >= TIMELESS_FROM:
+            D.bad('day', f'timeless is missing: {TIMELESS_COUNT[0]} to {TIMELESS_COUNT[1]} timeless cards (DATA-SPEC 3.2)')
+        return
+    if not isinstance(T, list):
+        D.bad('day', 'timeless must be a list of cards')
+        return
+    lo, hi = TIMELESS_COUNT
+    if ds >= TIMELESS_FROM and not lo <= len(T) <= hi:
+        D.bad('day', f'timeless has {len(T)} cards; allowed {lo}-{hi}')
+    lib = library_cards()
+    old_k = {e.get('k') for e in history_entries(before=ds)} | {c['key'] for c in lib}
+    old_fp = {tuple(e.get('fp') or ()) for e in history_entries(before=ds)} | {tuple(fingerprint(str(c.get('t', '')))) for c in lib}
+    today_k = [c.get('key') for _, _, c in cards(d)]
+    tps = []
+    for i, c in enumerate(T):
+        w = f'timeless[{i}] {c.get("key", "?") if isinstance(c, dict) else "?"}'
+        if not isinstance(c, dict):
+            D.bad(w, 'not a card')
+            continue
+        for p in timeless_card_problems(c):
+            D.bad(w, p)
+        k = c.get('key')
+        if k in old_k:
+            D.bad(w, f'key {k!r} is already used on an earlier day or in the library; each timeless card is new')
+        if k in today_k:
+            D.bad(w, f'key {k!r} is also another card today')
+        today_k.append(k)
+        if tuple(fingerprint(str(c.get('t', '')))) in old_fp:
+            D.bad(w, 'the same headline ran before or is in the library; each timeless card is a new idea')
+        tps.append(c.get('tp'))
+    if ds < TIMELESS_FROM:
+        return
+    if len(set(tps)) < TL_MIN_TOPICS:
+        D.bad('day', f'timeless cards span {len(set(tps))} topics; at least {TL_MIN_TOPICS} of {", ".join(TIMELESS_TOPICS)}')
+    for i in range(1, len(tps)):
+        if tps[i] == tps[i - 1]:
+            D.bad(f'timeless[{i}]', f'two {tps[i]} cards in a row; never two of the same topic in a row')
+    if not any(isinstance(c, dict) and c.get('ask') for c in T):
+        D.bad('day', 'no ask card: at least one timeless card asks a question first, with the answer behind Show me')
 
 
 def list_keys():
     """every key a card's go may point at: python3 scripts/check_day.py --keys"""
     for e in sorted(history_entries(), key=lambda e: (str(e.get('d')), str(e.get('k')))):
         print(f'{str(e.get("d")):10}  {str(e.get("tp")):7} {str(e.get("k")):44} {e.get("t")}')
+    for c in library_cards():
+        print(f'{"library":10}  {str(c.get("tp")):7} {str(c.get("key")):44} {c.get("t")}')
 
 
 def report(D):
@@ -2016,7 +2178,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM')
 
 
 def apply_rules_as_of(day):

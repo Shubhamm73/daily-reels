@@ -14,7 +14,7 @@ function wLoadHist(){if(WX.hp)return WX.hp;
   a.forEach(j=>(j&&j.entries||[]).forEach(e=>{if(e&&typeof e.k=='string'&&!m.has(e.k))m.set(e.k,e)}));WX.h=m;WX.cw=null;WX.c.clear();wRefresh();idle(wCands)});
  return WX.hp}
 /* a card or an archive entry, by its key: what a chip needs (title, topic, day) even before its day is on the device */
-function wNode(k){if(!k)return null;const q=byKey[k];if(q)return {k,t:q.t||(q.lines||[])[0]||'',tp:q.tp,_k:q._k,d:q.d,id:q.id,sh:q.sh,idea:q.idea};
+function wNode(k){if(!k)return null;const q=byKey[k];if(q)return {k,t:q.t||(q.lines||[])[0]||'',tp:q.tp,_k:q._k,d:q.d||(q._tl?'library':q.d),id:q.id,sh:q.sh,idea:q.idea};
  const b=BASE.find(x=>x.key===k);if(b)return {k,t:b.t,tp:b.tp,d:'starter',id:b.id,sh:b.sh};
  const e=WX.h&&WX.h.get(k);if(e)return {k,t:e.t,tp:e.tp,d:e.d,c:e.c};return null}
 /* shared words with every other card on hand or in the archive; one shared word counts only within the same topic */
@@ -38,7 +38,7 @@ function wItems(p){if(!p)return [];if(WX.bk!==byKey){const n=Object.keys(byKey).
 const wLabel=n=>{const t=String(n.t||'').replace(/\*/g,''),c=t.indexOf(':');return String(n.sh&&n.sh.length>3?n.sh:n.idea||(c>3&&c<40?t.slice(0,c):t)).replace(/\*/g,'')};
 /* day names are formatted once each (a date format is slow to build, and a story opens on a tap) */
 const WDN=new Map(),wDay=d=>{if(!WDN.has(d))WDN.set(d,dayName(d));return WDN.get(d)};
-const wWhen=n=>n.d=='starter'?'From the library':n.d&&state.data&&n.d!==state.data.date?wDay(n.d):'Today';
+const wWhen=n=>n.d=='starter'?'From the library':n.d=='library'?'Timeless':n.d&&state.data&&n.d!==state.data.date?wDay(n.d):'Today';
 /* under a card in a list */
 function wanRow(p){const I=wItems(p).slice(0,2);if(!I.length)return '';
  return `<div class="wan" role="group" aria-label="Wander from here"><span class="wlb">${ic('wander')}<span>Wander</span></span>${I.map(n=>`<button class="wch" data-wk="${esc(n.k)}" style="${vars(wTop(n))}"><span>${esc(wLabel(n))}</span></button>`).join('')}</div>`}

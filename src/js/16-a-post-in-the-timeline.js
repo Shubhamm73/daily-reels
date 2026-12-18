@@ -4,13 +4,13 @@
 const stale=()=>!!state.data.date&&state.data.date<today();
 const longDay=s=>{const d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})};
 const shortWk=s=>{const d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('en-GB',{weekday:'long'})};
-const whenOf=p=>p._k=='poems'?'Sit with this':p.d&&p.d!==state.data.date?dayName(p.d):p.when?String(p.when).split(',')[0]:stale()?dayName(state.data.date):'Today';
+const whenOf=p=>p._k=='poems'?'Sit with this':p._tl?'Timeless':p.d&&p.d!==state.data.date?dayName(p.d):p.when?String(p.when).split(',')[0]:stale()?dayName(state.data.date):'Today';
 function partsOf(p){const dt=p.dt||{};return 1+(dt.d?1:0)+(dt.e?1:0)+(dt.m?1:0)+(dt.n?1:0)+(dt.w||p.why||p.take?1:0)+(p._k=='lessons'||LINKS(p).length?1:0)}
 function post(p,i){const t=TOP[p._k]||TOP.news,nL=LINKS(p).length;
  const tag=p._rev?'Review':p._k=='lessons'?subjOf(p):(p.sh||'');
  let body;
  if(p._k=='poems')body=`<div class="pq">${(p.lines||[]).map(esc).join('<br>')}<cite>${esc(String(p.by||'').split(',')[0])}</cite></div>`;
- else if(p._k=='lessons')body=`${p.hook?`<p class="hook">${esc(p.hook)}</p>`:''}<h3 class="pt">${kin(p,p.t)}</h3>${wkLine(p)}${verseB(p,0)}`;
+ else if(p._k=='lessons')body=`${p.hook?`<p class="hook">${esc(p.hook)}</p>`:''}<h3 class="pt">${kin(p,p.t)}</h3>${wkLine(p)}${verseB(p,0)}${askB(p)}`;
  else body=`<h3 class="pt">${kin(p,p.t)}</h3><p class="pl">${hl(sents(p.b)[0]||'')}</p>`;
  const fig=`<div class="mdh${p.hero?' hero':''}" data-a="1"></div>`,fts=p._k=='news'||p._k=='markets'||p._k=='world'?(p.sb&&p.sb.length?sbB(p):tiles(p.facts)):'';
  const ln=nL?LINKS(p)[0]:null,conn=nL?`<div class="conn">${ic('link')}<span>Connects to <b>${esc(byKey[ln.to].sh||byKey[ln.to].t)}</b>${nL>1?` and ${nL-1} more`:''}</span></div>`:'';

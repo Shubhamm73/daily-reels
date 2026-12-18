@@ -33,7 +33,7 @@ MEAN_MIN = 3.6    # the day's average over every card score
 DAY_MIN = 3       # hinglish, verse, sources
 POINTS = ('story', 'picture', 'depth', 'writing')
 DAY_POINTS = ('hinglish', 'verse', 'sources')
-KINDS = ('news', 'markets', 'world', 'lessons', 'poems')
+KINDS = ('news', 'markets', 'world', 'lessons', 'poems', 'timeless')
 DROP = ('fx', 'ty', 'ic', 'sh', 'prop', 'links', 'lv', 'hero')  # drawing details that do not change the judgement
 
 
@@ -68,6 +68,9 @@ Score every card from 1 to 5 on four points:
   fairly (one side's claim reported as that side's claim). Lessons: the idea is right, explained with one concrete
   example, and the real example is a real, specific case. Poems: it says something true and is well made. A
   Shastras and Vedas card: the meaning is faithful to the verse and the citation.
+  Timeless cards (the day's `timeless` list, from 19 Dec: history, how things work, big ideas, true stories, nature,
+  words): every claim is right and matches what its sources say; a disputed story or word origin is called disputed,
+  never told as settled; the card says something a curious adult would be glad to learn.
 - picture: the picture plan (art), the chart (v) and the fact tiles explain THIS story, with labels from its own
   facts, and fit its tone (no cheerful parts on grim or tense news). The line `see` is drawn on the picture: it
   must say what the chart or diagram shows and what that means for this story (a comparison, a turn, a share, a
@@ -79,6 +82,8 @@ Score every card from 1 to 5 on four points:
   3 onward ideas in go ({to, w}): each should be one a curious reader would truly want next from this card (the
   mechanism behind it, the story it continues, a lesson, poem or verse that speaks to it), and w should say plainly
   what they find there. A go that only shares a word with the card, or a w that oversells, lowers depth by one.
+  A timeless card's hook, b and take each add something new; its ask (when present) is a question worth a moment's
+  thought before Show me reveals the answer, and the answer is right.
 - writing: plain words a 16-year-old follows, short sentences, kind and calm, no stock phrases or teasers, no
   loaded words, jargon explained.
 5 = as good as the gold card of its kind below. 4 = good, a small fix would help. 3 = acceptable but plain or

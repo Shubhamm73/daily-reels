@@ -19,7 +19,7 @@ function lists(){const m=known();KN=m;const all=[...m.values()].map(prep);byKey=
  for(const p of [...all].reverse())if(p.key)byKey[p.key]=p;
  const td=dayPosts(state.data).map(p=>prep(m.get(p.id)||p));td.forEach(p=>{if(p.key)byKey[p.key]=p});
  try{assignLooks(td,(state.data.date||'')+'|'+(state.data.updated||''))}catch(e){}
- return {m,all,td,news:td.filter(p=>p.tp=='news'),mk:td.filter(p=>p.tp=='markets'),wd:td.filter(p=>p.tp=='world'),learn:all.filter(p=>(p.q||p.tp=='poem')&&!aside(p))}}
+ return {m,all,td,news:td.filter(p=>p.tp=='news'),mk:td.filter(p=>p.tp=='markets'),wd:td.filter(p=>p.tp=='world'),learn:all.filter(p=>(p.q||p.tp=='poem'||p._tl)&&!aside(p))}}
 /* saved posts, the one saved most recently first (each save keeps its own time) */
 const savedList=all=>marked(saved,all);
 /* the You page (top-bar person icon): one tab per list kept on this device. To add a section later, add a row here. */
@@ -51,7 +51,7 @@ function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let he
      come only while never opened, after today's (so the list does not fill with every day's lessons) */
   const tdi=new Set(Lx.td.map(p=>p.id)),mU=mk.filter(unread),snap=mU.filter(p=>p.v&&p.v.k=='snapshot');
   const q={N:mineFirst(shuf(news.filter(unread))),W:mineFirst(shuf(wd.filter(unread))),M:[...snap,...shuf(mU.filter(p=>!snap.includes(p)))],R:due.filter(unread),
-   L:[...shuf(learn.filter(p=>tdi.has(p.id)&&unread(p)&&!rev[p.id])),...shuf(learn.filter(p=>!tdi.has(p.id)&&fresh(p)&&unread(p)&&!rev[p.id]))]};
+   L:[...shuf(learn.filter(p=>tdi.has(p.id)&&unread(p)&&!rev[p.id])),...shuf(learn.filter(p=>!tdi.has(p.id)&&!p._tl&&fresh(p)&&unread(p)&&!rev[p.id]))]};
   const pat='NLMLNWLRNLMLNWLL';let i=0;while(Object.values(q).some(x=>x.length)){const k=pat[i++%pat.length];if(q[k].length)list.push(q[k].shift())}
   head=listenCard()+(isSun(today())&&state.data.date>=addDays(today(),-1)?digestCard():'')+briefCard(news.filter(unread))+verseCard()}
  return {head,list,seenL,Lx}}

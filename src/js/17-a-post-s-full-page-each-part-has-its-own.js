@@ -10,7 +10,8 @@ function page(p){const t=TOP[p._k]||TOP.news,dt=p.dt||{},isL=p._k=='lessons',isP
  const W=(dt.w&&dt.w.pts)||[];
  if(W.length||p.why||(isP&&p.take))S.push({l:(dt.w&&dt.w.h)||(isP?'Sit with it':isW?'Bring it into your day':isL?(dt.e||dt.m?'In your life':'Where you’ll see it'):'What to watch'),h:(!isL&&!isP&&p.why?`<div class="why"><b class="wh">Why it matters</b>${hl(p.why)}</div>`:'')+(isP&&p.take?`<div class="why"><b class="wh">Take with you</b>${hl(p.take)}</div>`:'')+(W.length?`<ol class="tln">${W.map(x=>`<li><em>${ic(pico(x))}</em><span>${hl(x)}</span></li>`).join('')}</ol>`:'')});
  const L=LINKS(p);
- if(isL)S.push({l:'Use it',h:(p.try?`<div class="why"><b class="wh">Try it today</b>${hl(p.try)}</div>`:'')+(p.q?`<div class="quiz" id="qz"><p>${esc(p.q.q)}</p>${p.q.o.map((o,i)=>`<button data-i="${i}"><i>${'ABCD'[i]}</i><span>${esc(o)}</span></button>`).join('')}<p class="ex" aria-live="polite"></p></div>`:'')});
+ if(p.ask)S.push({l:'Think first',h:askB(p,1)});
+ if(isL&&(p.try||p.q))S.push({l:'Use it',h:(p.try?`<div class="why"><b class="wh">Try it today</b>${hl(p.try)}</div>`:'')+(p.q?`<div class="quiz" id="qz"><p>${esc(p.q.q)}</p>${p.q.o.map((o,i)=>`<button data-i="${i}"><i>${'ABCD'[i]}</i><span>${esc(o)}</span></button>`).join('')}<p class="ex" aria-live="polite"></p></div>`:'')});
  {const WO=wanSec(p);if(WO)S.push({l:'Wander on',h:WO})}
  const sn={},src=[...(p.s||[]),...((dt.s)||[])].filter(s=>s&&ok(s[1])&&!sn[s[1]]&&(sn[s[1]]=1)).slice(0,6);
  const fig=(()=>{try{return mainArt(p)}catch(e){return ''}})();

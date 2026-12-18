@@ -10,9 +10,9 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  /* only the app's own page counts as the app: other pages on the site (the mockup, the lab) go straight to the network and are never saved as the app */
  const base=new URL(self.registration.scope).pathname,app=u.pathname===base||u.pathname===base+'index.html';
  if(r.mode==='navigate'&&!app)return;
- /* the page and each day's data: newest from the network, the saved copy only when offline.
+ /* the page, each day's data and the timeless library (lib/): newest from the network, the saved copy only when offline.
     If the page itself is gone (404: the app moved to a new address), open the saved copy, which shows the move button. */
- if(app||/\/data\/[^/]+\.json$/.test(u.pathname)){
+ if(app||/\/(data|lib)\/[^/]+\.json$/.test(u.pathname)){
   const key=r.mode==='navigate'?'./index.html':u.pathname,saved=()=>caches.match(key,{ignoreSearch:true}).then(m=>m||caches.match('./',{ignoreSearch:true}));
   const net=fetch(r).then(res=>(r.mode==='navigate'&&res.status===404)?caches.match('./index.html',{ignoreSearch:true}).then(m=>m||res):put(V,key,res));
   /* on a weak signal the saved copy opens after 1.5 s at most while the network carries on and saves the newer copy for the app to pick up;

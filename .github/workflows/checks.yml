@@ -1,6 +1,6 @@
 name: Checks
 # Runs on every push to main and on demand: AGENTS.md and CLAUDE.md match, the build is current, the vocabulary list is current,
-# every day file passes the day checker, and every card renders cleanly in Chrome at phone and laptop size.
+# every day file passes the day checker, the timeless library passes its checker, and every card renders cleanly in Chrome at phone and laptop size.
 on:
   push:
     branches: [main]
@@ -31,6 +31,8 @@ jobs:
         run: node scripts/vocab.cjs --check
       - name: Every day passes the day checker
         run: python3 scripts/check_day.py --all
+      - name: The timeless library passes its checker
+        run: python3 scripts/check_library.py
       - name: Every card renders cleanly
         env:
           DAY: ${{ github.event.inputs.day }}

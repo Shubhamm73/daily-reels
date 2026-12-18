@@ -25,11 +25,13 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 
 ```
 { "fmt": 2, "date": "2026-12-15", "updated": "2026-12-15T06:55:00+05:30", "note": "...",
-  "news": [8–10], "markets": [5–7], "world": [0–5], "lessons": [14–18 from 17 Dec; 13–17 before], "poems": [2–3] }
+  "news": [8–10], "markets": [5–7], "world": [0–5], "lessons": [14–18 from 17 Dec; 13–17 before], "poems": [2–3],
+  "timeless": [7–10 from 19 Dec] }
 ```
 
 - `fmt` — 2 for this format. Every published day is format 2 (13 and 14 Dec were redrawn on 15 Dec).
 - `updated` — IST, `+05:30`.
+- `timeless` — from 19 Dec, required: 7 to 10 short sourced cards that never go out of date (section 3.2).
 - `note` — one line on the day, < 200 characters.
 - `self` (from 19 Dec, required) — the writer's own score of the day against the gold cards in `docs/GOLD.md`:
   `{"story": 4, "picture": 5, "depth": 4, "hinglish": 5, "verse": 5, "weak": "..."}`. Each point is a whole number
@@ -42,7 +44,7 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 | Field | Rule |
 |---|---|
 | `key` | lower-case slug, unique in this day and never used in the last 60 days, world cards included (section 9) |
-| `tp` | `news`, `markets`, `world`, `poem`, or a lesson topic: `micro game psych pers ethics math cs ai ml philo veda macro fin wis` (`veda` is Shastras and Vedas, section 5.4; `macro`, `fin` and `wis` from 17 Dec, section 4) |
+| `tp` | `news`, `markets`, `world`, `poem`, or a lesson topic: `micro game psych pers ethics math cs ai ml philo veda macro fin wis` (`veda` is Shastras and Vedas, section 5.4; `macro`, `fin` and `wis` from 17 Dec, section 4; the timeless topics `hist how big story nature words` are only for the `timeless` list, section 3.2) |
 | `t` | headline, < 90, with no numbers in it (section 5.2) |
 | `sh` | 2–3 word short name |
 | `tone` | `grim tense steady hopeful upbeat` — how the story feels; drives palette, lettering and motion strength |
@@ -80,6 +82,52 @@ Shubham, 18 Dec: rabbit holes. Every card names where a curious reader goes next
   cards that share their words (src/js/24w-wander.js).
 - On screen: two chips under the card in a list ("Wander"), and "Wander on" at the end of its story with all of
   them and their `w`. Opening one from a story keeps a trail at the top of the story; back steps along it.
+
+### 3.2 Timeless cards: `timeless` (from 19 Dec, checked)
+
+Shubham, 18 Dec: an endless feed that never runs dry and leaves you wiser. Besides the day's sections, each morning
+adds 7 to 10 timeless cards: ideas, true stories and how things work that will still be worth reading in ten years.
+They mix into For you with the day's cards, fill the Lessons tab "Timeless", and once today's cards are read, For you
+keeps going with timeless cards the reader hasn't read (earlier days' first, then the starter library
+`lib/timeless.json`), a few at a time, never two of the same topic in a row (src/js/24t-timeless.js).
+
+```json
+"timeless": [{"key": "wald-bullet-holes", "tp": "story", "sh": "Missing holes",
+  "t": "Why the safest place for armour was where no bullet holes were",
+  "hook": "In the Second World War, planes came back riddled with holes, and the obvious fix was the wrong one.",
+  "b": "Officers wanted armour where returning bombers had the most holes. Statistician *Abraham Wald* ...",
+  "take": "Ask what is missing from the data, not only what is in it.",
+  "see": "The holes you can count belong to survivors; the fatal hits never came home to be counted.",
+  "s": [["Abraham Wald (Wikipedia)", "https://en.wikipedia.org/wiki/Abraham_Wald"]],
+  "ask": {"q": "Why might a list of successful dropouts be a bad reason to drop out?",
+          "a": "You only see the ones who succeeded; the many who struggled aren’t on the list."},
+  "go": [{"to": "confirmation-bias", "w": "Why we look for proof we are right, not proof we are wrong"},
+         {"to": "base-effect", "w": "Another way a number can mislead when you forget what it leaves out"}]}]
+```
+
+| Field | Rule |
+|---|---|
+| `key` | lower-case words joined by hyphens, 3 to 60 characters; never a key used on an earlier day or in the library |
+| `tp` | `hist` History, `how` How things work, `big` Big ideas, `story` True stories, `nature` Nature, `words` Words |
+| `sh` | short name, 3 to 16 characters |
+| `t` | headline, 12 to 89 characters, no digits; a new idea (its words never match an earlier headline or a library card's) |
+| `hook` | 40 to 109 characters: the surprising fact or question that opens the card |
+| `b` | 160 to 379 characters: the facts, with names and dates, and exactly one `*key phrase*` |
+| `take` | 20 to 150 characters: the lasting lesson in one line |
+| `see` | required, 40 to 110 characters, no digits, no question: what the picture shows. With no `v` the app draws `see` beside the topic's icon, in at most 6 lines |
+| `v` | optional chart, one of `vocab.json` `lineCharts` |
+| `s` | 1 to 3 sources `[name, https address]`, no cache copies, none twice. Every claim is on these pages |
+| `ask` | optional `{q, a}`: a question (15 to 150 characters, ends with ?) shown on the card, and its answer (15 to 200) behind a "Show me" button. Not word for word in `b`. At least one card a day has `ask` |
+| `go` | in a day file, 2 or 3 onward ideas as in section 3.1 (library cards may leave it out) |
+
+No other field. A day's timeless cards cover at least 4 of the 6 topics and never put two of one topic next to
+each other. History, word origins and famous stories carry myths: a claim that is disputed is called disputed.
+Timeless cards live in `history-*.json` like other cards (kind `timeless`), so a later day never repeats one.
+
+The starter library `lib/timeless.json` (`{"v": 1, "cards": [...]}`) holds at least 120 cards under the same rules,
+with at least 10 percent of them in each topic and at least 10 percent with `ask`. `python3 scripts/check_library.py`
+checks it and `--live` opens every source; both run on GitHub (Checks, and "Library sources" when lib/ changes).
+Adding to the library is an upgrade (AGENTS.md); a library card is never removed once published.
 
 ## 4. Fields by kind
 
