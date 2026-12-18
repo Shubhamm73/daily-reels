@@ -97,7 +97,27 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   await E(() => { const b = document.querySelector('.sxr-row'); b && b.click(); }); await wait(1000); await shot('12-search-opened-story');
   await E(() => history.back()); await wait(700); await E(() => { if (typeof closeSearch === 'function') closeSearch(); }); await page.keyboard.press('Escape'); await wait(400);
   await E(() => { const c = document.querySelector('.sxc,.sxbk'); if (document.querySelector('.sx.in') && c) c.click(); }); await wait(500);
+  /* rabbit holes: a Wander chip opens an idea; inside the story, Wander on keeps a trail and back steps along it */
+  await run('wander', async () => {
+    await E(() => { const c = document.querySelector('.feedin .wch'); if (c) { c.scrollIntoView({block: 'center'}); } }); await wait(500);
+    const has = await E(() => !!document.querySelector('.feedin .wch')); if (!has) { problems.push(`${name}: no Wander chips under the cards`); return; }
+    await E(() => document.querySelector('.feedin .wch').click()); await wait(1200);
+    if (!(await E(() => document.querySelector('.dp').classList.contains('open')))) { problems.push(`${name}: a Wander chip did not open its idea`); return; }
+    await E(() => { const w = document.querySelector('.dp .wlk'); if (w) w.scrollIntoView({block: 'center'}); }); await wait(600); await shot('12a-wander-on');
+    const id0 = await E(() => document.querySelector('.dp').dataset.id);
+    await E(() => { const w = document.querySelector('.dp .wlk'); w && w.click(); }); await wait(1300); await shot('12b-wander-trail');
+    const tr = await E(() => ({id: document.querySelector('.dp').dataset.id, trail: !!document.querySelector('.dp .wtr')}));
+    if (tr.id === id0 || !tr.trail) problems.push(`${name}: Wander on did not move along with a trail (moved ${tr.id !== id0}, trail ${tr.trail})`);
+    await E(() => history.back()); await wait(900);
+    const bk = await E(() => ({open: document.querySelector('.dp').classList.contains('open'), id: document.querySelector('.dp').dataset.id}));
+    if (!bk.open || bk.id !== id0) problems.push(`${name}: back did not step back along the trail`);
+    await E(() => history.back()); await wait(900);
+    if (await E(() => document.querySelector('.dp').classList.contains('open'))) problems.push(`${name}: back at the start of the trail did not close the story`);
+  });
+  /* Explore on the phone; the side menu on tablet and laptop */
+  await E(() => { const x = [...document.querySelectorAll('[data-f="explore"]')].find(b => b.offsetParent); x && x.click(); }); await wait(900); await shot('12c-explore');
   /* lessons tabs */
+  await E(() => { if (![...document.querySelectorAll('[data-f="lessons"]')].some(b => b.offsetParent)) { const x = [...document.querySelectorAll('[data-f="explore"]')].find(b => b.offsetParent); x && x.click(); } }); await wait(700);
   await E(() => { const b = [...document.querySelectorAll('[data-f="lessons"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
   await shot('13-lessons');
   await run('lessons tab swipe', async () => { if (touch) { await drag(W * .8, H * .55, W * .2, H * .55, 300); await wait(700); } else { await page.click('.htabs [data-lt="1"]'); await wait(700); } });

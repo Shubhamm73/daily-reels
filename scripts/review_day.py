@@ -75,7 +75,10 @@ Score every card from 1 to 5 on four points:
   and its `see` carry the idea's own insight; a poem's `see` says what its image means. A picture whose `see` could
   sit under any story of the same kind is a 2. (Cards before 19 Dec have no `see`: judge the hook and headline.)
 - depth: every part adds something new (why, dt parts, take, try); nothing is padding, vague or repeated. A lesson's
-  steps, real example, watch out and in your life are each concrete and useful.
+  steps, real example, watch out and in your life are each concrete and useful. From 19 Dec every card names 2 or
+  3 onward ideas in go ({to, w}): each should be one a curious reader would truly want next from this card (the
+  mechanism behind it, the story it continues, a lesson, poem or verse that speaks to it), and w should say plainly
+  what they find there. A go that only shares a word with the card, or a w that oversells, lowers depth by one.
 - writing: plain words a 16-year-old follows, short sentences, kind and calm, no stock phrases or teasers, no
   loaded words, jargon explained.
 5 = as good as the gold card of its kind below. 4 = good, a small fix would help. 3 = acceptable but plain or

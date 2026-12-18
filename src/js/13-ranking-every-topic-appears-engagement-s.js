@@ -15,6 +15,7 @@ const san=p=>{p=p&&typeof p=='object'?p:{};const lg=typeof p.key=='string'&&/\s/
  wk:p.wk&&typeof p.wk=='object'&&typeof p.wk.w=='string'&&typeof p.wk.a=='string'?{a:str(p.wk.a,60),w:str(p.wk.w,90),k:str(p.wk.k,16),y:typeof p.wk.y=='number'||typeof p.wk.y=='string'?String(p.wk.y).slice(0,6):undefined}:undefined,
  qt:p.qt&&typeof p.qt=='object'&&typeof p.qt.q=='string'&&p.qt.q.trim()?{q:str(p.qt.q,240),by:str(p.qt.by,80)}:undefined,
  lines:Array.isArray(p.lines)?p.lines.slice(0,6).map(l=>str(l,90)):undefined,
+ go:Array.isArray(p.go)?p.go.filter(g=>g&&typeof g.to=='string').slice(0,3).map(g=>({to:sk(g.to),w:str(g.w,100)})):undefined,
  links:Array.isArray(p.links)?p.links.filter(l=>l&&typeof l.to=='string').slice(0,4).map(l=>({to:sk(l.to),r:str(l.r,140),an:!!l.an})):[],
  st:str(p.st,24)||undefined,term:p.term&&typeof p.term=='object'&&typeof p.term.w=='string'?{w:str(p.term.w,30),m:str(p.term.m,120)}:undefined,
  said:Array.isArray(p.said)?p.said.filter(x=>x&&typeof x.by=='string'&&typeof x.w=='string').slice(0,3).map(x=>({by:str(x.by,40),w:str(x.w,140),r:str(x.r,40)})):undefined,

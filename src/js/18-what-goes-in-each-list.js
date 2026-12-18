@@ -31,7 +31,7 @@ YOU_TABS.push(['hl','Highlights','pen',['No highlights yet','Select a few words 
 YOU_TABS[0][3]=['Nothing saved yet','Tap the bookmark on any post to keep it here.'];YOU_TABS[1][3]=['Nothing liked yet','Tap the heart on any post you enjoyed.'];YOU_TABS[2][3]=['No notes yet','Open any story and tap Note to keep a line for yourself.'];
 const marked=(S,all)=>all.filter(p=>S[p.id]).map((p,i)=>[p,+(S[p.id]._at||S[p.id]._sv||0),i]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).map(x=>x[0]);
 function youHead(all){if(!YOU_TABS.some(t=>t[0]==state.yt))state.yt='saved';const n={saved:marked(saved,all).length,liked:marked(liked,all).length,notes:marked(notes,all).length,hl:marked(hls,all).length};
- return `<section class="you"><div class="yh"><span class="yav">${ic('user')}</span><div><h3>You</h3><p>Kept on this device only. Nothing here is shared or synced.</p></div></div><div class="ytabs" role="tablist">${YOU_TABS.map(([k,l])=>`<button role="tab" data-yt="${k}" aria-selected="${state.yt===k}" class="${state.yt===k?'on':''}">${l}${n[k]!=null?` <em>${n[k]}</em>`:''}</button>`).join('')}</div>${setRows()}</section>`}
+ return `<section class="you"><div class="yh"><span class="yav">${ic('user')}</span><div><h3>You</h3><p>Kept on this device only. Nothing here is shared or synced.</p></div></div>${youStats(all)}<div class="ytabs" role="tablist">${YOU_TABS.map(([k,l])=>`<button role="tab" data-yt="${k}" aria-selected="${state.yt===k}" class="${state.yt===k?'on':''}">${l}${n[k]!=null?` <em>${n[k]}</em>`:''}</button>`).join('')}</div>${setRows()}</section>`}
 const order=a=>[...a.filter(fresh),...a.filter(p=>!fresh(p))];
 function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let head='',list=[],tail='',seenL=[];
  if(f=='news'){list=order(news);head=mapBlock(Lx.td)}else if(f=='markets')list=order(mk);else if(f=='world'){list=order(wd);if(!list.length){/* no new world story today (stories are never copied forward): show the last week's, newest first */
@@ -40,6 +40,7 @@ function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let he
   head=divider('No new world story today',list.length?'Earlier this week':'New world stories appear when something changes.')}}
  else if(f=='poems'){const P=learn.filter(p=>p.tp=='poem');list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
  else if(f=='lessons'){/* tabs: Lessons, Economics, Finance, Wisdom, Shastras and Vedas (LTABS in 14) */const lt=state.lt|0,P=learn.filter(p=>p.tp!='poem'&&ltOf(p.tp)===lt);list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
+ else if(f=='explore'){head=exploreHead(Lx);list=wanderStarts(Lx)}
  else if(f=='saved'){list=savedList(all)}
  else if(f=='you'){head=youHead(all);list=state.yt=='liked'?marked(liked,all):state.yt=='notes'?marked(notes,all):state.yt=='hl'?marked(hls,all):savedList(all)}
  else if(f=='archive'){head=archHead(all);const k=state.lib;

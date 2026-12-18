@@ -6,6 +6,7 @@ Usage:
   python3 scripts/check_day.py --incoming /tmp/new-day.json  # a day about to be added
   python3 scripts/check_day.py --all                         # every day in data/
   python3 scripts/check_day.py --ideas                       # every lesson idea and work already taught
+  python3 scripts/check_day.py --keys                        # every card key a go (Wander on) may point at
   python3 scripts/check_day.py --as-of 2026-12-19 --incoming /tmp/new-day.json
         # also apply every rule that starts on or before that date (a rule "from 19 Dec" checked on a 17 Dec day)
   python3 scripts/check_day.py --all-rules --incoming /tmp/new-day.json   # apply every dated rule, whatever the date
@@ -1927,7 +1928,78 @@ def check(path, raw=None):
     check_lessons_deep(D)
     check_gate(D)
     check_picture(D)
+    check_go(D)
     return D
+
+
+# ---------- wander on: every card opens onward ideas (Shubham, 18 Dec: rabbit holes) ----------
+# DATA-SPEC 3.1, QUALITY-RULES 4b, DAILY-EDITION "Wander on". From GO_FROM every card has `go`: 2 or 3 onward ideas
+# {to, w}; `to` is another card today, a card on an earlier day or a built-in lesson (any key in data/history-*.json
+# before this day, "starter" included), at least one of them beyond today; `w` says what the reader finds there.
+GO_FROM = '2026-12-19'
+GO_W_MIN, GO_W_MAX, GO_MAX_IN = 20, 80, 3
+
+
+def check_go(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    if ds < GO_FROM:
+        return
+    today = {c.get('key') for _, _, c in cards(d) if c.get('key')}
+    hist = {e.get('k'): e for e in history_entries(before=ds) if e.get('k')}
+    for e in history_entries():
+        if e.get('d') == 'starter' and e.get('k'):
+            hist.setdefault(e['k'], e)
+    used = {}
+    for kind, i, c in cards(d):
+        w = where(kind, i, c)
+        go = c.get('go')
+        if not isinstance(go, list) or not 2 <= len(go) <= 3:
+            D.bad(w, 'go needs 2 or 3 onward ideas [{to, w}] (DATA-SPEC 3.1)')
+            continue
+        seen, beyond = set(), False
+        for g in go:
+            if not isinstance(g, dict):
+                D.bad(w, f'go entry must be {{to, w}}: {g!r}')
+                continue
+            to, why = g.get('to'), g.get('w')
+            if to == c.get('key'):
+                D.bad(w, 'go points at the card itself')
+            elif to in seen:
+                D.bad(w, f'go names {to!r} twice')
+            elif to in today:
+                used[to] = used.get(to, 0) + 1
+            elif to in hist:
+                beyond = True
+                used[to] = used.get(to, 0) + 1
+            else:
+                D.bad(w, f'go to {to!r}: not a card today, on an earlier day or in the built-in lessons (python3 scripts/check_day.py --keys)')
+            seen.add(to)
+            if not isinstance(why, str) or not why.strip():
+                D.bad(w, f'go to {to!r} needs w: what the reader finds there')
+                continue
+            if not GO_W_MIN <= len(why) <= GO_W_MAX:
+                D.bad(w, f'go w is {len(why)} characters; {GO_W_MIN} to {GO_W_MAX}: {why!r}')
+            if '?' in why:
+                D.bad(w, f'go w asks a question; it says what is there: {why!r}')
+            for rx, what in ((GENERIC, 'an empty stock phrase'), (TEASER, 'a teaser')):
+                m = rx.search(why)
+                if m:
+                    D.bad(w, f'go w uses {what}: {m.group(0)!r}')
+            tgt = hist.get(to) or next((x for _, _, x in cards(d) if x.get('key') == to), None)
+            if tgt and str(tgt.get('t', '')).strip().lower() == why.strip().lower():
+                D.bad(w, 'go w only repeats the headline it points at; say what the reader finds there')
+        if not beyond:
+            D.bad(w, 'go needs at least one idea from an earlier day or the built-in lessons, not only today')
+    for to, n in used.items():
+        if n > GO_MAX_IN:
+            D.bad('day', f'{n} cards send readers to {to!r}; at most {GO_MAX_IN}, so the onward ideas spread out')
+
+
+def list_keys():
+    """every key a card's go may point at: python3 scripts/check_day.py --keys"""
+    for e in sorted(history_entries(), key=lambda e: (str(e.get('d')), str(e.get('k')))):
+        print(f'{str(e.get("d")):10}  {str(e.get("tp")):7} {str(e.get("k")):44} {e.get("t")}')
 
 
 def report(D):
@@ -1944,7 +2016,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM')
 
 
 def apply_rules_as_of(day):
@@ -2007,6 +2079,9 @@ def main(argv):
         return 0 if ok else 1
     if argv[0] == '--ideas':
         list_ideas()
+        return 0
+    if argv[0] == '--keys':
+        list_keys()
         return 0
     if argv[0] == '--incoming':
         D = check(argv[1])

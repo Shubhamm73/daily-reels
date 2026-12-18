@@ -152,6 +152,7 @@ for (const [W, H] of SIZES) {
   if (errs.length) { errs.splice(0).forEach(e => problems.push({size, day: 'start', card: '', type: 'console-error', detail: e})); }
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   if (wide > 1) problems.push({size, day: 'start', card: '', type: 'too-wide', detail: `page is ${wide}px wider than the screen`});
+  if (!(await page.locator('button[data-f="archive"]:visible').count())) { await page.locator('button[data-f="explore"]:visible').first().click(); await page.waitForTimeout(600); }
   await page.locator('button[data-f="archive"]:visible').first().click();
   await page.waitForSelector('.arch button[data-lib]', {timeout: 15000}).catch(() => {});
   const libs = await page.$$eval('button[data-lib]', b => b.map(x => x.dataset.lib));

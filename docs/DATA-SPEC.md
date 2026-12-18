@@ -53,11 +53,33 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 | `prop` | the story's subject, drawn small on its section pages: one of `oil chip coins bank capitol parl factory ship blast storm tree globe dish house wheat car`, or `flags:xx` / `flags:xx,yy` (2 flags max) |
 | `links` | `[{to, r <90, an:1 if it is our analysis}]`; every `to` is a key in this day; each news card links to at least one card |
 | `s` | sources `[[name, https url], ...]` from pages actually read that day |
+| `go` | from 19 Dec, checked (section 3.1): 2 or 3 onward ideas `[{to, w}]`; `to` a key today, on an earlier day or of a built-in lesson, at least one beyond today; `w` 20 to 80 characters, what the reader finds there |
 | `see` | from 19 Dec, checked (section 6.7): one plain sentence, 40 to 110 characters, drawn on the picture: what the picture shows and what that means for this card. No digits, no question, not the headline again |
 
 Only the fields named in this spec reach the screen: the app keeps the card fields listed in `scripts/vocab.json`
 `cardFields` when a day loads and drops any other. From 19 Dec the checker refuses a card with a field outside that
 list, so a new field is added to the app first (AGENTS.md).
+
+### 3.1 Wander on: `go` (from 19 Dec, checked)
+
+Shubham, 18 Dec: rabbit holes. Every card names where a curious reader goes next:
+
+```json
+"go": [{"to": "loss-aversion", "w": "Why a fall in price hurts sellers more than a rise pleases them"},
+       {"to": "ecb-third-hike", "w": "The same rate squeeze, seen from Europe today"}]
+```
+
+- 2 or 3 entries. `to` is the key of another card in this day, of a card on an earlier day, or of a built-in lesson
+  (every key in `data/history-*.json` before this day, `starter` entries included;
+  `python3 scripts/check_day.py --keys` lists them). At least one `to` is beyond today. Never the card itself,
+  never the same `to` twice, and one card is named by at most 3 cards' `go` in a day.
+- `w` is 20 to 80 characters: a plain statement of what the reader finds there and why it follows from this card.
+  No question, no stock phrase or teaser (the face lists), and not the headline it points at.
+- `links` (same day, with `r`) stays as it is; the app shows `go` first, then `links`, then the earlier lesson
+  (`ref`) and the story followed (`fu`), without repeats. Cards before 19 Dec have no `go`: the app joins them to
+  cards that share their words (src/js/24w-wander.js).
+- On screen: two chips under the card in a list ("Wander"), and "Wander on" at the end of its story with all of
+  them and their `w`. Opening one from a story keeps a trail at the top of the story; back steps along it.
 
 ## 4. Fields by kind
 

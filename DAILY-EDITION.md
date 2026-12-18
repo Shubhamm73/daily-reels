@@ -206,6 +206,18 @@ Every card's picture must give the reader one insight that belongs to its post:
 - Look before you publish: node scripts/picture_sheet.cjs /tmp/day.json writes every card's picture to
   /tmp/sutras-pictures-DATE (SVG, an index page and PNG sheets when npm i --no-save jsdom @resvg/resvg-js is
   installed; jsdom alone is enough for SVG). Read the sheets. Any … in a picture means text was cut.
+Wander on (Shubham, 18 Dec: rabbit holes; the checker enforces it from 19 Dec; DATA-SPEC 3.1, QUALITY-RULES 4b)
+Readers should be able to get lost in ideas: every card offers its next steps, shown as chips under the card and as
+"Wander on" at the end of its story.
+- go on every card: 2 or 3 entries {to, w}. to is the key of another card today, of a card on an earlier day, or of a
+  built-in lesson: list every key with python3 scripts/check_day.py --keys. At least one to is from an earlier day
+  or the built-in lessons, never the card itself, never the same to twice, and no card is named by more than 3
+  cards' go in one day.
+- w is 20 to 80 characters, a plain statement of what the reader finds there and why it follows from this card
+  ("The idea behind why a falling price can still draw buyers"). No question, no stock phrase or teaser, and not
+  the headline it points at. Pick ideas a curious reader would really want next: the lesson that explains the
+  mechanism, the earlier day's story this one continues, the poem or verse that speaks to the same feeling. A go
+  that only shares a word with the card is a weak one, and the reviewer marks it down.
 Pictures, charts, lettering and motion (DATA-SPEC 5 to 8, QUALITY-RULES 4 to 6)
 - Original art only, drawn from the app's kit: no photos, logos, copied art, X or Twitter branding, and no owl.
   Every news, markets and poem card has art planned from its own facts; 3 to 5 hero news cards get composed
@@ -307,7 +319,7 @@ Search widely and read the pages themselves, not search snippets, cached or arch
 STEP 4. WRITE THE DAY
 Write the whole day to a working file outside the repository first (for example /tmp/day.json). Follow DATA-SPEC and QUALITY-RULES for every field. In particular:
 1. Counts: news 8 to 10 (3 to 5 of them hero cards with composed kit pictures), markets 5 to 7 (the first is the day's snapshot), world 0 to 5, lessons 14 to 18 with every lesson topic at least once (micro game psych pers ethics math cs ai ml philo veda macro fin wis; exactly one wis), poems 2 to 3. Keep close to the recent days' mix.
-2. Every card: a key never used before, a headline with no numbers, sources from pages read today, 1 or 2 key words in b marked with stars, a picture planned from the story's own facts with its see sentence (every lesson with its diagram v; see "A picture that says something"), lettering and motion that fit its tone, and links between related cards. One fact lives in one place on a card.
+2. Every card: a key never used before, a headline with no numbers, sources from pages read today, 1 or 2 key words in b marked with stars, a picture planned from the story's own facts with its see sentence (every lesson with its diagram v; see "A picture that says something"), lettering and motion that fit its tone, links between related cards, and go: 2 or 3 onward ideas, at least one beyond today (see "Wander on"). One fact lives in one place on a card.
 3. Tone is honest. Deaths and disasters are grim, quiet and respectful, and show the response, never the hurt. No cheerful scenes, skies, poses or motions on grim or tense cards.
 4. Lessons: one idea each, never taught before (check python3 scripts/check_day.py --ideas), tied to today's news when there is an honest link. Every lesson has all its parts, full but brisk: hook, b, dt.d (how it works, with 3 or 4 steps), dt.e (a real example), dt.m (watch out), dt.w (in your life), take, try, a quiz with one clearly right answer, idea and an https source. Economics (macro), Finance (fin, with fs, turning sides) and one Wisdom card (wis, with wk, amp and at most one short quote) every day, as in the list above and DATA-SPEC 11.4, 11.7 and 11.8. A chart with four boxes (quad) has a short label, one big word and a short caption in each box.
 5. Poems in Roman script (Hindi and Urdu in English letters) with word notes; a sad poem ends on reflection, dignity or a small way forward.

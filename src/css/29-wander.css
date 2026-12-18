@@ -1,0 +1,37 @@
+/* ---- wander: chips under a card, the trail at the top of a story, Explore, the four-tab menu (24w-wander.js) ---- */
+.wan{display:flex;align-items:center;gap:6px;margin-top:12px;min-width:0;overflow:hidden}
+.wan .wlb{display:flex;align-items:center;gap:5px;flex:none;font-size:13px;color:var(--xg)}
+.wan .wlb svg,.wtr>svg{width:15px;height:15px}
+.wch{display:flex;align-items:center;min-width:0;max-width:46%;flex:0 1 auto;padding:5px 11px;border-radius:999px;border:1px solid var(--xl);background:#000;color:var(--xt);font-size:13px;font-weight:600;line-height:1.25;contain:content}
+.wch span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wch::before{content:"";flex:none;width:6px;height:6px;margin-right:6px;border-radius:50%;background:var(--ac)}
+@media (hover:hover){.wch:hover{background:#16181c}}
+.wch:active,.wch.prs{scale:.95}
+.wb{opacity:.6;pointer-events:none}
+.wtr{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;border-bottom:1px solid var(--xl);font-size:13px;color:var(--xg);white-space:nowrap}
+.wtr::-webkit-scrollbar{display:none}
+.wtr .wtl{font-weight:700}
+.wtr button{flex:none;max-width:180px;overflow:hidden;text-overflow:ellipsis;color:var(--xb);font-weight:600;font-size:13px}
+.wtr i{font-style:normal;opacity:.6}
+.wlk small{white-space:normal}
+/* Explore */
+.xp{padding:16px 16px 4px}
+.xp h3{font-size:20px;font-weight:800}
+.xp>p{margin-top:2px;font-size:15px;color:var(--xg)}
+.xg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 12px}
+.vtb .xg,.vlp .xg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.xt{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:12px;border-radius:16px;border:1px solid var(--xl);background:#000;min-width:0}
+.xt .xi{grid-row:span 2;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.xt .xi svg{width:19px;height:19px}
+.xt b{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xt small{font-size:12.5px;color:var(--xg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (hover:hover){.xt:hover{background:#16181c}}
+.xt:active{scale:.97}
+/* the counters on the You page */
+.ystat{padding:0 16px 12px;margin-top:0}
+/* the phone's bottom menu has four tabs */
+.bnav{grid-template-columns:repeat(4,1fr)}
+.bnav [data-f="you"].dot{position:relative}
+.bnav [data-f="you"].dot::after{content:"";position:absolute;top:12px;left:calc(50% + 6px);width:8px;height:8px;border-radius:50%;background:#1d9bf0;box-shadow:0 0 0 2px #000}
+/* the phone's top bar: You is in the bottom menu and past days are in Explore */
+.vph .hdr .hb.you,.vph .hdr .hb.ar{display:none}

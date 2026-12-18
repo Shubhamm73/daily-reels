@@ -87,6 +87,17 @@ could sit under any story. The reviewer scores that (section 12; a `see` that fi
 writer looks at the pictures with `node scripts/picture_sheet.cjs` before saving the day.
 A card field the app does not keep (vocab `cardFields`) is refused too, because it would never be drawn.
 
+## 4b. Every card opens onward ideas (from 19 Dec) **[checked]**
+
+Shubham, 18 Dec: he wants to open Sutras and get lost in it, following one idea into the next, the way a feed pulls
+you along, but ending wiser. Every card names 2 or 3 onward ideas in `go`, and the app shows them as chips under the
+card and as "Wander on" at the end of its story, with a trail back. The checker refuses a card without 2 or 3, a
+`to` that is not a card today, on an earlier day or in the built-in lessons, a card with no idea beyond today, the
+same idea twice or the card itself, a `w` outside 20 to 80 characters, a question, stock phrase or teaser in `w`, a
+`w` that only repeats the headline it points at, and a day where one card is named by more than 3 cards (DATA-SPEC
+3.1). What it cannot judge: whether each idea is one a curious reader would want next and whether `w` tells them
+truly what they will find. The reviewer scores that under depth (section 12).
+
 ## 5. Charts and numbers
 
 - Readable at a glance on a phone: one idea per chart, 2 to 6 bars, labels that fit. **[checked]**

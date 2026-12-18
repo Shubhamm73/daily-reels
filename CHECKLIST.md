@@ -194,3 +194,17 @@ Approved mockup: search across every story in the app with related topics, and L
 - [x] 97. The unread posts on For you are shuffled each time the app is opened (his ask, 18 Dec), and again on coming back after 30 minutes away while near the top; the order holds while the app stays open. The market snapshot stays first among markets and followed stories first among news.
   - Not tested here: his real phone, tablet and MacBook, Safari, 120 Hz; the feel and tap checks run on GitHub (Feel check, Tap lag, Theme shots).
 
+
+## The redesign (his picks, 18 Dec: "go ahead with everything you suggested and previewed"; mockup at mockup-flow/)
+Built in this order, each part live only after its checks pass: layout and rabbit holes, the timeless library, accounts and his mix, then the rest.
+- [ ] 98. Rabbit holes (his ask, 18 Dec: open it and get lost, ending wiser). Every card offers onward ideas: two Wander chips under a card in a list, and "Wander on" at the end of its story with the reason to go. Opening one from a story keeps a trail at the top of the story; a tap on the trail or the back button steps back along it before the story closes. New field `go` (2 or 3 `{to, w}`, at least one beyond today), required and checked from 19 Dec (check_go, GO_FROM; DATA-SPEC 3.1, QUALITY-RULES 4b, DAILY-EDITION "Wander on"; the reviewer scores it under depth); `python3 scripts/check_day.py --keys` lists every key it may name. Older cards are joined by links, ref, follow-ups and shared words, using data/history-*.json, so earlier days and the built-in lessons can be reached before their day is on the device.
+- [ ] 99. The phone's bottom menu has four tabs: For you, Explore, Listen and You. Explore holds every section, the four Lessons shelves, Poems and Past days, then older ideas to wander into; Listen opens the spoken briefing; You and Past days leave the phone's top bar. Tablet and laptop keep the side menu, with Explore and Listen added.
+- [ ] 100. The counters (days read, quiz answers today, watched) move from the For you cover and the top bar to the You page.
+- [ ] 101. Timeless library: about 8 timeless cards a day plus a one-time starter set of about 150; wait-what facts; never two of the same kind in a row.
+- [ ] 102. Accounts and your mix: Google sign-in through Supabase (open to anyone with the link), the app still works signed out; topics he picks, a mix that learns per person, one stretch card in five, a time chooser that starts at No limit. Set up with Shubham at a time he picks; no accounts made before then.
+- [ ] 103. Simple, Standard and Expert on every card, news included, with a default.
+- [ ] 104. "Show me" replaces the Quiz button.
+- [ ] 105. The ⋯ sheet, a peek on underlined ideas, Remember this?, a good place to stop with tomorrow's teaser, calmer after 10 pm.
+- [ ] 106. Both sides, story arcs, the knowledge map, a recap on Sundays only, share as an image.
+- [ ] 107. Commute voice: Chatterbox Turbo, English, made on GitHub and kept 14 days outside git history (the briefing stays Gemini Kore in Hinglish).
+- [ ] 108. Text size and the back button's layering.
