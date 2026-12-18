@@ -183,6 +183,34 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   if (st.calm) { await page.evaluate(() => document.querySelector('.calm .cmb').click()); await wait(700); if (await page.evaluate(() => !!document.querySelector('.calm'))) problems.push('late phone: Show everything tonight did not bring the posts back'); }
   for (const e of errs) problems.push('late phone: ' + e);
   await ctx.close(); }
+/* item 106: Both sides and a series part, on a copy of the newest day with sides and arc added (no published day has them yet) */
+{ const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 3, hasTouch: true, isMobile: true, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
+  await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}try{localStorage.setItem('dr_kn',JSON.stringify(['x']))}catch(e){}})()`);
+  await ctx.route(/\/data\/(day-[\d-]+|latest)\.json/, async route => { const r = await route.fetch(); let j; try { j = await r.json(); } catch (e) { return route.fulfill({response: r}); }
+    if (j && j.date === NEWEST && Array.isArray(j.news) && j.news[0]) {
+      j.news[0].sides = {q: 'Should a hard question like this one be settled by the facts alone?', yes: {l: 'Yes, facts first', pts: ['The facts on the card are the firmest ground anyone has, and they rule out the wildest claims.', 'Waiting for more facts keeps a decision from resting on a hunch or a slogan alone.']}, no: {l: 'No, values too', pts: ['Two people can share every fact and still weigh the costs and the gains quite differently.', 'Some choices cannot wait for every fact, so judgement fills the gap that data leaves.']}};
+      const l = (j.lessons || [])[0]; if (l) l.arc = {k: 'feel-check-series', n: 'A test series', i: 1, of: 3, next: 'The second part of the test series'}; }
+    route.fulfill({response: r, json: j}); });
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1500);
+  const has = await page.evaluate(() => { const b = document.querySelector('.bsr'); if (!b) return false; b.scrollIntoView({block: 'center'}); return true; });
+  if (!has) problems.push('both sides: no Both sides box on a card in For you');
+  else { await wait(500); await page.screenshot({path: path.join(OUT, 'phone-20-both-sides-card.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
+    const t0 = Date.now(); await page.evaluate(() => document.querySelector('.bsr').click()); await page.waitForSelector('.dp.open .bsq', {timeout: 3000}).catch(() => {}); await wait(900);
+    if (!(await page.evaluate(() => !!document.querySelector('.dp.open .bsq')))) problems.push('both sides: tapping the box did not open the story at Both sides');
+    else { await page.screenshot({path: path.join(OUT, 'phone-21-both-sides.jpg'), type: 'jpeg', quality: 62, scale: 'css'}); console.log(`NOTE both sides: story opened in ${Date.now() - t0} ms`);
+      await page.evaluate(() => document.querySelector('.dp [data-lean="n"]').click()); await wait(300);
+      const l = await page.evaluate(() => ({on: document.querySelector('.dp [data-lean="n"]').getAttribute('aria-checked'), kept: Object.values(JSON.parse(localStorage.getItem('dr_lean') || '{}'))[0]}));
+      if (l.on !== 'true' || l.kept !== 'n') problems.push(`both sides: I lean no did not stick (checked ${l.on}, kept ${l.kept})`); }
+    await page.keyboard.press('Escape'); await wait(700); }
+  const arc = await page.evaluate(() => { const t = document.querySelector('.srt'); if (!t) return false; t.scrollIntoView({block: 'center'}); return true; });
+  if (!arc) console.log('NOTE series: no lesson in For you showed its series line (the lesson may sit under Lessons)');
+  else { await wait(500); await page.screenshot({path: path.join(OUT, 'phone-22-series-card.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
+    await page.evaluate(() => document.querySelector('.srt').closest('article.post').querySelector('.ph1').click()); await wait(1300);
+    if (!(await page.evaluate(() => !!document.querySelector('.dp.open .srl')))) problems.push('series: the story page has no part "The series"');
+    else { await page.evaluate(() => document.querySelector('.dp .srl').closest('.dsec').scrollIntoView({block: 'center'})); await wait(600); await page.screenshot({path: path.join(OUT, 'phone-23-series.jpg'), type: 'jpeg', quality: 62, scale: 'css'}); } }
+  for (const e of errs) problems.push('both sides: ' + e);
+  await ctx.close(); }
 await browser.close(); server.close();
 let miss = 0;
 for (const r of results) { const bad = r.p95 > 34 || r.slow > 0.15; if (bad) miss++;

@@ -289,6 +289,13 @@ Sections
   short sentences, no figure b lacks. x: what a specialist adds (the mechanism, the right terms, the number that
   matters, what to watch), from the card's own sources. Both keep b's *key phrase*, starred, and share no number or
   phrase with the card's other parts. Poems have none.
+- Both sides, from 19 Dec (DATA-SPEC 3.5, QUALITY-RULES 4e): 1 or 2 news or world cards carry sides {q, yes, no}:
+  a question the story raises that fair people answer both ways, and the strongest 2 points for each answer, each
+  side as its best defenders would put it. No figures and no *stars* in sides, no phrase shared with the card's
+  other parts, and the two sides about the same length.
+- Series, optional (DATA-SPEC 3.6, QUALITY-RULES 4f): a lesson can be part i of a short series, arc {k, n, i, of,
+  next}. Start one only when an idea truly needs 2 to 7 days; continue one by writing part i + 1 the day after part i
+  ran (python3 scripts/check_day.py --keys and the last few day files show what ran).
 Spoken briefing (DATA-SPEC 12)
 - Required every day: 5 to 6 minutes when read (about 650 to 760 words), Hinglish, chapters in order, every figure
   from the card it reads. The checker rejects shorter or longer.
@@ -343,6 +350,7 @@ Write the whole day to a working file outside the repository first (for example 
 5. Poems in Roman script (Hindi and Urdu in English letters) with word notes; a sad poem ends on reflection, dignity or a small way forward.
 5a. Timeless cards (DATA-SPEC 3.2): key, tp, sh, t, hook, b with one *key phrase*, take, see, 1 to 3 sources, go and rl; ask {q, a} on at least one; v only when a chart truly helps. No other field, no digits in t or see.
 5b. Reading levels (DATA-SPEC 3.3): write rl {s, x} for every news, markets, world, lessons and timeless card once its b is final: s simple (100 to 320 characters, at most 40 longer than b, about 12 words a sentence), x expert (220 to 600, at least 40 longer than b). Write them last, after the card's other parts, so they repeat nothing that already sits there.
+5c. Both sides (DATA-SPEC 3.5): on 1 or 2 news or world cards write sides {q, yes: {l, pts: [2]}, no: {l, pts: [2]}}: q 30 to 140 characters ending in ?, labels 3 to 28 characters, points 40 to 170 characters, no figures or stars, sides about equal in length. A lesson in a series carries arc (DATA-SPEC 3.6).
 6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.
 8. self (from 19 Dec): leave it for STEP 5.6, after the checks; the checker reminds you if it is missing.

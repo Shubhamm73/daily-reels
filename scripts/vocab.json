@@ -1,6 +1,7 @@
 {
  "cardFields": [
   "amp",
+  "arc",
   "art",
   "ask",
   "b",
@@ -33,6 +34,7 @@
   "sb",
   "see",
   "sh",
+  "sides",
   "sk",
   "st",
   "t",

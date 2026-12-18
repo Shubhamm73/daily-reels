@@ -170,6 +170,51 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   (hidden from every list but History, Saved, Liked and Notes; kept on the device, dr_hid), Share and Copy text.
   src/js/24y-more.js.
 
+### 3.5 Both sides: `sides` (from 19 Dec, checked)
+
+Shubham, 18 Dec (mockup "Both sides"): one hard question a story raises, the strongest case each way, and the
+reader decides. One or two news or world cards a day carry it:
+
+```json
+"sides": {"q": "Should a central bank keep raising rates when energy is what pushes prices up?",
+          "yes": {"l": "Yes, keep raising", "pts": ["Prices well above target can turn into what people expect ...", "Waiting can mean larger rises later ..."]},
+          "no":  {"l": "No, hold off", "pts": ["A rate rise cannot make oil cheaper or ships safer ...", "If energy prices fall back, the rises will have cost jobs ..."]}}
+```
+
+| Part | Rule |
+|---|---|
+| `q` | 30 to 140 characters, ends with "?". A question fair, informed people answer both ways; the card's facts do not settle it |
+| `yes.l`, `no.l` | 3 to 28 characters each, different: the answer in a few words ("Yes, keep raising") |
+| `pts` | Exactly 2 on each side, 40 to 170 characters each: the strongest case that side's best defenders would make, in calm words |
+| balance | Neither side's points are more than 1.4 times as long as the other's, in characters |
+| one fact, one place | No figures anywhere in `sides` (a side argues; the card holds the facts once), no *stars*, no run of four words on both sides or also in another part of the card (section 5.2) |
+
+- Required from 19 Dec: 1 or 2 news or world cards a day; on no other kind.
+- On screen: the card in a list shows the question in a "Both sides" box (tap opens the story at that part); the story
+  page has a part "Both sides" with the two cases side by side and "I lean yes / Not sure / I lean no". The lean
+  stays on the device (dr_lean); there is no right answer and no score. src/js/24ya-sides-series.js.
+
+### 3.6 Series: `arc` (optional, from 19 Dec, checked)
+
+A short series of lessons that build on each other over a few days, one part a day. A lessons card may carry:
+
+```json
+"arc": {"k": "how-prices-move", "n": "How prices move", "i": 2, "of": 4, "next": "Why some prices rise fast and fall slowly"}
+```
+
+| Part | Rule |
+|---|---|
+| `k` | The series key, lowercase words joined by hyphens. Part 1 takes a key no day in the last 21 days used |
+| `n` | The series name, 3 to 40 characters, the same on every part |
+| `i`, `of` | This part's number and the number of parts, 2 to 7; `of` is the same on every part |
+| `next` | The next part's title, 6 to 80 characters, on every part but the last; the last part has none |
+
+- Part `i` (above 1) runs only after part `i - 1` ran on an earlier day within 21 days, and a part runs once. At most
+  one part of a series a day, and at most 2 series parts a day. Each part is a full lesson that stands alone (every
+  lesson rule holds), and still builds on the part before.
+- On screen: "Series · name · part i of n" with dots above the headline, in a list and on the story page; the story
+  page has a part "The series" listing the parts on hand (tap one to go there) and the next part's title.
+
 ## 4. Fields by kind
 
 **News and markets**: `when`, `hook` <110, `b` <380, `why` <260, `facts` (≤3 pairs, label ≤14, value ≤12),

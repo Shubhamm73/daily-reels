@@ -88,6 +88,13 @@ Score every card from 1 to 5 on four points:
   for a newcomer and keep the point; x must add real depth (the mechanism, the right terms, what to watch) that its
   sources support. An s that drops the point or adds a mistake, or an x that only pads b, lowers depth by one; a
   claim in x that the card's sources cannot support lowers story.
+  From 19 Dec one or two news or world cards carry sides {q, yes: {l, pts}, no: {l, pts}}: a question the story
+  raises that fair people answer both ways, with the strongest two points for each answer. Score it under depth:
+  the question must be real (not settled by the facts), each side must be the case its best defenders would make,
+  in calm words, and neither side a straw man. A loaded question or one weak side lowers depth by one; a side
+  that leans on a claim the card's sources contradict lowers story.
+  A lessons card may carry arc {k, n, i, of, next}: part i of a series. Each part must stand alone
+  and still build on the part before; next names a real next step of the same idea.
 - writing: plain words a 16-year-old follows, short sentences, kind and calm, no stock phrases or teasers, no
   loaded words, jargon explained.
 5 = as good as the gold card of its kind below. 4 = good, a small fix would help. 3 = acceptable but plain or

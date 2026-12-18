@@ -1939,6 +1939,8 @@ def check(path, raw=None):
     check_go(D)
     check_timeless(D)
     check_levels(D)
+    check_sides(D)
+    check_arcs(D)
     return D
 
 
@@ -2236,6 +2238,176 @@ def check_levels(D):
             D.bad(w, f'{f}: {p}')
 
 
+# ---------- both sides: one hard question, the strongest case each way (Shubham, 18 Dec: mockup "Both sides") ----------
+# DATA-SPEC 3.5, QUALITY-RULES 4e, DAILY-EDITION "Both sides". From SIDES_FROM one or two news or world cards a day
+# carry sides {q, yes: {l, pts: [2]}, no: {l, pts: [2]}}: a question the story raises that fair people answer both ways,
+# and the strongest two points for each answer. Arguments, not facts: no figures (the card holds those once), no words
+# shared with the rest of the card, and neither side much longer than the other.
+SIDES_FROM = '2026-12-19'
+SIDES_KINDS = ('news', 'world')
+SIDES_PER_DAY = (1, 2)
+SIDES_Q = (30, 140)
+SIDES_L = (3, 28)
+SIDES_PT = (40, 170)
+SIDES_BALANCE = 1.4    # the longer side is at most this many times the shorter, in characters
+
+
+def sides_problems(kind, c):
+    """the rules a card's sides meets; a list of (field, problem)"""
+    sd = c.get('sides')
+    shape = 'sides must be {"q": "...?", "yes": {"l": label, "pts": [2 points]}, "no": {"l": label, "pts": [2 points]}} (DATA-SPEC 3.5)'
+    if not isinstance(sd, dict) or set(sd) != {'q', 'yes', 'no'} or not isinstance(sd.get('q'), str):
+        return [('sides', shape)]
+    out, texts = [], [('sides.q', sd['q'])]
+    for side in ('yes', 'no'):
+        x = sd.get(side)
+        if not isinstance(x, dict) or set(x) != {'l', 'pts'} or not isinstance(x.get('l'), str) \
+                or not isinstance(x.get('pts'), list) or len(x['pts']) != 2 or not all(isinstance(t, str) and t.strip() for t in x['pts']):
+            return [('sides', shape)]
+        texts.append((f'sides.{side}.l', x['l']))
+        texts += [(f'sides.{side}.pts[{j}]', t) for j, t in enumerate(x['pts'])]
+    q = sd['q'].strip()
+    if not SIDES_Q[0] <= len(q) <= SIDES_Q[1]:
+        out.append(('sides.q', f'the question is {len(q)} characters; {SIDES_Q[0]} to {SIDES_Q[1]}'))
+    if not q.endswith('?'):
+        out.append(('sides.q', 'the question ends with a question mark'))
+    for side in ('yes', 'no'):
+        l = sd[side]['l'].strip()
+        if not SIDES_L[0] <= len(l) <= SIDES_L[1]:
+            out.append((f'sides.{side}.l', f'the label is {len(l)} characters; {SIDES_L[0]} to {SIDES_L[1]}'))
+        for j, t in enumerate(sd[side]['pts']):
+            n = len(t.strip())
+            if not SIDES_PT[0] <= n <= SIDES_PT[1]:
+                out.append((f'sides.{side}.pts[{j}]', f'the point is {n} characters; {SIDES_PT[0]} to {SIDES_PT[1]}'))
+    if sd['yes']['l'].strip().lower() == sd['no']['l'].strip().lower():
+        out.append(('sides', 'the two labels are the same; name each answer'))
+    for f, t in texts:
+        if '*' in t:
+            out.append((f, 'no *stars* in sides; the key phrase is marked in b'))
+        ns = sorted(_nums(t))
+        if ns:
+            out.append((f, f'figures ({", ".join(ns)}) in sides; a side argues, the card holds the facts once (DATA-SPEC 5.2)'))
+    ly, ln = (sum(len(t.strip()) for t in sd[s]['pts']) for s in ('yes', 'no'))
+    if min(ly, ln) and max(ly, ln) / min(ly, ln) > SIDES_BALANCE:
+        out.append(('sides', f'one side is {max(ly, ln) / min(ly, ln):.2f} times as long as the other ({ly} and {ln} characters); give each its strongest case, at most {SIDES_BALANCE} times'))
+    gy = set().union(*(_grams(t) for t in sd['yes']['pts']))
+    gn = set().union(*(_grams(t) for t in sd['no']['pts']))
+    both = sorted(gy & gn)
+    if both:
+        out.append(('sides', f'the words "{both[0]}" are on both sides; each side makes its own case'))
+    others = places_of(kind, c)
+    for f, t in texts:
+        for g in sorted(_grams(t)):
+            hit = next((nm for nm, o in others if nm not in CHARTS and g in _grams(o)), None)
+            if hit:
+                out.append((f, f'the words "{g}" are also in {hit}; say it in one place (DATA-SPEC 5.2)'))
+                break
+    return out
+
+
+def check_sides(D):
+    d = D.d
+    if str(d.get('date', '')) < SIDES_FROM:
+        return
+    n = 0
+    for kind, i, c in all_cards(d):
+        if c.get('sides') is None:
+            continue
+        w = where(kind, i, c)
+        if kind not in SIDES_KINDS:
+            D.bad(w, f'sides is only for news and world cards, not {kind}')
+            continue
+        n += 1
+        for f, p in sides_problems(kind, c):
+            D.bad(w, f'{f}: {p}')
+    if not SIDES_PER_DAY[0] <= n <= SIDES_PER_DAY[1]:
+        D.bad('day', f'{n} cards carry sides; {SIDES_PER_DAY[0]} or {SIDES_PER_DAY[1]} news or world cards a day (DATA-SPEC 3.5)')
+
+
+# ---------- series: a few parts of one idea over a few days (Shubham, 18 Dec: mockup "story arcs") ----------
+# DATA-SPEC 3.6, QUALITY-RULES 4f, DAILY-EDITION "Series". Optional. A lessons card may carry
+# arc {k, n, i, of, next}: the series key and name, this part's number, how many parts, and the next part's title
+# (every part but the last). Part 1 starts a key no earlier day used; every later part follows the part before it
+# on an earlier day, with the same name and length.
+ARC_FROM = '2026-12-19'
+ARC_KINDS = ('lessons',)
+ARC_OF = (2, 7)
+ARC_N = (3, 40)
+ARC_NEXT = (6, 80)
+ARC_PER_DAY = 2
+ARC_LOOKBACK = 21      # days to look back for the part before
+
+
+def arc_problems(c):
+    a = c.get('arc')
+    shape = 'arc must be {"k": series key, "n": name, "i": part, "of": parts, "next": next part\'s title} (DATA-SPEC 3.6)'
+    if not isinstance(a, dict) or not {'k', 'n', 'i', 'of'} <= set(a) or not set(a) <= {'k', 'n', 'i', 'of', 'next'}:
+        return [shape]
+    k, nm, i, of = a.get('k'), a.get('n'), a.get('i'), a.get('of')
+    if not isinstance(k, str) or not KEY_RX.match(k) or not isinstance(nm, str) or type(i) is not int or type(of) is not int:
+        return [shape]
+    out = []
+    if not ARC_N[0] <= len(nm.strip()) <= ARC_N[1]:
+        out.append(f'arc.n is {len(nm.strip())} characters; {ARC_N[0]} to {ARC_N[1]}')
+    if not ARC_OF[0] <= of <= ARC_OF[1]:
+        out.append(f'a series has {ARC_OF[0]} to {ARC_OF[1]} parts, not {of}')
+    if not 1 <= i <= of:
+        out.append(f'part {i} of {of} is not a part of the series')
+    nx = a.get('next')
+    if i < of:
+        if not isinstance(nx, str) or not ARC_NEXT[0] <= len(nx.strip()) <= ARC_NEXT[1]:
+            out.append(f'arc.next names the next part in {ARC_NEXT[0]} to {ARC_NEXT[1]} characters (every part but the last)')
+    elif nx is not None:
+        out.append('the last part has no arc.next')
+    return out
+
+
+def check_arcs(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    if ds < ARC_FROM:
+        return
+    past = []
+    for pd in past_days(ds, ARC_LOOKBACK):
+        for kind, i, c in all_cards(pd):
+            if isinstance(c.get('arc'), dict):
+                past.append((str(pd.get('date')), c['arc']))
+    keys, n = set(), 0
+    for kind, i, c in all_cards(d):
+        if c.get('arc') is None:
+            continue
+        w = where(kind, i, c)
+        n += 1
+        if kind not in ARC_KINDS:
+            D.bad(w, f'arc is only for lessons cards, not {kind}')
+            continue
+        ps = arc_problems(c)
+        for p in ps:
+            D.bad(w, p)
+        if ps:
+            continue
+        a = c['arc']
+        if a['k'] in keys:
+            D.bad(w, f'two parts of the series {a["k"]!r} on one day; one part a day')
+        keys.add(a['k'])
+        same = [(pd, x) for pd, x in past if x.get('k') == a['k']]
+        if a['i'] == 1:
+            if same:
+                D.bad(w, f'part 1 of {a["k"]!r}, but {same[0][0]} already used that series key; a new series takes a new key')
+            continue
+        prev = [(pd, x) for pd, x in same if x.get('i') == a['i'] - 1]
+        if not prev:
+            D.bad(w, f'part {a["i"]} of {a["k"]!r} has no part {a["i"] - 1} in the last {ARC_LOOKBACK} days; parts follow in order')
+            continue
+        pd, x = max(prev, key=lambda t: t[0])
+        if x.get('n') != a['n'] or x.get('of') != a['of']:
+            D.bad(w, f'part {a["i"] - 1} ({pd}) calls the series {x.get("n")!r} in {x.get("of")} parts; keep the name and length')
+        if any(px.get('i', 0) >= a['i'] for _, px in same):
+            D.bad(w, f'part {a["i"]} of {a["k"]!r} already ran; a part runs once')
+    if n > ARC_PER_DAY:
+        D.bad('day', f'{n} series parts today; at most {ARC_PER_DAY}')
+
+
 def list_keys():
     """every key a card's go may point at: python3 scripts/check_day.py --keys"""
     for e in sorted(history_entries(), key=lambda e: (str(e.get('d')), str(e.get('k')))):
@@ -2258,7 +2430,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM')
 
 
 def apply_rules_as_of(day):

@@ -10,13 +10,15 @@ function page(p){const t=TOP[p._k]||TOP.news,dt=p.dt||{},isL=p._k=='lessons',isP
  const W=(dt.w&&dt.w.pts)||[];
  if(W.length||p.why||(isP&&p.take))S.push({l:(dt.w&&dt.w.h)||(isP?'Sit with it':isW?'Bring it into your day':isL?(dt.e||dt.m?'In your life':'Where you’ll see it'):'What to watch'),h:(!isL&&!isP&&p.why?`<div class="why"><b class="wh">Why it matters</b>${hl(p.why)}</div>`:'')+(isP&&p.take?`<div class="why"><b class="wh">Take with you</b>${hl(p.take)}</div>`:'')+(W.length?`<ol class="tln">${W.map(x=>`<li><em>${ic(pico(x))}</em><span>${hl(x)}</span></li>`).join('')}</ol>`:'')});
  const L=LINKS(p);
+ if(p.sides)S.push({l:'Both sides',h:sidesSec(p)});
+ if(p.arc)S.push({l:'The series',h:arcSec(p)});
  if(p.ask)S.push({l:'Think first',h:askB(p,1)});
  if(isL&&(p.try||p.q))S.push({l:'Use it',h:(p.try?`<div class="why"><b class="wh">Try it today</b>${hl(p.try)}</div>`:'')+(p.q?`<div class="quiz" id="qz"><b class="wh">Think first</b><p>${esc(p.q.q)}</p><ol class="qo">${p.q.o.map((o,i)=>`<li data-i="${i}"><i>${'ABCD'[i]}</i><span>${esc(o)}</span></li>`).join('')}</ol><button class="qshow" type="button">${ic('eye')}<span>Show me</span></button><p class="ex" aria-live="polite"></p><div class="qk" hidden><span>Did you have it?</span><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div>`:'')});
  {const WO=wanSec(p);if(WO)S.push({l:'Wander on',h:WO})}
  const sn={},src=[...(p.s||[]),...((dt.s)||[])].filter(s=>s&&ok(s[1])&&!sn[s[1]]&&(sn[s[1]]=1)).slice(0,6);
  const fig=(()=>{try{return mainArt(p)}catch(e){return ''}})();
  const top=isP?`<div class="pq">${(p.lines||[]).map(esc).join('<br>')}<cite>${esc(p.by||'')}</cite></div><h1>${kin(p,p.t)}</h1><p>${hl(p.b||'')}</p>${fig}${glB(p)}`
-  :`${isL&&p.hook?`<p class="hk">${esc(p.hook)}</p>`:''}<h1>${kin(p,p.t)}${stTag(p)}</h1>${wkLine(p)}${lvBar(p)}<p class="lvt">${hl(bOf(p))}</p>${fig}${verseB(p,1)}${skB(p)}${termB(p)}${saidB(p)}${p.qt?`<blockquote class="pq pqx">${esc(p.qt.q)}${p.qt.by?`<cite>${esc(p.qt.by)}</cite>`:''}</blockquote>`:''}${p.sb&&p.sb.length?sbB(p):isL?'':tiles(p.facts)}${isW&&p.amp?`<div class="why amp"><b class="wh">What it strengthens</b>${hl(p.amp)}</div>`:''}${rememberB(p)}`;
+  :`${isL&&p.hook?`<p class="hk">${esc(p.hook)}</p>`:''}${arcTag(p)}<h1>${kin(p,p.t)}${stTag(p)}</h1>${wkLine(p)}${lvBar(p)}<p class="lvt">${hl(bOf(p))}</p>${fig}${verseB(p,1)}${skB(p)}${termB(p)}${saidB(p)}${p.qt?`<blockquote class="pq pqx">${esc(p.qt.q)}${p.qt.by?`<cite>${esc(p.qt.by)}</cite>`:''}</blockquote>`:''}${p.sb&&p.sb.length?sbB(p):isL?'':tiles(p.facts)}${isW&&p.amp?`<div class="why amp"><b class="wh">What it strengthens</b>${hl(p.amp)}</div>`:''}${rememberB(p)}`;
  const tn=toneOf(p);
  return `<div class="dhd"><button class="back" aria-label="Back">${ic('back')}</button><div class="dht"><b>${esc(t.n)}</b><small>${S.length+1} parts${p.sh?' · '+esc(p.sh):''}</small></div><span class="tone t-${tn}">${TNAME[tn]}</span></div>
  <div class="dbody ${areaOf(p)}">${wTrail()}<div class="dtop"><div class="ph1"><b>${esc(t.n)}</b><span class="hd">@${t.h}</span><span>·</span><span>${esc(whenOf(p))}</span></div>${top}${fuBanners(p)}

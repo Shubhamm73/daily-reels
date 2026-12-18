@@ -127,6 +127,27 @@ that also sits in another part of the card. The starter library meets the same r
 the simple telling keeps the point and stays right, and whether the expert telling adds real, sourced depth. The
 reviewer scores that under depth and story (section 12).
 
+## 4e. Both sides of a hard question (from 19 Dec) **[checked]**
+
+Shubham, 18 Dec: one or two stories a day ask a real question and give the strongest case each way, so the reader
+thinks rather than is told (DATA-SPEC 3.5). A good one is a question informed people truly split on, each side put
+as its best defenders would put it, in calm words, with neither a straw man. The checker refuses a day with no
+`sides` or more than two, `sides` on a card that is not news or world, a question outside 30 to 140 characters or
+without "?", labels outside 3 to 28 characters or the same on both sides, anything but exactly two points a side,
+a point outside 40 to 170 characters, a figure or a *star* anywhere in `sides`, one side more than 1.4 times as long
+as the other, and a run of four words shared by the two sides or with another part of the card. What it cannot
+judge: whether the question is real and each case is fair and strong; the reviewer scores that under depth (12).
+
+## 4f. Series that build over days (optional, from 19 Dec) **[checked]**
+
+A lesson may be part of a short series (DATA-SPEC 3.6). Each part is a full lesson that stands alone and builds on
+the part before; `next` names a real next step of the same idea. The checker refuses a malformed `arc`, a series of
+fewer than 2 or more than 7 parts, a missing `next` before the last part or one on the last, a part 1 whose key ran
+in the last 21 days, a later part whose part before it did not run on an earlier day within 21 days or that changes
+the series name or length, a part that already ran, two parts of one series in a day, more than 2 series parts a
+day, and `arc` on anything but a lessons card. What it cannot judge: whether the parts truly build; the reviewer
+scores that under depth.
+
 ## 5. Charts and numbers
 
 - Readable at a glance on a phone: one idea per chart, 2 to 6 bars, labels that fit. **[checked]**
