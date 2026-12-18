@@ -63,8 +63,13 @@ def live(cards):
         for s in c.get('s') or []:
             if isinstance(s, list) and len(s) == 2 and s[1] not in urls:
                 urls.append(s[1])
-    with ThreadPoolExecutor(8) as ex:
+    import time
+    # a few at a time: reference sites answer a burst of requests with "too many requests"
+    with ThreadPoolExecutor(3) as ex:
         res = dict(zip(urls, ex.map(C.fetch_page, urls)))
+    for u in [u for u in urls if res[u][0] == 'unknown']:
+        time.sleep(1.5)
+        res[u] = C.fetch_page(u)
     out = []
     for i, c in enumerate(cards):
         words = {x for x in re.findall(r'[a-z]{5,}', (str(c.get('sh', '')) + ' ' + str(c.get('t', ''))).lower())}
@@ -80,6 +85,9 @@ def live(cards):
                 print(f'  {c.get("key")}: {s[1]} -> {title[:90]}' + ('' if hit else '   (no word of the headline on the page)'))
     n_ok = sum(1 for s, _ in res.values() if s == 'ok')
     print(f'--live: {len(urls)} source pages; {n_ok} opened; the rest could not be read from here (not held against the library)')
+    for u in urls:
+        if res[u][0] == 'unknown':
+            print(f'  not read: {u}')
     return out
 
 

@@ -213,6 +213,19 @@ for (const [W, H] of SIZES) {
               }, off);
               if (!clip) continue;
               await page.waitForTimeout(60);
+              /* the bar's own section chips slide and fade to the section in view; wait until the bar is still,
+                 so the two pictures differ only by the section itself */
+              await page.evaluate(() => new Promise(done => {
+                const bar = document.querySelector('.dp.open .prog'), t0 = performance.now();
+                let last = -1, calm = 0;
+                const tick = () => {
+                  const busy = bar && bar.getAnimations({subtree: true}).some(a => a.playState === 'running');
+                  const x = bar ? bar.scrollLeft : 0;
+                  calm = !busy && x === last ? calm + 1 : 0; last = x;
+                  if (calm >= 3 || performance.now() - t0 > 1500) done(); else requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+              }));
               const a1 = PNG.sync.read(await page.screenshot({clip}));
               await s.evaluate(sec => sec.style.visibility = 'hidden');
               const a2 = PNG.sync.read(await page.screenshot({clip}));
