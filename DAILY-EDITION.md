@@ -14,6 +14,8 @@ YOU NEED, item 3). Nothing else: no AI provider's account, subscription, app, pr
 publishing and the spoken briefing run on GitHub, and no AI key is used to write, check or publish the day (the
 owner's AI Studio key is used only for the spoken briefing).
 If one AI tool or account stops working, start the same line in another: nothing has to move or be set up again.
+On the owner's Mac, tools/mac-daily/setup.sh starts the git line every morning with the Antigravity CLI (agy), at
+6:30 AM or when the Mac is next opened, and only if today is not live yet.
 
 This file, DAILY-EDITION.md at the root of the repository, is the single source of truth for the daily run.
 Everything the run needs is in this repository: this file says what to do and in what
