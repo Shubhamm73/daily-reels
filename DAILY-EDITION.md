@@ -8,7 +8,8 @@ or follow it yourself:
 The tool needs: (1) web search and reading web pages; (2) Python 3 to run the checker (else check by hand, STEP 5);
 (3) one way to add one file to the repository: git push, a GitHub token that can write to it, a pull request from
 a fork, or handing the file to the person to upload (WHAT YOU NEED, item 3). Nothing else: no AI provider's
-account, subscription, app, project folder or key. Checking, publishing and the spoken briefing all run on GitHub.
+account, subscription, app, project folder or key. Checking, the quality review, publishing and the spoken briefing
+all run on GitHub.
 If one AI tool or account stops working, start the same line in another: nothing has to move or be set up again.
 
 This file, DAILY-EDITION.md at the root of the repository, is the single source of truth for the daily run.
@@ -90,6 +91,9 @@ Read these files completely before you write anything. They are part of this fil
 5. The history files data/history-YYYY-MM.json for the last 60 days (keys, headline fingerprints, the start of each text, verse citations), and the day files of the last 7 days (pictures, charts, scenes, motions). Nothing you write may repeat them (DATA-SPEC section 9).
 6. The built-in starter lessons: the LESSONS list in src/js/03-today-s-content-searched-13-dec-2026-ist.js (each has a title t). They always show in the app, so do not teach any of those ideas again. Choose other ideas.
 7. Everything already taught: run python3 scripts/check_day.py --ideas. It lists every lesson ever published (topic, date, key, idea, headline, and the work for Wisdom cards) and the starter lessons. Read the whole list before choosing today's lessons: no idea, book or work in it is taught again, except one level deeper (lv and ref).
+8. The bar (from 19 Dec): docs/GOLD.md and the four gold cards in docs/gold-cards.json, in full. Every card you
+   write is measured against the gold card of its kind, by you (STEP 5.6) and by the reviewer on GitHub (STEP 6.3).
+   Gold is a bar, never a template: never copy its words, shape or picture plan.
 
 EVERY RULE IN ONE LIST (read before STEP 3, check again before STEP 6)
 This list gathers every rule the app has used since 13 Dec, so nothing is lost between runs. The detail and the
@@ -244,6 +248,18 @@ Spoken briefing (DATA-SPEC 12)
   other lessons most clearly tied to today's news (if fewer than two are, the first lessons in the day's order that
   are not veda). The Shastras and Vedas lesson is read in the verse chapter, never here. The checker enforces
   this from 18 Dec.
+Quality gate (from 19 Dec, QUALITY-RULES 12; the checker and the publishing workflows enforce it)
+- Every news and world card cites pages from at least 2 different sites (s and dt.s); one site is a source on at
+  most 3 news and world cards; at least one source of each story is from the last 4 days; never a page that a news
+  or world card already cited in the last 60 days (a story that moved on is a follow-up).
+- Every source page opens: a page that is not found refuses the day (check_day.py --live).
+- An exact figure such as 2.75 lives on one card only, lessons included: a lesson says "rose sharply", never the news
+  card's figure.
+- The briefing is real Hinglish: every part at least a quarter Devanagari, the whole 45% to 92%, never Hindi in
+  Roman letters.
+- self: your own score of the day against the gold cards, every point 4 or more (STEP 5.6).
+- The reviewer on GitHub scores every card against the rules and the gold cards and refuses a day below the bar,
+  with notes on what to fix (STEP 7.3). You get two rewrites.
 Checks and publishing
 - scripts/check_day.py until PASS, then the hand checks in QUALITY-RULES "What the checkers cannot verify".
 - Publish only by adding inbox/daily-reels-TODAY.json (STEP 6). The workflow checks again, opens every card at
@@ -275,10 +291,13 @@ Write the whole day to a working file outside the repository first (for example 
 5. Poems in Roman script (Hindi and Urdu in English letters) with word notes; a sad poem ends on reflection, dignity or a small way forward.
 6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.
-8. Save it as compact JSON: UTF-8, keys sorted, separators "," and ":", no trailing newline. For example: python3 -c "import json;d=json.load(open('/tmp/day.json'));open('/tmp/day.json','w').write(json.dumps(d,ensure_ascii=False,separators=(',',':'),sort_keys=True))"
+8. self (from 19 Dec): leave it for STEP 5.6, after the checks; the checker reminds you if it is missing.
+9. Save it as compact JSON: UTF-8, keys sorted, separators "," and ":", no trailing newline. For example: python3 -c "import json;d=json.load(open('/tmp/day.json'));open('/tmp/day.json','w').write(json.dumps(d,ensure_ascii=False,separators=(',',':'),sort_keys=True))"
 
 STEP 5. CHECK IT UNTIL IT PASSES
-1. Run: python3 scripts/check_day.py --incoming /tmp/day.json
+1. Run: python3 scripts/check_day.py --incoming /tmp/day.json --live
+   (--live also opens every source page: a page that is not found must be replaced. Pages your tool cannot reach
+   are listed as unread and not held against the day; the publishing workflow opens them again.)
 2. Fix every problem it lists, then run it again. Repeat until it prints PASS. Fix problems by writing better content (a shorter label, a different picture, a new figure, a fresh story), never by removing sources, dropping a required part or weakening a rule.
 3. Run it once more as it will be checked from later dates too, and fix anything it lists, so tomorrow's rules
    never catch you out: python3 scripts/check_day.py --all-rules --incoming /tmp/day.json (it applies every dated
@@ -289,7 +308,17 @@ STEP 5. CHECK IT UNTIL IT PASSES
    the two x pages shows. Any tile where the kind is wrong (a live price, spot instead of futures) or the session
    is not the last completed one is fixed before you go on, even if the checker passed.
 5. Then go through QUALITY-RULES "What the checkers cannot verify" yourself, item by item: every number, quote and date matches the page it came from; each lesson idea is truly new (compare with the --ideas list by meaning, not only words) and its real example is true; the Wisdom credit, year and quote match the page about the work; poems are original or public domain; tone, mood and lettering fit; each picture tells its own story with sensible placement and no labels on top of each other; each chart's numbers and shape are honest; the writing is plain and kind. Read every card once from top to bottom as a reader would.
-6. Seeing the pictures: you do not need Chrome or any browser. The publishing workflow (STEP 6.3) opens every card
+6. Compare with the gold cards and score yourself (from 19 Dec). Put each of today's cards beside the gold card of its
+   kind in docs/gold-cards.json (news and world beside the Kenya news card, markets beside it too for story and
+   picture, lessons beside the confirmation bias lesson, the Wisdom card beside Seneca, the Shastras and Vedas card
+   beside Asato ma sadgamaya, the listen script beside the gold listen parts). For any card that falls clearly short
+   of its gold card on story, picture, depth or writing (docs/GOLD.md says what each one gets right), rewrite it now.
+   Then add self to the day: {"story": N, "picture": N, "depth": N, "hinglish": N, "verse": N, "weak": "..."},
+   each N a whole number from 1 to 5 for the day as a whole (5 = as good as gold), honestly, and weak one line naming
+   the weakest card by its key and what you did to lift it. Every point must be 4 or more: if one is not, improve
+   the day, not the score. Save as compact JSON again and run the checker until PASS. The reviewer on GitHub judges
+   for itself; an inflated self-score only wastes a try.
+7. Seeing the pictures: you do not need Chrome or any browser. The publishing workflow (STEP 6.3) opens every card
    of the day in Chrome at phone, tablet landscape and laptop size and refuses the day if any text is cut off or a
    label falls outside its picture, so the publishing run is the preview: read its result in STEP 7. If you have
    Chrome and Node, you may look first: npm i --no-save playwright-core pngjs, then
@@ -302,12 +331,21 @@ STEP 6. PUBLISH BY PUSHING THE ONE FILE
 2. Push it to main: git push origin HEAD:main. If the push to main is refused, push the same commit to any other branch you may push to. If you cannot push at all, use way 3b, 3c or 3d in WHAT YOU NEED. A push of that file to any branch of this repository starts the publishing workflow. With way 3c, watch the run named
    "Check a day file in a pull request" for your pull request's newest commit the same way as STEP 7, fix the file
    on your branch until it passes, and leave the merge to the owner.
-3. The workflow "Import today's feed" then runs by itself. It checks the day again, opens every card of the day in Chrome at phone, tablet landscape and laptop size, and only if both pass adds the day to data/, removes the inbox file from main, and puts it live. The spoken briefing is made a few minutes after that, by the workflow "Make the spoken briefing".
+3. The workflow "Import today's feed" then runs by itself. It checks the day again, opens every card of the day in Chrome at phone, tablet landscape and laptop size, then runs the quality gate (from 19 Dec, QUALITY-RULES 12): it opens every source page, and the reviewer (Gemini, through the repository's own key, so you need none) scores every card against the rules and the gold cards. Only if all of these pass does it add the day to data/, remove the inbox file from main, and put it live. If the reviewer itself cannot run that day, the day still goes live on the other checks and the run shows a warning. The spoken briefing is made a few minutes after that, by the workflow "Make the spoken briefing".
 
 STEP 7. WATCH IT GO LIVE, AND FIX IT IF IT DOESN'T
 1. Find the run for your commit: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?head_sha=YOUR_COMMIT_SHA (with gh api or curl) and look for the run named "Import today's feed". Check about every 30 seconds until it has completed, for up to 25 minutes.
 2. If it succeeded: git fetch origin main and confirm data/day-TODAY.json now exists on origin/main. Then check the spoken briefing: it runs after the import (allow up to 15 minutes); see https://api.github.com/repos/Shubhamm73/sutras/actions/workflows/briefing.yml/runs?per_page=3, and when it has succeeded data/audio/brief-TODAY.mp3 exists on origin/main. If both are fine, you are done: say nothing.
 3. If it failed: read the failed job's log (https://api.github.com/repos/Shubhamm73/sutras/actions/runs/RUN_ID/jobs, then the job's page at https://github.com/Shubhamm73/sutras/actions/runs/RUN_ID; the raw log at .../actions/jobs/JOB_ID/logs needs a GitHub sign-in) and find the lines that say REFUSED, FAIL or error. They name the card and the problem (for example text cut off or a label outside its picture at one screen size). Fix the file, run the checker again until PASS, then commit and push the changed file again the same way. The workflow only starts when the file's contents change. Try at most 3 times in all.
+   If the reviewer refused the day (the step "Quality gate: the reviewer" failed, and the log says REVIEW REFUSED),
+   read its notes. With no sign-in: list the run's jobs at https://api.github.com/repos/Shubhamm73/sutras/actions/runs/RUN_ID/jobs,
+   then read https://api.github.com/repos/Shubhamm73/sutras/check-runs/JOB_ID/annotations: the annotation titled
+   "Reviewer refused DATE" lists each card by key, its low scores and what to fix (the run's page shows the same).
+   Rewrite those cards properly (a better story, picture, depth or wording, as the note and the gold card show; never
+   by deleting the card or a required part), lower any point of self they touch if it was too generous, run the
+   checker until PASS, and push again. You get up to two rewrites, which are your second and third tries: if the
+   third push is refused too, stop and tell (WHEN TO TELL). The same holds for the step "Quality gate: every source
+   page opens": replace a page that is not found with one that exists, read today.
 4. If the import ran but says the day was already published, someone else published today first. Stop and say nothing.
 5. If the run failed for a reason that is not the day file (the log shows a network error, a timeout, "npm" or
    Chrome failing to start, or GitHub having trouble), run it again without changing the file: with write access,
@@ -344,7 +382,8 @@ then, instead of STEP 6:
 3. With push access, for the full check in Chrome too: make a branch named rehearse/TODAY from origin/main, add the
    file as rehearsal/daily-reels-TODAY.json (that folder only), commit it alone with the message "Rehearsal for
    TODAY" and push that branch (never main). The workflow "Rehearse a day" runs the checker and opens every card at
-   phone, tablet landscape and laptop size, in its own copy, and publishes nothing. Read its result as in STEP 7
+   phone, tablet landscape and laptop size, then the quality gate with the reviewer (which costs a few cents of the
+   owner's key, so rehearse only when asked), in its own copy, and publishes nothing. Read its result as in STEP 7
    (head_sha of your commit, run name "Rehearse a day"). Then delete the branch: git push origin --delete
    rehearse/TODAY.
 4. Tell one line: "Sutras rehearsal (DATE): passed, nothing was published." or, if it failed, what failed.
@@ -373,6 +412,8 @@ TODAY (never a past day; the workflow and scripts/import_day.py refuse a past da
 WHEN TO TELL, AND WHAT
 Say nothing on success, apart from STEP 8's one line about the rules. Otherwise tell exactly one short line, then stop:
 - If it still fails after 3 tries: "Sutras: today's edition (DATE) didn't go live: " and the reason in plain words, such as which card the check rejected and why.
+- If the reviewer refused it after your two rewrites: "Sutras: today's edition (DATE) didn't go live: the quality reviewer refused it 3 times: " and its main note in plain words.
+- If the day went live but the run warned that the quality reviewer could not run: "Sutras: today's edition (DATE) is live, but the quality reviewer couldn't run." (Say nothing else; it is not a failure of yours.)
 - If you could not read the repository or add the file by any of the four ways: "Sutras: today's edition (DATE) didn't go live: I couldn't add the file to the repository."
 - If you used way 3c: once "Check a day file in a pull request" passes, tell one line: the pull request is ready for the owner to merge, with its address.
 - If you used way 3d: tell the person the file is ready to upload and where (one line), and nothing else.

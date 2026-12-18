@@ -31,6 +31,11 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 - `fmt` — 2 for this format. Every published day is format 2 (13 and 14 Dec were redrawn on 15 Dec).
 - `updated` — IST, `+05:30`.
 - `note` — one line on the day, < 200 characters.
+- `self` (from 19 Dec, required) — the writer's own score of the day against the gold cards in `docs/GOLD.md`:
+  `{"story": 4, "picture": 5, "depth": 4, "hinglish": 5, "verse": 5, "weak": "..."}`. Each point is a whole number
+  1–5 for the day as a whole (5 = as good as the gold card of its kind); every point must be at least 4, or the
+  checker refuses the day. `weak` is one line, 30–240 characters, naming the weakest card by its key and what was
+  done to lift it. The app never shows it; the reviewer reads it (QUALITY-RULES 12).
 
 ## 3. Fields every card has
 
@@ -397,6 +402,9 @@ plain amounts as areas or in 3D.
 - A preset scene is shared by at most 2 cards a day; grim or tense cards get no cheerful scene.
 - No picture, chart or composed scene identical to one from the last 7 days.
 
+- **From 19 Dec (QUALITY-RULES 12):** a news or world card that is not a follow-up never cites a page (`s`, `dt.s`)
+  that a news or world card cited in the last 60 days; one site is a source on at most 3 news and world cards a day.
+
 ### 9.2 Lessons are never taught twice (from 17 Dec)
 - Every lesson names its idea in `idea`. Its words (lower case, small words dropped, plurals and endings such as
   -ity and -ing trimmed) must not equal, or sit inside, the words of any earlier lesson's `idea` or `key`, any other
@@ -460,6 +468,16 @@ When a story from the last 14 days has real news, the new card says so with `fu`
    `listen` script (section 12) aloud with Gemini text-to-speech (key only in the repo secret GEMINI_API_KEY,
    never printed or shipped to the site) and commits `data/audio/brief-DATE.mp3` (mono MP3, about 1.5 MB) and `brief-DATE.json` (its chapters with start and end times). Only the last 7 MP3s are kept.
    If the briefing fails, the day is still published and the app simply shows no briefing card that day.
+
+6. **The quality gate (from 19 Dec, QUALITY-RULES 12).** In the push, rehearsal and pull request workflows, after the
+   checker and the render check pass: `python3 scripts/check_day.py FILE --incoming --live` opens every source page
+   (a page that is gone fails the day), then `python3 scripts/review_day.py FILE` has Gemini (repo secret
+   GEMINI_API_KEY, header only, never printed) score every card against the rules and the gold cards
+   (`docs/GOLD.md`, `docs/gold-cards.json`). Below the bar it exits 1, the run fails, nothing is published, and the
+   run's error annotation (also readable without signing in through the GitHub API, DAILY-EDITION STEP 7) lists each
+   card and what to fix. If the reviewer cannot run (exit 3), the day still publishes and the run shows a warning.
+   A pull request from a fork gets no secrets, so there the reviewer runs when the owner merges it. The model is
+   `gemini-3.8-flash` unless the repo variable `SUTRAS_REVIEW_MODEL` names another. About 8 US cents a review.
 
 **Before anything is published, the day must pass:** `python3 scripts/check_day.py FILE` (every rule in
 this file and the checked rules in QUALITY-RULES.md, plus the last 7 days of history). The Checks workflow
@@ -1293,6 +1311,8 @@ reads about 135 words a minute plus a short pause between parts (16 Dec: 573 wor
 ]}
 ```
 
+- **Checked from 19 Dec (QUALITY-RULES 12):** each part is at least 25% Devanagari letters, the whole script 45%–92%,
+  and Hindi written in Roman letters (hai, aur, nahi...) is refused.
 - **Language: Hinglish, the way Shubham talks.** Hindi in Devanagari with English words left in Roman letters,
   in the same sentence: "India और US ने अपनी पहली trade deal पर बातचीत लगभग पूरी कर ली है।" Names, brands,
   market and tech words stay English. Never write Hindi in Roman letters (the voice cannot read it). An English

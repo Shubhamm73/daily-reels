@@ -1,7 +1,8 @@
 # Check a day file in a pull request: for a run that cannot push and has no token (DAILY-EDITION.md, WHAT YOU NEED
 # way 3c). Someone forks the repository, adds only inbox/daily-reels-YYYY-MM-DD.json and opens a pull request into
 # main. This runs the same checks as "Import today's feed" (the checker, then every card of the day in Chrome at phone,
-# tablet landscape and laptop size) and publishes nothing: read-only access, no secrets, no commit, no push.
+# tablet landscape and laptop size, then the quality gate) and publishes nothing: read-only access, no commit, no push.
+# A fork gets no secrets, so the reviewer part of the gate runs at merge.
 # The checker and the render check come from main, never from the pull request. The day goes live only when the
 # owner merges: the merge is a push of the inbox file to main, which runs "Import today's feed" and checks it again.
 name: Check a day file in a pull request
@@ -64,7 +65,28 @@ jobs:
         run: |
           npm i --no-save --no-audit --no-fund --no-package-lock jsdom playwright-core pngjs >/dev/null
           node scripts/render_check.mjs --day "$D" --size 390x844 --size 1024x768 --size 1440x900 --out /tmp/render-check
-          echo "PASSED for $D. Nothing was published; merging this pull request publishes the day."
+
+      - name: "Quality gate: every source page opens"
+        working-directory: sutras
+        run: python3 scripts/check_day.py --live-only /tmp/incoming.json
+
+      - name: "Quality gate: the reviewer"
+        # A pull request from a fork gets no secrets, so the reviewer runs when the owner merges (the merge is a push to
+        # main, which runs "Import today's feed" with the whole gate). A branch of this repository gets the secret here.
+        working-directory: sutras
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUTRAS_REVIEW_MODEL: ${{ vars.SUTRAS_REVIEW_MODEL }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "::notice title=Reviewer runs at merge::A pull request from a fork gets no secrets, so the quality reviewer runs when this is merged."; exit 0; fi
+          set +e
+          python3 scripts/review_day.py /tmp/incoming.json --out /tmp/review.json; RC=$?
+          set -e
+          if [ $RC = 3 ]; then echo "::warning title=Reviewer could not run::It runs again at merge."; exit 0; fi
+          exit $RC
+
+      - name: Passed
+        run: echo "PASSED for ${{ steps.f.outputs.date }}. Nothing was published; merging this pull request publishes the day."
 
       - name: Keep the render check screenshots
         if: always()

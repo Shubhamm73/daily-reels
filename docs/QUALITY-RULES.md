@@ -233,9 +233,41 @@ The headline treatment is the lettering (`ty`, chosen by tone unless set) plus t
 - Bad: the same chart form on every card in a list (five bar charts in a row); pick the shape that fits
   each story (bars, split, donut, timeline, gauge, stat, steps).
 
+## 12. The quality gate (from 19 Dec) **[checked]**
+
+From the day of 19 December 2026, a day goes live only after three gates, whoever or whatever wrote it:
+
+1. **The checker** (`scripts/check_day.py`) with these rules, which used to need judgement:
+   - Every news and world card cites at least two different sites, counting its `s` and its `dt.s` sources (two
+     publishers reporting the same fact; two pages on one site count once).
+   - Fresh sources: when every source address of a news or world card carries a date, the newest is at most 4
+     days before the day.
+   - Spread: one site is a source on at most 3 news and world cards in a day.
+   - No old pages: a news or world card that is not a follow-up never cites a page that a news or world card
+     already cited in the last 60 days.
+   - One fact, one place, for exact figures: a figure with 3 or more significant digits and a decimal point
+     (2.75, 1.25) appears on one card only (the markets snapshot chart aside).
+   - Hinglish that is really Hinglish: each part of the spoken briefing is at least a quarter Devanagari letters,
+     the whole script is 45% to 92% Devanagari letters, and Hindi words are written in Devanagari, never in Roman
+     letters ("hai", "aur", "nahi").
+   - The writer's self-score `self` (DATA-SPEC section 2, docs/GOLD.md): every point 4 or more, and `weak` names
+     the weakest card by key.
+2. **The live source check** (`scripts/check_day.py --live`, run by the publishing workflows): every source page
+   opens (a page that is gone, 404 or 410 twice, fails the day), and each news or world card's newest page date is
+   at most 4 days old where the page shows one. A page the robot cannot read for other reasons (a paywall, a block)
+   is not held against the day.
+3. **The reviewer** (`scripts/review_day.py`): Gemini, through the repository secret, reads the day with these rules
+   and the gold cards (docs/GOLD.md) and scores every card 1 to 5 on story, picture, depth and writing, and the day
+   on Hinglish, the verse and the sources. 5 means as good as the gold card of its kind. **The bar:** the day is
+   refused when a card scores below 3 on any point and a second, separate look agrees; when the average of all
+   card scores is below 3.6; or when Hinglish, the verse or the sources score below 3. The refusal names each card
+   and what to fix (DAILY-EDITION STEP 7). If the reviewer cannot run (no key, Gemini down or out of credit), the
+   day goes live on the first two gates and the run shows a warning: publishing never depends on one AI provider.
+
 ## What the checkers cannot verify
 
-These need a careful read by the routine before it saves the day, and by a person when something looks off:
+These need a careful read by the writer before it saves the day, and by a person when something looks off. From 19 Dec
+the reviewer (section 12) judges items 3 to 6 and 8 too, but it cannot open sources, so items 1 and 2 stay with the writer:
 
 1. Whether a fact, number, quote or date is true, current and matches its source. The checker only sees that
    sources exist, are https links and are not cached or archived copies. For market tiles, follow DAILY-EDITION

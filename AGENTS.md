@@ -34,12 +34,18 @@ Where things live
   the full story: src/js/17-*.js and 20-full-page.js; pictures: 09k-kit-composed-pictures.js, 15-*.js; charts:
   10-chart-forms.js; the offline copy: sw.js (its version V, now dr-v12).
 - Publishing: .github/workflows/import-day.yml runs scripts/import_day.py; a day file sent as a pull request is
-  checked by check-day-pr.yml; the spoken briefing:
+  checked by check-day-pr.yml; a rehearsal by rehearse-day.yml; the spoken briefing:
   .github/workflows/briefing.yml runs scripts/make_briefing.py; checks on every push to main: checks.yml.
+- The quality gate (QUALITY-RULES 12, from 19 Dec): the hard checks in check_day.py (GATE_FROM), its --live-only
+  source check, and scripts/review_day.py (Gemini through the repo secret GEMINI_API_KEY, model from the repo
+  variable SUTRAS_REVIEW_MODEL or its MODEL) run in import-day.yml, rehearse-day.yml and check-day-pr.yml. The bar:
+  docs/GOLD.md and docs/gold-cards.json; the reviewer's bar numbers (CARD_MIN, MEAN_MIN, DAY_MIN) are rules like any
+  other: never lower them to let a day pass. A gold card is replaced only by a better one, in one commit with GOLD.md.
+  If the reviewer cannot run, a day still publishes on the other checks (4a).
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never

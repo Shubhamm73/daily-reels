@@ -9,6 +9,11 @@ Usage:
   python3 scripts/check_day.py --as-of 2026-12-19 --incoming /tmp/new-day.json
         # also apply every rule that starts on or before that date (a rule "from 19 Dec" checked on a 17 Dec day)
   python3 scripts/check_day.py --all-rules --incoming /tmp/new-day.json   # apply every dated rule, whatever the date
+  python3 scripts/check_day.py --live --incoming /tmp/new-day.json
+        # also open every source page (from GATE_FROM): a page that is not found refuses the day, and each news and world
+        # story needs a source dated in the last 4 days when its pages show a date (needs the internet)
+  python3 scripts/check_day.py --live-only /tmp/new-day.json
+        # only open the source pages, for a day that already passed the checker (the publishing workflows run it)
 
 Dated rules: a rule added after days were already published starts on a date (the *_FROM constants below and
 DEEP), so every published day still passes --all. A day is checked by the rules in force on its own date, unless
@@ -193,7 +198,7 @@ def check_day_fields(D):
         n = len(d.get(kind) or [])
         if not lo <= n <= hi:
             D.bad('day', f'{kind} has {n} cards; allowed {lo}-{hi}')
-    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', *KINDS}
+    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', 'self', *KINDS}
     if extra:
         D.bad('day', f'unknown top-level fields: {", ".join(sorted(extra))}')
 
@@ -1547,6 +1552,256 @@ def check_follow_ups(D):
             D.bad(w, f'repeats {", ".join(rep[:3])} from {fu["k"]} on {fu["d"]}; a follow-up says only what changed (DATA-SPEC 9.1)')
 
 
+# ---------- the quality gate (Shubham, 18 Dec: "only a good day reaches the app, whichever AI writes it") ----------
+# From GATE_FROM, rules that used to need judgement but a script can measure (QUALITY-RULES 12):
+# two sites per story, fresh sources, no story told again from an old page, one figure on one card, real Hinglish,
+# and the writer's self-score against the gold cards (docs/GOLD.md). --live also opens every source page.
+GATE_FROM = '2026-12-19'
+FRESH_DAYS = 4          # a news or world card's newest dated source is at most this many days older than the day
+SITE_CARDS_MAX = 3      # one site is a source on at most this many news and world cards a day
+SELF_KEYS = ('story', 'picture', 'depth', 'hinglish', 'verse')
+SELF_MIN = 4            # the writer publishes only a day it rates at least 4 against the gold cards on every point
+HINDI_PART_MIN = 0.25   # each briefing part: at least this share of its letters in Devanagari
+HINDI_ALL = (0.45, 0.92)  # the whole briefing: Hindi in Devanagari with English words in Roman (DATA-SPEC 12)
+ROMAN_HINDI = set('hai hain aur ka ki ke ko se mein nahi nahin yeh ye woh kya tha thi bhi lekin aap hum karo kar raha '
+                  'rahi gaya gayi diya liya hota hoti sakta sakte jab tab apna apni apne kyunki yahan wahan'.split())
+URL_DATE = re.compile(r'(?<!\d)(20\d\d)[/-](0[1-9]|1[0-2])[/-](0[1-9]|[12]\d|3[01])(?!\d)')
+TWO_PART_SUFFIX = {'co.uk', 'org.uk', 'ac.uk', 'gov.uk', 'co.in', 'gov.in', 'nic.in', 'org.in', 'ac.in', 'com.au', 'net.au',
+                   'org.au', 'gov.au', 'co.nz', 'co.jp', 'co.za', 'com.br', 'com.cn', 'com.sg', 'com.hk', 'com.pk', 'com.tr',
+                   'co.kr', 'com.mx', 'com.ar', 'co.ke', 'com.ng', 'com.my', 'com.ph', 'co.id', 'com.bd', 'com.np', 'gov.cn'}
+DEC3 = re.compile(r'^\d+\.\d+$')
+
+
+def site_of(url):
+    """The site a page belongs to: its registrable domain (www.bbc.co.uk and news.bbc.co.uk are one site)."""
+    m = re.match(r'https://([^/:?#]+)', str(url))
+    if not m:
+        return ''
+    parts = m.group(1).lower().rstrip('.').split('.')
+    n = 3 if len(parts) >= 3 and '.'.join(parts[-2:]) in TWO_PART_SUFFIX else 2
+    return '.'.join(parts[-n:])
+
+
+def _norm_url(u):
+    return re.sub(r'[#?].*$', '', str(u)).rstrip('/').lower().replace('://www.', '://')
+
+
+def card_urls(c):
+    """Every source page a card names: s, dt.s and a snapshot tile's x."""
+    out = []
+    for _, t in walk_strings({k: c.get(k) for k in ('s', 'dt', 'v')}):
+        if t.startswith('https://') and t not in out:
+            out.append(t)
+    return out
+
+
+def url_date(u):
+    m = URL_DATE.search(str(u))
+    if not m:
+        return None
+    try:
+        return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    except ValueError:
+        return None
+
+
+def check_gate(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    if ds < GATE_FROM:
+        return
+    try:
+        day = date.fromisoformat(ds)
+    except ValueError:
+        return
+    # 1. every news and world story rests on two different sites; no one site carries the day
+    per_site = {}
+    for kind, i, c in cards(d):
+        if kind not in ('news', 'world'):
+            continue
+        w = where(kind, i, c)
+        srcs = [x[1] for x in (c.get('s') or []) + ((c.get('dt') or {}).get('s') or [])
+                if isinstance(x, list) and len(x) > 1 and str(x[1]).startswith('https://')]
+        sites = {site_of(u) for u in srcs} - {''}
+        if len(sites) < 2:
+            D.bad(w, f'its sources come from {len(sites)} site; a news or world story rests on pages from at least 2 different '
+                     f'sites (two publishers reporting the same fact; QUALITY-RULES 12)')
+        for s_ in sites:
+            per_site.setdefault(s_, []).append(c.get('key'))
+        # 2. fresh sources: when a page address carries its date, the newest one is recent
+        dts = [x for x in (url_date(u) for u in srcs) if x]
+        if dts and len(dts) == len(srcs) and (day - max(dts)).days > FRESH_DAYS:
+            D.bad(w, f'every source is dated in its address and the newest is {max(dts).isoformat()}, more than {FRESH_DAYS} days '
+                     f'old; a story rests on at least one page from the last {FRESH_DAYS} days')
+    for s_, ks in sorted(per_site.items()):
+        if len(ks) > SITE_CARDS_MAX:
+            D.bad('day', f'{s_} is a source on {len(ks)} news and world cards ({", ".join(ks)}); at most {SITE_CARDS_MAX}: read '
+                         f'the other stories at other publishers')
+    # 3. a story is never told again from an old page: a page that was a news or world source in the last 60 days
+    old = {}
+    for p in past_days(ds, 60):
+        for kind, i, c in cards(p):
+            if kind in ('news', 'world'):
+                for u in card_urls(c):
+                    old.setdefault(_norm_url(u), (c.get('key'), p.get('date')))
+    for kind, i, c in cards(d):
+        if kind not in ('news', 'world') or c.get('fu'):
+            continue
+        for u in card_urls(c):
+            if _norm_url(u) in old:
+                k, pd = old[_norm_url(u)]
+                D.bad(where(kind, i, c), f'source {u} was already a source of {k} on {pd}; a story that moved on is a follow-up '
+                                         f'(fu) and says only what changed; otherwise read today’s pages')
+    # 4. one figure, one card: also exact decimals with 3 or more digits (2.75, 63.61), not only 4 or more
+    mk = d.get('markets') or []
+    snap = mk[0].get('key') if mk and isinstance(mk[0], dict) else None
+    info = []
+    for kind, i, c in cards(d):
+        figs = {}
+        for name, txt in places_of(kind, c):
+            base = re.sub(r'\[\d+\]$', '', name)
+            if c.get('key') == snap and base in CHARTS:
+                continue
+            for n in _nums(txt):
+                if DEC3.match(n) and len(re.sub(r'^[0.]+', '', n).replace('.', '')) >= 3 and not _figures(n):
+                    figs.setdefault(n, base)
+        info.append((kind, i, c, figs))
+    for a in range(len(info)):
+        for b in range(a + 1, len(info)):
+            both = sorted(set(info[a][3]) & set(info[b][3]))
+            if both:
+                kb, ib, cb = info[b][:3]
+                D.bad(where(kb, ib, cb), f'figure {", ".join(both[:3])} is also on {info[a][2].get("key")}; each figure lives on one '
+                                         f'card (a lesson says “almost five times” or “rose sharply”, never the news card’s figure)')
+    # 5. the spoken briefing is real Hinglish: Hindi in Devanagari, English words in Roman, never Hindi in Roman letters
+    L = d.get('listen')
+    if isinstance(L, dict) and isinstance(L.get('parts'), list):
+        dev_all = lat_all = 0
+        for j, p in enumerate(L['parts']):
+            say = p.get('say') if isinstance(p, dict) else None
+            if not isinstance(say, str):
+                continue
+            dev, lat = len(DEVA.findall(say)), len(re.findall(r'[A-Za-z]', say))
+            dev_all, lat_all = dev_all + dev, lat_all + lat
+            if dev + lat and dev / (dev + lat) < HINDI_PART_MIN:
+                D.bad(f'listen.parts[{j}]', f'only {round(100 * dev / (dev + lat))}% of its letters are Devanagari; the briefing is '
+                                            f'Hinglish, Hindi in Devanagari with English words in Roman (at least {int(HINDI_PART_MIN * 100)}%)')
+            rh = [x for x in re.findall(r'[a-z]+', say.lower()) if x in ROMAN_HINDI]
+            if len(rh) >= 3 and len(set(rh)) >= 2:
+                D.bad(f'listen.parts[{j}]', f'Hindi written in Roman letters ({", ".join(sorted(set(rh))[:4])}); the voice cannot read '
+                                            f'it: write Hindi in Devanagari (DATA-SPEC 12)')
+        if dev_all + lat_all:
+            sh = dev_all / (dev_all + lat_all)
+            if not HINDI_ALL[0] <= sh <= HINDI_ALL[1]:
+                D.bad('listen', f'{round(100 * sh)}% of its letters are Devanagari; Hinglish keeps between {int(HINDI_ALL[0] * 100)}% and '
+                                f'{int(HINDI_ALL[1] * 100)}% (Hindi in Devanagari, names and English words in Roman)')
+    # 6. the writer's own score against the gold cards, before publishing (DATA-SPEC 2, docs/GOLD.md)
+    S = d.get('self')
+    if not isinstance(S, dict):
+        D.bad('self', 'every day from 19 Dec carries self: the writer’s own score against the gold cards in docs/GOLD.md '
+                      '(DAILY-EDITION STEP 5.6, DATA-SPEC 2)')
+        return
+    extra = set(S) - set(SELF_KEYS) - {'weak'}
+    if extra:
+        D.bad('self', f'unknown fields: {", ".join(sorted(extra))}')
+    for k in SELF_KEYS:
+        v = S.get(k)
+        if not (isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 5):
+            D.bad('self', f'{k} must be a whole score from 1 to 5')
+        elif v < SELF_MIN:
+            D.bad('self', f'{k} is {v}: fix the day until it is at least {SELF_MIN} against the gold cards before publishing')
+    weak = S.get('weak')
+    keys = {c.get('key') for _, _, c in cards(d)}
+    if not (isinstance(weak, str) and 30 <= len(weak) <= 240):
+        D.bad('self', 'weak is one line, 30 to 240 characters: the weakest card by key and what you did to lift it')
+    elif not any(k and k in weak for k in keys):
+        D.bad('self', 'weak names the weakest card by its key')
+
+
+# ---------- --live: open every source page (the publishing workflows run it; so can the writer) ----------
+LIVE_UA = ('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 '
+           'SutrasSourceCheck')
+PAGE_DATE = re.compile(r'(?:article:(?:published|modified)_time|og:updated_time|datePublished|dateModified|dateCreated|'
+                       r'"pubdate"|name="date"|itemprop="date(?:Published|Modified)")[^0-9]{0,40}(20\d\d)-(\d\d)-(\d\d)', re.I)
+
+
+def fetch_page(url, timeout=20):
+    """(status, html). status: 'ok', 'gone' (404 or 410 twice, or the site's name does not exist), or 'unknown'
+    (blocked, slow, a server error: the page may be fine, so it never counts against the day)."""
+    import socket, ssl, time, urllib.request, urllib.error
+    last = 'unknown'
+    for attempt in range(2):
+        req = urllib.request.Request(url, headers={'User-Agent': LIVE_UA if attempt == 0 else 'Mozilla/5.0',
+                                                   'Accept': 'text/html,application/xhtml+xml,*/*;q=0.8',
+                                                   'Accept-Language': 'en'})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return 'ok', r.read(600_000).decode('utf-8', 'replace')
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410):
+                last = 'gone'
+                time.sleep(2)
+                continue
+            return 'unknown', ''
+        except urllib.error.URLError as e:
+            if isinstance(e.reason, socket.gaierror) and e.reason.errno in (socket.EAI_NONAME, getattr(socket, 'EAI_NODATA', -5)):
+                return 'gone', ''
+            return 'unknown', ''
+        except (socket.timeout, ssl.SSLError, ConnectionError, OSError, ValueError):
+            return 'unknown', ''
+    return last, ''
+
+
+def page_dates(html):
+    out = []
+    for m in PAGE_DATE.finditer(html or ''):
+        try:
+            out.append(date(int(m.group(1)), int(m.group(2)), int(m.group(3))))
+        except ValueError:
+            pass
+    return out
+
+
+def check_live(D, fetch=None):
+    """Every source page opens (404, 410 or a site that does not exist refuses the day), and every news and world
+    story has a source dated within FRESH_DAYS when its pages show a date. Blocked or slow pages are counted, never
+    held against the day."""
+    from concurrent.futures import ThreadPoolExecutor
+    d = D.d
+    ds = str(d.get('date', ''))
+    if ds < GATE_FROM:
+        print(f'--live: rules start {GATE_FROM}; {ds} is checked without them')
+        return
+    day = date.fromisoformat(ds)
+    fetch = fetch or fetch_page
+    urls = []
+    for _, _, c in cards(d):
+        for u in card_urls(c):
+            if u not in urls:
+                urls.append(u)
+    with ThreadPoolExecutor(12) as ex:
+        res = dict(zip(urls, ex.map(fetch, urls)))
+    n_ok = sum(1 for s, _ in res.values() if s == 'ok')
+    n_unknown = sum(1 for s, _ in res.values() if s == 'unknown')
+    for kind, i, c in cards(d):
+        w = where(kind, i, c)
+        for u in card_urls(c):
+            if res[u][0] == 'gone':
+                D.bad(w, f'source {u} does not open (page not found); give a page that exists, read today')
+        if kind in ('news', 'world'):
+            dts = []
+            for u in card_urls(c):
+                dts += page_dates(res[u][1])
+                if url_date(u):
+                    dts.append(url_date(u))
+            dts = [x for x in dts if x <= day + timedelta(days=1)]
+            if dts and (day - max(dts)).days > FRESH_DAYS:
+                D.bad(w, f'its newest source page is dated {max(dts).isoformat()}, more than {FRESH_DAYS} days before {ds}; a story '
+                         f'rests on at least one page from the last {FRESH_DAYS} days')
+    print(f'--live: {len(urls)} source pages; {n_ok} opened, {n_unknown} could not be read from here (blocked or slow, not '
+          f'held against the day)')
+
+
 def check(path, raw=None):
     try:
         if raw is None:
@@ -1581,6 +1836,7 @@ def check(path, raw=None):
     check_follow_ups(D)
     check_against_past(D)
     check_lessons_deep(D)
+    check_gate(D)
     return D
 
 
@@ -1598,7 +1854,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM')
 
 
 def apply_rules_as_of(day):
@@ -1612,6 +1868,25 @@ def apply_rules_as_of(day):
 
 def main(argv):
     argv = list(argv)
+    if argv[:1] == ['--live-only']:
+        # the publishing workflows: the day already passed the checker (import_day.py); only open its source pages
+        if len(argv) < 2:
+            print('--live-only FILE')
+            return 2
+        try:
+            D = Day(argv[1], json.load(open(argv[1], encoding='utf-8')))
+        except Exception as ex:
+            D = Day(argv[1], {})
+            D.bad('file', f'not valid JSON: {ex}')
+        if isinstance(D.d, dict) and D.d:
+            check_live(D)
+        return 0 if report(D) else 1
+    live = '--live' in argv
+    if live:
+        argv.remove('--live')
+        if argv[:1] != ['--incoming']:
+            print('--live checks one new day: use it with --incoming FILE')
+            return 2
     if '--all-rules' in argv or '--as-of' in argv:
         if '--all-rules' in argv:
             argv.remove('--all-rules')
@@ -1644,7 +1919,10 @@ def main(argv):
         list_ideas()
         return 0
     if argv[0] == '--incoming':
-        return 0 if report(check(argv[1])) else 1
+        D = check(argv[1])
+        if live and D.d:
+            check_live(D)
+        return 0 if report(D) else 1
     return 0 if all([report(check(p)) for p in argv]) else 1
 
 

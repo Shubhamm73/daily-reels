@@ -1,0 +1,371 @@
+{
+ "about": "Copies of four cards and their spoken briefing parts from the published day 2026-12-18 (data/day-2026-12-18.json), kept as the quality bar: each is a 5 for its kind. See docs/GOLD.md for why. Never edit data/ to change these; a new gold card replaces one here in a commit that updates docs/GOLD.md too.",
+ "from": "2026-12-18",
+ "cards": [
+  {
+   "kind": "news",
+   "card": {
+    "art": {
+     "cap": "A field tent by a river with villagers waiting in line",
+     "parts": [
+      {
+       "l": "Treatment centre",
+       "p": "tent",
+       "x": 220,
+       "y": 172,
+       "z": 1
+      },
+      {
+       "p": "queue",
+       "x": 130,
+       "y": 186,
+       "z": 0.8
+      },
+      {
+       "l": "Sabaki River",
+       "p": "sign",
+       "x": 320,
+       "y": 176,
+       "z": 0.75
+      },
+      {
+       "p": "acacia",
+       "x": 50,
+       "y": 170,
+       "z": 0.8
+      },
+      {
+       "l": "Antibiotics",
+       "p": "pill",
+       "x": 260,
+       "y": 150,
+       "z": 0.6
+      }
+     ],
+     "s": "kit",
+     "set": "village",
+     "sky": "overcast",
+     "tag": "Kilifi County"
+    },
+    "b": "People in Kilifi County died after eating meat from a *hippo with anthrax*, and health workers are now tracing hundreds of villagers who shared it. Anthrax passes from sick animals to people, not between people.",
+    "dt": {
+     "d": {
+      "h": "What officials are doing",
+      "pts": [
+       "The latest death was on 13 December.",
+       "Two treatment centres have opened, and people who ate the meat are getting preventive antibiotics.",
+       "County health chief Peter Mwarogo and livestock official Agnetta Karembo lead the response.",
+       "allAfrica puts the number of people at risk at 1,456."
+      ]
+     },
+     "w": {
+      "h": "What to watch",
+      "pts": [
+       "Whether the number with symptoms keeps rising as more people are traced.",
+       "Whether livestock along the river are vaccinated, as officials are considering."
+      ]
+     }
+    },
+    "facts": [
+     [
+      "Deaths",
+      "5"
+     ],
+     [
+      "In hospital",
+      "23"
+     ],
+     [
+      "First cases",
+      "Dec 7"
+     ]
+    ],
+    "fx": "rise/silk/blur",
+    "hero": 1,
+    "hook": "Villagers cut up a sick hippo found floating in the Sabaki River and shared out its meat.",
+    "key": "kenya-anthrax-hippo",
+    "links": [
+     {
+      "an": 1,
+      "r": "How health systems spot an outbreak early.",
+      "to": "anomaly-detection"
+     }
+    ],
+    "mood": "bad",
+    "prop": "tree",
+    "s": [
+     [
+      "PBS NewsHour (AP)",
+      "https://www.pbs.org/newshour/health/anthrax-infected-hippo-meat-kills-5-people-and-sends-23-others-to-hospital-in-kenya"
+     ],
+     [
+      "allAfrica",
+      "https://allafrica.com/stories/202612170147.html"
+     ]
+    ],
+    "sh": "Anthrax deaths",
+    "t": "Anthrax from a dead hippo’s meat kills five people in Kenya’s Kilifi County",
+    "tone": "grim",
+    "tp": "news",
+    "v": {
+     "k": "stat",
+     "l": "people with symptoms, of more than 1,000 who ate the meat",
+     "of": 1000,
+     "v": 156
+    },
+    "when": "Dec 7–17",
+    "why": "Because the disease comes from the meat rather than from other patients, finding everyone who ate it and treating them early with antibiotics is what saves lives now."
+   },
+   "listen": [
+    {
+     "ch": "news",
+     "say": "अब Kenya से दुखद खबर। Kilifi County में Sabaki नदी के पास लोगों ने एक hippo का मांस बाँटकर खाया, जिसमें anthrax था। 5 लोगों की मौत हो गई, 23 अस्पताल में हैं, और बाक़ी लोगों तक जल्दी antibiotics पहुँचाना अब सबसे ज़रूरी है।",
+     "to": "kenya-anthrax-hippo"
+    }
+   ]
+  },
+  {
+   "kind": "lessons",
+   "card": {
+    "b": "*Confirmation bias* is the habit of seeking, reading and remembering information in ways that back what we already believe. The psychologist Peter Wason named it after experiments in the 1960s where people mostly tested examples that fit their guess.",
+    "dt": {
+     "d": {
+      "p": "It works in three ways. We search for supportive evidence and avoid the rest. We judge evidence that agrees with us as stronger than evidence that does not. And we remember the hits and forget the misses. It is strongest when a belief is tied to our feelings or identity, which is why arguments about politics or money rarely change minds.",
+      "pts": [
+       "Biased search: we look where we expect to be proved right.",
+       "Biased reading: we hold opposing evidence to a higher standard.",
+       "Biased memory: the examples that fit come to mind first.",
+       "Strong feelings make all three worse."
+      ]
+     },
+     "e": {
+      "p": "In Wason’s 1960 test, people were told the numbers 2, 4, 6 fit a rule and asked to find it. Most guessed even numbers going up by two and tried 8, 10, 12, which fitted, so they felt sure. Few tried 1, 2, 3, which also fitted the real rule: any rising numbers."
+     },
+     "m": {
+      "p": "Having a view is not the bias. The trouble starts when you stop testing it. Checking a belief against the strongest case against it is how good scientists and investors work."
+     },
+     "w": {
+      "pts": [
+       "Before a big purchase, look for the worst reviews, not just the best.",
+       "When you are sure about a news story, search for the strongest report that disagrees.",
+       "Ask a friend to argue the other side of a decision for five minutes.",
+       "Keep a note of predictions you made and check how many came true."
+      ]
+     }
+    },
+    "fx": "curtain/stars/rise",
+    "hook": "Most people test a hunch by looking for examples that fit it, and rarely for one that would break it.",
+    "ic": "eye",
+    "idea": "confirmation bias",
+    "key": "confirmation-bias",
+    "lv": 1,
+    "mood": "thinking",
+    "q": {
+     "a": 0,
+     "o": [
+      "They tried only examples that fit their guess",
+      "The numbers were too large",
+      "They did not want to guess"
+     ],
+     "q": "In Wason’s 2-4-6 test, why did people miss the real rule?",
+     "w": "Testing only cases you expect to fit can never show that your guess is wrong."
+    },
+    "s": [
+     [
+      "Wikipedia: Confirmation bias",
+      "https://en.wikipedia.org/wiki/Confirmation_bias"
+     ]
+    ],
+    "sh": "Biased search",
+    "t": "Confirmation bias: we look for proof we are right, not for proof we are wrong",
+    "take": "We test ideas in ways that tend to prove them; to think clearly, look for what would show you are wrong.",
+    "tone": "steady",
+    "tp": "psych",
+    "try": "Pick one belief you hold strongly and write down one piece of evidence that would change your mind."
+   },
+   "listen": []
+  },
+  {
+   "kind": "lessons",
+   "card": {
+    "amp": "It strengthens care with your own hours: noticing where time goes and choosing to spend it on what matters, not only on what is urgent.",
+    "b": "In his essay *On the Shortness of Life*, written around AD 49 to his friend Paulinus, the Roman Stoic Seneca argues that life is long enough if we use it well. Most people, he says, waste it on busyness, other people’s demands and putting things off.",
+    "dt": {
+     "d": {
+      "p": "Seneca notices a strange habit: people fight over a few coins or a strip of land, yet let anyone take their hours. Because time is invisible, we treat it as cheap. He urges Paulinus, who ran Rome’s grain supply, to step back from endless duties and give time to reflection and learning. For Seneca, the busy person is never fully present, always living for a later that may not come.",
+      "pts": [
+       "Life is not short; much of it is wasted.",
+       "People protect money and property but give time away.",
+       "Constant busyness keeps us from living in the present.",
+       "Time spent thinking and learning is time truly lived."
+      ]
+     },
+     "e": {
+      "p": "Seneca describes old men who planned to rest after one more office or one more fortune, only to find their lives over before they began living. He contrasts them with the person who treats each day as complete, and so is not afraid when the end comes."
+     },
+     "m": {
+      "p": "Seneca was very rich and served at Nero’s court, so his advice to step back came from comfort. Many people cannot simply drop their duties; the useful lesson is to guard the hours you do control."
+     },
+     "w": {
+      "pts": [
+       "Track one ordinary day to see where your hours really go.",
+       "Say no to one request this week that you would have said yes to out of habit.",
+       "Put the thing you keep postponing on your calendar for a set time.",
+       "Spend part of your weekend on something you will be glad you did in a year."
+      ]
+     }
+    },
+    "fx": "rise/stars/slide",
+    "hook": "A Roman writer warned that people guard their money closely but give their time away freely.",
+    "ic": "clock",
+    "idea": "using time wisely",
+    "key": "seneca-shortness-of-life",
+    "lv": 1,
+    "mood": "calm",
+    "q": {
+     "a": 0,
+     "o": [
+      "It is long enough if used well",
+      "It is always too short",
+      "Only the rich live long"
+     ],
+     "q": "What does Seneca say about the length of life?",
+     "w": "His point is that life feels short because so much of it is wasted, not because it is brief."
+    },
+    "s": [
+     [
+      "Wikipedia: On the Shortness of Life",
+      "https://en.wikipedia.org/wiki/On_the_Shortness_of_Life"
+     ]
+    ],
+    "sh": "Use your time",
+    "t": "Seneca’s great essay on time: we are not given a short life, we make it short",
+    "take": "Time is the one thing you cannot earn back, so spend it as carefully as you spend money.",
+    "tone": "hopeful",
+    "tp": "wis",
+    "try": "Tonight, write down three things you spent time on today and mark which one you would choose again.",
+    "wk": {
+     "a": "Seneca",
+     "k": "essay",
+     "w": "On the Shortness of Life",
+     "y": 49
+    }
+   },
+   "listen": [
+    {
+     "ch": "lessons",
+     "say": "और आज की Wisdom, Seneca का essay, On the Shortness of Life। ज़िंदगी छोटी नहीं है, हम उसे बर्बाद करके छोटा कर देते हैं। अपना समय भी पैसे जितना सँभालकर खर्च कीजिए।",
+     "to": "seneca-shortness-of-life"
+    }
+   ]
+  },
+  {
+   "kind": "lessons",
+   "card": {
+    "b": "This prayer from the *Brihadaranyaka Upanishad* asks to be led from the unreal to the real, from darkness to light, and from death to immortality. Its three lines are known as the Pavamana Mantras, and the Upanishad itself says all three mean the same thing: make me immortal.",
+    "dt": {
+     "d": {
+      "p": "The Brihadaranyaka is among the oldest Upanishads, attached to the Shukla Yajurveda. The prayer moves in three steps, each a deeper version of the last. The unreal is what changes and passes; the real is what lasts. Darkness stands for ignorance and light for knowledge. Death and immortality point to the goal of the whole Upanishad: knowing the self that does not die.",
+      "pts": [
+       "Asat to sat: from what passes to what lasts.",
+       "Tamas to jyotis: from ignorance to knowledge.",
+       "Mrityu to amrita: toward the self beyond death.",
+       "The text says the three lines share one meaning."
+      ]
+     },
+     "e": {
+      "p": "The mantra is often sung at the start of prayers and school assemblies, usually with Om at the beginning and a call for peace at the end, which the Upanishad itself does not include. India’s Economic Survey of 2021 opened by quoting it."
+     },
+     "m": {
+      "p": "The prayer is not a promise of escape from daily life. In the Upanishad’s view, the journey toward light happens through understanding, which takes study and honest attention."
+     },
+     "w": {
+      "pts": [
+       "Before starting study or work, say the first line quietly to set your intention.",
+       "When you feel confused, ask what is lasting in the situation and what is passing.",
+       "Turn off the screen ten minutes earlier tonight and sit with a lamp or candle.",
+       "Teach the three lines to a child, with what each one means."
+      ]
+     }
+    },
+    "fx": "iris/aurora/rise",
+    "hook": "A three-line prayer from one of the oldest Upanishads is still sung at school assemblies across India.",
+    "ic": "bulb",
+    "idea": "lead me from darkness to light",
+    "key": "asato-ma-sadgamaya",
+    "lv": 1,
+    "mood": "calm",
+    "q": {
+     "a": 0,
+     "o": [
+      "Brihadaranyaka",
+      "Mundaka",
+      "Isha"
+     ],
+     "q": "Which Upanishad does Asato ma sadgamaya come from?",
+     "w": "It is found in the Brihadaranyaka Upanishad, chapter 1, section 3, verse 28."
+    },
+    "s": [
+     [
+      "Wikipedia: Pavamana Mantra",
+      "https://en.wikipedia.org/wiki/Pavamana_Mantra"
+     ],
+     [
+      "Shlokam",
+      "https://shlokam.org/shloka/asathoma-sadhgamaya.htm"
+     ]
+    ],
+    "sh": "Lead me",
+    "sk": [
+     [
+      "असत्",
+      "asat",
+      "the unreal"
+     ],
+     [
+      "तमस्",
+      "tamas",
+      "darkness"
+     ],
+     [
+      "ज्योतिस्",
+      "jyotis",
+      "light"
+     ],
+     [
+      "अमृत",
+      "amṛta",
+      "immortality"
+     ]
+    ],
+    "t": "Asato ma sadgamaya: a three-step prayer for truth, knowledge and lasting life",
+    "take": "Asking to be led toward light is asking for understanding, the kind that shows what truly lasts.",
+    "tone": "hopeful",
+    "tp": "veda",
+    "try": "Tomorrow morning, before you open your phone, say the three lines and choose one thing you want to understand better.",
+    "vr": {
+     "by": "Plain meaning, not a word-for-word translation",
+     "dv": [
+      "असतो मा सद्गमय ।",
+      "तमसो मा ज्योतिर्गमय ।",
+      "मृत्योर्माऽमृतं गमय ॥"
+     ],
+     "en": "Lead me from the unreal to the real, lead me from darkness to light, lead me from death to immortality.",
+     "src": "Brihadaranyaka Upanishad 1.3.28",
+     "tr": [
+      "asato mā sadgamaya",
+      "tamaso mā jyotirgamaya",
+      "mṛtyormā'mṛtaṃ gamaya"
+     ]
+    }
+   },
+   "listen": [
+    {
+     "ch": "verse",
+     "say": "और आज का श्लोक Brihadaranyaka Upanishad से है। इसमें तीन क़दमों की प्रार्थना है: असत्य से सत्य की ओर, अँधेरे से रोशनी की ओर, और मृत्यु से अमरता की ओर। आज सुबह phone खोलने से पहले इसे कहिए, और एक चीज़ चुनिए जिसे आप बेहतर समझना चाहते हैं।",
+     "to": "asato-ma-sadgamaya"
+    }
+   ]
+  }
+ ]
+}
