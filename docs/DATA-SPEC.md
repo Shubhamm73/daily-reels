@@ -371,7 +371,7 @@ figures" table), `dec` (decimals), `pre` (before a value, such as `$`), `suf` or
 | `steps` | `items` (2–5 strings; "Date: text" for dated steps), `cycle` (true only if the steps loop) | |
 | `spans` | `from`, `to` (YYYY-MM-DD or year), `marks[]`, `note` | `l`, `a`, `b`, `hi`, `f` (ended or planned, drawn grey), `s` (right label) |
 | `quad` | `items` (4) | `l` short label ≤ 12 (shown in capitals), `v` the big word or value ≤ 8, `s` caption ≤ 24, `go` (a card key, optional). All three text fields are required: each box is a small square, and longer text runs into the next box |
-| `snapshot` | `tiles` (8) | `l`, `v`, `c` (% change), `dec`, `pre`, `suf`, `x` (from 18 Dec, checked: the two pages the figure was read on, `[[publisher, https address, figure], [publisher, https address, figure]]`, two different sites, both agreeing with `v`; the app does not draw it, DAILY-EDITION "Market figures" item 5) |
+| `snapshot` | `tiles` (8) | `l`, `v`, `c` (% change), `dec`, `pre`, `suf`, `x` (from 18 Dec, checked: the two pages the figure was read on, `[[publisher, https address, figure], [publisher, https address, figure]]`, two different sites, both agreeing with `v`; copy each figure as the page prints it, commas and a leading $ are fine; the app does not draw it, so its long addresses are exempt from the 80-character limit on chart text, DAILY-EDITION "Market figures" item 5) |
 
 ### 8.2 How the chart shape is chosen
 

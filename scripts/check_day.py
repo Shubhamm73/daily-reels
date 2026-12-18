@@ -369,6 +369,8 @@ def check_cards(D):
                 D.bad(w, f'{f} is {len(c[f])} characters; the app shows only {cut}')
         for f in ('art', 'v'):
             for pth, txt in walk_strings(c.get(f)):
+                if re.search(r'(^|\.)tiles\[\d+\]\.x\[', pth):
+                    continue  # a snapshot tile's x (its two checked sources) is never drawn, so the 80 cut does not apply
                 if len(txt) > 80:
                     D.bad(w, f'{f}.{pth} is {len(txt)} characters; the app shows only 80')
         if isinstance(c.get('s'), list) and len(c['s']) > 3:
@@ -1394,7 +1396,7 @@ def check_snapshot_sources(D):
                 D.bad(w, f'x address {url} is a cache, archive or proxy copy; read the page itself')
             hosts.append(re.sub(r'^www\.', '', url.split('/')[2].lower()))
             try:
-                tv, fv, dec = float(t.get('v')), float(fig), int(t.get('dec') or 0)
+                tv, fv, dec = float(t.get('v')), float(str(fig).replace(',', '').lstrip('$')), int(t.get('dec') or 0)
             except (TypeError, ValueError):
                 D.bad(w, f'x entry for {name} needs the figure that page shows, as a number')
                 continue
