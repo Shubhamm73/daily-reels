@@ -148,6 +148,16 @@ the series name or length, a part that already ran, two parts of one series in a
 day, and `arc` on anything but a lessons card. What it cannot judge: whether the parts truly build; the reviewer
 scores that under depth.
 
+## 4g. For you lines (optional, from 19 Dec) **[checked]**
+
+A card may say what it means for one part of a reader's life (DATA-SPEC 3.8): mine {area: line}. Write one only where
+the link is plain and comes from the card's own sources; a forced line ("this matters for travel too") is worse than
+none. Each line is concrete ("Home loans linked to the repo rate get cheaper only if your bank passes the cut on"),
+adds something the card doesn't already say, and gives no advice to buy, sell or take a medicine. The checker
+refuses an area outside money, tech, biz, health, exams, home and travel, more than 4 areas on a card, and a line
+under 20 or over 160 characters or on more than one line. What it cannot judge: whether the link is honest; the
+reviewer reads it as part of the card.
+
 ## 5. Charts and numbers
 
 - Readable at a glance on a phone: one idea per chart, 2 to 6 bars, labels that fit. **[checked]**

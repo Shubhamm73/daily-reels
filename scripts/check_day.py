@@ -1941,6 +1941,7 @@ def check(path, raw=None):
     check_levels(D)
     check_sides(D)
     check_arcs(D)
+    check_mine(D)
     return D
 
 
@@ -2408,6 +2409,45 @@ def check_arcs(D):
         D.bad('day', f'{n} series parts today; at most {ARC_PER_DAY}')
 
 
+# ---------- For you lines: `mine` (Shubham, 18 Dec: "What's in your life" chips in Your mix) ----------
+# DATA-SPEC 3.8, QUALITY-RULES 4g, DAILY-EDITION "For you lines". Optional. A card may carry mine {area: line}:
+# one plain line on what the story means for someone whose life touches that area. The app shows the line only to
+# a reader who picked that area under You, Your mix. Areas are the app's life chips; at most MINE_MAX areas a card.
+MINE_FROM = '2026-12-19'
+MINE_KEYS = ('money', 'tech', 'biz', 'health', 'exams', 'home', 'travel')
+MINE_MAX = 4
+MINE_LEN = (20, 160)
+
+
+def mine_problems(c):
+    m = c.get('mine')
+    if not isinstance(m, dict) or not m:
+        return ['mine must be {"area": one line}, areas from ' + ', '.join(MINE_KEYS) + ' (DATA-SPEC 3.8)']
+    out = []
+    if len(m) > MINE_MAX:
+        out.append(f'mine names {len(m)} areas; at most {MINE_MAX}')
+    for k, v in m.items():
+        if k not in MINE_KEYS:
+            out.append(f'mine area {k!r} is not one of ' + ', '.join(MINE_KEYS))
+            continue
+        if not isinstance(v, str) or not MINE_LEN[0] <= len(v.strip()) <= MINE_LEN[1]:
+            out.append(f'mine.{k} is one line of {MINE_LEN[0]} to {MINE_LEN[1]} characters')
+        elif '\n' in v:
+            out.append(f'mine.{k} is one line')
+    return out
+
+
+def check_mine(D):
+    d = D.d
+    if str(d.get('date', '')) < MINE_FROM:
+        return
+    for kind, i, c in all_cards(d):
+        if c.get('mine') is None:
+            continue
+        for p in mine_problems(c):
+            D.bad(where(kind, i, c), p)
+
+
 def list_keys():
     """every key a card's go may point at: python3 scripts/check_day.py --keys"""
     for e in sorted(history_entries(), key=lambda e: (str(e.get('d')), str(e.get('k')))):
@@ -2430,7 +2470,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM')
 
 
 def apply_rules_as_of(day):

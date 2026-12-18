@@ -249,6 +249,38 @@ A card with no file, or a file that won't load, is read by the phone's own voice
 plays (2, 10 or 20 minutes or no limit, dr_cmt; the card in progress finishes) and whether it starts by itself when
 the briefing ends (dr_cmaft). A card heard to its end counts as read. src/js/24yd-commute.js.
 
+### 3.8 Your mix, For you lines `mine` (optional, from 19 Dec, checked) and accounts
+
+**Your mix (app only).** You, Your mix lets each reader shape For you on their own device (dr_mix):
+- each topic Off, Less, Auto (the default: the app learns from what they open, finish, like and skip) or More;
+  Off takes the topic out of For you and the timeless tail, Less and More weigh it by 0.45 and 1.7;
+- a stretch card, Never, 1 in 10, 1 in 5 (default), 1 in 3 or 1 in 2: after that many cards from the reader's usual
+  topics, the least-read topic's next card comes in, marked "Outside your usual";
+- "What's in your life" chips: money, tech, biz, health, exams, home, travel;
+- Reset, which forgets what the app learnt (dr_prof) and the topic settings; Undo puts them back.
+The ⋯ sheet on a post has More like this, Less like this and Turn off this topic. "How long have you got?" above For
+you (No limit, 2, 10 or 20 minutes, for this sitting only) trims the list to what fits by card length and ends with
+"That's your N minutes" and Keep going. src/js/24ye-mix.js, src/css/30e-mix-accounts.css.
+
+**For you lines: `mine`.** Optional on any card: {area: line}, areas from the chips above, at most 4, each line 20 to
+160 characters on one line, saying what the story means for someone whose life touches that area. The app shows the
+first line whose area the reader picked, under the card's text as "For you · Area". san() keeps it; check_day.py
+check_mine (MINE_FROM, MINE_KEYS).
+
+```json
+"mine": {"money": "Home loans linked to the repo rate get cheaper only if your bank passes the cut on."}
+```
+
+**Accounts and sync (app only).** Sign-in is optional and the app works fully signed out. You shows "Sign in with
+Google"; once signed in, Sutras keeps one row per person in Supabase (supabase/schema.sql, row-level security: each
+person reads and writes only their own row) and syncs saved, liked, notes, highlights, hidden, read, seen, review
+dates, leanings, activity, done days, the learnt mix (dr_prof), the knowledge map's walk, Your mix and kept verses.
+Lists merge item by item (the newer add or removal wins), counts take the larger, the rest the newer copy. Text size,
+theme and the commute settings stay per device. It syncs 3 seconds after opening, 20 seconds after a change, on
+coming back to the app and when back online; You shows the last sync, Sync now, Sign out and Delete synced copy.
+The project address and publishable key are in src/js/24yf-accounts.js (ACC_CFG; public by design, protected by
+the row rules). Setting it up again: docs/ACCOUNTS.md. src/js/00b-account-return.js, src/js/24yf-accounts.js.
+
 ## 4. Fields by kind
 
 **News and markets**: `when`, `hook` <110, `b` <380, `why` <260, `facts` (≤3 pairs, label ≤14, value ≤12),

@@ -287,6 +287,99 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
       if (await page.evaluate(() => !document.querySelector('.cmm').hidden)) problems.push('play my feed: Stop left the small player up'); } }
   for (const e of errs) problems.push('play my feed: ' + e);
   await ctx.close(); }
+/* item 102: Your mix, the time chooser, a For you line, the ⋯ More, Less and Off rows, and sign-in and sync, at phone,
+   tablet landscape and laptop. Supabase is answered by a stand-in (no account, key or network), and the newest day
+   gets a `mine` line on its first news card (no published day has one yet) */
+{ const SB = 'https://kilukjwmiduyismlzwmp.supabase.co';
+  const clickMs = (page, sel) => page.evaluate(sel => new Promise(res => { const b = [...document.querySelectorAll(sel)].find(b => b.offsetParent) || document.querySelector(sel); if (!b) return res(-1); b.scrollIntoView({block: 'center'}); const t0 = performance.now(); b.click(); requestAnimationFrame(() => requestAnimationFrame(() => res(performance.now() - t0))); }), sel);
+  for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'tablet-landscape', true], [1280, 800, 'laptop', false]]) {
+    const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
+    await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}try{localStorage.setItem('dr_kn',JSON.stringify(['x']))}catch(e){}})()`);
+    await ctx.route(/\/data\/(day-[\d-]+|latest)\.json/, async route => { const r = await route.fetch(); let j; try { j = await r.json(); } catch (e) { return route.fulfill({response: r}); }
+      if (j && j.date === NEWEST && Array.isArray(j.news) && j.news[0]) j.news[0].mine = {money: 'A test line: what this story means for your savings, shown only to readers who picked money.'};
+      route.fulfill({response: r, json: j}); });
+    const calls = []; let row = null;
+    await ctx.route(u => String(u).startsWith(SB), route => { const r = route.request(), u = new URL(r.url()); calls.push(`${r.method()} ${u.pathname}`);
+      if (u.pathname === '/auth/v1/user') return route.fulfill({json: {id: '00000000-0000-4000-8000-000000000001', email: 'reader@example.com', user_metadata: {full_name: 'Test Reader'}}});
+      if (u.pathname === '/auth/v1/logout') return route.fulfill({status: 204, body: ''});
+      if (u.pathname === '/auth/v1/authorize') return route.fulfill({status: 200, contentType: 'text/html', body: '<p>sign-in stand-in</p>'});
+      if (u.pathname === '/rest/v1/sutras_state') { const m = r.method();
+        if (m === 'GET') return route.fulfill({json: row ? [{data: row}] : []});
+        if (m === 'POST') { try { row = JSON.parse(r.postData()).data; } catch (e) {} return route.fulfill({status: 201, body: ''}); }
+        if (m === 'DELETE') { row = null; return route.fulfill({status: 204, body: ''}); } }
+      route.fulfill({status: 404, body: ''}); });
+    const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text()); });
+    const S = k => page.screenshot({path: path.join(OUT, `${name}-40-${k}.jpg`), type: 'jpeg', quality: 62, scale: 'css'});
+    const E = (f, a) => page.evaluate(f, a), mixNow = () => E(() => JSON.parse(localStorage.getItem('dr_mix') || '{}'));
+    const go = f => E(f => { const b = [...document.querySelectorAll(`[data-f="${f}"]`)].find(b => b.offsetParent); b && b.click(); }, f);
+    const slow = (what, ms) => { console.log(`NOTE ${name} ${what}: next frame ${ms.toFixed(0)} ms after the tap`); if (ms > 250) problems.push(`${name} ${what}: ${ms.toFixed(0)} ms from tap to the next frame (over 250)`); };
+    await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1500);
+    /* How long have you got? 2 minutes trims For you and ends on "That's your 2 minutes"; Keep going lifts it */
+    const n0 = await E(() => document.querySelectorAll('.feedin > article.post').length);
+    if (!(await E(() => !!document.querySelector('.tsel [data-tlim="2"]')))) problems.push(`${name}: no "How long have you got?" choice above For you`);
+    else { await E(() => scrollTo(0, 0)); await wait(300); await S('time-chooser');
+      slow('time chooser', await clickMs(page, '.tsel [data-tlim="2"]')); await wait(700);
+      const t = await E(() => ({n: document.querySelectorAll('.feedin > article.post').length, end: !!document.querySelector('.tgo'), b: (document.querySelector('.cup b') || {}).textContent || ''}));
+      if (!(t.n < n0)) problems.push(`${name}: 2 minutes left ${t.n} of ${n0} posts in For you`);
+      if (!t.end || !/2 minutes/.test(t.b)) problems.push(`${name}: a timed For you did not end on "That's your 2 minutes" with Keep going (${t.b})`);
+      else { await E(() => document.querySelector('.tgo').scrollIntoView({block: 'center'})); await wait(400); await S('time-up');
+        slow('keep going', await clickMs(page, '.tgo')); await wait(700);
+        const k = await E(() => ({n: document.querySelectorAll('.feedin > article.post').length, end: !!document.querySelector('.tgo')}));
+        if (k.n < n0 || k.end) problems.push(`${name}: Keep going did not bring the rest back (${k.n} of ${n0})`); } }
+    /* the ⋯ sheet: More, Less and Not interested rows; Not interested takes the card's topic out, Undo puts it back */
+    await E(() => scrollTo(0, 0)); await wait(300);
+    const pid = await E(() => { const a = document.querySelector('.feedin > article.post'); a.querySelector('.pmo').click(); return a.dataset.id; }); await wait(550);
+    const rows = await E(() => ['mxmore', 'mxless', 'mxoff'].filter(k => document.querySelector(`.msh [data-mo="${k}"]`)));
+    if (rows.length < 3) { problems.push(`${name}: the ⋯ sheet has only ${rows.join(', ') || 'none'} of More like this, Less like this and Not interested`); await page.keyboard.press('Escape'); await wait(500); }
+    else { await S('more-sheet'); await E(() => document.querySelector('.msh [data-mo="mxoff"]').click()); await wait(900);
+      const o = await E(id => ({gone: !document.querySelector(`.feedin > article.post[data-id="${CSS.escape(id)}"]`), off: Object.values(JSON.parse(localStorage.getItem('dr_mix') || '{}').t || {}).includes('off')}), pid);
+      if (!o.off || !o.gone) problems.push(`${name}: Not interested did not take the topic out of For you (kept ${o.off}, gone ${o.gone})`);
+      await E(() => { const u = document.querySelector('.toast .tu'); u && u.click(); }); await wait(800);
+      if (Object.values((await mixNow()).t || {}).includes('off')) problems.push(`${name}: Undo did not turn the topic back on`); }
+    /* You, Your mix: a life chip, More on a topic and the stretch range are kept */
+    await go('you'); await wait(800); await E(() => { const b = document.querySelector('[data-yt="mix"]'); b && b.click(); }); await wait(800);
+    if (!(await E(() => !!document.querySelector('.mixb .mxt')))) problems.push(`${name}: You, Your mix shows no topics`);
+    else { await S('your-mix');
+      slow('life chip', await clickMs(page, '.mixb [data-life="money"]'));
+      slow('topic More', await clickMs(page, '.mixb .mxt [data-o="more"]'));
+      await E(() => { const r = document.querySelector('.mixb [data-mxst]'); r.value = '4'; r.dispatchEvent(new Event('input', {bubbles: true})); r.dispatchEvent(new Event('change', {bubbles: true})); }); await wait(300);
+      const m = await mixNow(), on = await E(() => ({more: document.querySelector('.mixb .mxt [data-o="more"]').getAttribute('aria-checked'), st: (document.querySelector('.mxsv b') || {}).textContent}));
+      if (!(m.life || []).includes('money')) problems.push(`${name}: the money chip was not kept`);
+      if (!Object.values(m.t || {}).includes('more') || on.more !== 'true') problems.push(`${name}: More on a topic did not take`);
+      if (m.st !== 4 || !/1 card in 2/.test(on.st || '')) problems.push(`${name}: the stretch range did not take (${m.st}, ${on.st})`);
+      await S('your-mix-set'); }
+    /* the For you line for money shows on the first news card */
+    await go('all'); await wait(900);
+    if (!(await E(() => { const m = document.querySelector('.feedin .mine'); if (!m) return false; m.scrollIntoView({block: 'center'}); return true; }))) problems.push(`${name}: no "For you · Savings and investing" line after picking money`);
+    else { await wait(400); await S('for-you-line'); }
+    /* signed out: the box on You offers Google sign-in */
+    await go('you'); await wait(800);
+    if (!(await E(() => !!document.querySelector('.acb [data-ac="in"]')))) problems.push(`${name}: no Sign in with Google on the You page`);
+    else { await E(() => document.querySelector('.acb').scrollIntoView({block: 'center'})); await wait(300); await S('signed-out'); }
+    /* back from Google: the address is cleaned at once, the reader is signed in and the first sync saves the mix */
+    await page.goto(`${BASE}?signin=1#access_token=test-token&refresh_token=test-refresh&expires_in=3600&token_type=bearer`, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(2500);
+    if (/access_token|refresh_token/.test(page.url())) problems.push(`${name}: the sign-in token stayed in the address`);
+    const acct = await E(() => JSON.parse(localStorage.getItem('dr_acct') || 'null'));
+    if (!acct || !acct.id) problems.push(`${name}: coming back from Google did not sign in`);
+    if (!calls.some(c => c === 'POST /rest/v1/sutras_state') || !row) problems.push(`${name}: the first sync saved nothing (${calls.join(', ')})`);
+    else if (!((row.v || {}).dr_mix && ((row.v.dr_mix.life) || []).includes('money'))) problems.push(`${name}: the synced copy lacks Your mix`);
+    await go('you'); await wait(900);
+    const box = await E(() => { const b = document.querySelector('.acb.on'); if (!b) return null; b.scrollIntoView({block: 'center'}); return b.textContent; });
+    if (!box || !/Test Reader/.test(box)) problems.push(`${name}: the You page does not show the signed-in box`);
+    else { await wait(300); await S('signed-in');
+      const n = calls.length; await E(() => document.querySelector('.acb [data-ac="now"]').click()); await wait(1500);
+      if (!calls.slice(n).includes('GET /rest/v1/sutras_state')) problems.push(`${name}: Sync now did not sync`);
+      await E(() => document.querySelector('.acb [data-ac="out"]').click()); await wait(800);
+      const out = await E(() => ({btn: !!document.querySelector('.acb [data-ac="in"]'), acct: localStorage.getItem('dr_acct')}));
+      if (!out.btn || (out.acct && out.acct !== 'null')) problems.push(`${name}: Sign out did not sign out`);
+      if (!calls.includes('POST /auth/v1/logout')) problems.push(`${name}: Sign out did not end the session on the server`);
+      /* Sign in with Google goes to Supabase's Google sign-in and asks to come back to the app */
+      await E(() => document.querySelector('.acb [data-ac="in"]').click()).catch(() => {}); await page.waitForURL(u => String(u).startsWith(SB), {timeout: 5000}).catch(() => {});
+      const u = new URL(page.url());
+      if (u.origin !== SB || u.searchParams.get('provider') !== 'google' || u.searchParams.get('redirect_to') !== BASE) problems.push(`${name}: Sign in with Google went to ${u.origin}${u.pathname} (redirect ${u.searchParams.get('redirect_to')})`); }
+    for (const e of errs) problems.push(`mix ${name}: ${e}`);
+    await ctx.close(); } }
 await browser.close(); server.close();
 let miss = 0;
 for (const r of results) { const bad = r.p95 > 34 || r.slow > 0.15; if (bad) miss++;

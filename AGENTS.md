@@ -65,6 +65,11 @@ Where things live
   by .github/workflows/commute.yml with scripts/make_commute.py (Chatterbox Turbo on the runner, MP3s on a release
   commute-DATE kept 14 days, data/audio/commute-DATE.json committed). A push to a claude/ branch that changes either
   makes a test release (commute-test) and commits nothing.
+- Your mix, the time chooser, the stretch card and For you lines (`mine`, DATA-SPEC 3.8): src/js/24ye-mix.js with
+  src/css/30e-mix-accounts.css; check_day.py check_mine (MINE_FROM). Accounts and sync: src/js/00b-account-return.js
+  (reads the sign-in return first) and src/js/24yf-accounts.js (ACC_CFG holds the Supabase address and publishable
+  key, public by design); the table and its row rules are supabase/schema.sql, setup in docs/ACCOUNTS.md. A new
+  saved-data key that should follow a person across devices goes in ACK there.
 - Publishing: .github/workflows/import-day.yml runs scripts/import_day.py; a day file sent as a pull request is
   checked by check-day-pr.yml; a rehearsal by rehearse-day.yml; the spoken briefing:
   .github/workflows/briefing.yml runs scripts/make_briefing.py; checks on every push to main: checks.yml.
