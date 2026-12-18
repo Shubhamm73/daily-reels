@@ -53,6 +53,7 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 | `prop` | the story's subject, drawn small on its section pages: one of `oil chip coins bank capitol parl factory ship blast storm tree globe dish house wheat car`, or `flags:xx` / `flags:xx,yy` (2 flags max) |
 | `links` | `[{to, r <90, an:1 if it is our analysis}]`; every `to` is a key in this day; each news card links to at least one card |
 | `s` | sources `[[name, https url], ...]` from pages actually read that day |
+| `see` | from 19 Dec, checked (section 6.7): one plain sentence, 40 to 110 characters, drawn on the picture: what the picture shows and what that means for this card. No digits, no question, not the headline again |
 
 ## 4. Fields by kind
 
@@ -260,7 +261,8 @@ QUALITY-RULES 1a.
 Scenes in use: `deal summit peace road blast climate space market oil bond bank chip dial piles vote capitol
 strait factory flows council levers board duo ship lock meet poem chalk`. Each has its own parameters
 (for example `deal`: `fa fb la lb doc goal`; `dial`: `v` (the figure shown), `g` (needle 0–1, or a short name such as `VIX`; then `v` sets the needle on `min`–`max`, VIX defaults 10–45), `lo hi tag`; `piles`: `items [label, n, colour, text]` (n is the real amount; piles are scaled so the biggest is 14 coins);
-`poem`: `m` = `moon stars heart garden sunlight seasons mirror phone weight`). The full parameter table is
+`poem`: `m` = `moon stars heart garden sunlight seasons mirror phone weight lamp road`; the app draws each of
+these in line art, and from 19 Dec the checker takes only these, the list `poemMotifs` in scripts/vocab.json). The full parameter table is
 added in item 9. The scene `scene` (raw drawing) is never written by the daily run.
 
 ### 6.2 Composed pictures (`kit`)
@@ -316,11 +318,16 @@ lines, numbers and simple line icons, each section in its own colour and backgro
 
 | Section | What the picture shows | What it draws from |
 |---|---|---|
-| News | a line icon, the key fact large, a second fact, and the story's chart | first and second `facts` pairs, `v`, words in the headline for the icon |
-| Markets | the key move large (green up, red down) beside its chart (bars, diverging bars, a dial, a trend line) | `facts`, `v` |
-| World now | the key fact beside a seat chart, timeline, link or bars | `facts`, `v` |
-| Lessons | the subject and its steps, boxes, bars, a ring or a dial | `v` (steps, quad, bars, donut, stat), else `take` |
-| Poems | one quiet line drawing of the poem's image (moon, sun, stars, heart, cloud, waves, phone) and the title | `art.m`, else words in the title and lines |
+| News | a line icon, the `see` sentence, and the story's chart (a steps or quad chart runs across the whole picture under `see`) | `see`, `v`, words in the headline for the icon |
+| Markets | the `see` sentence beside the chart (bars, diverging bars, a dial, a trend line, the 8-tile snapshot) | `see`, `v` |
+| World now | the `see` sentence beside a seat chart, timeline, link or bars | `see`, `v` |
+| Lessons | the subject, the `see` sentence and the idea's diagram: steps or four boxes across the picture, or a chart beside `see` | `see`, `v` (from 19 Dec required; before it, a lesson with no `v` showed only an icon) |
+| Poems | one quiet line drawing of the poem's image, the title and the `see` sentence under it | `art.m`, `see` |
+
+The `facts` tiles are shown under the picture on the card face (section 6, the card face), not inside the
+picture, and the `kit` parts and their labels in `art` are kept for the story page and for older renderers: the
+line-art picture on the card does not draw them. So the meaning a reader takes from the picture comes from `see`
+and `v`, and both must be about this card (section 6.7).
 
 The picture's look name `line` is the app's own and is never written in a day file. Write facts so that the
 first `facts` pair is the one number a reader should take away; it is the largest thing on the picture, and
@@ -328,6 +335,38 @@ the second pair sits under it. Give `v` real numbers (`items` with `v`) so the c
 to draw; without them the picture falls back to a large line icon. A story's full page draws its "In numbers",
 "What to watch", "Try it" and "Connects to" pictures from `dt.n.f` (or `facts`), `dt.w.pts`, `try` and
 `links` in the same style. A picture draws its lines once when its card settles on screen, then stays still.
+
+### 6.7 The picture says something: `see` (from 19 Dec, checked)
+
+Shubham, 18 Dec: a picture that is only an animated design gives the reader nothing. Every card's picture carries
+one insight that belongs to its post, so every card has `see`, and scripts/check_day.py (check_picture) refuses a
+day from 19 Dec where:
+
+- a card has no `see`, or it is outside 40 to 110 characters, has a digit, asks a question, or uses a stock phrase
+  or teaser (the same lists as the card face);
+- `see` would be cut on the picture: it gets 6 lines of about 22 characters beside a chart, 3 lines of about 45
+  over a steps or quad chart (47 on a lesson), and 3 lines of about 31 on a poem (the checker wraps it as the app
+  does, `wrap_lines`);
+- a news, markets, world or lesson card has no `v`, or its `v.k` is one the line-art app draws only as an icon
+  (`v.k` must be in `lineCharts` in scripts/vocab.json; `oil`, `chip`, `capitol` and other scene kinds are not);
+- a quad box caption needs more than 2 lines of about 13 characters;
+- a poem's `art.m` is not in `poemMotifs`.
+
+`see` also counts as a place for the one-fact-one-place rule (section 5.2): it may not repeat a 4-word phrase
+from the headline, body, why, take, points or chart. What a good `see` does, by kind:
+
+| Kind | `see` says | Example (corrected 18 Dec) |
+|---|---|---|
+| News, world | what the chart's comparison, share or order means for this story | "One settlement alone gets about as many new homes as the other two combined." |
+| Markets | what the moves mean together, beyond the numbers | "IT giants fell while smaller companies rose, so a flat index hid a market pulling two ways." |
+| Lessons | the idea's insight that the diagram shows | "Each stage tilts the evidence a little, and together they turn a hunch into a certainty." |
+| Poems | what the poem's image means | "Coins get counted daily while the hours slip out unnoticed, until only a handful are left." |
+
+A lesson's `v` with no numbers is `steps` (2 to 5 short stages, `cycle: true` if they loop) or `quad` (four boxes:
+label at most 12, one big word at most 8, caption at most 24 that wraps in 2 lines). To see the pictures without a
+browser, run `node scripts/picture_sheet.cjs data/day-DATE.json` (or a draft file): it writes each card's picture
+as SVG, an index page and, when @resvg/resvg-js is installed, sheets of PNG pictures to look at. Any `…` in a
+picture means text was cut.
 
 ### 6.6 Side-by-side tables
 A story's chart that compares 3 or more things (`bars`, `hbars`, `dbars`, `quad`, `spans` with 3+ `items`)

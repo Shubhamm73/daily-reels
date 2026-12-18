@@ -103,6 +103,7 @@
       "https://allafrica.com/stories/202612170147.html"
      ]
     ],
+    "see": "About one in seven of those exposed fell ill, so the rest still need tracing and treatment.",
     "sh": "Anthrax deaths",
     "t": "Anthrax from a dead hippo’s meat kills five people in Kenya’s Kilifi County",
     "tone": "grim",
@@ -176,12 +177,22 @@
       "https://en.wikipedia.org/wiki/Confirmation_bias"
      ]
     ],
+    "see": "Each stage tilts the evidence a little, and together they turn a hunch into a certainty.",
     "sh": "Biased search",
     "t": "Confirmation bias: we look for proof we are right, not for proof we are wrong",
     "take": "We test ideas in ways that tend to prove them; to think clearly, look for what would show you are wrong.",
     "tone": "steady",
     "tp": "psych",
-    "try": "Pick one belief you hold strongly and write down one piece of evidence that would change your mind."
+    "try": "Pick one belief you hold strongly and write down one piece of evidence that would change your mind.",
+    "v": {
+     "items": [
+      "Search where you expect a yes",
+      "Read the other side harshly",
+      "Remember the hits",
+      "Belief grows stronger"
+     ],
+     "k": "steps"
+    }
    },
    "listen": []
   },
@@ -238,12 +249,38 @@
       "https://en.wikipedia.org/wiki/On_the_Shortness_of_Life"
      ]
     ],
+    "see": "We lock up money and leave time unguarded, though it is the only account that never refills.",
     "sh": "Use your time",
     "t": "Seneca’s great essay on time: we are not given a short life, we make it short",
     "take": "Time is the one thing you cannot earn back, so spend it as carefully as you spend money.",
     "tone": "hopeful",
     "tp": "wis",
     "try": "Tonight, write down three things you spent time on today and mark which one you would choose again.",
+    "v": {
+     "items": [
+      {
+       "l": "MONEY",
+       "s": "counted every day",
+       "v": "Guarded"
+      },
+      {
+       "l": "TIME",
+       "s": "handed out freely",
+       "v": "Given"
+      },
+      {
+       "l": "BUSYNESS",
+       "s": "fills days, empties life",
+       "v": "Thief"
+      },
+      {
+       "l": "LEARNING",
+       "s": "time truly yours",
+       "v": "Lived"
+      }
+     ],
+     "k": "quad"
+    },
     "wk": {
      "a": "Seneca",
      "k": "essay",
@@ -315,6 +352,7 @@
       "https://shlokam.org/shloka/asathoma-sadhgamaya.htm"
      ]
     ],
+    "see": "Three steps climb one ladder: each line moves from what fades toward what lasts.",
     "sh": "Lead me",
     "sk": [
      [
@@ -343,6 +381,14 @@
     "tone": "hopeful",
     "tp": "veda",
     "try": "Tomorrow morning, before you open your phone, say the three lines and choose one thing you want to understand better.",
+    "v": {
+     "items": [
+      "Unreal to real",
+      "Darkness to light",
+      "Death to the deathless"
+     ],
+     "k": "steps"
+    },
     "vr": {
      "by": "Plain meaning, not a word-for-word translation",
      "dv": [

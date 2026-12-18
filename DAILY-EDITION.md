@@ -184,6 +184,28 @@ with one fact tile or none, charts of trivia ("years since the blast: 16"), stoc
 - No stock phrases anywhere ("remains to be seen", "raises the stakes", "is being watched", "a reminder that",
   "game changer", "underscores", "sends a message" and the rest in check_day.py GENERIC) and no teasers in a
   headline, hook or face line ("read on", "here's why", "find out how"). Say the fact or the meaning instead.
+A picture that says something (Shubham, 18 Dec; the checker enforces it from 19 Dec; DATA-SPEC 6.7, QUALITY-RULES 4a)
+On 17 and 18 Dec the pictures were decoration: 14 lessons a day showed only a topic icon and a short name, poems got
+a motif that did not match them (a lamp poem drew stars), and charts showed numbers with nothing saying what they
+meant (three bars "3, 2, 1" about tanker attacks). The labels in a kit picture are not drawn on the card's picture.
+Every card's picture must give the reader one insight that belongs to its post:
+- see on every card: one plain sentence, 40 to 110 characters, drawn on the picture. It says what the picture shows
+  and what that means: the comparison, share, turn or consequence ("One settlement alone gets about as many new
+  homes as the other two combined"), or for a lesson the idea's insight, or for a poem what its image means. No
+  digits (the figure already lives in the chart, a fact or the text), no question, not the headline again, and no
+  4-word phrase repeated from any other part of the card. A see that could sit under any story of its kind fails.
+- It must fit: about 6 lines of 22 characters beside a chart, 3 lines of 45 over a steps or quad chart, 3 lines
+  of 31 on a poem. The checker wraps it as the app does and says when it would be cut.
+- Every lesson has v, its diagram: steps (2 to 5 short stages, cycle true if they loop) or quad (four boxes) for an
+  idea without numbers; real numbers only from its sources, never a figure from a news card. Steps count toward
+  the day's 10 steps charts, so mix steps and quad.
+- Every news, markets and world v is a kind the line-art app draws (lineCharts in scripts/vocab.json); oil, chip,
+  capitol and other scene kinds draw only an icon.
+- A poem's art.m is one the app draws (poemMotifs in scripts/vocab.json: moon stars heart garden sunlight seasons
+  mirror phone weight lamp road cloud waves sun) and matches the poem's own image.
+- Look before you publish: node scripts/picture_sheet.cjs /tmp/day.json writes every card's picture to
+  /tmp/sutras-pictures-DATE (SVG, an index page and PNG sheets when npm i --no-save jsdom @resvg/resvg-js is
+  installed; jsdom alone is enough for SVG). Read the sheets. Any … in a picture means text was cut.
 Pictures, charts, lettering and motion (DATA-SPEC 5 to 8, QUALITY-RULES 4 to 6)
 - Original art only, drawn from the app's kit: no photos, logos, copied art, X or Twitter branding, and no owl.
   Every news, markets and poem card has art planned from its own facts; 3 to 5 hero news cards get composed
@@ -285,7 +307,7 @@ Search widely and read the pages themselves, not search snippets, cached or arch
 STEP 4. WRITE THE DAY
 Write the whole day to a working file outside the repository first (for example /tmp/day.json). Follow DATA-SPEC and QUALITY-RULES for every field. In particular:
 1. Counts: news 8 to 10 (3 to 5 of them hero cards with composed kit pictures), markets 5 to 7 (the first is the day's snapshot), world 0 to 5, lessons 14 to 18 with every lesson topic at least once (micro game psych pers ethics math cs ai ml philo veda macro fin wis; exactly one wis), poems 2 to 3. Keep close to the recent days' mix.
-2. Every card: a key never used before, a headline with no numbers, sources from pages read today, 1 or 2 key words in b marked with stars, a picture planned from the story's own facts, lettering and motion that fit its tone, and links between related cards. One fact lives in one place on a card.
+2. Every card: a key never used before, a headline with no numbers, sources from pages read today, 1 or 2 key words in b marked with stars, a picture planned from the story's own facts with its see sentence (every lesson with its diagram v; see "A picture that says something"), lettering and motion that fit its tone, and links between related cards. One fact lives in one place on a card.
 3. Tone is honest. Deaths and disasters are grim, quiet and respectful, and show the response, never the hurt. No cheerful scenes, skies, poses or motions on grim or tense cards.
 4. Lessons: one idea each, never taught before (check python3 scripts/check_day.py --ideas), tied to today's news when there is an honest link. Every lesson has all its parts, full but brisk: hook, b, dt.d (how it works, with 3 or 4 steps), dt.e (a real example), dt.m (watch out), dt.w (in your life), take, try, a quiz with one clearly right answer, idea and an https source. Economics (macro), Finance (fin, with fs, turning sides) and one Wisdom card (wis, with wk, amp and at most one short quote) every day, as in the list above and DATA-SPEC 11.4, 11.7 and 11.8. A chart with four boxes (quad) has a short label, one big word and a short caption in each box.
 5. Poems in Roman script (Hindi and Urdu in English letters) with word notes; a sad poem ends on reflection, dignity or a small way forward.

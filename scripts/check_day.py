@@ -251,8 +251,10 @@ def check_art(D, kind, w, c):
         return
     if s == 'scene':
         D.bad(w, 'the raw "scene" drawing is never written by the daily run')
-    if s == 'poem' and a.get('m') not in VOCAB['poemScenes']:
-        D.bad(w, f'poem picture m {a.get("m")!r} is not one of {", ".join(VOCAB["poemScenes"])}')
+    # the app draws poems in line art (LPOEM, vocab poemMotifs); the older painted set (poemScenes) still counts
+    # before PICTURE_FROM, and from then check_picture asks for a line-art motif
+    if s == 'poem' and a.get('m') not in set(VOCAB['poemScenes']) | set(VOCAB.get('poemMotifs') or []):
+        D.bad(w, f'poem picture m {a.get("m")!r} is not one of {", ".join(sorted(set(VOCAB["poemScenes"]) | set(VOCAB.get("poemMotifs") or [])))}')
     for f in a.get('flags') or []:
         if f not in VOCAB['flags']:
             D.bad(w, f'flag {f!r} cannot be drawn')
@@ -775,6 +777,8 @@ def places_of(kind, c):
     if isinstance(v, dict):
         add('picture (v)', _chart_text(v))
         add('picture caption (v.cap)', v.get('cap'))
+    if isinstance(c.get('see'), str):
+        add('picture line (see)', c['see'])
     q = c.get('qt')
     if isinstance(q, dict):
         add('qt', q.get('q'))
@@ -1605,6 +1609,86 @@ def url_date(u):
         return None
 
 
+# ---------- the picture carries the insight (Shubham, 18 Dec: "every card should have a meaning") ----------
+# DAILY-EDITION "A picture that says something", DATA-SPEC 6.7, QUALITY-RULES 4a. From PICTURE_FROM every card has
+# `see`, one plain sentence drawn on the picture that says what it shows and what that means; a lesson carries a
+# diagram `v`; every chart is one the line-art app really draws (not an icon); a poem's motif is one the app draws;
+# and no picture text is cut short. `see` holds no digits: each figure already lives in one place, and see says
+# what it means.
+PICTURE_FROM = '2026-12-19'
+SEE_MIN, SEE_MAX = 40, 110
+UNMK = re.compile(r'\*([^*\n]{1,60})\*')
+
+
+def wrap_lines(t, fs, w):
+    """The app's own line wrap (src/js/15t-line-kit.js, lWrap): words onto lines of w / (fs x 0.56) characters."""
+    cpl = max(6, int(w // (fs * .56)))
+    L, cur = [], ''
+    for x in UNMK.sub(r'\1', str(t or '')).split():
+        if len((cur + ' ' + x).strip()) > cpl and cur:
+            L.append(cur)
+            cur = x
+        else:
+            cur = (cur + ' ' + x).strip()
+    if cur:
+        L.append(cur)
+    return L
+
+
+def see_room(kind, c):
+    """(font size, width, most lines) the app gives `see` on this card (SC.line in 15t-line-kit.js; keep in step)."""
+    k = (c.get('v') or {}).get('k')
+    if kind == 'poems':
+        return 10.5, 186, 3
+    if k in ('steps', 'quad', 'levers'):
+        return (12, 316, 3) if kind == 'lessons' else (11.5, 292, 3)
+    return 12, 150, 6
+
+
+def check_picture(D):
+    d = D.d
+    if str(d.get('date', '')) < PICTURE_FROM:
+        return
+    line_charts = set(VOCAB.get('lineCharts') or [])
+    motifs = set(VOCAB.get('poemMotifs') or [])
+    for kind, i, c in cards(d):
+        w = where(kind, i, c)
+        see = c.get('see')
+        if not isinstance(see, str) or not see.strip():
+            D.bad(w, 'see is missing: one plain sentence on the picture saying what it shows and what that means (DATA-SPEC 6.7)')
+        else:
+            if not SEE_MIN <= len(see) <= SEE_MAX:
+                D.bad(w, f'see is {len(see)} characters; {SEE_MIN} to {SEE_MAX}')
+            if re.search(r'\d', see):
+                D.bad(w, 'see has a digit; the figure lives in the chart or the text, and see says what it means')
+            if '?' in see:
+                D.bad(w, 'see asks a question; it states what the picture shows')
+            for rx, what in ((GENERIC, 'an empty stock phrase'), (TEASER, 'a teaser')):
+                m = rx.search(see)
+                if m:
+                    D.bad(w, f'see uses {what}: {m.group(0)!r}')
+            fs, wd, mx = see_room(kind, c)
+            L = wrap_lines(see, fs, wd)
+            if len(L) > mx:
+                D.bad(w, f'see needs {len(L)} lines on the picture, which has room for {mx}, so the app cuts it: {" / ".join(L)}')
+        if kind == 'poems':
+            m = (c.get('art') or {}).get('m')
+            if m not in motifs:
+                D.bad(w, f'poem motif art.m {m!r} is not one the app draws ({", ".join(sorted(motifs))})')
+            continue
+        v = c.get('v')
+        if not isinstance(v, dict) or not v.get('k'):
+            D.bad(w, 'no picture chart v: ' + ('a lesson needs a diagram (steps or quad for an idea without numbers)'
+                                            if kind == 'lessons' else 'the picture needs the story\u2019s chart'))
+            continue
+        if v['k'] not in line_charts:
+            D.bad(w, f'chart kind {v["k"]!r} is drawn only as an icon in the app; use one of {", ".join(sorted(line_charts))}')
+        if v['k'] == 'quad':
+            for it in v.get('items') or []:
+                cap = it.get('s') if isinstance(it, dict) else None
+                if cap and len(wrap_lines(cap, 8, 59)) > 2:
+                    D.bad(w, f'quad caption {cap!r} needs more than 2 lines in its box, so the app cuts it (about 13 characters a line)')
+
 def check_gate(D):
     d = D.d
     ds = str(d.get('date', ''))
@@ -1837,6 +1921,7 @@ def check(path, raw=None):
     check_against_past(D)
     check_lessons_deep(D)
     check_gate(D)
+    check_picture(D)
     return D
 
 
@@ -1854,7 +1939,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM')
 
 
 def apply_rules_as_of(day):

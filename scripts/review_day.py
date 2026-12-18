@@ -69,8 +69,11 @@ Score every card from 1 to 5 on four points:
   example, and the real example is a real, specific case. Poems: it says something true and is well made. A
   Shastras and Vedas card: the meaning is faithful to the verse and the citation.
 - picture: the picture plan (art), the chart (v) and the fact tiles explain THIS story, with labels from its own
-  facts, and fit its tone (no cheerful parts on grim or tense news). For a lesson without art, judge the hook and
-  headline as its face: they state the insight itself.
+  facts, and fit its tone (no cheerful parts on grim or tense news). The line `see` is drawn on the picture: it
+  must say what the chart or diagram shows and what that means for this story (a comparison, a turn, a share, a
+  consequence), not repeat the headline, label the chart or decorate. A lesson's diagram (v, often steps or quad)
+  and its `see` carry the idea's own insight; a poem's `see` says what its image means. A picture whose `see` could
+  sit under any story of the same kind is a 2. (Cards before 19 Dec have no `see`: judge the hook and headline.)
 - depth: every part adds something new (why, dt parts, take, try); nothing is padding, vague or repeated. A lesson's
   steps, real example, watch out and in your life are each concrete and useful.
 - writing: plain words a 16-year-old follows, short sentences, kind and calm, no stock phrases or teasers, no

@@ -1,6 +1,11 @@
 
 /* ---------- what goes in each list ---------- */
 const fresh=p=>!seen[p.id];
+/* For you shows only unread posts, in an order shuffled once per app session (24r-read.js) */
+const unread=p=>!rd[p.id];
+let SHUF=0;function newShuffle(){SHUF=(Math.random()*4294967295)>>>0;try{sessionStorage.setItem('dr_shuf',String(SHUF))}catch(e){}}
+try{SHUF=+sessionStorage.getItem('dr_shuf')||0}catch(e){}if(!SHUF)newShuffle();
+const shuf=a=>a.map(p=>[hsh(SHUF+'|'+p.id),p]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 /* a built-in lesson steps aside when a daily lesson teaches the same idea, so the Lessons list never shows it twice:
    the same named idea ("Anchoring: ..." or a whole title), or two or more of the same content words ("Loss aversion: why
    a fall hurts ..." and "Losses hurt about twice ..."). A built-in lesson that steps aside stays in the archive and search. */
@@ -38,18 +43,22 @@ function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let he
  else if(f=='saved'){list=savedList(all)}
  else if(f=='you'){head=youHead(all);list=state.yt=='liked'?marked(liked,all):state.yt=='notes'?marked(notes,all):state.yt=='hl'?marked(hls,all):savedList(all)}
  else if(f=='archive'){head=archHead(all);const k=state.lib;
-  if(k=='saved')list=savedList(all);else if(k=='watched')list=all.filter(p=>seen[p.id]).sort((a,b)=>String(seen[b.id]).localeCompare(String(seen[a.id])));
+  if(k=='saved')list=savedList(all);else if(k=='read')list=all.filter(p=>rd[p.id]).sort((a,b)=>rd[b.id]-rd[a.id]);else if(k=='watched')list=all.filter(p=>seen[p.id]).sort((a,b)=>String(seen[b.id]).localeCompare(String(seen[a.id])));
   else if(k=='starter')list=BASE.map(prep);else if(k=='week'){head+=digestCard(true);list=digestList()}else if(k){const d=k===state.data.date?state.data:state.days[k];list=d?dayPosts(d).map(p=>prep(m.get(p.id)||p)):[]}}
  else{const due=Object.entries(rev).filter(([id,r])=>r&&r.due<=today()&&m.has(id)).map(([id])=>({...m.get(id),_rev:1})).slice(0,3);
-  const q={N:mineFirst(affSort(news.filter(fresh))),W:mineFirst(affSort(wd.filter(fresh))),M:mineFirst(mk.filter(fresh)),R:due,L:rankLearn(learn.filter(p=>fresh(p)&&!rev[p.id]))};
+  /* today's unread posts, each pool shuffled; the market snapshot stays first among markets; older lessons and poems
+     come only while never opened, after today's (so the list does not fill with every day's lessons) */
+  const tdi=new Set(Lx.td.map(p=>p.id)),mU=mk.filter(unread),snap=mU.filter(p=>p.v&&p.v.k=='snapshot');
+  const q={N:mineFirst(shuf(news.filter(unread))),W:mineFirst(shuf(wd.filter(unread))),M:[...snap,...shuf(mU.filter(p=>!snap.includes(p)))],R:due.filter(unread),
+   L:[...shuf(learn.filter(p=>tdi.has(p.id)&&unread(p)&&!rev[p.id])),...shuf(learn.filter(p=>!tdi.has(p.id)&&fresh(p)&&unread(p)&&!rev[p.id]))]};
   const pat='NLMLNWLRNLMLNWLL';let i=0;while(Object.values(q).some(x=>x.length)){const k=pat[i++%pat.length];if(q[k].length)list.push(q[k].shift())}
-  head=listenCard()+(isSun(today())&&state.data.date>=addDays(today(),-1)?digestCard():'')+briefCard(news.filter(fresh))+verseCard();seenL=[...news,...mk,...wd].filter(p=>!fresh(p))}
+  head=listenCard()+(isSun(today())&&state.data.date>=addDays(today(),-1)?digestCard():'')+briefCard(news.filter(unread))+verseCard()}
  return {head,list,seenL,Lx}}
 function archHead(all){const days=[...new Set([state.data.date,...state.index.map(x=>x.date)].filter(Boolean))].sort().reverse();
- const nS=all.filter(p=>saved[p.id]).length,nW=all.filter(p=>seen[p.id]).length;
+ const nS=all.filter(p=>saved[p.id]).length,nW=all.filter(p=>seen[p.id]).length,nR=all.filter(p=>rd[p.id]).length;
  if(!state.lib)state.lib=days.find(d=>d!==state.data.date)||'saved';
  const b=(k,l)=>`<button data-lib="${esc(k)}" class="${state.lib===k?'on':''}">${l}</button>`;
- return `<section class="arch"><h3>Every day stays here</h3><p>Past days, the posts you saved and the ones you’ve watched.</p><div class="achips">${b('saved',`${ic('mark')}Saved <em>${nS}</em>`)}${b('watched',`${ic('chk')}Watched <em>${nW}</em>`)}${b('week','This week')}${days.map(d=>b(d,d===today()?'Today':esc(dayName(d)))).join('')}${b('starter','Starter lessons')}</div></section>`}
+ return `<section class="arch"><h3>Every day stays here</h3><p>Past days, the posts you saved, read and watched.</p><div class="achips">${b('saved',`${ic('mark')}Saved <em>${nS}</em>`)}${b('read',`${ic('chk')}Read <em>${nR}</em>`)}${b('watched',`${ic('chk')}Watched <em>${nW}</em>`)}${b('week','This week')}${days.map(d=>b(d,d===today()?'Today':esc(dayName(d)))).join('')}${b('starter','Starter lessons')}</div></section>`}
 
 /* ---------- News only: a map of how today's stories connect ----------
    a ring of stories grouped by section, curved links through the middle; tap a dot to light up its links

@@ -1,0 +1,29 @@
+
+/* ---------- read posts leave For you; the rest are shuffled (Shubham, 18 Dec) ----------
+   A post is read when it is opened and its last part has been on screen (with the story open for at least 2.5 s),
+   or when its check button is tapped. Read posts never come back to For you, on that day or any other; History
+   keeps them by day (and under its Read chip). The unread posts on For you come in a new order each time the app
+   is opened (a new session), and again on coming back after 30 minutes away while near the top of the list.
+   The order holds while the app stays open, so nothing jumps under the reader's thumb. */
+const READ_MS=2500;
+function rdBtns(p){dev.querySelectorAll('.act.rd').forEach(x=>{const host=x.closest('[data-id]');if(host&&host.dataset.id===p.id||x.closest('.dp')&&state.det===p){const on=!!rd[p.id];x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);x.setAttribute('aria-label',on?'Mark as unread':'Mark as read');const s=x.querySelector('span');if(s)s.textContent=on?'Read':'Mark read'}})}
+/* the card folds away: it fades first (on the compositor), then its space closes; the list never jumps */
+function dropCard(p){if(state.f!=='all')return;const el=fin.querySelector(`.post[data-id="${CSS.escape(p.id)}"]`);
+ LIST=LIST.filter(x=>x.id!==p.id);state.posts=state.posts.filter(x=>x.id!==p.id);if(!el)return;
+ const done=()=>{if(!el.isConnected)return;visIO.unobserve(el);nearIO.unobserve(el);farIO.unobserve(el);vis.delete(el);if(curEl===el){curEl=null;curP=null}el.remove();if(!LIST.length)render(true);else pickCur()};
+ if(RM.matches){done();return}
+ el.style.height=el.offsetHeight+'px';el.classList.add('rdgo');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('rdgo2');setTimeout(done,460)}))}
+function toggleRead(p,b){const on=!rd[p.id];markRead(p,on);rdBtns(p);hdrStats();
+ b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
+ if(on&&!b.closest('.dp')&&state.f==='all'){dropCard(p);toast('Marked as read. It stays in History.',()=>{markRead(p,false);render(true)})}
+ else toast(on?'Marked as read':'Marked as unread')}
+/* reading to the end of the full story */
+let rdIO=null,rdT=0;
+{const _o=open;open=function(p,how){_o(p,how);rdIO&&rdIO.disconnect();clearTimeout(rdT);if(!p||rd[p.id])return;const t0=performance.now(),body=dp.querySelector('.dbody'),S=dp.querySelectorAll('.dsec'),last=S[S.length-1];if(!body||!last)return;
+ const mark=()=>{if(state.det!==p||rd[p.id])return;markRead(p);rdBtns(p);rdIO&&rdIO.disconnect()};
+ rdIO=new IntersectionObserver(es=>{const e=es[es.length-1];clearTimeout(rdT);if(!e.isIntersecting)return;const left=READ_MS-(performance.now()-t0);if(left<=0)mark();else rdT=setTimeout(mark,left)},{root:body,threshold:.5});rdIO.observe(last)}}
+{const _c=closeP;closeP=function(silent){const p=state.det;rdIO&&rdIO.disconnect();clearTimeout(rdT);_c(silent);if(p&&rd[p.id]&&state.f==='all'&&LIST.some(x=>x.id===p.id))setTimeout(()=>{if(!state.det)dropCard(p)},420)}}
+/* a new order when the app comes back after a long time away, if the reader is near the top */
+{let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}
+ if(hidAt&&Date.now()-hidAt>18e5&&state.f==='all'&&!state.det&&PG.scrollTop<innerHeight){newShuffle();render()}})}

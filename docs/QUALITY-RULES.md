@@ -65,14 +65,26 @@ stock phrases ("raises the stakes", "remains to be seen", "is being watched", "a
 - Labels are short (≤ 22 characters), never overlap each other or a figure, and never run outside the frame.
   **[checked: length, frame and cut-off in Chrome, and the length of each quad box's text; other overlaps between labels are not]**
 - Since 15 Dec (round 3) the app draws each picture as a line-art news graphic: lines, numbers and line
-  icons only, no figures, characters or people (see DATA-SPEC 6.5). Each picture shows one key fact, taken
-  from the card's first `facts` pair: make that pair the number that matters most, short enough to read on a
-  phone (value ≤ 14 characters), and give `v` real numbers so the chart beside it is not empty.
+  icons only, no figures, characters or people (see DATA-SPEC 6.5). The `facts` tiles sit under the picture on
+  the card face: make the first pair the number that matters most, short enough to read on a phone (value ≤ 14
+  characters), and give `v` real numbers so the chart is not empty.
 - Pictures never show a person or a likeness of one.
 - Motion is calm: a picture draws once when its card settles on screen and then stays still. Nothing
   bounces, springs or loops.
 - No picture, chart or composed scene identical to one from the last 7 days; a preset scene is used by at
   most 2 cards a day. **[checked]**
+
+## 4a. Every picture says something (from 19 Dec) **[checked]**
+
+Shubham, 18 Dec: pictures that are only "a design animated card" give the reader nothing. Every card's picture
+carries one insight that belongs to its post: the line `see` drawn on it says what the picture shows and what that
+means, and the chart or diagram beside it is the evidence. A lesson has a diagram of its idea (`v`: steps or four
+boxes when there are no numbers), a poem a line drawing of its own image. The checker refuses a missing or cut
+`see`, digits or a question in it, stock phrases and teasers, a lesson with no diagram, a chart the app can only
+draw as an icon, a poem motif the app cannot draw and a quad caption that would be cut (DATA-SPEC 6.7). What it
+cannot judge: whether `see` is true to the chart and is the most useful thing to say, rather than a caption that
+could sit under any story. The reviewer scores that (section 12; a `see` that fits any story is a 2), and the
+writer looks at the pictures with `node scripts/picture_sheet.cjs` before saving the day.
 
 ## 5. Charts and numbers
 
@@ -186,6 +198,11 @@ stock phrases ("raises the stakes", "remains to be seen", "is being watched", "a
   place in the feed or the story. **[checked by render_check]**
 - A card's picture plays the first time it is reached scrolling down; scrolling back up shows it finished.
 - The newest day opens first; a missing day shows the newest one and says which day it is.
+- For you shows only unread posts (Shubham, 18 Dec). A post read to its end in its full story (its last part on
+  screen, the story open at least 2.5 seconds) or marked read with its check button leaves For you for good, on
+  that day and every later one, and stays in History by day and under History's Read chip; the check button
+  undoes it. Marking from For you folds the card away calmly (a fade, then its space closes) with an Undo. The
+  unread posts come in a new order each time the app is opened, and the order holds while it stays open.
 
 ## 11. Good and bad, by example
 
@@ -275,9 +292,10 @@ the reviewer (section 12) judges items 3 to 6 and 8 too, but it cannot open sour
    For a shloka, follow DAILY-EDITION STEP 3 "Copy exactly" (which differences between two sources count).
 2. Whether a poem is really original or public domain, and whether a quoted line is attributed correctly.
 3. Whether the tone, mood and lettering fit the story, beyond the hard rules (no cheerful parts on grim cards).
-4. Whether a picture tells this story well: right place, right people, sensible placement. render_check finds
-   blank pictures and labels outside the frame, but not labels that overlap each other or a figure, or a
-   figure placed somewhere odd. Its screenshots make this a quick look.
+4. Whether a picture tells this story well: right place, right people, sensible placement, and whether its
+   `see` sentence is true to the chart and says the most useful thing (section 4a). render_check finds blank
+   pictures and labels outside the frame, but not labels that overlap each other or a figure, or a figure placed
+   somewhere odd. Its screenshots, or scripts/picture_sheet.cjs without a browser, make this a quick look.
 5. Whether a chart's numbers are the right ones and its shape is the most honest choice.
 6. Whether the writing is plain, kind and free of loaded words.
 7. Real devices: 120 Hz scrolling, Safari, and a physical S23. The checks run in Chrome at 60 Hz.

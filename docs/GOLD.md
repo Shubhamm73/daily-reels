@@ -18,6 +18,9 @@ must be at least as good on every point below).
   treat them early.
 - **Picture.** A grim story gets the calm response picture (`kit`): a treatment tent, a queue, the river, the
   antibiotics, every label from the story. Nothing cheerful, no figures of people.
+- **The picture says something (from 19 Dec, added in the 18 Dec correction).** Its `see`, "About one in seven of
+  those exposed fell ill, so the rest still need tracing and treatment", turns the ring of 156 out of 1,000 into the
+  point of the story, with no digit of its own.
 - **Each fact in one place.** Deaths, hospital cases and first cases sit in the fact tiles; the chart shows the share
   with symptoms; the text does not repeat them.
 - **Depth.** "What officials are doing" names the people in charge and the steps taken, and "What to watch" says
@@ -32,6 +35,9 @@ must be at least as good on every point below).
 - **One real, specific example.** Peter Wason's 2-4-6 experiments of the 1960s, named and dated, carry the idea.
 - **Depth without padding.** Three ways the bias works, when it is strongest, and why arguments about politics or
   money rarely change minds; every part adds something new.
+- **A diagram of the idea (added in the 18 Dec correction).** `v` is four steps (search, read, remember, belief
+  grows) and `see` says what they add up to: "Each stage tilts the evidence a little, and together they turn a hunch
+  into a certainty."
 - **Useful.** The `try` is one concrete act for tonight; the quiz tests the real point, with an explanation.
 
 ## 3. Wisdom: "Seneca's great essay on time: we are not given a short life, we make it short" (`seneca-shortness-of-life`)

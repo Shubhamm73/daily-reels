@@ -211,9 +211,21 @@ const LPOEM={
  stars:(cx,cy,r)=>{const P=[[-1,-.4],[-.45,-.8],[.1,-.35],[.7,-.7],[1,.1],[.35,.45],[-.3,.7]].map(([x,y])=>[cx+x*r,cy+y*r]);return lP('M'+P.map(p=>l1(p[0])+' '+l1(p[1])).join('L'),{op:.45,w:1,d:.2})+lF(`<path d="${lDots(P,2.4)}" fill="var(--ac)"/>`,.1)},
  phone:(cx,cy,r)=>lP(`M${l1(cx-r*.4)} ${l1(cy-r*.85)}h${l1(r*.8)}v${l1(r*1.7)}h${l1(-r*.8)}z`,{c:'var(--ac)',w:1.8})+lP([.5,.8,1.1].map(k=>`M${l1(cx+r*(.55+k*.3))} ${l1(cy-r*.6-k*r*.25)}a${l1(k*r*.6)} ${l1(k*r*.6)} 0 0 1 0 ${l1(k*r*.6)}`).join(''),{w:1.2,op:.6,d:.5}),
  cloud:(cx,cy,r)=>lP(`M${l1(cx-r*.9)} ${l1(cy)}a${l1(r*.4)} ${l1(r*.4)} 0 0 1 ${l1(r*.3)}-${l1(r*.7)}a${l1(r*.55)} ${l1(r*.55)} 0 0 1 ${l1(r*1)}-${l1(r*.1)}a${l1(r*.45)} ${l1(r*.45)} 0 0 1 ${l1(r*.5)} ${l1(r*.8)}z`,{c:'var(--ac)',w:1.8})+lP([-.5,-.1,.3].map(k=>`M${l1(cx+k*r)} ${l1(cy+r*.2)}l-${l1(r*.12)} ${l1(r*.4)}`).join(''),{w:1.2,op:.6,d:.6}),
+ lamp:(cx,cy,r)=>lP(`M${l1(cx-r*.75)} ${l1(cy+r*.25)}Q${cx} ${l1(cy+r*.95)} ${l1(cx+r*.75)} ${l1(cy+r*.25)}Z`,{c:'var(--ac)',w:1.8})+lP(`M${cx} ${l1(cy+r*.2)}C${l1(cx-r*.28)} ${l1(cy-r*.15)} ${l1(cx-r*.05)} ${l1(cy-r*.6)} ${cx} ${l1(cy-r*.9)}C${l1(cx+r*.05)} ${l1(cy-r*.6)} ${l1(cx+r*.28)} ${l1(cy-r*.15)} ${cx} ${l1(cy+r*.2)}z`,{c:'var(--ac)',w:1.5,d:.5})+lP(`M${l1(cx-r*1.05)} ${l1(cy+r*.95)}H${l1(cx+r*1.05)}`,{op:.4,w:1,d:.3}),
+ mirror:(cx,cy,r)=>lP(`M${l1(cx+r*.6)} ${l1(cy-r*.2)}a${l1(r*.6)} ${l1(r*.75)} 0 1 1 ${l1(-r*1.2)} 0a${l1(r*.6)} ${l1(r*.75)} 0 1 1 ${l1(r*1.2)} 0z`,{c:'var(--ac)',w:1.8})+lP(`M${cx} ${l1(cy+r*.55)}V${l1(cy+r*1.05)}M${l1(cx-r*.35)} ${l1(cy+r*1.05)}H${l1(cx+r*.35)}M${l1(cx-r*.25)} ${l1(cy-r*.45)}l${l1(r*.3)} ${l1(-r*.25)}M${l1(cx-r*.2)} ${l1(cy-r*.1)}l${l1(r*.45)} ${l1(-r*.38)}`,{w:1.2,op:.6,d:.5}),
+ garden:(cx,cy,r)=>lP(`M${l1(cx-r*1.1)} ${l1(cy+r*.9)}H${l1(cx+r*1.1)}`,{op:.4,w:1})+[-.6,0,.6].map((k,i)=>lP(`M${l1(cx+k*r)} ${l1(cy+r*.9)}V${l1(cy-r*(.1+.3*(i%2)))}M${l1(cx+k*r)} ${l1(cy+r*.3)}q${l1(-r*.32)} ${l1(-r*.05)} ${l1(-r*.36)} ${l1(-r*.38)}q${l1(r*.3)} 0 ${l1(r*.36)} ${l1(r*.38)}M${l1(cx+k*r)} ${l1(cy)}q${l1(r*.32)} ${l1(-r*.05)} ${l1(r*.36)} ${l1(-r*.38)}q${l1(-r*.3)} 0 ${l1(-r*.36)} ${l1(r*.38)}`,{c:i==1?'var(--ac)':'var(--fg)',op:i==1?1:.6,w:1.5,d:.2+i*.2})).join(''),
+ seasons:(cx,cy,r)=>lP(`M${cx} ${l1(cy+r)}V${l1(cy-r*.1)}M${cx} ${l1(cy+r*.35)}l${l1(-r*.45)} ${l1(-r*.45)}M${cx} ${l1(cy+r*.1)}l${l1(r*.5)} ${l1(-r*.5)}`,{w:1.6})+lP(lCirc(cx,cy-r*.45,r*.55),{c:'var(--ac)',w:1.6,d:.4})+lF(`<path d="${lDots([[cx+r*.8,cy+r*.55],[cx+r*1.05,cy+r*.9],[cx-r*.9,cy+r*.8]],2.2)}" fill="var(--ac)" fill-opacity=".7"/>`,.8),
+ weight:(cx,cy,r)=>lP(`M${l1(cx-r*.75)} ${l1(cy+r*.8)}L${l1(cx-r*.5)} ${l1(cy-r*.2)}H${l1(cx+r*.5)}L${l1(cx+r*.75)} ${l1(cy+r*.8)}z`,{c:'var(--ac)',w:1.8})+lP(`M${l1(cx-r*.22)} ${l1(cy-r*.2)}a${l1(r*.22)} ${l1(r*.22)} 0 1 1 ${l1(r*.44)} 0`,{w:1.4,d:.4}),
+ road:(cx,cy,r)=>lP(`M${l1(cx-r*1.1)} ${l1(cy+r)}L${l1(cx-r*.12)} ${l1(cy-r*.8)}M${l1(cx+r*1.1)} ${l1(cy+r)}L${l1(cx+r*.12)} ${l1(cy-r*.8)}`,{w:1.6})+lP(`M${cx} ${l1(cy+r*.9)}V${l1(cy+r*.5)}M${cx} ${l1(cy+r*.2)}V${l1(cy-r*.05)}M${cx} ${l1(cy-r*.3)}V${l1(cy-r*.45)}`,{c:'var(--ac)',w:1.6,d:.4,cap:'butt'})+lP(lCirc(cx,cy-r*.95,r*.12),{c:'var(--ac)',w:1.4,d:.8}),
  waves:(cx,cy,r)=>[0,1,2].map(i=>{let d=`M${l1(cx-r*1.4)} ${l1(cy+i*r*.35-r*.3)}`;for(let k=1;k<=6;k++)d+=`q${l1(r*.12)} ${l1(i%2?r*.18:-r*.18)} ${l1(r*.47)} 0`;return lP(d,{c:i?'var(--fg)':'var(--ac)',op:i?.4:1,w:1.5,d:i*.25})}).join('')};
+/* DATA-SPEC 6.1 names these motifs (art.m); each draws its own image, and two older names draw a near one */
+LPOEM.sunlight=LPOEM.sun;
 const lPoemMotif=o=>{const m=String(o.m||'').toLowerCase(),T=(o.words||'').toLowerCase();
- return LPOEM[m]?m:/sun|light|din\b|subah|morning/.test(m+' '+T)?'sun':/moon|chaand|chand/.test(m+' '+T)?'moon':/star|tare|night|raat/.test(m+' '+T)?'stars':/heart|dil|love|prem|ishq/.test(m+' '+T)?'heart':/phone|call/.test(m+' '+T)?'phone':/cloud|rain|bird|sky|baadal/.test(m+' '+T)?'cloud':'waves'};
+ return LPOEM[m]?m:/diya|deep|lamp|lau|flame|candle/.test(T)?'lamp':/sun|light|din\b|subah|morning/.test(m+' '+T)?'sun':/moon|chaand|chand/.test(m+' '+T)?'moon':/star|tare|night|raat/.test(m+' '+T)?'stars':/heart|dil|love|prem|ishq/.test(m+' '+T)?'heart':/phone|call/.test(m+' '+T)?'phone':/cloud|rain|bird|sky|baadal/.test(m+' '+T)?'cloud':'waves'};
+
+/* ---- the picture's point (see, DATA-SPEC 6.7): what a reader takes from the picture, in one plain sentence ---- */
+const lSee=(t,x,y,w,max,fs,d)=>{const L=lWrap(t||'',fs,w,max),lh=Math.round(fs*1.28);
+ return {h:L.length*lh,s:L.map((u,i)=>lF(lT(x,y+i*lh,u,{fs,fw:700,a:'start',mw:w}),(d||.15)+i*.06)).join('')}};
 
 /* ---- one picture ---- */
 SC.line=o=>{const hero=o.vb==HERO_VB,top=hero?-40:0,H=hero?240:200,dy=hero?-20:0,s=hsh(o.id||o.cap||'x'),flip=o.k!='lesson'&&o.k!='poem'&&s%3==1;
@@ -221,9 +233,14 @@ SC.line=o=>{const hero=o.vb==HERO_VB,top=hero?-40:0,H=hero?240:200,dy=hero?-20:0
  if(o.sec)body=lSec({...o,ic});
  else if(o.k=='poem'){const m=lPoemMotif(o),cx=flip?96:264,tx=flip?190:24;body=LPOEM[m](cx,100,46)+lP(`M${tx} 132H${tx+120}`,{c:'var(--ac)',w:1.6,d:.5,cap:'butt'});
   lWrap(o.title||'',15,150,3).forEach((t,i)=>{body+=lF(lT(tx,82+i*19-(lWrap(o.title||'',15,150,3).length-1)*9,t,{fs:15,fw:800,a:'start',mw:150}),.3+i*.1)});
-  if(o.by)body+=lF(lT(tx,152,o.by,{fs:9.5,fw:600,op:.55,a:'start',mw:150}),.6)}
+  if(o.see){const S=lSee(o.see,tx,150,186,3,10.5,.6);body+=S.s;if(o.by)body+=lF(lT(tx,Math.min(190,156+S.h),o.by,{fs:9,fw:600,op:.5,a:'start',mw:150}),.8)}
+  else if(o.by)body+=lF(lT(tx,152,o.by,{fs:9.5,fw:600,op:.55,a:'start',mw:150}),.6)}
  else if(o.k=='lesson'){const v=o.v||{},k=v.k,kick=lKick(ic,o.subj||'Lesson',22,32,200);
-  if(k=='steps'||k=='quad')body=kick+lChart(v,{x:22,y:56,w:316,h:124},ic);
+  if(o.see&&(k=='steps'||k=='quad')){const S=lSee(o.see,22,54,316,3,12),y=58+S.h;body=kick+S.s+lChart(v,{x:22,y,w:316,h:Math.min(124,186-y)},ic)}
+  else if(o.see&&LCH[k]){const S=lSee(o.see,22,58,150,6,12),cy=58+S.h+2,n=lNumOf(v.v);
+   body=kick+S.s+lP(`M22 ${cy}H66`,{c:'var(--ac)',w:2,d:.4,cap:'butt'})+lP('M180 40V172',{op:.12,w:.8,d:.1})
+    +lChart(k=='stat'&&n!=null?v:{...v},{x:194,y:40,w:144,h:134},ic)}
+  else if(k=='steps'||k=='quad')body=kick+lChart(v,{x:22,y:56,w:316,h:124},ic);
   else if(!LCH[k]&&(o.emb=lEmbed(v,{x:136,y:hero?-14:10,w:216,h:hero?208:182}))){/* if the embedded chart already prints the caption, the left side carries only the short name */const cp=String(v.cap||''),L=lWrap(cp&&!o.emb.includes(cp.slice(0,18))?cp:(o.sh||''),12,104,6);
    body=kick+L.map((t,i)=>lF(lT(22,72+i*16,t,{fs:11.5,fw:600,op:.85,a:'start',mw:108}),.15+i*.06)).join('')+(L.length?lP(`M22 ${l1(72+L.length*16)}H70`,{c:'var(--ac)',w:2,d:.4,cap:'butt'}):'')+lF(o.emb,.2)}
   else{let left='';const n=lNumOf(v.v);
@@ -233,7 +250,12 @@ SC.line=o=>{const hero=o.vb==HERO_VB,top=hero?-40:0,H=hero?240:200,dy=hero?-20:0
    body=kick+left+lP('M180 40V172',{op:.12,w:.8,d:.1})+(k=='stat'&&n!=null&&!v.of?LCH.icon({},{x:194,y:40,w:144,h:120},ic):lChart(k=='stat'?{...v,l:''}:v,{x:194,y:40,w:144,h:134},ic))}}
  else{/* news, markets, world */
   const v=o.v||{},wide=!F&&(v.k=='steps'||v.k=='quad'||v.k=='levers'),fx=flip?200:22,R=flip?{x:20,y:28,w:150,h:146}:{x:192,y:28,w:148,h:146};
-  if(wide)body=lKick(ic,o.kick||'',22,32,260)+lChart(v,{x:22,y:52,w:316,h:128},ic);
+  if(wide&&o.see){const S=lSee(o.see,46,30,292,3,11.5);body=lIcon(ic,22,17,.62,{w:1.5,d:.05})+S.s+lChart(v,{x:22,y:Math.max(52,40+S.h),w:316,h:Math.min(128,188-Math.max(52,40+S.h))},ic)}
+  else if(wide)body=lKick(ic,o.kick||'',22,32,260)+lChart(v,{x:22,y:52,w:316,h:128},ic);
+  else if(o.see){const S=lSee(o.see,fx,58,150,6,12),cy=58+S.h+2,C=lWrap(v.cap||'',9,140,2);
+   body=lIcon(ic,fx,22,.92,{w:1.6,d:.05})+S.s+lP(`M${fx} ${cy}H${fx+44}`,{c:'var(--ac)',w:2,d:.4,cap:'butt'})
+    +(cy+16+C.length*12<=184?C.map((t,i)=>lF(lT(fx,cy+18+i*12,t,{fs:9,fw:600,op:.55,a:'start',mw:140}),.5)).join(''):'')
+    +lP(`M${flip?184:178} 36V170`,{op:.12,w:.8,d:.1})+lChart(v,R,ic)}
   else{/* a single-number picture already prints its number and label on the right, so the left never repeats them */const one=!F&&FAM(v)=='stat',L=one?[['','']]:F||[[v.l||v.cap||'',lFmt(lNumOf(v.v),v)||'']],W=lWrap(one?(o.kick&&o.kick!==v.l?o.kick:''):v.cap||o.kick||'',12,140,5);body=lIcon(ic,fx,22,.92,{w:1.6,d:.05})+(L[0][1]?lFacts(L,fx,70,140):W.map((t,i)=>lF(lT(fx,72+i*17,t,{fs:12,fw:600,op:.85,a:'start',mw:140}),.15+i*.06)).join(''))+lP(`M${flip?184:178} 36V170`,{op:.12,w:.8,d:.1})+lChart(v,R,ic)}}
  return lBack(o,top,H)+(dy?`<g transform="translate(0 ${dy})">${body}</g>`:body)};
 
@@ -270,10 +292,10 @@ function lineSec(p,kind,base,cap){if(!base||base.s!='line')return null;const dt=
 const artFor0=artFor;
 function lineFor(p){if(!p)return null;const g=p._k||(typeof grpOf=='function'?grpOf(p):''),a=p.art||{},words=[p.t,p.sh,a.cap,a.tag,a.l].filter(Boolean).join(' ');
  const base=SC[a.s]&&a.s!='kit'?a.s:((artFor0(p)||{}).s||'');
- if(g=='poems'){const by=String(p.by||'').split(',')[0].split('(')[0].trim();return {s:'line',k:'poem',m:a.m,words:words+' '+(p.lines||[]).join(' '),title:p.t,by:/^original/i.test(by)?'An original poem':by,id:p.id||p.t,cap:p.t}}
- if(g=='lessons')return {s:'line',k:'lesson',v:p.v||{},sh:p.sh,subj:(typeof subjOf!='undefined'&&subjOf(p))||'Lesson',ic:LSUBJ[p.tp]||'bulb',id:p.id||p.t,cap:p.t};
+ if(g=='poems'){const by=String(p.by||'').split(',')[0].split('(')[0].trim();return {s:'line',k:'poem',see:p.see,m:a.m,words:words+' '+(p.lines||[]).join(' '),title:p.t,by:/^original/i.test(by)?'An original poem':by,id:p.id||p.t,cap:p.t}}
+ if(g=='lessons')return {s:'line',k:'lesson',see:p.see,v:p.v||{},sh:p.sh,subj:(typeof subjOf!='undefined'&&subjOf(p))||'Lesson',ic:LSUBJ[p.tp]||'bulb',id:p.id||p.t,cap:p.t};
  const k=g=='markets'?'mkt':g=='world'?'world':'news';
- return {s:'line',k,base,v:p.v||{},facts:[],words,kick:p.sh||'',id:p.id||p.t,cap:p.t}}
+ return {s:'line',k,base,see:p.see,v:p.v||{},facts:[],words,kick:p.sh||'',id:p.id||p.t,cap:p.t}}
 LIC.bulb='<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>';
 artFor=p=>{try{const t=lineFor(p);if(t)return t}catch(e){}return artFor0(p)};
 SETTING.line='any';
