@@ -95,7 +95,9 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   await run('search tabs', async () => { for (const k of ['News', 'Markets', 'Top']) { await E(k => { const b = [...document.querySelectorAll('.sxtabs button')].find(b => b.textContent.trim().startsWith(k)); b && b.click(); }, k); await wait(500); } });
   await shot('11-search-tab');
   await E(() => { const b = document.querySelector('.sxr-row'); b && b.click(); }); await wait(1000); await shot('12-search-opened-story');
-  await E(() => history.back()); await wait(700); await E(() => { if (typeof closeSearch === 'function') closeSearch(); }); await page.keyboard.press('Escape'); await wait(400);
+  /* Back closes the story opened from search; with no story open, Back would leave the app, so say so instead */
+  if (await E(() => !!document.querySelector('.dp.open'))) { await E(() => history.back()); await wait(700); } else problems.push(`${name}: a search result opened no story`);
+  await E(() => { if (typeof closeSearch === 'function') closeSearch(); }); await page.keyboard.press('Escape'); await wait(400);
   await E(() => { const c = document.querySelector('.sxc,.sxbk'); if (document.querySelector('.sx.in') && c) c.click(); }); await wait(500);
   /* rabbit holes: a Wander chip opens an idea; inside the story, Wander on keeps a trail and back steps along it */
   await run('wander', async () => {
