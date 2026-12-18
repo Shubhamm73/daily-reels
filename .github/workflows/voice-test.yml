@@ -1,0 +1,46 @@
+# Voice test only, on branch voice-sample: never runs on main.
+name: Voice test
+on:
+  push:
+    branches: [voice-sample]
+    paths: ['voice-test/make.py', '.github/workflows/voice-test.yml']
+permissions:
+  contents: write
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Chatterbox Turbo (open model, CPU)
+        run: |
+          pip -q install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip -q install chatterbox-tts
+          nproc
+          python voice-test/make.py chatterbox | tee voice-test/chatterbox-times.json
+        continue-on-error: true
+      - name: Piper (small open model)
+        run: |
+          pip -q install piper-tts
+          python -m piper.download_voices en_US-lessac-high || python -m piper.download_voices en_US-lessac-medium
+          V=$(ls en_US-lessac-*.onnx | head -1)
+          python -c "import sys;sys.path.insert(0,'voice-test');import make" piper || true
+          python - <<'PY' > /tmp/t.txt
+          import re;s=open('voice-test/make.py').read();exec(s.split('out = {}')[0]);print(SHORT)
+          PY
+          python -m piper -m "$V" -f voice-test/piper-short.wav < /tmp/t.txt
+        continue-on-error: true
+      - name: Edge read-aloud voices (unofficial)
+        run: |
+          pip -q install edge-tts
+          edge-tts --voice en-US-AndrewMultilingualNeural --file /tmp/t.txt --write-media voice-test/edge-short.mp3
+        continue-on-error: true
+      - name: Save the samples on this branch
+        run: |
+          cd voice-test && for f in *.wav; do [ -f "$f" ] && ffmpeg -loglevel error -y -i "$f" -b:a 64k "${f%.wav}.mp3" && rm "$f"; done; cd ..
+          ls -la voice-test
+          git config user.name "voice test" && git config user.email "actions@users.noreply.github.com"
+          git add voice-test && git commit -q -m "Voice samples" && git push -q origin HEAD:voice-sample
