@@ -225,7 +225,9 @@ const lPoemMotif=o=>{const m=String(o.m||'').toLowerCase(),T=(o.words||'').toLow
 
 /* ---- the picture's point (see, DATA-SPEC 6.7): what a reader takes from the picture, in one plain sentence ---- */
 const lSee=(t,x,y,w,max,fs,d)=>{const L=lWrap(t||'',fs,w,max),lh=Math.round(fs*1.28);
- return {h:L.length*lh,s:L.map((u,i)=>lF(lT(x,y+i*lh,u,{fs,fw:700,a:'start',mw:w}),(d||.15)+i*.06)).join('')}};
+ return {h:L.length*lh,s:L.map((u,i)=>lT(x,y+i*lh,u,{fs,fw:700,a:'start',mw:w})).join('')}};
+/* the see line is drawn still, not faded in: a fading text block repaints the whole picture every frame while a story
+   slides in or the feed scrolls (Tap lag measured it), and the sentence is there to be read, not watched */
 
 /* ---- one picture ---- */
 SC.line=o=>{const hero=o.vb==HERO_VB,top=hero?-40:0,H=hero?240:200,dy=hero?-20:0,s=hsh(o.id||o.cap||'x'),flip=o.k!='lesson'&&o.k!='poem'&&s%3==1;
