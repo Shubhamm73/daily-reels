@@ -335,18 +335,21 @@ From the day of 19 December 2026, a day goes live only after three gates, whoeve
    opens (a page that is gone, 404 or 410 twice, fails the day), and each news or world card's newest page date is
    at most 4 days old where the page shows one. A page the robot cannot read for other reasons (a paywall, a block)
    is not held against the day.
-3. **The reviewer** (`scripts/review_day.py`): Gemini, through the repository secret, reads the day with these rules
-   and the gold cards (docs/GOLD.md) and scores every card 1 to 5 on story, picture, depth and writing, and the day
-   on Hinglish, the verse and the sources. 5 means as good as the gold card of its kind. **The bar:** the day is
-   refused when a card scores below 3 on any point and a second, separate look agrees; when the average of all
-   card scores is below 3.6; or when Hinglish, the verse or the sources score below 3. The refusal names each card
-   and what to fix (DAILY-EDITION STEP 7). If the reviewer cannot run (no key, Gemini down or out of credit), the
-   day goes live on the first two gates and the run shows a warning: publishing never depends on one AI provider.
+3. **The reviewer: the morning review, after the day is live** (from 19 Dec). No AI key is used on GitHub to write,
+   check or publish a day: by the owner's rule of 18 Dec his AI Studio key is used only for the spoken briefing.
+   Around 8:30 AM IST (first on 19 and 20 Dec, while the Gemini app's daily task is new) Claude, in the owner's own
+   Claude app, reads the live day with these rules and the gold cards (docs/GOLD.md) and scores every card 1 to 5
+   on story, picture, depth and writing, and the day on Hinglish, the verse and the sources. 5 means as good as the
+   gold card of its kind. **The bar:** a card below 3 on any point, an average of all card scores below 3.6, or
+   Hinglish, the verse or the sources below 3 is a miss. The review never edits a live day unless the owner asks
+   (AGENTS.md "If something breaks"); each miss becomes a clearer or stricter rule in DAILY-EDITION.md, these docs or
+   scripts/check_day.py, so the next run gets it right. `scripts/review_day.py` (the old Gemini reviewer) stays in
+   the repository for a person to run by hand with their own key; no workflow runs it.
 
 ## What the checkers cannot verify
 
 These need a careful read by the writer before it saves the day, and by a person when something looks off. From 19 Dec
-the reviewer (section 12) judges items 3 to 6 and 8 too, but it cannot open sources, so items 1 and 2 stay with the writer:
+the morning review (section 12) judges items 3 to 6 and 8 too, after the day is live, but it cannot open sources, so items 1 and 2 stay with the writer:
 
 1. Whether a fact, number, quote or date is true, current and matches its source. The checker only sees that
    sources exist, are https links and are not cached or archived copies. For market tiles, follow DAILY-EDITION

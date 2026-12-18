@@ -69,11 +69,12 @@ Where things live
   checked by check-day-pr.yml; a rehearsal by rehearse-day.yml; the spoken briefing:
   .github/workflows/briefing.yml runs scripts/make_briefing.py; checks on every push to main: checks.yml.
 - The quality gate (QUALITY-RULES 12, from 19 Dec): the hard checks in check_day.py (GATE_FROM), its --live-only
-  source check, and scripts/review_day.py (Gemini through the repo secret GEMINI_API_KEY, model from the repo
-  variable SUTRAS_REVIEW_MODEL or its MODEL) run in import-day.yml, rehearse-day.yml and check-day-pr.yml. The bar:
-  docs/GOLD.md and docs/gold-cards.json; the reviewer's bar numbers (CARD_MIN, MEAN_MIN, DAY_MIN) are rules like any
-  other: never lower them to let a day pass. A gold card is replaced only by a better one, in one commit with GOLD.md.
-  If the reviewer cannot run, a day still publishes on the other checks (4a).
+  source check run in import-day.yml (push and Drive inbox), rehearse-day.yml and check-day-pr.yml. No workflow uses
+  an AI key to write, check or publish a day: the repo secret GEMINI_API_KEY (the owner's AI Studio key) is only for
+  the spoken briefing (briefing.yml), his rule of 18 Dec. Never add it to another workflow. Scoring against the bar
+  (docs/GOLD.md, docs/gold-cards.json; QUALITY-RULES 12's numbers) is the morning review by Claude after the day is
+  live, which turns each miss into a clearer rule; scripts/review_day.py is kept only to run by hand. A gold card
+  is replaced only by a better one, in one commit with GOLD.md.
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
@@ -132,7 +133,7 @@ data/ by hand: every fix is a new commit.
   run the one-line prompt at the top of DAILY-EDITION.md: it works any time the same day (India time).
   "Import today's feed" can also be started by hand with a date ("Run workflow", or
   gh api -X POST repos/Shubhamm73/sutras/actions/workflows/import-day.yml/dispatches -f ref=main -f inputs[date]=DATE),
-  but that only fetches the day from the old Drive inbox; a pushed day file is the normal way.
+  but that only fetches the day from the Drive inbox (way 3e, the Gemini app's daily task saves there).
 - The site broke after a change to the app: find the commit (git log --oneline -20 origin/main), then
   git revert --no-edit THAT_SHA on a fresh copy of main (it puts back the old index.html too), run
   node tools/build.mjs --check and python3 scripts/check_day.py --all, push to main and confirm "Checks" and

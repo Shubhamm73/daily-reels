@@ -1,8 +1,10 @@
 # Publishes the day's feed and adds it to data/. Two ways in (DATA-SPEC section 10):
 # 1. A push of inbox/daily-reels-YYYY-MM-DD.json to any branch publishes that day at once, after the checker,
-#    a render check of every card of the day in Chrome and the quality gate (every source page opens, and the
-#    reviewer, QUALITY-RULES 12). This is the main way in. The Drive backup passes the quality gate too.
-# 2. Backup: the schedule fetches the day from the Drive inbox, from 7:05 AM IST with retries until 9:49 AM.
+#    a render check of every card of the day in Chrome and the quality gate (every source page opens, QUALITY-RULES
+#    12). No AI key is used here: the AI Studio key is only for the spoken briefing (briefing.yml).
+# 2. The Drive inbox (DAILY-EDITION way 3e, used by the Gemini app's daily task): the schedule fetches the day from
+#    the shared Drive folder "Daily reels inbox", from 7:05 AM IST with retries until 9:49 AM, then the checker
+#    and the source check.
 # A planned redo of today (DAILY-EDITION "Redo of today"): push the inbox file with [redo] in the commit message.
 # It replaces today only, never a past day, and the spoken briefing is made again.
 # A rehearsal never comes here: rehearsal/daily-reels-*.json runs "Rehearse a day", which publishes nothing.
@@ -128,21 +130,6 @@ jobs:
         # QUALITY-RULES 12: a page that is gone refuses the day; a blocked or slow page is never held against it
         if: steps.go.outputs.go == 'yes'
         run: python3 scripts/check_day.py --live-only /tmp/incoming.json
-
-      - name: "Quality gate: the reviewer"
-        # Gemini scores every card against docs/QUALITY-RULES.md and the gold cards (docs/GOLD.md). Below the bar the run
-        # fails with notes on what to fix (DAILY-EDITION STEP 7). If the reviewer cannot run, the day is not held back:
-        # publishing never depends on one AI provider (AGENTS.md 4a). The key is only in the repo secret, sent in a header.
-        if: steps.go.outputs.go == 'yes'
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          SUTRAS_REVIEW_MODEL: ${{ vars.SUTRAS_REVIEW_MODEL }}
-        run: |
-          set +e
-          python3 scripts/review_day.py /tmp/incoming.json --out /tmp/review.json; RC=$?
-          set -e
-          if [ $RC = 3 ]; then echo "::warning title=Published without the reviewer::The quality reviewer could not run, so this day was checked by the checker and the render check only."; exit 0; fi
-          exit $RC
 
       - name: Keep the render check screenshots
         if: failure() && github.event_name == 'push'

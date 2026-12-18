@@ -3,9 +3,11 @@
 
 Usage: python3 scripts/fetch_inbox.py DATE OUT.json [--folder ID]
 
-The daily routine saves each day as "daily-reels-YYYY-MM-DD.json" in that folder, which is shared
-"anyone with the link can view". This reads the folder's public listing page (embeddedfolderview,
-an unofficial Google page) and downloads the file for DATE.
+A run that cannot push (DAILY-EDITION.md way 3e, for example the Gemini app's daily task) saves the day in that
+folder, which is shared "anyone with the link can view", as a file "daily-reels-YYYY-MM-DD.json", or as a Google
+Doc or plain text file named "daily-reels-YYYY-MM-DD" (with or without .json) holding only the day's JSON. This
+reads the folder's public listing page (embeddedfolderview, an unofficial Google page) and downloads the day for
+DATE (a Google Doc is exported as plain text). Code fences or text around the JSON are dropped.
 
 The folder keeps a canary file, daily-reels-2000-01-01.json. If the listing no longer shows it,
 the listing page has changed or stopped working, and this fails loudly rather than reporting
@@ -29,13 +31,24 @@ def get(url):
 def listing(folder):
     page = get(f'https://drive.google.com/embeddedfolderview?id={folder}').decode('utf-8', 'replace')
     files = {}
-    # each entry is a link to /file/d/ID/... whose text holds the file name
-    for m in re.finditer(r'href="https://drive\.google\.com/file/d/([A-Za-z0-9_-]{10,})/[^"]*"[^>]*>(.*?)</a>', page, re.S):
-        name = html.unescape(re.sub(r'<[^>]+>', ' ', m.group(2)))
-        d = re.search(r'daily-reels-(\d{4}-\d{2}-\d{2})\.json', name)
+    # each entry is a link whose text holds the file name:
+    # a plain file links to drive.google.com/file/d/ID, a Google Doc to docs.google.com/document/d/ID
+    pat = r'href="https://(drive\.google\.com/file|docs\.google\.com/document)/d/([A-Za-z0-9_-]{10,})[^"]*"[^>]*>(.*?)</a>'
+    for m in re.finditer(pat, page, re.S):
+        name = html.unescape(re.sub(r'<[^>]+>', ' ', m.group(3)))
+        d = re.search(r'daily-reels-(\d{4}-\d{2}-\d{2})(?![\d-])', name)
         if d:
-            files.setdefault(d.group(1), []).append(m.group(1))
+            kind = 'doc' if m.group(1).startswith('docs') else 'file'
+            files.setdefault(d.group(1), []).append((kind, m.group(2)))
     return files
+
+
+def only_json(raw):
+    """The day's JSON alone: drops a byte-order mark, code fences and any words before the first { or after the
+    last } (a Google Doc or a chat tool may add them). The checker still checks every field afterwards."""
+    t = raw.decode('utf-8', 'replace').lstrip('\ufeff')
+    i, j = t.find('{'), t.rfind('}')
+    return (t[i:j + 1] if 0 <= i < j else t).encode('utf-8')
 
 
 def main(a):
@@ -55,9 +68,11 @@ def main(a):
     if not ids:
         print(f'NONE no file for {date} in the inbox yet'); return 3
     best, best_upd = None, ''
-    for fid in ids:  # if the routine saved the day twice, keep the copy with the latest "updated" time
+    for kind, fid in ids:  # if the day was saved twice, keep the copy with the latest "updated" time
         try:
-            raw = get(f'https://drive.google.com/uc?export=download&id={fid}')
+            url = (f'https://docs.google.com/document/d/{fid}/export?format=txt' if kind == 'doc'
+                   else f'https://drive.google.com/uc?export=download&id={fid}')
+            raw = only_json(get(url))
             day = json.loads(raw.decode('utf-8'))
         except Exception as e:
             print(f'WARN could not read one copy of {date}: {e}'); continue

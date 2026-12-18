@@ -1,5 +1,5 @@
 # Rehearse a day: the same checks as "Import today's feed" (the checker, then every card of the day in Chrome at
-# phone, tablet landscape and laptop size, then the quality gate with the reviewer), and it publishes nothing: it never commits, never pushes and never
+# phone, tablet landscape and laptop size, then the quality gate), and it publishes nothing: it never commits, never pushes and never
 # touches data/ or the live site. Push rehearsal/daily-reels-YYYY-MM-DD.json to a branch named rehearse/<anything>
 # (never main), read this run's result, then delete the branch. See DAILY-EDITION.md, "Rehearsal".
 name: Rehearse a day
@@ -57,21 +57,6 @@ jobs:
         # QUALITY-RULES 12: a page that is gone refuses the day; a blocked or slow page is never held against it
         if: success()
         run: python3 scripts/check_day.py --live-only /tmp/incoming.json
-
-      - name: "Quality gate: the reviewer"
-        # Gemini scores every card against docs/QUALITY-RULES.md and the gold cards (docs/GOLD.md). Below the bar the run
-        # fails with notes on what to fix (DAILY-EDITION STEP 7). If the reviewer cannot run, the day is not held back:
-        # publishing never depends on one AI provider (AGENTS.md 4a). The key is only in the repo secret, sent in a header.
-        if: success()
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          SUTRAS_REVIEW_MODEL: ${{ vars.SUTRAS_REVIEW_MODEL }}
-        run: |
-          set +e
-          python3 scripts/review_day.py /tmp/incoming.json --out /tmp/review.json; RC=$?
-          set -e
-          if [ $RC = 3 ]; then echo "::warning title=Published without the reviewer::The quality reviewer could not run, so this day was checked by the checker and the render check only."; exit 0; fi
-          exit $RC
 
       - name: Rehearsal passed
         run: echo "REHEARSAL PASSED for ${{ steps.f.outputs.date }}. Nothing was published."

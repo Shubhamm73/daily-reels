@@ -2,7 +2,7 @@
 
 Four cards from the published day of 18 December 2026 are the quality bar. Their full copies, with their parts of
 the spoken briefing, are in `docs/gold-cards.json`. Every run compares its day against them and writes a self-score
-(`self`, DATA-SPEC section 2), and the reviewer on GitHub scores every card against them (QUALITY-RULES 12): a card
+(`self`, DATA-SPEC section 2), and the morning review scores every card against them after the day is live (QUALITY-RULES 12): a card
 as good as the gold card of its kind scores 5.
 
 Gold is a bar, not a template. Never copy a gold card's words, shape or picture plan: each day's cards follow their

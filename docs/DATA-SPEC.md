@@ -687,9 +687,10 @@ When a story from the last 14 days has real news, the new card says so with `fu`
      past day) through `import_day.py --redo`, which also removes today's old briefing so it is made again.
    - **Correction of a published day (by hand, on the person's ask):** `import_day.py --correct` replaces any
      published day, keeping every key it had; no workflow runs it. Steps: AGENTS.md "If something breaks".
-2. **Older backup: the Drive inbox.** DAILY-EDITION.md no longer uses it; a run that cannot push uses a token, a pull
-   request or an upload instead. A routine that cannot push writes the same file, named `daily-reels-YYYY-MM-DD.json`,
-   into the Drive folder **Daily reels inbox**, which is shared "anyone with the link can view" (nothing in it is
+2. **The Drive inbox (DAILY-EDITION way 3e, used by the Gemini app's daily task from 19 Dec).** A run that can
+   save to the owner's Google Drive but cannot write to GitHub saves the same file, named
+   `daily-reels-YYYY-MM-DD.json` (or a Google Doc named `daily-reels-YYYY-MM-DD` holding only the JSON, exported as
+   plain text), into the Drive folder **Daily reels inbox**, which is shared "anyone with the link can view" (nothing in it is
    private). The same workflow runs at 7:05 AM IST and retries at odd minutes until 9:49 AM IST (GitHub starts
    scheduled runs late or skips them when busy; it skipped the first two on 16 Dec). It runs
    `scripts/fetch_inbox.py`, which reads the folder's public listing page (an unofficial Google page) and
@@ -709,13 +710,10 @@ When a story from the last 14 days has real news, the new card says so with `fu`
 
 6. **The quality gate (from 19 Dec, QUALITY-RULES 12).** In the push, rehearsal and pull request workflows, after the
    checker and the render check pass: `python3 scripts/check_day.py FILE --incoming --live` opens every source page
-   (a page that is gone fails the day), then `python3 scripts/review_day.py FILE` has Gemini (repo secret
-   GEMINI_API_KEY, header only, never printed) score every card against the rules and the gold cards
-   (`docs/GOLD.md`, `docs/gold-cards.json`). Below the bar it exits 1, the run fails, nothing is published, and the
-   run's error annotation (also readable without signing in through the GitHub API, DAILY-EDITION STEP 7) lists each
-   card and what to fix. If the reviewer cannot run (exit 3), the day still publishes and the run shows a warning.
-   A pull request from a fork gets no secrets, so there the reviewer runs when the owner merges it. The model is
-   `gemini-3.8-flash` unless the repo variable `SUTRAS_REVIEW_MODEL` names another. About 8 US cents a review.
+   (a page that is gone fails the day); the Drive inbox runs the same source check. No workflow uses an AI key
+   for a day: the owner's AI Studio key (GEMINI_API_KEY) is only for the spoken briefing (item 5). Scoring against
+   the gold cards is the morning review after the day is live (QUALITY-RULES 12); `scripts/review_day.py` is kept
+   only for running by hand.
 
 **Before anything is published, the day must pass:** `python3 scripts/check_day.py FILE` (every rule in
 this file and the checked rules in QUALITY-RULES.md, plus the last 7 days of history). The Checks workflow

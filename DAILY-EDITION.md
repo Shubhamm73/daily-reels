@@ -1,15 +1,18 @@
 # Making and publishing the daily Sutras edition
 
 START HERE
-Paste one of these two lines into any AI tool, on any account (a scheduled task, a coding agent, a chat assistant),
+Paste one of these lines into any AI tool, on any account (a scheduled task, a coding agent, a chat assistant),
 or follow it yourself:
 - A tool that can run git: "Make today's edition of the Sutras app: clone https://github.com/Shubhamm73/sutras and follow DAILY-EDITION.md at the repo root exactly, from start to finish."
 - A tool that can only read web pages: "Make today's edition of the Sutras app: read https://raw.githubusercontent.com/Shubhamm73/sutras/main/DAILY-EDITION.md and follow it exactly, from start to finish."
+- A tool that can save to the owner's Google Drive but cannot write to GitHub, such as the Gemini app's daily
+  scheduled task: "Make today's edition of the Sutras app: read https://raw.githubusercontent.com/Shubhamm73/sutras/main/DAILY-EDITION.md and follow it exactly, from start to finish, publishing by way 3e (my Google Drive folder Daily reels inbox)."
 The tool needs: (1) web search and reading web pages; (2) Python 3 to run the checker (else check by hand, STEP 5);
 (3) one way to add one file to the repository: git push, a GitHub token that can write to it, a pull request from
-a fork, or handing the file to the person to upload (WHAT YOU NEED, item 3). Nothing else: no AI provider's
-account, subscription, app, project folder or key. Checking, the quality review, publishing and the spoken briefing
-all run on GitHub.
+a fork, saving it to the owner's Drive folder Daily reels inbox, or handing the file to the person to upload (WHAT
+YOU NEED, item 3). Nothing else: no AI provider's account, subscription, app, project folder or key. Checking,
+publishing and the spoken briefing run on GitHub, and no AI key is used to write, check or publish the day (the
+owner's AI Studio key is used only for the spoken briefing).
 If one AI tool or account stops working, start the same line in another: nothing has to move or be set up again.
 
 This file, DAILY-EDITION.md at the root of the repository, is the single source of truth for the daily run.
@@ -47,8 +50,18 @@ This file is written for any AI assistant, agent or person, on any account. Noth
    d. None of these: give the finished file to the person who asked you, named daily-reels-TODAY.json, and tell
       them to upload it at https://github.com/Shubhamm73/sutras/upload/main/inbox (drag the file in, press Commit
       changes).
+   e. Only for a tool signed in to the owner's Google account that can save to Google Drive but cannot write to
+      GitHub (for example the Gemini app's daily scheduled task): save the finished file in the owner's Drive folder
+      "Daily reels inbox" (https://drive.google.com/drive/folders/1P26X1FVUrgY979Cxv_HeG7wsgtW0L2Z5), named exactly
+      daily-reels-TODAY.json. If your tool can only make a Google Doc there, make one Google Doc named
+      daily-reels-TODAY in that folder whose whole text is the day's JSON and nothing else. Save it by 6:55 AM IST.
+      Save only in that folder, only one copy, and never change or delete any other file there (the file
+      daily-reels-2000-01-01.json must stay). Saving is all: you cannot watch the publishing run, so skip STEP 6 and
+      STEP 7, do STEP 8 only by putting what was unclear in your reply, and say nothing else unless saving failed.
+      Way e is checked by the checker and the source check only (no render check in Chrome), so take extra care
+      with the lengths in docs/DATA-SPEC.md.
    a, b and d start the publishing workflow at once, which checks the day again and puts it live; c starts it when
-   the pull request is merged.
+   the pull request is merged; e is picked up from 7:05 AM IST (with retries until 9:49 AM IST).
 4. Python 3, to run the checker (STEP 5). If you cannot run Python, read scripts/check_day.py and check every rule it
    enforces by hand; the publishing workflow runs the same checker and refuses a day that fails, so read its log
    (STEP 7) if the day does not go live.
@@ -65,7 +78,7 @@ you, in whatever way you reply to them.
 
 You make today's edition of Sutras, a news, markets and learning app on GitHub Pages, and publish it by pushing one file to the GitHub repository Shubhamm73/sutras. Today means today's date in India (IST, UTC+05:30).
 
-The repository is the only source of truth. The app's own rules live in it and change over time, so read them fresh on every run. You never use Google Drive, a project folder, a page hosted by any account, or a copy of these rules kept anywhere else.
+The repository is the only source of truth. The app's own rules live in it and change over time, so read them fresh on every run. You never use Google Drive (except to save the finished day by way 3e), a project folder, a page hosted by any account, or a copy of these rules kept anywhere else.
 
 Say nothing when the day goes live (apart from STEP 8's one line about what you made clearer in the rules). If anything stops the day from going live, tell exactly one short line saying what failed, in plain words, and nothing else.
 
@@ -95,7 +108,8 @@ Read these files completely before you write anything. They are part of this fil
 6. The built-in starter lessons: the LESSONS list in src/js/03-today-s-content-searched-13-dec-2026-ist.js (each has a title t). They always show in the app, so do not teach any of those ideas again. Choose other ideas.
 7. Everything already taught: run python3 scripts/check_day.py --ideas. It lists every lesson ever published (topic, date, key, idea, headline, and the work for Wisdom cards) and the starter lessons. Read the whole list before choosing today's lessons: no idea, book or work in it is taught again, except one level deeper (lv and ref).
 8. The bar (from 19 Dec): docs/GOLD.md and the four gold cards in docs/gold-cards.json, in full. Every card you
-   write is measured against the gold card of its kind, by you (STEP 5.6) and by the reviewer on GitHub (STEP 6.3).
+   write is measured against the gold card of its kind, by you (STEP 5.6) and by the morning review after it is live
+   (QUALITY-RULES 12).
    Gold is a bar, never a template: never copy its words, shape or picture plan.
 
 EVERY RULE IN ONE LIST (read before STEP 3, check again before STEP 6)
@@ -317,8 +331,8 @@ Quality gate (from 19 Dec, QUALITY-RULES 12; the checker and the publishing work
 - The briefing is real Hinglish: every part at least a quarter Devanagari, the whole 45% to 92%, never Hindi in
   Roman letters.
 - self: your own score of the day against the gold cards, every point 4 or more (STEP 5.6).
-- The reviewer on GitHub scores every card against the rules and the gold cards and refuses a day below the bar,
-  with notes on what to fix (STEP 7.3). You get two rewrites.
+- No AI scores the day on GitHub. After it is live, the morning review (QUALITY-RULES 12) scores every card against
+  the gold cards and turns each miss into a clearer rule for the next run. Your own STEP 5.6 is the bar before then.
 Checks and publishing
 - scripts/check_day.py until PASS, then the hand checks in QUALITY-RULES "What the checkers cannot verify".
 - Publish only by adding inbox/daily-reels-TODAY.json (STEP 6). The workflow checks again, opens every card at
@@ -381,8 +395,8 @@ STEP 5. CHECK IT UNTIL IT PASSES
    Then add self to the day: {"story": N, "picture": N, "depth": N, "hinglish": N, "verse": N, "weak": "..."},
    each N a whole number from 1 to 5 for the day as a whole (5 = as good as gold), honestly, and weak one line naming
    the weakest card by its key and what you did to lift it. Every point must be 4 or more: if one is not, improve
-   the day, not the score. Save as compact JSON again and run the checker until PASS. The reviewer on GitHub judges
-   for itself; an inflated self-score only wastes a try.
+   the day, not the score. Save as compact JSON again and run the checker until PASS. The morning review judges
+   for itself; an inflated self-score only hides what the next run should fix.
 7. Seeing the pictures: you do not need Chrome or any browser. The publishing workflow (STEP 6.3) opens every card
    of the day in Chrome at phone, tablet landscape and laptop size and refuses the day if any text is cut off or a
    label falls outside its picture, so the publishing run is the preview: read its result in STEP 7. If you have
@@ -393,24 +407,19 @@ STEP 5. CHECK IT UNTIL IT PASSES
 
 STEP 6. PUBLISH BY PUSHING THE ONE FILE
 1. Copy the passing file to inbox/daily-reels-TODAY.json in your branch made from origin/main (the inbox folder is usually missing on main, because each import removes its file: create it with mkdir -p inbox), and commit only that file, with the message "Day file for TODAY".
-2. Push it to main: git push origin HEAD:main. If the push to main is refused, push the same commit to any other branch you may push to. If you cannot push at all, use way 3b, 3c or 3d in WHAT YOU NEED. A push of that file to any branch of this repository starts the publishing workflow. With way 3c, watch the run named
+2. Push it to main: git push origin HEAD:main. If the push to main is refused, push the same commit to any other branch you may push to. If you cannot push at all, use way 3b, 3c, 3e or 3d in WHAT YOU NEED. A push of that file to any branch of this repository starts the publishing workflow. With way 3c, watch the run named
    "Check a day file in a pull request" for your pull request's newest commit the same way as STEP 7, fix the file
    on your branch until it passes, and leave the merge to the owner.
-3. The workflow "Import today's feed" then runs by itself. It checks the day again, opens every card of the day in Chrome at phone, tablet landscape and laptop size, then runs the quality gate (from 19 Dec, QUALITY-RULES 12): it opens every source page, and the reviewer (Gemini, through the repository's own key, so you need none) scores every card against the rules and the gold cards. Only if all of these pass does it add the day to data/, remove the inbox file from main, and put it live. If the reviewer itself cannot run that day, the day still goes live on the other checks and the run shows a warning. The spoken briefing is made a few minutes after that, by the workflow "Make the spoken briefing".
+3. The workflow "Import today's feed" then runs by itself. It checks the day again, opens every card of the day in Chrome at phone, tablet landscape and laptop size, then runs the quality gate (from 19 Dec, QUALITY-RULES 12): it opens every source page. No AI key is used. Only if all of these pass does it add the day to data/, remove the inbox file from main, and put it live. The spoken briefing is made a few minutes after that, by the workflow "Make the spoken briefing".
 
 STEP 7. WATCH IT GO LIVE, AND FIX IT IF IT DOESN'T
 1. Find the run for your commit: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?head_sha=YOUR_COMMIT_SHA (with gh api or curl) and look for the run named "Import today's feed". Check about every 30 seconds until it has completed, for up to 25 minutes.
 2. If it succeeded: git fetch origin main and confirm data/day-TODAY.json now exists on origin/main. Then check the spoken briefing: it runs after the import (allow up to 15 minutes); see https://api.github.com/repos/Shubhamm73/sutras/actions/workflows/briefing.yml/runs?per_page=3, and when it has succeeded data/audio/brief-TODAY.mp3 exists on origin/main. If both are fine, you are done: say nothing.
 3. If it failed: read the failed job's log (https://api.github.com/repos/Shubhamm73/sutras/actions/runs/RUN_ID/jobs, then the job's page at https://github.com/Shubhamm73/sutras/actions/runs/RUN_ID; the raw log at .../actions/jobs/JOB_ID/logs needs a GitHub sign-in) and find the lines that say REFUSED, FAIL or error. They name the card and the problem (for example text cut off or a label outside its picture at one screen size). Fix the file, run the checker again until PASS, then commit and push the changed file again the same way. The workflow only starts when the file's contents change. Try at most 3 times in all.
-   If the reviewer refused the day (the step "Quality gate: the reviewer" failed, and the log says REVIEW REFUSED),
-   read its notes. With no sign-in: list the run's jobs at https://api.github.com/repos/Shubhamm73/sutras/actions/runs/RUN_ID/jobs,
-   then read https://api.github.com/repos/Shubhamm73/sutras/check-runs/JOB_ID/annotations: the annotation titled
-   "Reviewer refused DATE" lists each card by key, its low scores and what to fix (the run's page shows the same).
-   Rewrite those cards properly (a better story, picture, depth or wording, as the note and the gold card show; never
-   by deleting the card or a required part), lower any point of self they touch if it was too generous, run the
-   checker until PASS, and push again. You get up to two rewrites, which are your second and third tries: if the
-   third push is refused too, stop and tell (WHEN TO TELL). The same holds for the step "Quality gate: every source
-   page opens": replace a page that is not found with one that exists, read today.
+   Error notes can also be read with no sign-in: list the run's jobs at
+   https://api.github.com/repos/Shubhamm73/sutras/actions/runs/RUN_ID/jobs, then read
+   https://api.github.com/repos/Shubhamm73/sutras/check-runs/JOB_ID/annotations. If the step "Quality gate: every
+   source page opens" failed, replace each page that is not found with one that exists, read today, and push again.
 4. If the import ran but says the day was already published, someone else published today first. Stop and say nothing.
 5. If the run failed for a reason that is not the day file (the log shows a network error, a timeout, "npm" or
    Chrome failing to start, or GitHub having trouble), run it again without changing the file: with write access,
@@ -447,8 +456,7 @@ then, instead of STEP 6:
 3. With push access, for the full check in Chrome too: make a branch named rehearse/TODAY from origin/main, add the
    file as rehearsal/daily-reels-TODAY.json (that folder only), commit it alone with the message "Rehearsal for
    TODAY" and push that branch (never main). The workflow "Rehearse a day" runs the checker and opens every card at
-   phone, tablet landscape and laptop size, then the quality gate with the reviewer (which costs a few cents of the
-   owner's key, so rehearse only when asked), in its own copy, and publishes nothing. Read its result as in STEP 7
+   phone, tablet landscape and laptop size, then the quality gate, in its own copy, and publishes nothing. Read its result as in STEP 7
    (head_sha of your commit, run name "Rehearse a day"). Then delete the branch: git push origin --delete
    rehearse/TODAY.
 4. Tell one line: "Sutras rehearsal (DATE): passed, nothing was published." or, if it failed, what failed.
@@ -477,9 +485,9 @@ TODAY (never a past day; the workflow and scripts/import_day.py refuse a past da
 WHEN TO TELL, AND WHAT
 Say nothing on success, apart from STEP 8's one line about the rules. Otherwise tell exactly one short line, then stop:
 - If it still fails after 3 tries: "Sutras: today's edition (DATE) didn't go live: " and the reason in plain words, such as which card the check rejected and why.
-- If the reviewer refused it after your two rewrites: "Sutras: today's edition (DATE) didn't go live: the quality reviewer refused it 3 times: " and its main note in plain words.
-- If the day went live but the run warned that the quality reviewer could not run: "Sutras: today's edition (DATE) is live, but the quality reviewer couldn't run." (Say nothing else; it is not a failure of yours.)
-- If you could not read the repository or add the file by any of the four ways: "Sutras: today's edition (DATE) didn't go live: I couldn't add the file to the repository."
+- If you used way 3e: say nothing once the file is saved, apart from what was unclear (STEP 8); if you could not
+  save it: "Sutras: today's edition (DATE) didn't go live: I couldn't save the file to the Drive inbox."
+- If you could not read the repository or add the file by any of the five ways: "Sutras: today's edition (DATE) didn't go live: I couldn't add the file to the repository."
 - If you used way 3c: once "Check a day file in a pull request" passes, tell one line: the pull request is ready for the owner to merge, with its address.
 - If you used way 3d: tell the person the file is ready to upload and where (one line), and nothing else.
 - If the day went live but the spoken briefing failed: "Sutras: today's edition (DATE) is live, but the spoken briefing failed."
