@@ -3045,6 +3045,510 @@
      "https://en.wikipedia.org/wiki/Ratha_Yatra"
     ]
    ]
+  },
+  {
+   "key": "rani-ki-vav-stepwell",
+   "tp": "hist",
+   "sh": "Stepwells",
+   "t": "Stepwells let people walk down to water as it fell",
+   "hook": "In dry western India, people built stairs into the ground to follow the water table through the year.",
+   "b": "In Gujarat and Rajasthan, people dug *stepwells*: long flights of steps down to a well, so water could be reached as its level dropped through the dry months. The shaded stone halls stayed cool. Rani ki Vav in Patan, built in the eleventh century, holds hundreds of carved sculptures.",
+   "rl": {
+    "s": "People in Gujarat and Rajasthan dug *stepwells*. Long stairs led down to the water. In dry months the water sank, so people walked further down. The stone halls stayed cool. Rani ki Vav in Patan is a famous one.",
+    "x": "*stepwells* worked as reservoirs as well as wells: monsoon rain filled them, and the terraced sides let people draw water at any level without ropes. Rani ki Vav was built in memory of King Bhima, traditionally by his queen Udayamati, and lay buried under silt from the Saraswati river until it was dug out in the twentieth century. It is a UNESCO World Heritage Site and appears on India’s hundred-rupee note."
+   },
+   "take": "Good design follows the problem: here, a water level that keeps moving.",
+   "see": "Steps go down level by level, so people can follow the water as it sinks.",
+   "s": [
+    [
+     "Stepwell (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Stepwell"
+    ],
+    [
+     "Rani ki vav (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Rani_ki_vav"
+    ]
+   ]
+  },
+  {
+   "key": "grand-trunk-road",
+   "tp": "hist",
+   "sh": "Grand Trunk Road",
+   "t": "One road has tied north India together for more than two thousand years",
+   "hook": "Kipling called it a river of life; Sher Shah Suri rebuilt it with rest houses and wells.",
+   "b": "The road from Bengal to Afghanistan traces the old Uttarapatha of Mauryan times. In the 1540s *Sher Shah Suri* rebuilt it with sarais, rest houses for travellers, every few miles, plus wells and shade trees. The British called it the Grand Trunk Road; today highways follow much of its line.",
+   "rl": {
+    "s": "This road runs from Bengal to Afghanistan. It follows a route from Mauryan times. In the 1540s, *Sher Shah Suri* rebuilt it. He added rest houses, wells and shade trees for travellers. Highways now follow much of it.",
+    "x": "*Sher Shah Suri* ruled only about five years, but his road, his horse-borne postal relays and his silver rupiya coin outlasted him; the rupee takes its name from that coin. The Mughals kept the sarais and raised kos minars to mark distance along the way, and Kipling’s Kim describes the road crowded with every kind of traveller. Its line now carries national highways in India and Pakistan."
+   },
+   "take": "Roads often outlast the empires that build them.",
+   "see": "A long line runs across the land, dotted with rest stops at even steps.",
+   "s": [
+    [
+     "Grand Trunk Road (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Grand_Trunk_Road"
+    ],
+    [
+     "Sher Shah Suri (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Sher_Shah_Suri"
+    ]
+   ]
+  },
+  {
+   "key": "antikythera-mechanism",
+   "tp": "hist",
+   "sh": "Antikythera",
+   "t": "A Greek shipwreck held a computer made of bronze gears",
+   "hook": "Divers found a lump of corroded bronze that turned out to predict eclipses.",
+   "b": "In 1901 sponge divers raised fragments from a Roman-era wreck near the Greek island of Antikythera. X-ray scans later revealed at least thirty bronze *gear wheels*. Turned by a handle, they modelled the motions of the Sun and Moon, predicted eclipses and tracked the dates of the Games.",
+   "rl": {
+    "s": "In 1901, divers raised bits of bronze from an old shipwreck near Antikythera, in Greece. Scans showed many tiny *gear wheels* inside. Turning a handle moved them. They showed where the Sun and Moon would be, and when eclipses would come.",
+    "x": "The *gear wheels* include a pin-and-slot pair that mimics the Moon speeding up and slowing down along its elliptical orbit, a model of Hipparchus’s lunar theory. Derek de Solla Price studied it from the 1950s, and the Antikythera Mechanism Research Project used CT scans in 2005 to read thousands of hidden inscription letters. Nothing as complex survives from the next thousand years."
+   },
+   "take": "Ancient people built machines far cleverer than we expected.",
+   "see": "Turning one handle moves many wheels, each tracking a different cycle in the sky.",
+   "s": [
+    [
+     "Antikythera mechanism (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+    ],
+    [
+     "Antikythera wreck (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Antikythera_wreck"
+    ]
+   ]
+  },
+  {
+   "key": "chappe-optical-telegraph",
+   "tp": "hist",
+   "sh": "Semaphore towers",
+   "t": "France sent messages across the country with towers and wooden arms",
+   "hook": "Decades before electric wires, a chain of towers passed signals across France in minutes.",
+   "b": "In 1794 Claude Chappe’s *optical telegraph* linked Paris and Lille. Each tower had a beam with two movable arms; operators set a pattern, and the next tower, miles away, read it by telescope and copied it. Messages crossed hundreds of kilometres in minutes, in clear weather and daylight.",
+   "rl": {
+    "s": "In 1794, Claude Chappe built an *optical telegraph* between Paris and Lille. Each tower had a beam with two arms. A worker set the arms in a shape. The next tower read it through a telescope and copied it.",
+    "x": "The *optical telegraph* used a code of arm positions tied to a codebook, so one signal could stand for a word or phrase. The network grew to hundreds of stations, and Napoleon used it for military news. Its weaknesses were night, fog and the cost of staff at every tower. The electric telegraph replaced it from the middle of the nineteenth century. The word telegraph, far writer, was coined for Chappe’s system."
+   },
+   "take": "How fast news travels shapes how a country is run.",
+   "see": "Each tower copies the shape of the one before, passing a signal down the line.",
+   "s": [
+    [
+     "Optical telegraph (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Optical_telegraph"
+    ],
+    [
+     "Claude Chappe (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Claude_Chappe"
+    ]
+   ]
+  },
+  {
+   "key": "pin-tumbler-lock",
+   "tp": "how",
+   "sh": "Pin locks",
+   "t": "A key works by lining up pins at one exact height",
+   "hook": "Inside most door locks, small spring-loaded pins decide whether the cylinder can turn.",
+   "b": "A *pin tumbler* lock has pairs of pins in a row, pushed down by springs into the cylinder. The right key lifts each pair so the gap between its two pins sits exactly at the edge of the cylinder, called the shear line. With every gap lined up, the cylinder turns. A wrong cut leaves a pin in the way.",
+   "rl": {
+    "s": "A *pin tumbler* lock has small pins pushed down by springs. Each pin is split in two. The right key lifts every split to the same edge. Then the cylinder can turn. A wrong key leaves a pin blocking it.",
+    "x": "Linus Yale Sr. and his son developed the modern *pin tumbler* lock in the mid-nineteenth century, though the idea goes back to ancient Egyptian wooden locks. Lock picking works because no lock is machined perfectly: with light turning pressure, one pin binds first, and lifting it to the shear line lets the cylinder move a hair, so pins can be set one at a time. Better locks add security pins and sidebars."
+   },
+   "take": "Security often rests on many small parts all being exactly right.",
+   "see": "Pins of different lengths rise until every split lines up with one edge.",
+   "s": [
+    [
+     "Pin tumbler lock (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Pin_tumbler_lock"
+    ]
+   ],
+   "ask": {
+    "q": "Why does a key fail when nearly all its cuts are right?",
+    "a": "One pin pair out of place still crosses the edge and stops the cylinder from turning."
+   }
+  },
+  {
+   "key": "why-contrails-form",
+   "tp": "how",
+   "sh": "Contrails",
+   "t": "The white lines behind jets are clouds made by their engines",
+   "hook": "A plane’s trail is mostly frozen water, and how long it lasts tells you about the air up there.",
+   "b": "Jet engines burn fuel and release hot, wet exhaust. High up, the air is far below freezing, so that water condenses on soot and freezes into ice crystals, a *condensation trail*. In dry air the trail fades in seconds; in humid air it spreads and can last for hours as thin cloud.",
+   "rl": {
+    "s": "Jet engines give off hot, wet exhaust. High in the sky it is very cold. The water freezes into ice on tiny bits of soot. That makes a *condensation trail*. If the air is dry, it fades fast. If moist, it stays.",
+    "x": "A *condensation trail* forms when exhaust pushes air past saturation over ice, a threshold set out by the Schmidt–Appleman criterion. Lasting trails can grow into cirrus that traps heat, especially at night, and recent studies suggest contrail cirrus may warm the climate at least as much as aviation’s carbon dioxide does today. A small share of flights makes most of that warming, so airlines are testing small changes in altitude to avoid moist layers."
+   },
+   "take": "A small trace can reveal conditions you can’t see.",
+   "see": "A trail vanishes fast in dry air and spreads wide in moist air.",
+   "s": [
+    [
+     "Contrail (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Contrail"
+    ]
+   ]
+  },
+  {
+   "key": "pressure-cooker-boiling",
+   "tp": "how",
+   "sh": "Pressure cooker",
+   "t": "A pressure cooker works by making water boil hotter",
+   "hook": "Food cooks faster not because of the steam itself, but because the steam has nowhere to go.",
+   "b": "Sealing the pot traps steam, and the pressure inside rises. Higher pressure raises water’s *boiling point*, from about 100 °C to around 120 °C, and hotter water cooks food much faster. The whistle and valve let steam out to keep the pressure safe. At high altitude, where water boils cooler, it helps even more.",
+   "rl": {
+    "s": "Sealing the pot traps steam, so the pressure rises. That pushes up water’s *boiling point*, from about 100 °C to around 120 °C. Hotter water cooks food faster. The whistle lets out steam to keep it safe.",
+    "x": "The *boiling point* rises because molecules need more energy to escape as vapour against a higher pressure, as the Clausius–Clapeyron relation describes. Denis Papin built a steam digester in 1679 to soften bones. Cooking reactions speed up sharply with temperature, which is why a pressure cooker cuts the time for dal or rajma so much. Near the top of Everest, water boils at roughly seventy degrees, and an open pot barely softens lentils."
+   },
+   "take": "Change the conditions, and a familiar limit moves.",
+   "see": "Trapped steam pushes the pressure up, and the boiling point climbs with it.",
+   "s": [
+    [
+     "Pressure cooking (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Pressure_cooking"
+    ],
+    [
+     "Boiling point (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Boiling_point"
+    ]
+   ]
+  },
+  {
+   "key": "internet-packets",
+   "tp": "how",
+   "sh": "Packets",
+   "t": "The internet breaks every message into small numbered pieces",
+   "hook": "A video call reaches you in thousands of separate parcels that may each take a different path.",
+   "b": "Data online travels by *packet switching*: a file or call is cut into small packets, each with an address and a number. Routers send each one along whatever path is free, and the receiving computer puts them back in order, asking again for any that went missing. No single line is held open.",
+   "rl": {
+    "s": "Online data uses *packet switching*. A file is cut into small packets. Each has an address and a number. Routers send each one by any free path. Your computer puts them back in order. It asks again for lost ones.",
+    "x": "Paul Baran in the United States and Donald Davies in Britain proposed *packet switching* independently in the 1960s; Davies coined the word packet. ARPANET used it from 1969. Today TCP handles ordering and resending, while IP handles addresses. Because no circuit is reserved, many users share the same lines, and the network routes around a failed link. Live calls trade some reliability for speed, often over UDP."
+   },
+   "take": "Splitting a big job into small, labelled parts makes it robust.",
+   "see": "Pieces of one message take different routes and join up again at the end.",
+   "s": [
+    [
+     "Packet switching (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Packet_switching"
+    ],
+    [
+     "Transmission Control Protocol (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Transmission_Control_Protocol"
+    ]
+   ]
+  },
+  {
+   "key": "harry-beck-tube-map",
+   "tp": "story",
+   "sh": "Tube map",
+   "t": "The London Tube map works because it ignores real distances",
+   "hook": "An engineering draughtsman redrew the Underground like an electrical circuit, in his spare time.",
+   "b": "In 1931 Harry Beck, a draughtsman, drew the London Underground as a *diagram*: straight lines, only vertical, horizontal and diagonal, with stations spaced evenly instead of by real distance. The Underground doubted it, then printed a trial run in 1933. Riders loved it, and most metro maps now follow the idea.",
+   "rl": {
+    "s": "In 1931, Harry Beck drew the London Underground as a *diagram*. He used straight lines at a few set angles. Stations were spaced evenly, not by real distance. It was first printed in 1933, and riders loved it.",
+    "x": "Beck had been laid off from the Underground’s drawing office and drew the *diagram* in his own time; it was first printed as a small folding trial. Passengers needed order and connections, not geography, and the map even shapes behaviour: some riders take the Tube between stations that are quicker to walk. Beck kept revising it for decades, and his name still appears on the official map."
+   },
+   "take": "A map is most useful when it shows only what its user needs.",
+   "see": "Tangled real routes straighten into clean lines at neat, even angles.",
+   "s": [
+    [
+     "Tube map (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Tube_map"
+    ],
+    [
+     "Harry Beck (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Harry_Beck"
+    ]
+   ]
+  },
+  {
+   "key": "harrison-longitude-clock",
+   "tp": "story",
+   "sh": "Longitude clock",
+   "t": "A carpenter built the clock that let ships find their longitude",
+   "hook": "Sailors knew how far north they were, but not how far east, and it wrecked ships.",
+   "b": "Finding *longitude* at sea needed the exact time at home: every hour of difference is fifteen degrees east or west. In 1714 Britain offered a prize for a solution. John Harrison, a self-taught carpenter, spent decades building marine clocks; his H4 watch kept time well enough on trials to the Caribbean.",
+   "rl": {
+    "s": "To find *longitude* at sea, sailors needed the exact time back home. Each hour of difference meant fifteen degrees. In 1714, Britain offered a prize. John Harrison, a carpenter, built clocks for decades. His H4 watch worked.",
+    "x": "The Board of Longitude favoured the astronomers’ lunar distance method, and Harrison was paid in stages, finally with the king’s help, rather than named the winner. On its 1761 trial to Jamaica, H4 lost only seconds over weeks at sea. Captain Cook carried Larcum Kendall’s copy, K1, on his second voyage and praised it, and by the nineteenth century chronometers made *longitude* routine."
+   },
+   "take": "Some problems are solved by patient craft, not clever theory.",
+   "see": "The gap between local noon and home time turns into a distance east or west.",
+   "s": [
+    [
+     "John Harrison (Wikipedia)",
+     "https://en.wikipedia.org/wiki/John_Harrison"
+    ],
+    [
+     "Longitude rewards (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Longitude_rewards"
+    ]
+   ]
+  },
+  {
+   "key": "operation-flood-amul",
+   "tp": "story",
+   "sh": "Operation Flood",
+   "t": "Village dairy cooperatives made India the largest milk producer",
+   "hook": "Farmers with only a few buffaloes each, pooled together, built one of the world’s biggest food brands.",
+   "b": "From 1970, *Operation Flood*, led by Verghese Kurien of the National Dairy Development Board, copied the Anand model: village cooperatives that collect milk twice a day, test it, and pay farmers by fat content. A national milk grid linked them to cities. India became the world’s largest milk producer by the late 1990s.",
+   "rl": {
+    "s": "From 1970, *Operation Flood* set up village dairy groups across India. Farmers brought milk twice a day. It was tested, and they were paid by its fat. Trucks and trains took it to cities. By the late 1990s, India led the world in milk.",
+    "x": "The model began with the Kaira District cooperative in Anand, Gujarat, the home of Amul, where Kurien and Tribhuvandas Patel built processing plants so farmers no longer depended on private traders. *Operation Flood* sold donated European skimmed milk powder and butter oil in India to pay for its growth. Amul’s engineers also made milk powder from buffalo milk, which had been thought impractical."
+   },
+   "take": "Pooling many small producers can beat a few big ones.",
+   "see": "Many small streams of milk join into one wide river flowing to the cities.",
+   "s": [
+    [
+     "Operation Flood (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Operation_Flood"
+    ],
+    [
+     "Verghese Kurien (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Verghese_Kurien"
+    ]
+   ]
+  },
+  {
+   "key": "velcro-burrs",
+   "tp": "story",
+   "sh": "Velcro",
+   "t": "Burrs stuck to a dog’s fur gave the world a new fastener",
+   "hook": "After a walk in the Alps, an engineer looked at seeds under a microscope instead of just pulling them off.",
+   "b": "In 1941 Swiss engineer George de Mestral noticed burdock burrs clinging to his dog and clothes. Under a microscope he saw tiny *hooks* catching loops of fibre. It took years to copy them in nylon, but his hook-and-loop fastener, named Velcro, was patented in the 1950s.",
+   "rl": {
+    "s": "In 1941, George de Mestral, a Swiss engineer, saw burrs stuck to his dog. Under a microscope, he found tiny *hooks*. They caught loops in fur and cloth. Years later he made a nylon copy and named it Velcro.",
+    "x": "The name joins French velours, velvet, and crochet, hook. Weaving the loops was easy; making strong, even *hooks* was hard until de Mestral found that nylon sewn under hot infrared light formed tough hooks when cut. Its use in the Apollo programme, holding tools and food in zero gravity, made it famous. Copying nature’s designs this way is called biomimicry."
+   },
+   "take": "Nature has already solved many problems we are still working on.",
+   "see": "Tiny hooks on one side catch soft loops on the other and hold fast.",
+   "s": [
+    [
+     "Hook-and-loop fastener (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Hook-and-loop_fastener"
+    ],
+    [
+     "George de Mestral (Wikipedia)",
+     "https://en.wikipedia.org/wiki/George_de_Mestral"
+    ]
+   ]
+  },
+  {
+   "key": "firefly-cold-light",
+   "tp": "nature",
+   "sh": "Firefly light",
+   "t": "Fireflies make light that wastes very little heat",
+   "hook": "A firefly’s glow is a chemical reaction efficient enough to stay cool to the touch.",
+   "b": "Fireflies glow through *bioluminescence*: an enzyme, luciferase, makes a molecule called luciferin react with oxygen, releasing light rather than heat. Each species flashes its own pattern, and males and females answer each other to find a mate. Some females copy other species’ signals to lure males and eat them.",
+   "rl": {
+    "s": "Fireflies glow by *bioluminescence*. An enzyme makes a chemical called luciferin react with oxygen. This gives off light, not heat. Each kind of firefly flashes its own pattern. Mates answer each other.",
+    "x": "Firefly *bioluminescence* is unusually efficient: early estimates claimed nearly all the energy became light, and newer measurements put the quantum yield around forty percent, still far above old filament bulbs. Nitric oxide switches each flash by controlling oxygen to the light organ. In the Great Smoky Mountains and parts of Southeast Asia, males of some species flash in sync. Labs now use luciferase to show when genes switch on."
+   },
+   "take": "In the dark, a well-timed signal becomes a language.",
+   "see": "Flashes pass back and forth in the dark, each one a coded reply.",
+   "s": [
+    [
+     "Firefly (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Firefly"
+    ],
+    [
+     "Bioluminescence (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Bioluminescence"
+    ]
+   ]
+  },
+  {
+   "key": "young-sunflowers-track-sun",
+   "tp": "nature",
+   "sh": "Sunflowers",
+   "t": "Young sunflowers follow the Sun, but grown ones face east",
+   "hook": "The famous habit of turning with the Sun stops once the flower opens, for a good reason.",
+   "b": "Growing sunflowers bend west through the day and swing back east at night, driven by an inner clock that makes each side of the stem grow faster in turn. This is *heliotropism*. Once the flower opens, the stem stiffens facing east. East-facing heads warm up sooner in the morning and draw more bees.",
+   "rl": {
+    "s": "Young sunflowers bend west through the day. At night they swing back east. An inner clock makes each side of the stem grow faster in turn. This is *heliotropism*. Grown flowers stop and face east.",
+    "x": "In 2016 Hagop Atamian, Stacey Harmer and colleagues showed the turning comes from the east side of the stem growing faster by day and the west side by night, timed by the circadian clock. Plants tied so they could not turn grew smaller leaves. Mature heads facing east got several times more bee visits than heads turned west, since warmth draws pollinators, so *heliotropism* ends once it has done its job."
+   },
+   "take": "Even a plant’s habits can change with its stage of life.",
+   "see": "A young stem sways from east to west, then the open flower holds still facing east.",
+   "s": [
+    [
+     "Heliotropism (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Heliotropism"
+    ]
+   ]
+  },
+  {
+   "key": "arctic-tern-migration",
+   "tp": "nature",
+   "sh": "Arctic terns",
+   "t": "Arctic terns see more daylight than any other animal",
+   "hook": "A small seabird flies from the Arctic to Antarctica and back every year, chasing summer.",
+   "b": "Arctic terns breed in the far north, then fly to the edge of Antarctica for the southern summer. Tracking in 2010 recorded round trips of about 70,000 kilometres, zigzagging to follow winds. Living in two summers, they see more *daylight* than any other animal.",
+   "rl": {
+    "s": "Arctic terns nest in the far north. Then they fly to the edge of Antarctica for summer there. Trackers in 2010 found round trips of about 70,000 kilometres. Living two summers a year, they spend more time in *daylight* than any animal.",
+    "x": "Carsten Egevang’s team fitted terns from Greenland and Iceland with geolocators weighing less than two grams and found the birds stop for weeks over the North Atlantic to feed. They follow an S-shaped path down the Atlantic, riding the prevailing winds instead of flying straight. Over a life of thirty years or more, one tern may fly close to three return trips to the Moon, all in pursuit of *daylight*."
+   },
+   "take": "The longest journeys follow the easiest winds, not the straightest line.",
+   "see": "A looping path runs pole to pole, bending with the winds rather than straight.",
+   "s": [
+    [
+     "Arctic tern (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Arctic_tern"
+    ]
+   ]
+  },
+  {
+   "key": "venus-flytrap-counts",
+   "tp": "nature",
+   "sh": "Flytrap",
+   "t": "A Venus flytrap counts before it snaps shut",
+   "hook": "The trap ignores a single touch, so raindrops and dust don’t waste its energy.",
+   "b": "Each lobe of a Venus flytrap has trigger hairs. One touch starts an electrical signal but does nothing; a second touch within about half a minute snaps the trap shut. Further touches from a struggling insect make it release digestive juices. This *counting* saves the plant from closing on debris.",
+   "rl": {
+    "s": "A Venus flytrap has trigger hairs inside its trap. One touch sends a signal but nothing happens. A second touch soon after snaps it shut. More touches start digestion. This *counting* stops it closing on dirt.",
+    "x": "Rainer Hedrich’s team showed in 2016 that two touches trigger closure, and around five set off digestive enzymes and channels that absorb sodium from the prey. The snap, among the fastest plant movements, works by each lobe flipping from curved outward to curved inward, like a popping shell. Flytraps grow wild only in boggy pine savannas of the Carolinas, where soil is poor in nitrogen, so *counting* prey is worth the effort."
+   },
+   "take": "Waiting for a second signal filters out false alarms.",
+   "see": "One touch is ignored; a second soon after makes the jaws close.",
+   "s": [
+    [
+     "Venus flytrap (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Venus_flytrap"
+    ]
+   ],
+   "ask": {
+    "q": "Why might a flytrap wait for a second touch before closing?",
+    "a": "Closing costs energy, and one touch is often rain or dust rather than an insect."
+   }
+  },
+  {
+   "key": "word-orange",
+   "tp": "words",
+   "sh": "Orange",
+   "t": "An orange lost its first letter on the way into English",
+   "hook": "The fruit’s name came from Sanskrit and shifted when English speakers split a phrase differently.",
+   "b": "Orange goes back to Sanskrit *nāraṅga*, through Persian nārang, Arabic nāranj and Old French. In English, a norange slid into an orange, the n jumping to the article. The fruit came first; the colour was called orange only later, and before that English said yellow-red.",
+   "rl": {
+    "s": "Orange comes from the Sanskrit *nāraṅga*. It passed through Persian, Arabic and French. In English, a norange became an orange. The n joined the word before it. The fruit got its name before the colour did.",
+    "x": "Losing or gaining an n at a word break is called rebracketing: an adder was once a nadder, and an apron a napron, while a newt was once an ewt. *nāraṅga* reached Europe with bitter oranges along Arab trade routes, and sweet oranges later came via Portugal, which is why several languages call them portokal. Before the fruit was common, English used words like yellow-red for the shade."
+   },
+   "take": "A word can lose a letter just by how people split their speech.",
+   "see": "A sound slips from the noun to the little word in front of it.",
+   "s": [
+    [
+     "Orange (word) (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Orange_(word)"
+    ]
+   ]
+  },
+  {
+   "key": "word-ketchup",
+   "tp": "words",
+   "sh": "Ketchup",
+   "t": "Ketchup began as a fish sauce in southern China",
+   "hook": "The red tomato sauce on your table takes its name from a salty, fermented fish sauce.",
+   "b": "Ketchup comes from Hokkien *kê-tsiap*, a fermented fish sauce from southern China. British traders met it in Southeast Asia around 1700 and made their own versions from mushrooms, walnuts or oysters. Tomato ketchup appeared in America in the early nineteenth century, and Heinz bottled it from 1876.",
+   "rl": {
+    "s": "Ketchup comes from the Hokkien *kê-tsiap*, a fish sauce from southern China. British traders tried it around 1700. They made their own from mushrooms or walnuts. Tomato ketchup came later, in America.",
+    "x": "Hokkien *kê-tsiap* was a brine of fermented fish, related to the fish sauces of Vietnam and Thailand. English cookbooks of the eighteenth century give recipes for mushroom and walnut ketchup with no tomato at all. James Mease published a tomato version in 1812, and Heinz’s thicker, sweeter recipe with more vinegar, made without preservatives from 1906, became the standard."
+   },
+   "take": "Recipes can change completely while the name travels along.",
+   "see": "A fish sauce, then a mushroom sauce, then a red tomato bottle, all under one name.",
+   "s": [
+    [
+     "Ketchup (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Ketchup"
+    ]
+   ]
+  },
+  {
+   "key": "matthew-effect",
+   "tp": "big",
+   "sh": "Matthew effect",
+   "t": "Early advantages tend to grow into big ones",
+   "hook": "Famous scientists get more credit for the same work, and the gap keeps widening.",
+   "b": "Sociologist Robert Merton named the *Matthew effect* in 1968, after a line in the Gospel of Matthew: to those who have, more will be given. Well-known researchers got more credit than unknowns for similar work, which brought them more funding and attention. Small early leads compound in reading, wealth and careers too.",
+   "rl": {
+    "s": "Robert Merton named the *Matthew effect* in 1968. It comes from a Bible line: those who have get more. Famous scientists got more credit than unknown ones for similar work. That brought them more money and notice.",
+    "x": "Merton worked with Harriet Zuckerman, whose interviews with Nobel laureates showed how credit flows to the best-known name on a shared paper. Keith Stanovich used the term for reading: children who read early read more, build vocabulary, and pull further ahead. Experiments with crowdfunding and online ratings find that an early boost, even a random one, draws later support, so the *Matthew effect* can reward luck as well as merit."
+   },
+   "take": "Small early leads compound, so help given early matters most.",
+   "see": "Two lines start close together, then one curves away faster and faster.",
+   "s": [
+    [
+     "Matthew effect (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Matthew_effect"
+    ]
+   ]
+  },
+  {
+   "key": "we-forget-to-subtract",
+   "tp": "big",
+   "sh": "Subtract first",
+   "t": "When fixing things, people forget that removing is an option",
+   "hook": "Asked to improve a design, most people add something, even when taking away works better.",
+   "b": "In 2021 researchers led by Gabrielle Adams and Leidy Klotz asked people to improve Lego models, patterns, essays and travel plans. Most added parts, even when removing one was easier and better. People considered *subtraction* far more often when reminded it was allowed. Clutter often grows from this habit.",
+   "rl": {
+    "s": "In 2021, researchers asked people to improve Lego models, essays and travel plans. Most people added things. Removing something was often easier and better. When reminded they could take parts away, many more chose *subtraction*.",
+    "x": "In one task, a Lego roof rested on a single block; each added brick cost money while removing that block was free, yet most people still added. People added even more when busy or rushed, which suggests *subtraction* takes deliberate thought rather than being weighed and rejected. Klotz’s book Subtract argues the same habit fills calendars, rulebooks and products, and that leaders should ask what to remove before what to add."
+   },
+   "take": "Before adding a fix, ask what you could take away.",
+   "see": "A shaky stack gets steadier by taking one block out, not adding more.",
+   "s": [
+    [
+     "People systematically overlook subtractive changes (Nature)",
+     "https://www.nature.com/articles/s41586-021-03380-y"
+    ]
+   ],
+   "ask": {
+    "q": "Why might people miss the option of removing something?",
+    "a": "Adding looks like effort and progress, so taking away often never comes to mind at all."
+   }
+  },
+  {
+   "key": "simpsons-paradox",
+   "tp": "big",
+   "sh": "Hidden groups",
+   "t": "A trend can reverse when you split the data into groups",
+   "hook": "Every department can favour one group while the whole university seems to favour the other.",
+   "b": "In 1973 Berkeley’s graduate admissions seemed to favour men. Split by department, most departments slightly favoured women; women had applied more to departments that rejected most applicants. This reversal is *Simpson’s paradox*: a hidden factor changes the story when groups are combined.",
+   "rl": {
+    "s": "In 1973, Berkeley seemed to admit more men than women to graduate study. But split by department, most slightly favoured women. Women had applied to the hardest departments. This is *Simpson’s paradox*.",
+    "x": "Peter Bickel and colleagues published the Berkeley analysis in Science in 1975. Edward Simpson described the effect in 1951, though Karl Pearson and Udny Yule had noticed it earlier. It shows up in medicine too: in a study of kidney stone treatments, one method did better for small stones and for large ones, yet worse overall, because doctors gave it the harder cases. *Simpson’s paradox* is why analysts hunt for hidden factors."
+   },
+   "take": "Before trusting a total, ask what groups are hiding inside it.",
+   "see": "Within each group one side leads, yet the combined total tips the other way.",
+   "s": [
+    [
+     "Simpson’s paradox (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Simpson%27s_paradox"
+    ]
+   ],
+   "ask": {
+    "q": "Why did Berkeley’s overall numbers look biased against women?",
+    "a": "Women mostly applied to the most competitive departments, which turned down most applicants of both sexes."
+   }
+  },
+  {
+   "key": "inversion-think-backwards",
+   "tp": "big",
+   "sh": "Inversion",
+   "t": "Some problems get easier when you turn them upside down",
+   "hook": "Instead of asking how to succeed, ask what would guarantee failure, then avoid it.",
+   "b": "The mathematician Carl Jacobi advised *invert, always invert*: restate a hard problem in reverse. Investor Charlie Munger made it a life rule, asking what would ruin a plan and steering clear. Thinking about how to fail often shows dangers that thinking about success hides.",
+   "rl": {
+    "s": "The mathematician Carl Jacobi said *invert, always invert*. Turn a hard problem around. Charlie Munger used this for life. He asked what would ruin a plan, then avoided it. Thinking about failure shows hidden risks.",
+    "x": "Jacobi meant it for mathematics: some of his best results came from inverse functions, such as turning elliptic integrals into elliptic functions. Munger repeated *invert, always invert* in his talks, including one listing sure ways to a miserable life. A close cousin is the pre-mortem of psychologist Gary Klein, where a team imagines its project has already failed and explains why before it starts."
+   },
+   "take": "Know how you would fail, and you know what to avoid.",
+   "see": "A path drawn backward from the worst outcome shows which turns to skip.",
+   "s": [
+    [
+     "Carl Gustav Jacob Jacobi (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Carl_Gustav_Jacob_Jacobi"
+    ],
+    [
+     "Charlie Munger (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Charlie_Munger"
+    ]
+   ]
   }
  ]
 }
