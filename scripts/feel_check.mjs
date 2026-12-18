@@ -80,12 +80,23 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   await run('open story', async () => { await tap('article.post .ph1'); await wait(1100); });
   if (!(await E(() => !!document.querySelector('.dp.open')))) problems.push(`${name}: tapping a card did not open the story`);
   await shot('07-story');
+  /* nothing runs past the screen sideways: the page, the story, and the story's row of buttons */
+  const side = async (what) => { const o = await E(() => { const d = document.querySelector('.dp.open .dbody'), a = d && d.querySelector('.dacts'), vw = innerWidth, sc = document.scrollingElement;
+      const r = a ? Math.max(...[...a.children].map(b => b.getBoundingClientRect().right)) - d.getBoundingClientRect().right : 0;
+      return {page: Math.max(sc.scrollWidth - vw, document.body.scrollWidth - vw), story: d ? d.scrollWidth - d.clientWidth : 0, row: r}; });
+    if (o.page > 1 || o.story > 1 || o.row > 1) problems.push(`${name} ${what}: runs past the screen sideways (page ${o.page}px, story ${o.story}px, buttons ${Math.round(o.row)}px)`); };
+  await side('a news story');
   await run('story mode', async () => { await tap('.dp .cgo'); await wait(2600); });
   await shot('08-story-mode');
   if (!(await E(() => !!document.querySelector('.cine.on')))) problems.push(`${name}: story mode did not open`);
   await page.keyboard.press('Escape'); await wait(500);
   await run('close story', async () => { if (touch) await drag(6, H / 2, W * .7, H / 2, 260); else { await page.keyboard.press('Escape'); } await wait(900); });
   if (await E(() => !!document.querySelector('.dp.open'))) { problems.push(`${name}: story did not close`); await page.keyboard.press('Escape'); await wait(600); }
+  /* a lesson story has the most buttons (Show me, Mark read, Like, Save, Note, Share): all of them fit the width */
+  if (await E(() => { const a = [...document.querySelectorAll('article.post')].find(x => x.querySelector('.act.qz') && x.querySelector('h3')); if (!a) return false; a.setAttribute('data-fc', '1'); return true; })) {
+    await tap('article.post[data-fc="1"] h3'); await wait(1100);
+    if (await E(() => !!document.querySelector('.dp.open'))) { await E(() => { const a = document.querySelector('.dp.open .dacts'); a && a.scrollIntoView({block: 'center'}); }); await wait(300); await side('a lesson story'); await shot('07c-lesson-buttons'); await E(() => history.back()); await wait(900); }
+    else problems.push(`${name}: tapping a lesson card did not open its story`); }
   /* search */
   await run('open search', async () => { if (W >= 1100) await page.click('.srch input'); else await tap('.hb.sxo'); await wait(700); });
   await shot('09-search-start');
@@ -105,6 +116,8 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
     const has = await E(() => !!document.querySelector('.feedin .wch')); if (!has) { problems.push(`${name}: no Wander chips under the cards`); return; }
     await E(() => document.querySelector('.feedin .wch').click()); await wait(1200);
     if (!(await E(() => document.querySelector('.dp').classList.contains('open')))) { problems.push(`${name}: a Wander chip did not open its idea`); return; }
+    /* Wander on fills in just after the story opens (24w wanSec), out of sight at its end; wait for it, and say how long it took */
+    { const t0 = Date.now(); const ok = await page.waitForSelector('.dp .wlk', {timeout: 6000}).then(() => true, () => false); console.log(`NOTE ${name} wander: Wander on ${ok ? `filled in ${Date.now() - t0} ms after the story was up` : 'did not fill in within 6 s'}`); }
     await E(() => { const w = document.querySelector('.dp .wlk'); if (w) w.scrollIntoView({block: 'center'}); }); await wait(600); await shot('12a-wander-on');
     const id0 = await E(() => document.querySelector('.dp').dataset.id);
     await E(() => { const w = document.querySelector('.dp .wlk'); w && w.click(); }); await wait(1300); await shot('12b-wander-trail');
@@ -113,7 +126,8 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
     await E(() => history.back()); await wait(900);
     const bk = await E(() => ({open: document.querySelector('.dp').classList.contains('open'), id: document.querySelector('.dp').dataset.id}));
     if (!bk.open || bk.id !== id0) problems.push(`${name}: back did not step back along the trail`);
-    await E(() => history.back()); await wait(900);
+    /* with the story already shut, Back would leave the app and end the check, so only step back while it is open */
+    if (bk.open) { await E(() => history.back()); await wait(900); }
     if (await E(() => document.querySelector('.dp').classList.contains('open'))) problems.push(`${name}: back at the start of the trail did not close the story`);
   });
   /* item 105: the ⋯ sheet, Not for me with Undo, and a peek on an idea inside a story */
@@ -158,6 +172,13 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   await E(() => { const b = [...document.querySelectorAll('[data-f="you"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
   await shot('15-you-switches');
   /* the app rows: Fresh install asks for a second tap first (the reload itself is not run here) */
+  /* Settings is its own tab on You, drawn as a cog; the lists start right under the tabs */
+  if (!(await E(() => { const t = document.querySelector('.ytabs [data-yt="set"]'); if (!t || !t.querySelector('svg')) return false; const r = t.getBoundingClientRect(), p = t.parentElement.getBoundingClientRect(); return r.right <= p.right + 1 && r.left >= p.left - 1 && !document.querySelector('.you .setr'); }))) problems.push(`${name}: You has no cog tab in view at the end of its tabs, or settings still sit above the lists`);
+  /* every tab on You shows whole, with no sideways scroll in the tab row (his ask, 18 Dec night) */
+  { const yt = await E(() => { const r = document.querySelector('.ytabs'); if (!r) return null; const R = r.getBoundingClientRect(); return {over: r.scrollWidth - r.clientWidth, cut: [...r.children].filter(b => { const x = b.getBoundingClientRect(); return x.left < R.left - 1 || x.right > R.right + 1 || b.scrollWidth > b.clientWidth + 1; }).map(b => b.textContent.trim() || b.dataset.yt)}; });
+    if (yt && (yt.over > 1 || yt.cut.length)) problems.push(`${name}: You's tabs scroll sideways or cut ${yt.cut.join(', ') || 'a label'} short`); }
+  await E(() => { const b = document.querySelector('[data-yt="set"]'); b && b.click(); }); await wait(700); await shot('15a-you-settings');
+  if (!(await E(() => !!document.querySelector('.yset [data-set="lt"]')))) problems.push(`${name}: the cog tab on You does not show the settings`);
   { const r = await E(() => { const b = document.querySelector('[data-app="fresh"]'); if (!b) return null; b.scrollIntoView({block: 'center'}); const t0 = b.querySelector('small').textContent; b.click(); return {t0, t1: b.querySelector('small').textContent, inst: !!document.querySelector('[data-app="inst"]')}; });
     if (!r) problems.push(`${name}: no Fresh install row on the You page`); else if (r.t0 === r.t1) problems.push(`${name}: Fresh install did not ask for a second tap`);
     await wait(200); await shot('15b-you-app-rows'); await wait(4300); }
@@ -247,6 +268,7 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   if (await page.evaluate(() => document.querySelector('.dp').classList.contains('open'))) { await page.goBack().catch(() => {}); await wait(800);
     if (await page.evaluate(() => document.querySelector('.dp').classList.contains('open'))) problems.push('back: Back after a tapped-shut ⋯ sheet did not close the story'); }
   await page.evaluate(() => { const b = [...document.querySelectorAll('[data-f="you"]')].find(b => b.offsetParent); b && b.click(); }); await wait(800);
+  await page.evaluate(() => { const b = document.querySelector('[data-yt="set"]'); b && b.click(); }); await wait(700);
   const tz = await page.evaluate(() => { const b = document.querySelector('[data-tsz="l"]'); if (!b) return null; b.scrollIntoView({block: 'center'}); b.click(); return {cls: document.documentElement.classList.contains('tsl'), kept: localStorage.getItem('dr_tsz')}; });
   if (!tz) problems.push('text size: no Text size choice in Settings');
   else { if (!tz.cls || !String(tz.kept).includes('l')) problems.push(`text size: Larger did not take (class ${tz.cls}, kept ${tz.kept})`);
@@ -257,35 +279,251 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
     await page.screenshot({path: path.join(OUT, 'phone-27-text-larger.jpg'), type: 'jpeg', quality: 62, scale: 'css'}); }
   for (const e of errs) problems.push('back and size: ' + e);
   await ctx.close(); }
-/* item 107: Play my feed. Every card of the newest day is pointed at that day's briefing MP3 (a stand-in for the
-   Chatterbox files on the release), then Listen, Play my feed, Play, Back to the small player, Stop */
-{ const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 3, hasTouch: true, isMobile: true, serviceWorkers: 'block'});
-  const dayJ = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', `day-${NEWEST}.json`), 'utf8')), cards = {};
-  for (const k of ['news', 'markets', 'world', 'lessons', 'timeless']) for (const c of dayJ[k] || []) if (c.key) cards[c.key] = {f: `brief-${NEWEST}.mp3`, dur: 30};
-  await ctx.route(new RegExp(`/data/audio/commute-${NEWEST}\\.json`), route => route.fulfill({json: {date: NEWEST, voice: 'test', base: 'data/audio/', keep_days: 99999, cards}}));
+/* item 102: Your mix, the time chooser, a For you line, the ⋯ More, Less and Off rows, and sign-in and sync, at phone,
+   tablet landscape and laptop. Supabase is answered by a stand-in (no account, key or network), and the newest day
+   gets a `mine` line on its first news card (no published day has one yet) */
+{ const SB = 'https://kilukjwmiduyismlzwmp.supabase.co';
+  const clickMs = (page, sel) => page.evaluate(sel => new Promise(res => { const b = [...document.querySelectorAll(sel)].find(b => b.offsetParent) || document.querySelector(sel); if (!b) return res(-1); b.scrollIntoView({block: 'center'}); const t0 = performance.now(); b.click(); requestAnimationFrame(() => requestAnimationFrame(() => res(performance.now() - t0))); }), sel);
+  for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'tablet-landscape', true], [1280, 800, 'laptop', false]]) {
+    const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
+    await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}try{localStorage.setItem('dr_kn',JSON.stringify(['x']))}catch(e){}})()`);
+    await ctx.route(/\/data\/(day-[\d-]+|latest)\.json/, async route => { const r = await route.fetch(); let j; try { j = await r.json(); } catch (e) { return route.fulfill({response: r}); }
+      if (j && j.date === NEWEST && Array.isArray(j.news) && j.news[0]) j.news[0].mine = {money: 'A test line: what this story means for your savings, shown only to readers who picked money.'};
+      route.fulfill({response: r, json: j}); });
+    const calls = []; let row = null;
+    await ctx.route(u => String(u).startsWith(SB), route => { const r = route.request(), u = new URL(r.url()); calls.push(`${r.method()} ${u.pathname}`);
+      if (u.pathname === '/auth/v1/user') return route.fulfill({json: {id: '00000000-0000-4000-8000-000000000001', email: 'reader@example.com', user_metadata: {full_name: 'Test Reader'}}});
+      if (u.pathname === '/auth/v1/logout') return route.fulfill({status: 204, body: ''});
+      if (u.pathname === '/auth/v1/authorize') return route.fulfill({status: 200, contentType: 'text/html', body: '<p>sign-in stand-in</p>'});
+      if (u.pathname === '/rest/v1/sutras_state') { const m = r.method();
+        if (m === 'GET') return route.fulfill({json: row ? [{data: row}] : []});
+        if (m === 'POST') { try { row = JSON.parse(r.postData()).data; } catch (e) {} return route.fulfill({status: 201, body: ''}); }
+        if (m === 'DELETE') { row = null; return route.fulfill({status: 204, body: ''}); } }
+      route.fulfill({status: 404, body: ''}); });
+    const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text()); });
+    const S = k => page.screenshot({path: path.join(OUT, `${name}-40-${k}.jpg`), type: 'jpeg', quality: 62, scale: 'css'});
+    const E = (f, a) => page.evaluate(f, a), mixNow = () => E(() => JSON.parse(localStorage.getItem('dr_mix') || '{}'));
+    const go = f => E(f => { const b = [...document.querySelectorAll(`[data-f="${f}"]`)].find(b => b.offsetParent); b && b.click(); }, f);
+    const slow = (what, ms) => { console.log(`NOTE ${name} ${what}: next frame ${ms.toFixed(0)} ms after the tap`); if (ms > 250) problems.push(`${name} ${what}: ${ms.toFixed(0)} ms from tap to the next frame (over 250)`); };
+    await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1500);
+    /* How long have you got? 2 minutes trims For you and ends on "That's your 2 minutes"; Keep going lifts it */
+    const n0 = await E(() => document.querySelectorAll('.feedin > article.post').length);
+    if (!(await E(() => !!document.querySelector('.tsel [data-tlim="2"]')))) problems.push(`${name}: no "How long have you got?" choice above For you`);
+    else { await E(() => scrollTo(0, 0)); await wait(300); await S('time-chooser');
+      slow('time chooser', await clickMs(page, '.tsel [data-tlim="2"]')); await wait(700);
+      const t = await E(() => ({n: document.querySelectorAll('.feedin > article.post').length, end: !!document.querySelector('.tgo'), b: (document.querySelector('.cup b') || {}).textContent || ''}));
+      if (!(t.n < n0)) problems.push(`${name}: 2 minutes left ${t.n} of ${n0} posts in For you`);
+      if (!t.end || !/2 minutes/.test(t.b)) problems.push(`${name}: a timed For you did not end on "That's your 2 minutes" with Keep going (${t.b})`);
+      else { await E(() => document.querySelector('.tgo').scrollIntoView({block: 'center'})); await wait(400); await S('time-up');
+        slow('keep going', await clickMs(page, '.tgo')); await wait(700);
+        const k = await E(() => ({n: document.querySelectorAll('.feedin > article.post').length, end: !!document.querySelector('.tgo')}));
+        if (k.n < n0 || k.end) problems.push(`${name}: Keep going did not bring the rest back (${k.n} of ${n0})`); } }
+    /* the ⋯ sheet: More, Less and Not interested rows; Not interested takes the card's topic out, Undo puts it back */
+    await E(() => scrollTo(0, 0)); await wait(300);
+    const pid = await E(() => { const a = document.querySelector('.feedin > article.post'); a.querySelector('.pmo').click(); return a.dataset.id; }); await wait(550);
+    const rows = await E(() => ['mxmore', 'mxless', 'mxoff'].filter(k => document.querySelector(`.msh [data-mo="${k}"]`)));
+    if (rows.length < 3) { problems.push(`${name}: the ⋯ sheet has only ${rows.join(', ') || 'none'} of More like this, Less like this and Not interested`); await page.keyboard.press('Escape'); await wait(500); }
+    else { await S('more-sheet'); await E(() => document.querySelector('.msh [data-mo="mxoff"]').click()); await wait(900);
+      const o = await E(id => ({gone: !document.querySelector(`.feedin > article.post[data-id="${CSS.escape(id)}"]`), off: Object.values(JSON.parse(localStorage.getItem('dr_mix') || '{}').t || {}).includes('off')}), pid);
+      if (!o.off || !o.gone) problems.push(`${name}: Not interested did not take the topic out of For you (kept ${o.off}, gone ${o.gone})`);
+      await E(() => { const u = document.querySelector('.toast .tu'); u && u.click(); }); await wait(800);
+      if (Object.values((await mixNow()).t || {}).includes('off')) problems.push(`${name}: Undo did not turn the topic back on`); }
+    /* You, Your mix: a life chip, More on a topic and the stretch range are kept */
+    await go('you'); await wait(800); await E(() => { const b = document.querySelector('[data-yt="mix"]'); b && b.click(); }); await wait(800);
+    if (!(await E(() => !!document.querySelector('.mixb .mxt')))) problems.push(`${name}: You, Your mix shows no topics`);
+    else { await S('your-mix');
+      slow('life chip', await clickMs(page, '.mixb [data-life="money"]'));
+      slow('topic More', await clickMs(page, '.mixb .mxt [data-o="more"]'));
+      await E(() => { const r = document.querySelector('.mixb [data-mxst]'); r.value = '4'; r.dispatchEvent(new Event('input', {bubbles: true})); r.dispatchEvent(new Event('change', {bubbles: true})); }); await wait(300);
+      const m = await mixNow(), on = await E(() => ({more: document.querySelector('.mixb .mxt [data-o="more"]').getAttribute('aria-checked'), st: (document.querySelector('.mxsv b') || {}).textContent}));
+      if (!(m.life || []).includes('money')) problems.push(`${name}: the money chip was not kept`);
+      if (!Object.values(m.t || {}).includes('more') || on.more !== 'true') problems.push(`${name}: More on a topic did not take`);
+      if (m.st !== 4 || !/1 card in 2/.test(on.st || '')) problems.push(`${name}: the stretch range did not take (${m.st}, ${on.st})`);
+      await S('your-mix-set'); }
+    /* the For you line for money shows on the first news card */
+    await go('all'); await wait(900);
+    if (!(await E(() => { const m = document.querySelector('.feedin .mine'); if (!m) return false; m.scrollIntoView({block: 'center'}); return true; }))) problems.push(`${name}: no "For you · Savings and investing" line after picking money`);
+    else { await wait(400); await S('for-you-line'); }
+    /* signed out: the box on You offers Google sign-in */
+    await go('you'); await wait(800); await E(() => { const b = document.querySelector('[data-yt="set"]'); b && b.click(); }); await wait(700);
+    if (!(await E(() => !!document.querySelector('.acb [data-ac="in"]')))) problems.push(`${name}: no Sign in with Google on the You page`);
+    else { await E(() => document.querySelector('.acb').scrollIntoView({block: 'center'})); await wait(300); await S('signed-out'); }
+    /* back from Google: the address is cleaned at once, the reader is signed in and the first sync saves the mix */
+    await go('all'); await wait(500); /* the app reopens on the section it was left on */
+    await page.goto(`${BASE}?signin=1#access_token=test-token&refresh_token=test-refresh&expires_in=3600&token_type=bearer`, {waitUntil: 'networkidle'});
+    if (!(await page.waitForSelector('article.post', {timeout: 15000}).then(() => true, () => false))) {
+      const seen = await E(() => ({url: location.href, f: (document.querySelector('.feedin') || document.body).innerText.slice(0, 300)})).catch(e => ({url: '?', f: e.message}));
+      problems.push(`${name}: after coming back from Google the app showed no posts (${seen.url}; ${seen.f.replace(/\s+/g, ' ')}; errors: ${errs.join(' | ') || 'none'}; calls: ${calls.join(', ')})`);
+      await ctx.close(); continue; }
+    await page.waitForTimeout(2500);
+    if (/access_token|refresh_token/.test(page.url())) problems.push(`${name}: the sign-in token stayed in the address`);
+    const acct = await E(() => JSON.parse(localStorage.getItem('dr_acct') || 'null'));
+    if (!acct || !acct.id) problems.push(`${name}: coming back from Google did not sign in`);
+    if (!calls.some(c => c === 'POST /rest/v1/sutras_state') || !row) problems.push(`${name}: the first sync saved nothing (${calls.join(', ')})`);
+    else if (!((row.v || {}).dr_mix && ((row.v.dr_mix.life) || []).includes('money'))) problems.push(`${name}: the synced copy lacks Your mix`);
+    await go('you'); await wait(900); await E(() => { const b = document.querySelector('[data-yt="set"]'); b && b.click(); }); await wait(700);
+    const box = await E(() => { const b = document.querySelector('.acb.on'); if (!b) return null; b.scrollIntoView({block: 'center'}); return b.textContent; });
+    if (!box || !/Test Reader/.test(box)) problems.push(`${name}: the You page does not show the signed-in box`);
+    else { await wait(300); await S('signed-in');
+      const n = calls.length; await E(() => document.querySelector('.acb [data-ac="now"]').click()); await wait(1500);
+      if (!calls.slice(n).includes('GET /rest/v1/sutras_state')) problems.push(`${name}: Sync now did not sync`);
+      await E(() => document.querySelector('.acb [data-ac="out"]').click()); await wait(800);
+      const out = await E(() => ({btn: !!document.querySelector('.acb [data-ac="in"]'), acct: localStorage.getItem('dr_acct')}));
+      if (!out.btn || (out.acct && out.acct !== 'null')) problems.push(`${name}: Sign out did not sign out`);
+      if (!calls.includes('POST /auth/v1/logout')) problems.push(`${name}: Sign out did not end the session on the server`);
+      /* Sign in with Google goes to Supabase's Google sign-in and asks to come back to the app */
+      await E(() => document.querySelector('.acb [data-ac="in"]').click()).catch(() => {}); await page.waitForURL(u => String(u).startsWith(SB), {timeout: 5000}).catch(() => {});
+      const u = new URL(page.url());
+      if (u.origin !== SB || u.searchParams.get('provider') !== 'google' || u.searchParams.get('redirect_to') !== BASE) problems.push(`${name}: Sign in with Google went to ${u.origin}${u.pathname} (redirect ${u.searchParams.get('redirect_to')})`); }
+    for (const e of errs) problems.push(`mix ${name}: ${e}`);
+    await ctx.close(); } }
+/* unread lessons, verses and poems from earlier days stay on For you under "Still unread from earlier days", each
+   marked "From 17 Dec"; no news, markets or world story carries over; one read in its story is gone after a reload */
+for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'tablet-landscape', true], [1280, 800, 'laptop', false]]) {
+  const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
+  await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}try{localStorage.setItem('dr_kn',JSON.stringify(['x']))}catch(e){}})()`);
   const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
-  await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1200);
-  await page.evaluate(() => { const b = [...document.querySelectorAll('[data-f="listen"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
-  if (await page.evaluate(() => !!document.querySelector('.lsh.open .lcm'))) { await page.evaluate(() => document.querySelector('.lsh .lcm').click()); await wait(900); }
-  else await page.evaluate(() => { if (!document.querySelector('.cms.on')) { const b = [...document.querySelectorAll('[data-f="listen"]')].find(b => b.offsetParent); b && b.click(); } }); 
-  await wait(400);
-  if (!(await page.evaluate(() => !!document.querySelector('.cms.on')))) problems.push('play my feed: the sheet did not open from Listen');
-  else { await page.screenshot({path: path.join(OUT, 'phone-28-play-my-feed.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
-    const go = await page.evaluate(() => { const b = document.querySelector('.cms .cmgo'); b && b.click(); return !!b; });
-    if (!go) console.log('NOTE play my feed: nothing unread to play');
-    else { await page.waitForFunction(() => { const b = document.querySelector('.cms .cmbig'); return b && b.getAttribute('aria-label') === 'Pause'; }, null, {timeout: 6000}).catch(() => {});
-      const st = await page.evaluate(() => ({pause: (document.querySelector('.cms .cmbig') || {}).getAttribute?.('aria-label'), now: (document.querySelector('.cmnow b') || {}).textContent || '', marked: !!document.querySelector('.post.cmon')}));
-      if (st.pause !== 'Pause') problems.push('play my feed: Play did not start the audio');
-      console.log(`NOTE play my feed: now reading "${st.now.slice(0, 60)}", card marked in the feed: ${st.marked}`);
-      await wait(600); await page.screenshot({path: path.join(OUT, 'phone-29-feed-playing.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
-      await page.goBack().catch(() => {}); await wait(700);
-      const b = await page.evaluate(() => ({sheet: document.querySelector('.cms').classList.contains('on'), mini: !document.querySelector('.cmm').hidden, app: !!document.querySelector('article.post')}));
-      if (b.sheet) problems.push('play my feed: Back did not close the sheet'); if (!b.app) problems.push('play my feed: Back left the app');
-      if (!b.mini) problems.push('play my feed: no small player after the sheet closed');
-      await page.screenshot({path: path.join(OUT, 'phone-30-feed-mini.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
-      await page.evaluate(() => document.querySelector('.cmm .cmpb').click()); await wait(300); await page.evaluate(() => document.querySelector('.cmm .cmxb').click()); await wait(400);
-      if (await page.evaluate(() => !document.querySelector('.cmm').hidden)) problems.push('play my feed: Stop left the small player up'); } }
-  for (const e of errs) problems.push('play my feed: ' + e);
+  const E = (f, a) => page.evaluate(f, a);
+  await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(2500);
+  const c = await E(newest => { const feed = document.querySelector('.feedin'), hd = feed && feed.querySelector('.cyhd'), A = [...(feed ? feed.querySelectorAll(':scope > article.post') : [])];
+    const old = A.filter(a => { const m = /^[nm]:(\d{4}-\d\d-\d\d):/.exec(a.dataset.id); return m && m[1] !== newest; }).map(a => a.dataset.id);
+    if (!hd) return {hd: false, old}; const after = A.filter(a => hd.compareDocumentPosition(a) & 4), car = after.filter(a => /^From /.test((a.querySelector('.wh') || {}).textContent || ''));
+    return {hd: true, old, n: car.length, first: car[0] && car[0].dataset.id, when: car[0] && car[0].querySelector('.wh').textContent, news: car.filter(a => /^[nmw]:/.test(a.dataset.id)).map(a => a.dataset.id)}; }, NEWEST);
+  if (c.old.length) problems.push(`carry ${name}: news or markets from an earlier day shows on For you (${c.old.slice(0, 3).join(', ')})`);
+  if (!c.hd) problems.push(`carry ${name}: For you has no "Still unread from earlier days" run, though earlier editions have unread lessons`);
+  else { if (!c.n) problems.push(`carry ${name}: no card under "Still unread from earlier days" says which day it is from`);
+    if (c.news.length) problems.push(`carry ${name}: a news, markets or world story carried over (${c.news.slice(0, 3).join(', ')})`);
+    if (c.when && !/^From \d{1,2} [A-Z][a-z]{2}$/.test(c.when)) problems.push(`carry ${name}: the day label reads "${c.when}", not like "From 17 Dec"`);
+    await E(() => document.querySelector('.cyhd').scrollIntoView({block: 'start'})); await wait(500);
+    await page.screenshot({path: path.join(OUT, `${name}-45-carried.jpg`), type: 'jpeg', quality: 62, scale: 'css'});
+    if (c.first) { await E(id => { const a = document.querySelector(`.feedin article.post[data-id="${CSS.escape(id)}"]`); (a.querySelector('h3') || a.querySelector('.ptx') || a.querySelector('p') || a).click(); }, c.first); await wait(900);
+      if (!(await E(() => !!document.querySelector('.dp.open .act.rd')))) problems.push(`carry ${name}: a carried post's story has no Read button`);
+      else { await E(() => { const b = document.querySelector('.dp.open .act.rd'); if (b.getAttribute('aria-pressed') !== 'true') b.click(); }); await wait(400); await E(() => history.back()); await wait(700);
+        await page.reload({waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(2500);
+        const st = await E(id => ({on: !!document.querySelector(`.feedin article.post[data-id="${CSS.escape(id)}"]`), rd: id in JSON.parse(localStorage.getItem('dr_read') || '{}')}), c.first);
+        if (!st.rd) problems.push(`carry ${name}: Read on a carried post did not mark it read`);
+        else if (st.on) problems.push(`carry ${name}: a carried post marked read still shows on For you`); } } }
+  for (const e of errs) problems.push(`carry ${name}: ${e}`);
+  await ctx.close(); }
+/* For you as the mockup showed it: filter chips, a Wait, what? fact (a stand-in on the newest day, which has none yet),
+   The thread, Back again (a liked card from an earlier day, already read), a question card's Show me in place and a
+   verse's tappable words, at phone, tablet landscape and laptop; nothing may scroll sideways */
+{ const prev = [...(index.days || []).map(d => d.date || d)].sort().filter(d => d < NEWEST).pop();
+  let likedId = null, likedT = '';
+  try { const pd = JSON.parse(fs.readFileSync(path.join(ROOT, `data/day-${prev}.json`), 'utf8')); const L = (pd.lessons || []).find(l => l.key); if (L) { likedId = 'x:' + L.key; likedT = L.t; } } catch (e) {}
+  for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'tablet-landscape', true], [1280, 800, 'laptop', false]]) {
+    const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
+    await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}try{localStorage.setItem('dr_kn',JSON.stringify(['x']));${likedId ? `if(!localStorage.getItem('dr_liked'))localStorage.setItem('dr_liked',JSON.stringify({${JSON.stringify(likedId)}:{t:${JSON.stringify(likedT)},take:'A test line for Back again.',tp:'psych',d:'${prev}',_at:Date.now()-4*864e5}}));if(!localStorage.getItem('dr_read'))localStorage.setItem('dr_read',JSON.stringify({${JSON.stringify(likedId)}:Date.now()-4*864e5}));` : ''}}catch(e){}})()`);
+    await ctx.route(/\/data\/(day-[\d-]+|latest)\.json/, async route => { const r = await route.fetch(); let j; try { j = await r.json(); } catch (e) { return route.fulfill({response: r}); }
+      if (j && j.date === NEWEST && !j.wow) j.wow = [{t: 'A test fact for the feel check: octopuses have three hearts, and two of them stop while they swim.', why: 'The third heart keeps blood moving to the body, so swimming tires them fast.', s: ['Smithsonian Ocean', 'https://ocean.si.edu/ocean-life/invertebrates/octopuses']}];
+      route.fulfill({response: r, json: j}); });
+    const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    const E = (f, a) => page.evaluate(f, a), S = k => page.screenshot({path: path.join(OUT, `${name}-46-${k}.jpg`), type: 'jpeg', quality: 62, scale: 'css'});
+    await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(2500);
+    const wide = async what => { const o = await E(() => document.documentElement.scrollWidth - innerWidth); if (o > 1) problems.push(`home ${name} ${what}: the page runs ${o}px past the screen sideways`); };
+    const chips = await E(() => [...document.querySelectorAll('.ffc [data-ff]')].map(b => b.dataset.ff));
+    for (const k of ['all', 'news', 'markets', 'ideas', 'verses', 'timeless', 'wow']) if (!chips.includes(k)) problems.push(`home ${name}: no "${k}" filter chip at the top of For you`);
+    await S('chips'); await wide('with the chips');
+    const pick = async k => { const t0 = await E(k => new Promise(res => { const b = document.querySelector(`.ffc [data-ff="${k}"]`); if (!b) return res(-1); const t = performance.now(); b.click(); requestAnimationFrame(() => requestAnimationFrame(() => res(performance.now() - t))); }), k); await wait(400); if (t0 > 250) problems.push(`home ${name}: the ${k} chip took ${t0.toFixed(0)} ms to show its list (over 250)`); return t0; };
+    if (chips.includes('news')) { await pick('news'); const ids = await E(() => [...document.querySelectorAll('.feedin > article.post')].map(a => a.dataset.id));
+      if (!ids.length) problems.push(`home ${name}: the News chip shows nothing`); else if (ids.some(id => !/^[nw]:/.test(id))) problems.push(`home ${name}: the News chip shows a post that is not news (${ids.find(id => !/^[nw]:/.test(id))})`);
+      await S('news-chip'); await wide('on the News chip'); }
+    if (chips.includes('wow')) { await pick('wow'); if (!(await E(() => document.querySelectorAll('.feedin .wowc').length))) problems.push(`home ${name}: the Wait, what? chip shows no fact`); await S('wow-chip'); }
+    if (chips.includes('all')) { await pick('all'); if (!(await E(() => document.querySelectorAll('.feedin > article.post').length > 10))) problems.push(`home ${name}: All did not bring the whole feed back`); }
+    if (!(await E(() => !!document.querySelector('.feedin > .wowc')))) problems.push(`home ${name}: today's Wait, what? fact does not show on For you`);
+    const th = await E(() => { const b = document.querySelector('.feedin > .brc'); if (!b) return null; b.scrollIntoView({block: 'center'}); return b.querySelectorAll('[data-hopen]').length; });
+    if (th === null) console.log(`NOTE home ${name}: no The thread box (no news card of the day links to a lesson)`);
+    else { await wait(300); await S('thread'); if (th !== 2) problems.push(`home ${name}: The thread box should open the story and the idea (found ${th} buttons)`); }
+    if (likedId) { const bk = await E(() => { const b = document.querySelector('.feedin > .bkc'); if (!b) return false; b.scrollIntoView({block: 'center'}); return true; });
+      if (!bk) problems.push(`home ${name}: no Back again card for a card liked four days ago`);
+      else { await wait(300); await S('back-again'); await E(() => document.querySelector('.feedin > .bkc').click()); await wait(900);
+        if (!(await E(() => !!document.querySelector('.dp.open')))) problems.push(`home ${name}: tapping Back again opened nothing`); else { await E(() => history.back()); await wait(700); } } }
+    const qc = await E(() => { const c = document.querySelector('.feedin .qcard'); if (!c) return null; c.scrollIntoView({block: 'center'}); return c.closest('article').querySelectorAll('.act.qz').length; });
+    if (qc === null) console.log(`NOTE home ${name}: no question card`);
+    else { if (qc) problems.push(`home ${name}: a question card has two Show me buttons`); await wait(300);
+      await E(() => document.querySelector('.feedin .qcard .showme').click()); await wait(400);
+      const st = await E(() => ({shown: !document.querySelector('.feedin .qcard .aa[hidden]') || !!document.querySelector('.feedin .qcard .aa:not([hidden])'), open: !!document.querySelector('.dp.open')}));
+      if (!st.shown) problems.push(`home ${name}: Show me on a question card did not show the answer`); if (st.open) { problems.push(`home ${name}: Show me on a question card opened the story`); await E(() => history.back()); await wait(600); }
+      await S('question-card'); }
+    const gl = await E(() => { const w = document.querySelector('.feedin .glw'); if (!w) return null; w.scrollIntoView({block: 'center'}); w.click(); return 1; });
+    if (gl === null) console.log(`NOTE home ${name}: no verse with tappable words today`);
+    else { await wait(400); const st = await E(() => ({b: (document.querySelector('.feedin .glb') || {}).textContent || '', open: !!document.querySelector('.dp.open')}));
+      if (!st.b) problems.push(`home ${name}: tapping a verse word showed no meaning`); if (st.open) { problems.push(`home ${name}: tapping a verse word opened the story`); await E(() => history.back()); await wait(600); }
+      await S('verse-word'); }
+    if (!(await E(() => document.querySelectorAll('.feedin .bign').length))) console.log(`NOTE home ${name}: no big-number card today`);
+    await wide('after all of it');
+    for (const e of errs) problems.push(`home ${name}: ${e}`);
+    await ctx.close(); } }
+/* The last mockup promises (18 Dec night): pacing on For you, Calm motion, the reading line on a long story, Start a rabbit
+   hole and Ideas map on Explore, and saved trails, at phone, tablet landscape and laptop; nothing may scroll sideways */
+const halfId = (() => { try { const prev = [...(index.days || []).map(d => d.date || d)].sort().filter(d => d < NEWEST).pop(); const L = (JSON.parse(fs.readFileSync(path.join(ROOT, `data/day-${prev}.json`), 'utf8')).lessons || []).find(l => l.key); return L ? 'x:' + L.key : null; } catch (e) { return null; } })();
+for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'tablet-landscape', true], [1280, 800, 'laptop', false]]) {
+  const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
+  await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}${halfId ? `try{if(!localStorage.getItem('dr_half'))localStorage.setItem('dr_half',JSON.stringify({'${halfId}':{f:0.5,dsa:{i:2,dy:0},at:R.now()+off-3600e3}}))}catch(e){}` : ''}})()`);
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  const E = (f, a) => page.evaluate(f, a), S = k => page.screenshot({path: path.join(OUT, `${name}-47-${k}.jpg`), type: 'jpeg', quality: 62, scale: 'css'});
+  const wide = async what => { const o = await E(() => document.documentElement.scrollWidth - innerWidth); if (o > 1) problems.push(`finish ${name} ${what}: the page runs ${o}px past the screen sideways`); };
+  await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(2500);
+  const pc = await E(() => { const P = window.DR_PACE ? window.DR_PACE() : null; if (!P) return null; const e = P.findIndex(x => x[3]), L = P.slice(0, e < 0 ? P.length : e); let r = 0, g = 0, l = 0;
+    for (let i = 0; i < L.length; i++) { if (!L[i][1]) l++; if (i >= 2 && L[i][1] && L[i - 1][1] && L[i - 2][1]) r++; if (i >= 1 && L[i - 1][2] && L[i][1]) g++; } return {r, g, l}; });
+  if (!pc) problems.push(`finish ${name}: the pacing hook DR_PACE is missing`);
+  else if (pc.l >= 2) { if (pc.r) problems.push(`finish ${name}: For you shows three hard-news cards in a row ${pc.r} time(s)`); if (pc.g) problems.push(`finish ${name}: hard news follows a sombre story ${pc.g} time(s)`); }
+  { const fc = await E(() => { const r = document.querySelector('.ffc'); if (!r) return null; const R = r.getBoundingClientRect(); return {over: r.scrollWidth - r.clientWidth, cut: [...r.children].filter(b => { const x = b.getBoundingClientRect(); return x.left < R.left - 1 || x.right > R.right + 1; }).map(b => b.textContent)}; });
+    if (fc && (fc.over > 1 || fc.cut.length)) problems.push(`finish ${name}: the For you chips scroll sideways or cut ${fc.cut.join(', ') || 'a chip'} short`); }
+  if (!(await E(() => !!document.querySelector('.feedin .half [data-half]')))) problems.push(`finish ${name}: a story left half-read does not come back under Pick up where you left off`);
+  else { await S('pick-up'); await E(() => document.querySelector('.feedin .half [data-half]').click()); await wait(900);
+    const hs = await E(() => ({open: (document.querySelector('.dp.open') || {}).dataset?.id || '', y: (document.querySelector('.dp.open .dbody') || {}).scrollTop || 0}));
+    if (!hs.open) problems.push(`finish ${name}: Pick up where you left off opened nothing`); else { if (hs.y < 50) problems.push(`finish ${name}: Pick up where you left off opened the story at the top, not where it was left`); await E(() => history.back()); await wait(700); } }
+  const why = await E(() => new Promise(res => { const b = document.querySelector('.feedin article.post .pmo'); if (!b) return res(null); b.click(); setTimeout(() => { const w = document.querySelector('.mwhy'); const t = w ? w.textContent : ''; const c = document.querySelector('[data-mo="close"]'); if (c) c.click(); res(t); }, 400); }));
+  if (why === '') problems.push(`finish ${name}: the ⋯ sheet does not say why the card is on For you`); await wait(400);
+  if (!touch) { await page.keyboard.press('j'); await wait(500); await page.keyboard.press('j'); await wait(500);
+    if (!(await E(() => document.querySelectorAll('.feedin .post.kcur').length === 1))) problems.push(`finish ${name}: the j key did not move to a card`);
+    await page.keyboard.press('o'); await wait(900); if (!(await E(() => !!document.querySelector('.dp.open')))) problems.push(`finish ${name}: the o key did not open the card`); else { await page.keyboard.press('Escape'); await wait(700); } }
+  await E(() => document.querySelector('[data-f="explore"]').click()); await wait(600);
+  const xs = await E(() => ({n: document.querySelectorAll('.xrh .lk[data-hopen]').length, map: !!document.querySelector('.xmap')}));
+  if (!xs.n) problems.push(`finish ${name}: Explore has no Start a rabbit hole ideas`); if (!xs.map) problems.push(`finish ${name}: Explore has no Ideas map`);
+  await E(() => { const x = document.querySelector('.xrh'); if (x) x.scrollIntoView({block: 'center'}); }); await wait(300); await S('explore'); await wide('on Explore');
+  if (xs.n) { await E(() => document.querySelector('.xrh .lk').click()); await wait(900);
+    if (!(await E(() => !!document.querySelector('.dp.open .dhd .rdl')))) problems.push(`finish ${name}: a story has no reading line`);
+    const rl = await E(() => new Promise(res => { const b = document.querySelector('.dp.open .dbody'); if (!b) return res(null); const long = b.scrollHeight > b.clientHeight * 2.5; b.scrollTop = (b.scrollHeight - b.clientHeight) / 2;
+      setTimeout(() => { const l = document.querySelector('.dp .rdl'); res({long, on: document.querySelector('.dp').classList.contains('rlong'), t: l ? getComputedStyle(l).transform : ''}); }, 400); }));
+    if (rl && rl.long && !rl.on) problems.push(`finish ${name}: the reading line does not show on a long story`);
+    if (rl && rl.long && !/matrix\(0\.[3-7]/.test(rl.t)) problems.push(`finish ${name}: halfway down a long story the reading line reads ${rl.t}`);
+    const lw = await E(() => { const p = document.querySelector('.dp.open .dbody .lvt'); if (!p) return 0; const fs = parseFloat(getComputedStyle(p).fontSize); return p.getBoundingClientRect().width / (fs * 0.5); });
+    if (W >= 1024 && lw > 80) problems.push(`finish ${name}: story lines are about ${Math.round(lw)} letters wide, more than about 65`);
+    await S('reading-line'); await wide('in a story');
+    const wk = await E(() => { const w = document.querySelector('.dp.open .wlk[data-wk]'); if (!w) return 0; w.click(); return 1; });
+    if (!wk) console.log(`NOTE finish ${name}: the opened idea has no Wander on`);
+    else { await wait(1200); const sv = await E(() => { const b = document.querySelector('.dp.open .wts'); if (!b) return null; b.click(); return JSON.parse(localStorage.getItem('dr_trails') || '[]').length; });
+      if (sv === null) problems.push(`finish ${name}: the trail bar has no Save trail`); else if (sv !== 1) problems.push(`finish ${name}: Save trail kept ${sv} trails, not 1`);
+      await S('trail'); await wide('with the trail bar');
+      await E(() => history.back()); await wait(500); await E(() => history.back()); await wait(700); } }
+  await E(() => { const m = document.querySelector('.xmap'); if (m) m.click(); }); await wait(600);
+  if (!(await E(() => { const t = document.querySelector('.ytabs [data-yt="map"]'); return !!t && (t.getAttribute('aria-selected') == 'true' || !!document.querySelector('.kmb')); }))) problems.push(`finish ${name}: Ideas map did not open You, Map`);
+  await E(() => document.querySelector('.ytabs [data-yt="saved"]').click()); await wait(500);
+  if (await E(() => JSON.parse(localStorage.getItem('dr_trails') || '[]').length)) {
+    if (!(await E(() => document.querySelectorAll('.trls .trlw').length))) problems.push(`finish ${name}: You, Saved does not list the saved trail`);
+    else { await S('trails'); await wide('on Saved with a trail'); const t0 = await E(() => new Promise(res => { const t = performance.now(); document.querySelector('.trlw').click(); requestAnimationFrame(() => requestAnimationFrame(() => res(performance.now() - t))); }));
+      if (t0 > 250) problems.push(`finish ${name}: opening a saved trail took ${Math.round(t0)} ms`); await wait(800);
+      if (!(await E(() => document.querySelectorAll('.dp.open .wtr [data-wt]').length))) problems.push(`finish ${name}: a saved trail opened without its trail bar`);
+      await E(() => history.back()); await wait(500); await E(() => history.back()); await wait(700); } }
+  await E(() => document.querySelector('.ytabs [data-yt="set"]').click()); await wait(500);
+  const cm = await E(() => { const b = document.querySelector('[data-set="cm"]'); if (!b) return null; b.click(); return {on: document.documentElement.classList.contains('cm'), kept: !!(JSON.parse(localStorage.getItem('dr_set') || '{}').cm)}; });
+  if (!cm) problems.push(`finish ${name}: Settings has no Calm motion switch`); else if (!cm.on || !cm.kept) problems.push(`finish ${name}: Calm motion did not switch on and stay on`);
+  else { await page.reload({waitUntil: 'networkidle'}); await wait(1500); if (!(await E(() => document.documentElement.classList.contains('cm')))) problems.push(`finish ${name}: Calm motion was off again after a reload`); }
+  await S('calm'); await wide('after all of it');
+  if (!touch) { /* the app shortcuts in the manifest: ?go=saved opens You, Saved; ?go=search opens Search; the address is tidied */
+    const mf = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
+    if (!(mf.shortcuts || []).some(x => x.url === './?go=saved')) problems.push(`finish ${name}: the manifest has no Saved shortcut`);
+    await page.goto(BASE + '?go=saved', {waitUntil: 'networkidle'}); await wait(1800);
+    const gs = await E(() => ({saved: (document.querySelector('.ytabs [data-yt="saved"]') || {getAttribute: () => ''}).getAttribute('aria-selected') == 'true', q: location.search}));
+    if (!gs.saved) problems.push(`finish ${name}: the Saved shortcut did not open You, Saved`); if (/go=/.test(gs.q)) problems.push(`finish ${name}: the Saved shortcut left ?go= in the address`);
+    await page.goto(BASE + '?go=search', {waitUntil: 'networkidle'}); await wait(1800);
+    if (!(await E(() => { const x = document.querySelector('.sx'); return !!x && !x.hidden; }))) problems.push(`finish ${name}: the Search shortcut did not open Search`);
+    await S('shortcut-search'); }
+  for (const e of errs) problems.push(`finish ${name}: ${e}`);
+  console.log(`DONE finish ${name}: pacing, pick up, why this card${touch ? '' : ', keys, shortcuts'}, Explore, reading line, trails, Calm motion`);
   await ctx.close(); }
 await browser.close(); server.close();
 let miss = 0;

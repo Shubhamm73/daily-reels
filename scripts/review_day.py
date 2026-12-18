@@ -95,6 +95,9 @@ Score every card from 1 to 5 on four points:
   that leans on a claim the card's sources contradict lowers story.
   A lessons card may carry arc {k, n, i, of, next}: part i of a series. Each part must stand alone
   and still build on the part before; next names a real next step of the same idea.
+  A card may carry mine {area: line}: what the story means for a reader whose life touches that area (money, tech,
+  biz, health, exams, home, travel). Each line must follow from the card's sources and add something the card
+  doesn't say; a forced link, or advice to buy, sell or take a medicine, lowers depth by one.
 - writing: plain words a 16-year-old follows, short sentences, kind and calm, no stock phrases or teasers, no
   loaded words, jargon explained.
 5 = as good as the gold card of its kind below. 4 = good, a small fix would help. 3 = acceptable but plain or

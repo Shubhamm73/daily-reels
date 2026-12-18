@@ -26,13 +26,14 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 ```
 { "fmt": 2, "date": "2026-12-15", "updated": "2026-12-15T06:55:00+05:30", "note": "...",
   "news": [8–10], "markets": [5–7], "world": [0–5], "lessons": [14–18 from 17 Dec; 13–17 before], "poems": [2–3],
-  "timeless": [7–10 from 19 Dec] }
+  "timeless": [7–10 from 19 Dec], "wow": [1–2 from 20 Dec] }
 ```
 
 - `fmt` — 2 for this format. Every published day is format 2 (13 and 14 Dec were redrawn on 15 Dec).
 - `updated` — IST, `+05:30`.
 - `timeless` — from 19 Dec, required: 7 to 10 short sourced cards that never go out of date (section 3.2).
 - `note` — one line on the day, < 200 characters.
+- `wow` — from 20 Dec, required: 1 or 2 "Wait, what?" facts (section 3.9).
 - `self` (from 19 Dec, required) — the writer's own score of the day against the gold cards in `docs/GOLD.md`:
   `{"story": 4, "picture": 5, "depth": 4, "hinglish": 5, "verse": 5, "weak": "..."}`. Each point is a whole number
   1–5 for the day as a whole (5 = as good as the gold card of its kind); every point must be at least 4, or the
@@ -179,6 +180,45 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   picture viewer, then the story, never the app. You → Settings → Text size (Standard, Larger, Largest; dr_tsz) grows a
   card's body and the story's parts as a whole, pictures included, so a day needs nothing for it: a `see` line and
   a chart still have to fit the standard size. src/js/24yc-back-size.js.
+- You keeps its settings (text size, reading level, light mode, sound, calmer after 10 pm, install, Fresh install and
+  the account) in a tab of their own, the last one, drawn as a cog with no word, so Saved, Liked, Notes and
+  Highlights start right under the tabs. Nothing in the app scrolls sideways: a story's buttons share its width, each
+  an icon over a short word that may take two lines but is never cut. You's tabs sit in a grid of four, two rows, every label whole. For you's filter chips, the briefing's chapters
+  and search's "Also searching" chips wrap onto a second line. Only the X-style tab rows of Lessons and Search, which
+  follow the swipe between their lists, and a story's part tabs scroll sideways. src/js/24yg-fit.js,
+  src/css/30f-fit.css, src/css/30h-home.css.
+
+- Unread lessons and poems from earlier days stay on For you until read (18 Dec, app only): after today's posts,
+  under "Still unread from earlier days", newest day first, each card's time reading "From 17 Dec". News, markets
+  and world stories show on For you only on their own day. So write every lesson, verse and poem to read well days
+  later: no "today" or "this morning" in it. The app loads the last week of day files at every open, and an older
+  day only while one of its lessons or poems is unread on that device (dr_cdone remembers days fully read).
+  src/js/18-what-goes-in-each-list.js (compose, CY), 24yh-carry.js, src/css/30g-carry.css.
+- For you, as the mockup showed it (18 Dec, app only; src/js/24yi-home.js, src/css/30h-home.css):
+  filter chips at the top (All, News, Markets, Ideas, Verses & poems, Timeless, Wait, what?; the last only when a
+  day has `wow`); The thread, a box after the first of today's news or world cards whose `links` name a lesson of
+  today, joining the story (`sh`) to the idea (`t`) with the link's reason `r`; Back again, once a day, a card the
+  reader liked at least two days ago (not shown in the last week), with its `take` and their note; one news card in
+  three whose first fact is a figure leads with it big and the number strip keeps the rest (so the fact is still in
+  one place); one lesson in three (not Wisdom or Shastras and Vedas) asks its question `q.q` first on the card with
+  Show me in place, showing `q.o[q.a]` and `q.w`; a Wisdom card with `qt` shows it as a quote with the author from
+  `wk`; a verse's words that match its `sk` can be tapped for their meaning. So write `sh`, `r`, `take`, `q.w`, `qt`
+  and `sk` to stand alone.
+- Pacing (src/js/24yhp-pace.js): For you never shows three hard-news cards in a row (a news or world story whose tone
+  is not good news or hopeful), and after a Sombre story the next card is a lighter one; lighter cards are pulled
+  forward, nothing is dropped, and the cards carried from earlier days keep their order. So set `tone` honestly: it
+  decides the order as well as the label.
+- Explore shows Start a rabbit hole (up to four unread ideas, each with at least two ideas leading on from it through
+  the links of 9.2 and its topic) and Ideas map (opens You, Map). A story longer than about two and a half screens
+  has a thin reading line under its top bar; on a wide screen story text keeps to about 65 letters a line. Save trail
+  on the trail bar keeps the ideas walked through (dr_trails, synced when signed in) and You, Saved lists them under
+  Trails. You, Settings has Calm motion: pictures draw once and then stay still, nothing loops (src/js/24yj-finish.js).
+- Pick up where you left off: a story closed part-way and not marked read comes back at the top of For you for up to
+  three days with how far you got (dr_half, on the device), and opens at the same spot. The ⋯ sheet says in one line
+  why a card is on For you. On a laptop, j and k move card by card, o or Enter opens, l likes, s saves, / searches and
+  ? lists the keys (src/js/24yk-upgrades.js). The card's `sh` names it in Pick up where you left off.
+- App shortcuts: press and hold the installed app's icon for Listen to today, Saved posts or Search
+  (manifest.webmanifest `shortcuts`, opening ./?go=listen|saved|search; 24yk-upgrades.js opens the place and tidies the address).
 
 ### 3.5 Both sides: `sides` (from 19 Dec, checked)
 
@@ -225,29 +265,65 @@ A short series of lessons that build on each other over a few days, one part a d
 - On screen: "Series · name · part i of n" with dots above the headline, in a list and on the story page; the story
   page has a part "The series" listing the parts on hand (tap one to go there) and the next part's title.
 
-### 3.7 Commute voice: data/audio/commute-DATE.json (made on GitHub, nothing to write)
+### 3.7 (removed 18 Dec) Commute voice
 
-"Play my feed" (Listen, or the briefing player) reads the unread posts of For you aloud in English, one after another.
-After a day goes live, the workflow "Commute voice" (.github/workflows/commute.yml, scripts/make_commute.py) reads
-each news, markets, world, lesson and timeless card with Chatterbox Turbo, a free open model run on the GitHub
-runner (no account, key or secret). Poems and Shastras and Vedas cards are not read. What it says for a card: `t`,
-the standard `b`, then "Why it matters:" and `why` (or `take`), with `*` marks, links and Devanagari left out, cut at
-a sentence end near 900 characters. So `t`, `b` and `why` must read well aloud with nothing on screen: no "see the
-chart", no symbol that only makes sense printed. The MP3s go on a GitHub release named commute-DATE (outside the git
-history) and are deleted after 14 days. The manifest committed to data/audio/ is:
+Play my feed and its open-source voice were taken out on 18 Dec at the owner's ask: the voice was hard to follow and
+took too long to make each day. Nothing in a day file is read aloud by the phone's own voice; the only audio is the
+spoken briefing (section 12). No day field ever depended on it.
 
-| Field | What it holds |
-|---|---|
-| `date` | The day |
-| `voice` | "Chatterbox Turbo" |
-| `base` | The release's download address, ending in / |
-| `keep_days` | 14; the app ignores an older manifest |
-| `src` | A short hash of the words read, so a redo of the day makes the voice again |
-| `cards` | `key` to {`f`: file name under base, `dur`: seconds} |
+### 3.8 Your mix, For you lines `mine` (optional, from 19 Dec, checked) and accounts
 
-A card with no file, or a file that won't load, is read by the phone's own voice. The listener picks how long it
-plays (2, 10 or 20 minutes or no limit, dr_cmt; the card in progress finishes) and whether it starts by itself when
-the briefing ends (dr_cmaft). A card heard to its end counts as read. src/js/24yd-commute.js.
+**Your mix (app only).** You, Your mix lets each reader shape For you on their own device (dr_mix):
+- each topic Off, Less, Auto (the default: the app learns from what they open, finish, like and skip) or More;
+  Off takes the topic out of For you and the timeless tail, Less and More weigh it by 0.45 and 1.7;
+- a stretch card, Never, 1 in 10, 1 in 5 (default), 1 in 3 or 1 in 2: after that many cards from the reader's usual
+  topics, the least-read topic's next card comes in, marked "Outside your usual";
+- "What's in your life" chips: money, tech, biz, health, exams, home, travel;
+- Reset, which forgets what the app learnt (dr_prof) and the topic settings; Undo puts them back.
+The ⋯ sheet on a post has More like this, Less like this and Turn off this topic. "How long have you got?" above For
+you (No limit, 2, 10 or 20 minutes, for this sitting only) trims the list to what fits by card length and ends with
+"That's your N minutes" and Keep going. src/js/24ye-mix.js, src/css/30e-mix-accounts.css.
+
+**For you lines: `mine`.** Optional on any card: {area: line}, areas from the chips above, at most 4, each line 20 to
+160 characters on one line, saying what the story means for someone whose life touches that area. The app shows the
+first line whose area the reader picked, under the card's text as "For you · Area". san() keeps it; check_day.py
+check_mine (MINE_FROM, MINE_KEYS).
+
+```json
+"mine": {"money": "Home loans linked to the repo rate get cheaper only if your bank passes the cut on."}
+```
+
+**Accounts and sync (app only).** Sign-in is optional and the app works fully signed out. You shows "Sign in with
+Google"; once signed in, Sutras keeps one row per person in Supabase (supabase/schema.sql, row-level security: each
+person reads and writes only their own row) and syncs saved, liked, notes, highlights, hidden, read, seen, review
+dates, leanings, activity, done days, the learnt mix (dr_prof), the knowledge map's walk, Your mix and kept verses.
+Lists merge item by item (the newer add or removal wins), counts take the larger, the rest the newer copy. Text size
+and theme stay per device. It syncs 3 seconds after opening, 20 seconds after a change, on
+coming back to the app and when back online; You shows the last sync, Sync now, Sign out and Delete synced copy.
+The project address and publishable key are in src/js/24yf-accounts.js (ACC_CFG; public by design, protected by
+the row rules). Setting it up again: docs/ACCOUNTS.md. src/js/00b-account-return.js, src/js/24yf-accounts.js.
+
+### 3.9 Wait, what? facts: `wow` (from 20 Dec, checked)
+
+One or two surprising, true facts a day, a list beside the cards. For you shows them as their own boxes between posts
+(the first after the fourth post, the second after the eleventh), and the "Wait, what?" chip lists every one on the
+device, newest first. They show on their own day only, like news.
+
+```json
+"wow": [{"t": "Octopuses have three hearts, and two of them stop while the animal swims, so most of them crawl.",
+         "why": "The third heart keeps blood moving to the body; swimming tires them fast.",
+         "s": ["Smithsonian Ocean", "https://ocean.si.edu/ocean-life/invertebrates/octopuses"],
+         "k": "octopus-hearts"}]
+```
+
+- `t` (60 to 220 characters): the fact, plainly, in one or two sentences, the kind that makes a reader say "wait,
+  what?". True and checked, never a myth, a rounded legend or a figure without a source.
+- `why` (40 to 240): why it is so, or why it matters; never t again in other words.
+- `s`: ["Source name", "https://the page that says it"], read today; each fact its own page.
+- `k` (optional): the key of a card of the same day that the fact belongs to; For you shows "Read the story".
+- A fact never repeats a figure a card of the day already gives (5.2, one fact one place): pick a different fact
+  or let the card keep it. check_day.py check_wow (WOW_FROM); --live opens its page too. The app keeps it in
+  clean() (src/js/13-ranking…js) and draws it in src/js/24yi-home.js.
 
 ## 4. Fields by kind
 
@@ -666,6 +742,10 @@ When a story from the last 14 days has real news, the new card says so with `fu`
   why or facts (years aside); the checker refuses it. The app shows it as an update linked to the first card,
   and tells readers who liked or saved the first card that it has news.
 - Link to the most recent card in the chain (if 13 Dec led to 14 Dec, the 15 Dec card follows 14 Dec).
+- The follow-up's story page shows "The story so far": one row for the earlier card, or, when the chain is longer,
+  up to four earlier parts, oldest first, each with its day and headline and each opening its card (18 Dec, app
+  only: src/js/15y-round6.js fuChain). "What happened next" opens a later card. The older card never returns to
+  For you as its own post (3.4).
 
 ## 10. How a new day is published
 

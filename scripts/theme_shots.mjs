@@ -91,13 +91,14 @@ for (const mode of ['light', 'dark']) for (const [W, H, name, touch] of [[390, 8
     await E(() => { const b = document.querySelector('.htabs [data-lt="0"]'); b && b.click(); }); await wait(600);
     await go('poems'); await shot('12-poems');
     await go('you'); await shot('13-you');
+    await E(() => { const b = document.querySelector('[data-yt="set"]'); b && b.click(); }); await wait(500); await shot('13b-you-settings');
     await go('archive'); await shot('14-archive');
     await go('all');
     await E(w => { const b = w >= 1100 ? document.querySelector('.srch input') : document.querySelector('.hb.sxo'); if (b) (b.focus(), b.click()); }, W); await wait(700);
     await page.keyboard.type('crude oil', {delay: 40}); await page.keyboard.press('Enter'); await wait(1000); await shot('15-search');
     await page.keyboard.press('Escape'); await wait(500); await E(() => { const c = document.querySelector('.sxc,.sxbk'); if (document.querySelector('.sx.in') && c) c.click(); }); await wait(500);
     if (mode === 'dark' && name === 'phone') { /* the switch itself: pure black to light, in one cross-fade */
-      await go('you'); await E(() => { const b = document.querySelector('[data-set="lt"]'); b && b.scrollIntoView({block: 'center'}); }); await wait(300);
+      await go('you'); await E(() => { const t = document.querySelector('[data-yt="set"]'); t && t.click(); }); await wait(400); await E(() => { const b = document.querySelector('[data-set="lt"]'); b && b.scrollIntoView({block: 'center'}); }); await wait(300);
       await E(() => document.querySelector('[data-set="lt"]').click()); await wait(120); await shot('16-switching');
       await wait(700); await shot('17-switched-to-light');
       const on = await E(() => document.documentElement.classList.contains('lt') && JSON.parse(localStorage.getItem('dr_set')).lt === true);

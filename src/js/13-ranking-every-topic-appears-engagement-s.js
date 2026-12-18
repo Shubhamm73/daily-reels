@@ -27,6 +27,7 @@ const san=p=>{p=p&&typeof p=='object'?p:{};const lg=typeof p.key=='string'&&/\s/
  v:p.v&&typeof p.v=='object'?sv(p.v):null,s:Array.isArray(p.s)?p.s.filter(s=>Array.isArray(s)&&ok(s[1])).slice(0,3).map(s=>[str(s[0],40),s[1]]):[],tp:T[p.tp]?p.tp:undefined,
  dt:typeof SDT!=='undefined'?SDT(p.dt):undefined,mood:str(p.mood,12).toLowerCase().replace(/[^a-z]/g,''),tone:TONES.includes(p.tone)?p.tone:undefined,ty:typeof TY!='undefined'&&TY[p.ty]?p.ty:undefined,hero:p.hero?1:undefined,ic:typeof p.ic=='string'&&/^[a-z]{2,12}$/.test(p.ic)?p.ic:undefined,prop:typeof p.prop=='string'?p.prop.toLowerCase().replace(/[^a-z:,]/g,'').slice(0,24):undefined,art:p.art&&typeof p.art=='object'&&!Array.isArray(p.art)?sv(p.art):undefined,ill:typeof SILL!=='undefined'?SILL(p.ill):undefined,
  rl:p.rl&&typeof p.rl=='object'&&typeof p.rl.s=='string'&&typeof p.rl.x=='string'&&p.rl.s.trim()&&p.rl.x.trim()?{s:str(p.rl.s,400),x:str(p.rl.x,640)}:undefined,
+ mine:p.mine&&typeof p.mine=='object'&&!Array.isArray(p.mine)?(o=>Object.keys(o).length?o:undefined)(Object.fromEntries(Object.entries(p.mine).filter(([k,v])=>['money','tech','biz','health','exams','home','travel'].includes(k)&&typeof v=='string'&&v.trim()).slice(0,4).map(([k,v])=>[k,str(v,160)]))):undefined,
  sides:p.sides&&typeof p.sides=='object'&&typeof p.sides.q=='string'&&p.sides.q.trim()&&['yes','no'].every(k=>p.sides[k]&&typeof p.sides[k].l=='string'&&Array.isArray(p.sides[k].pts)&&p.sides[k].pts.length)?{q:str(p.sides.q,160),yes:{l:str(p.sides.yes.l,32),pts:p.sides.yes.pts.slice(0,2).map(x=>str(x,200))},no:{l:str(p.sides.no.l,32),pts:p.sides.no.pts.slice(0,2).map(x=>str(x,200))}}:undefined,
  arc:p.arc&&typeof p.arc=='object'&&typeof p.arc.k=='string'&&typeof p.arc.n=='string'&&+p.arc.i>=1&&+p.arc.of>=+p.arc.i?{k:sk(p.arc.k),n:str(p.arc.n,44),i:+p.arc.i|0,of:Math.min(9,+p.arc.of|0),next:str(p.arc.next,90)||undefined}:undefined,
  ask:p.ask&&typeof p.ask=='object'&&typeof p.ask.q=='string'&&typeof p.ask.a=='string'&&p.ask.q.trim()?{q:str(p.ask.q,160),a:str(p.ask.a,240)}:undefined,
@@ -37,7 +38,8 @@ const clean=d=>{if(!d||typeof d.date!='string'||!/^\d{4}-\d\d-\d\d$/.test(d.date
   world:arr(d.world,8).map(p=>({...p,tp:'world'})),
   lessons:lessonIcons(arr(d.lessons,24).filter(p=>p.q&&p.tp&&LT.includes(p.tp))),
   timeless:lessonIcons(arr(d.timeless,12).filter(p=>p.tp&&TLT.includes(p.tp)&&p.b).map(p=>({...p,q:undefined}))),
-  poems:arr(d.poems,6).filter(p=>p.lines&&p.lines.length).map(p=>({...p,tp:'poem',q:undefined}))}};
+  poems:arr(d.poems,6).filter(p=>p.lines&&p.lines.length).map(p=>({...p,tp:'poem',q:undefined})),
+  wow:Array.isArray(d.wow)?d.wow.slice(0,2).filter(w=>w&&typeof w.t=='string'&&w.t.trim()&&Array.isArray(w.s)&&ok(w.s[1])).map(w=>({t:str(w.t,240),why:str(w.why,260),s:[str(String(w.s[0]),60),w.s[1]],k:typeof w.k=='string'?w.k.slice(0,80):undefined})):[]}};
 let db=null,pending=null,profReady=false,inflight=false,dirty=false,syncT;
 function compact(){const tps={};for(const tp of AT){const s=prof.t[tp];tps[tp]=s?{w:+weight(tp).toFixed(2),views:s.v,sec:Math.round(s.dw/1000),saves:s.s,deeper:s.dp,right:s.r,wrong:s.w,skips:s.sk}:{w:1,views:0,sec:0,saves:0,deeper:0,right:0,wrong:0,skips:0}}
  const L=(o,n)=>Object.values(o).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))).slice(0,n).map(x=>({k:x.k||'',t:x.t||'',tp:x.tp||''}));

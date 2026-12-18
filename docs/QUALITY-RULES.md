@@ -148,6 +148,26 @@ the series name or length, a part that already ran, two parts of one series in a
 day, and `arc` on anything but a lessons card. What it cannot judge: whether the parts truly build; the reviewer
 scores that under depth.
 
+## 4g. For you lines (optional, from 19 Dec) **[checked]**
+
+A card may say what it means for one part of a reader's life (DATA-SPEC 3.8): mine {area: line}. Write one only where
+the link is plain and comes from the card's own sources; a forced line ("this matters for travel too") is worse than
+none. Each line is concrete ("Home loans linked to the repo rate get cheaper only if your bank passes the cut on"),
+adds something the card doesn't already say, and gives no advice to buy, sell or take a medicine. The checker
+refuses an area outside money, tech, biz, health, exams, home and travel, more than 4 areas on a card, and a line
+under 20 or over 160 characters or on more than one line. What it cannot judge: whether the link is honest; the
+reviewer reads it as part of the card.
+
+## 4h. Wait, what? (from 20 Dec) **[checked]**
+
+One or two surprising true facts a day (DATA-SPEC 3.9): wow [{t, why, s, k?}]. Each is the kind of fact a curious
+reader repeats at dinner, true and sourced from a page read today, never a myth, a half-truth or a rounded legend.
+why says why it is so or why it matters, in new words. The checker refuses a day from 20 Dec without 1 or 2, a
+fact under 60 or over 220 characters, a why under 40 or over 240 or equal to the fact, a source that is not
+["name", "https://..."], two facts on the same page, a k that names no card of the day, and a figure that a card
+of the day already gives; --live refuses a page that is not found. What it cannot judge: whether it surprises and
+whether the page truly says it; the reviewer and the writer's own read decide that.
+
 ## 5. Charts and numbers
 
 - Readable at a glance on a phone: one idea per chart, 2 to 6 bars, labels that fit. **[checked]**
@@ -265,6 +285,24 @@ scores that under depth.
   that day and every later one, and stays in History by day and under History's Read chip; the check button
   undoes it. Marking from For you folds the card away calmly (a fade, then its space closes) with an Undo. The
   unread posts come in a new order each time the app is opened, and the order holds while it stays open.
+- Unread posts from earlier days stay on For you (Shubham, 18 Dec), from the first edition on, with no limit: after
+  today's posts comes "Still unread from earlier days", then every unread lesson (Shastras and Vedas included) and
+  poem from an earlier edition, newest day first, each labelled with its day ("From 17 Dec"). Read one and it leaves
+  For you for good and lives in History under its day. News, markets and world stories never carry over as their own
+  post; a follow-up chip on a newer card still opens the earlier story. Read state is per person: on the device when
+  signed out, synced when signed in. **[checked by feel_check]**
+- Pacing: For you never shows three hard-news cards in a row, and hard news never follows a Sombre story; so a day
+  needs lighter cards to place between them, and every card's `tone` must be honest. **[checked by feel_check]**
+- Explore offers rabbit holes to start and the Ideas map; long stories show a reading line; story text keeps to about
+  65 letters a line on a wide screen; trails can be saved and walked again; Calm motion stops every loop and stays
+  on after a reload. None of it may scroll sideways. **[checked by feel_check]**
+- A story left half-read comes back under Pick up where you left off and opens where it was left; the ⋯ sheet says
+  why the card is on For you; on a laptop the j, k and o keys move through and open cards. **[checked by feel_check]**
+- The installed app's shortcuts (Listen, Saved, Search) open their place and leave a clean address. **[checked by feel_check]**
+- Nothing in the app scrolls sideways at phone, tablet or laptop size: not the page, not a story's buttons, not You's
+  tabs, not For you's filter chips or the briefing's and search's chips, and every tab label and
+  chip shows whole. The exceptions are the X-style tab rows of Lessons and Search, which follow the swipe between
+  their lists and keep the chosen tab in view, and a story's part tabs, an X-style row that slides when its names don't fit. **[checked by feel_check]**
 
 ## 11. Good and bad, by example
 

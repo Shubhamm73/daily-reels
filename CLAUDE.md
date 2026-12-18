@@ -32,7 +32,7 @@ Where things live
   in DAILY-EDITION.md ("Sections" and STEP 4.1), then node tools/build.mjs to rebuild index.html.
 - What a day may hold and how cards draw: docs/DATA-SPEC.md; the timeline card: src/js/16-a-post-in-the-timeline.js;
   the full story: src/js/17-*.js and 20-full-page.js; pictures: 09k-kit-composed-pictures.js, 15-*.js; charts:
-  10-chart-forms.js; the offline copy: sw.js (its version V, now dr-v14). The card's picture is drawn by
+  10-chart-forms.js; the offline copy: sw.js (its version V, now dr-v15). The card's picture is drawn by
   SC.line in src/js/15t-line-kit.js (lineFor turns a card into it); every card's `see` line and its chart or
   diagram live there (DATA-SPEC 6.7), and check_day.py see_room must match the room it gives `see`.
 - Seeing pictures without a browser: node scripts/picture_sheet.cjs DAY_OR_FILE [OUT_DIR] (needs jsdom; PNG sheets
@@ -50,10 +50,19 @@ Where things live
 - Reading levels (DATA-SPEC 3.3): `rl` {s, x} beside `b`; the app side is src/js/15v-levels.js (bOf, the level
   of a card) and 24v-levels.js (the switch on a card's page, the default under You); checked by check_levels.
 - Read and seen: a post opened past 1.5 seconds in focus is "seen" (dr_seen); a post read to its end or marked
-  read is "read" (dr_read). Home shows only unread posts, shuffled once per app open; History shows every post by
-  day with a Read badge. src/js/12-overlays…js (markSeen, markRead), 18-what-goes-in-each-list.js (compose).
+  read is "read" (dr_read). Home shows only unread posts, shuffled once per app open, then every unread lesson
+  and poem from earlier days ("From 17 Dec"; never news); History shows every post by day with a Read badge.
+  src/js/12-overlays…js (markSeen, markRead), 18-what-goes-in-each-list.js (compose, CY), 24yh-carry.js.
 - The ⋯ sheet, Not for me (dr_hid), underlined ideas in a story, Remember this?, the end of For you and calmer
   after 10 pm: src/js/24y-more.js (DATA-SPEC 3.4); scripts/feel_check.mjs taps each of them.
+- For you's filter chips, The thread, Back again, the big-number, question, quote and glossed-verse looks and the
+  Wait, what? facts (`wow`, DATA-SPEC 3.9): src/js/24yi-home.js with src/css/30h-home.css; check_day.py check_wow
+  (WOW_FROM).
+- Pacing on For you (no three hard-news cards in a row, lighter after Sombre): src/js/24yhp-pace.js, with the
+  DR_PACE hook in 24z-vocab.js. Calm motion, the reading line, Start a rabbit hole and Ideas map on Explore, saved
+  trails (dr_trails) and the laptop line length: src/js/24yj-finish.js with src/css/30j-finish.css (DATA-SPEC 3.4).
+  Pick up where you left off (dr_half), Why this card? in the ⋯ sheet and the laptop keys, and the
+  app shortcuts (manifest.webmanifest, ?go=): src/js/24yk-upgrades.js.
 - Both sides (`sides`, DATA-SPEC 3.5) and series (`arc`, 3.6): src/js/24ya-sides-series.js with
   src/css/30a-sides-series.css; check_day.py check_sides and check_arcs (SIDES_FROM, ARC_FROM).
 - The map of what was read (You, Map), Your week in ideas (the Sunday card) and Share as a picture:
@@ -61,10 +70,13 @@ Where things live
 - Back closes the ⋯ sheet and the idea peek before the story under them, and Text size (Standard, Larger, Largest,
   dr_tsz): src/js/24yc-back-size.js with src/css/30c-size.css (DATA-SPEC 3.4). A new layer that opens over a story
   takes a history step the same way (ovPush) so Back never skips past it or leaves the app.
-- Play my feed (commute mode, DATA-SPEC 3.7): src/js/24yd-commute.js with src/css/30d-commute.css; the voice is made
-  by .github/workflows/commute.yml with scripts/make_commute.py (Chatterbox Turbo on the runner, MP3s on a release
-  commute-DATE kept 14 days, data/audio/commute-DATE.json committed). A push to a claude/ branch that changes either
-  makes a test release (commute-test) and commits nothing.
+- You's Settings tab (the cog) and the rule that nothing scrolls sideways: src/js/24yg-fit.js with src/css/30f-fit.css;
+  feel_check.mjs measures the page, the story and its buttons at each size.
+- Your mix, the time chooser, the stretch card and For you lines (`mine`, DATA-SPEC 3.8): src/js/24ye-mix.js with
+  src/css/30e-mix-accounts.css; check_day.py check_mine (MINE_FROM). Accounts and sync: src/js/00b-account-return.js
+  (reads the sign-in return first) and src/js/24yf-accounts.js (ACC_CFG holds the Supabase address and publishable
+  key, public by design); the table and its row rules are supabase/schema.sql, setup in docs/ACCOUNTS.md. A new
+  saved-data key that should follow a person across devices goes in ACK there.
 - Publishing: .github/workflows/import-day.yml runs scripts/import_day.py; a day file sent as a pull request is
   checked by check-day-pr.yml; a rehearsal by rehearse-day.yml; the spoken briefing:
   .github/workflows/briefing.yml runs scripts/make_briefing.py; checks on every push to main: checks.yml.
@@ -78,7 +90,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never
@@ -139,7 +151,7 @@ data/ by hand: every fix is a new commit.
   node tools/build.mjs --check and python3 scripts/check_day.py --all, push to main and confirm "Checks" and
   "pages build and deployment" pass. Phones fetch the page and the day files fresh whenever they are online, so
   they get the fix on their next open; only if the broken change touched icons, fonts or other files the offline
-  copy keeps (sw.js, "saved copy first") raise V in sw.js by one (dr-v14 to dr-v15) in the same fix.
+  copy keeps (sw.js, "saved copy first") raise V in sw.js by one (dr-v15 to dr-v16) in the same fix.
 - A day already live has a wrong fact, figure or source: only on the person's own ask. Write the corrected day in
   a working file (keep every card's key), then on a fresh copy of main:
   python3 scripts/import_day.py /tmp/day.json --correct, then python3 scripts/check_day.py --all (every later day
