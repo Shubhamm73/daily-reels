@@ -68,6 +68,13 @@ for (const [W, H, rate, name, touch, q] of [[390, 844, PCPU, 'phone', true], [39
     for (const e of r.ev.sort((a, b) => b.d - a.d).slice(0, 3)) log(`      input ${e.n} ${e.d.toFixed(0)}ms to next paint (handlers ${e.pd.toFixed(0)}ms)`);
     return {slow, worst: f[f.length - 1] || 0}; };
   const box = sel => E(s => { const el = [...document.querySelectorAll(s)].find(e => { const r = e.getBoundingClientRect(); return r.width && r.top > 70 && r.bottom < innerHeight - 70; }); if (!el) return null; const r = el.getBoundingClientRect(); return {x: r.x + r.width / 2, y: r.y + Math.min(r.height / 2, 60)}; }, sel);
+  /* the i-th post that has a picture (the kind that grows into its story; the big-number, quote and verse looks have none),
+     every other one so the five taps are on five different stories; it is scrolled to the middle of the screen and marked */
+  await E(() => { window.postInView = i => { document.querySelectorAll('article.post[data-tap]').forEach(e => e.removeAttribute('data-tap'));
+    const all = [...document.querySelectorAll('#feed article.post, article.post')].filter((e, k, a) => a.indexOf(e) == k);
+    const pic = all.filter(e => e.querySelector(':scope figure.md') && e.offsetHeight < innerHeight - 160);
+    const el = pic[i * 2] || pic[i] || all[i]; if (!el) return false; el.setAttribute('data-tap', '');
+    const P = document.scrollingElement; P.scrollTop = Math.max(0, P.scrollTop + el.getBoundingClientRect().top - (innerHeight - el.offsetHeight) / 2); return true; }; });
   const tapAt = async (x, y) => { if (touch) { await T('touchStart', [{x, y}]); await wait(50); await T('touchEnd', []); } else await page.mouse.click(x, y); };
   const drag = async (x0, y0, x1, y1, ms = 300) => { await T('touchStart', [{x: x0, y: y0}]); const n = Math.max(4, Math.round(ms / 16)); for (let i = 1; i <= n; i++) { await T('touchMove', [{x: Math.round(x0 + (x1 - x0) * i / n), y: Math.round(y0 + (y1 - y0) * i / n)}]); await wait(16); } await T('touchEnd', []); };
   /* time from the finger lifting (or the click) to the first frame where the story page has started to move in (or out) */
@@ -80,8 +87,8 @@ for (const [W, H, rate, name, touch, q] of [[390, 844, PCPU, 'phone', true], [39
   /* 1. tap a post, the story slides in; back, it slides out. Five different posts. */
   const taps = [], backs = [];
   for (let i = 0; i < 5; i++) {
-    await E(i => { const P = document.scrollingElement; P.scrollTop = i * 700; }, i); await wait(500);
-    const b = await box('article.post .pt, article.post h3, article.post .ph1'); if (!b) { problems.push(`${name}: no post to tap`); break; }
+    await E(i => postInView(i), i); await wait(500);
+    const b = await box('article.post[data-tap] .pt, article.post[data-tap] h3, article.post[data-tap] .ph1'); if (!b) { problems.push(`${name}: no post to tap`); break; }
     await cpu(rate); await frames();
     let w; if (touch) { await T('touchStart', [{x: b.x, y: b.y}]); await wait(50); w = watchDp(true); await T('touchEnd', []); } else { w = watchDp(true); await page.mouse.click(b.x, b.y); } const dt = await w; await wait(900);
     const r = await stop(); await cpu(1); taps.push(dt);
@@ -103,7 +110,7 @@ for (const [W, H, rate, name, touch, q] of [[390, 844, PCPU, 'phone', true], [39
   { const t = Date.now(); if (touch) while (Date.now() - t < 4000) await drag(W / 2, H * .8, W / 2, H * .3, 200); else while (Date.now() - t < 4000) { await page.mouse.wheel(0, 100); await wait(16); } }
   await wait(300); { const r = await stop(); await cpu(1); const s = sum('feed scroll', r); if (s.slow > BUDGET.slow) problems.push(`${name}: feed scroll ${(s.slow * 100).toFixed(0)}% slow frames`); }
   /* 1b. one more open and close, not timed: a picture halfway through the grow each way, and how many opens grew */
-  { await E(() => { document.scrollingElement.scrollTop = 0; }); await wait(500); const b = await box('article.post .pt, article.post h3, article.post .ph1');
+  { await E(() => postInView(0)); await wait(500); const b = await box('article.post[data-tap] .pt, article.post[data-tap] h3, article.post[data-tap] .ph1');
     if (b) { await tapAt(b.x, b.y); await wait(150); await page.screenshot({path: path.join(OUT, `${name}-grow-open-mid.jpg`), type: 'jpeg', quality: 60, scale: 'css'}); await wait(110); await page.screenshot({path: path.join(OUT, `${name}-grow-open-late.jpg`), type: 'jpeg', quality: 60, scale: 'css'}); await wait(600);
       await E(() => { const k = document.querySelector('.dp .back'); k && k.click(); }); await wait(150); await page.screenshot({path: path.join(OUT, `${name}-grow-close-mid.jpg`), type: 'jpeg', quality: 60, scale: 'css'}); await wait(700); }
     const g = await E(() => +document.querySelector('.dp').dataset.g || 0); log(`      picture grew on ${g} of the opens and closes`); if (!g && (W >= 700 || /perf=grow/.test(q || ''))) problems.push(`${name}: the picture never grew into the story`); }
