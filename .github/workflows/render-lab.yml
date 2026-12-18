@@ -15,5 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Tools
         run: npm i --no-save --no-audit --no-fund playwright-core pngjs
-      - name: Render check, 17 Dec, phone
-        run: node scripts/render_check.mjs --day 2026-12-17 --size 390x844 --out /tmp/rl
+      - name: Render check, every day, phone
+        env:
+          RC_GEO: "1"
+        run: node scripts/render_check.mjs --size 390x844 --out /tmp/rl

@@ -195,6 +195,8 @@ for (const [W, H] of SIZES) {
         if (btn) {
           await btn.click();
           await page.waitForSelector('.dp.open', {timeout: 5000}).catch(() => {});
+          if (process.env.RC_GEO) console.log(`GEO ${size} ${day} ${name}: ` + await page.evaluate(() => { const d = document.documentElement, cs = getComputedStyle(d), dp = document.querySelector('.dp.open'), r = dp && dp.getBoundingClientRect();
+            return `root ${d.clientWidth}/${innerWidth} html.${d.className.split(' ').join('.')} ov ${cs.overflowY} gutter ${cs.scrollbarGutter} doc h ${d.scrollHeight} body ${document.body.className} --cw ${getComputedStyle(document.querySelector('.device')).getPropertyValue('--cw')} dp ${r && r.left.toFixed(2)}-${r && r.right.toFixed(2)}`; }));
           const secs = await page.$$('.dp.open .dsec');
           for (const s of secs) {
             await s.scrollIntoViewIfNeeded(); await page.waitForTimeout(120);
