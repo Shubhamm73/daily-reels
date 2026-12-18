@@ -1913,6 +1913,12 @@ html,body{overflow-x:clip}
 .qtc cite{display:block;margin-top:6px;font-style:normal;font-size:13.5px;color:var(--xg)}
 .glw{border-bottom:1.5px dotted var(--ac);cursor:help}
 .glb{display:block;margin:4px 0 6px;padding:6px 10px;border-radius:10px;background:#16181c;border:1px solid var(--xl);font:500 13.5px/1.35 var(--xf);color:var(--xt)}
+/* the filter chips wrap onto a second line instead of scrolling sideways, so every chip shows whole (his ask, 18 Dec night) */
+.ffc{flex-wrap:wrap;overflow:visible;gap:8px 6px}
+.ffc button{min-height:32px;padding:0 12px;font-size:13.5px}
+/* the briefing's chapter chips and search's "Also searching" chips wrap too, every chip whole */
+.lchs{flex-wrap:wrap;overflow:visible}
+.sxrel{flex-wrap:wrap;overflow:visible;row-gap:8px}
 /* Calm motion (You, Settings): nothing loops or shimmers; pictures still draw in once */
 html.cm .kw{animation:none!important}
 html.cm .skp i,html.cm .mdh[data-a],html.cm .load i,html.cm .sxsk .sxk i::after{animation:none!important}

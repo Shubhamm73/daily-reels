@@ -470,6 +470,8 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     for (let i = 0; i < L.length; i++) { if (!L[i][1]) l++; if (i >= 2 && L[i][1] && L[i - 1][1] && L[i - 2][1]) r++; if (i >= 1 && L[i - 1][2] && L[i][1]) g++; } return {r, g, l}; });
   if (!pc) problems.push(`finish ${name}: the pacing hook DR_PACE is missing`);
   else if (pc.l >= 2) { if (pc.r) problems.push(`finish ${name}: For you shows three hard-news cards in a row ${pc.r} time(s)`); if (pc.g) problems.push(`finish ${name}: hard news follows a sombre story ${pc.g} time(s)`); }
+  { const fc = await E(() => { const r = document.querySelector('.ffc'); if (!r) return null; const R = r.getBoundingClientRect(); return {over: r.scrollWidth - r.clientWidth, cut: [...r.children].filter(b => { const x = b.getBoundingClientRect(); return x.left < R.left - 1 || x.right > R.right + 1; }).map(b => b.textContent)}; });
+    if (fc && (fc.over > 1 || fc.cut.length)) problems.push(`finish ${name}: the For you chips scroll sideways or cut ${fc.cut.join(', ') || 'a chip'} short`); }
   if (!(await E(() => !!document.querySelector('.feedin .half [data-half]')))) problems.push(`finish ${name}: a story left half-read does not come back under Pick up where you left off`);
   else { await S('pick-up'); await E(() => document.querySelector('.feedin .half [data-half]').click()); await wait(900);
     const hs = await E(() => ({open: (document.querySelector('.dp.open') || {}).dataset?.id || '', y: (document.querySelector('.dp.open .dbody') || {}).scrollTop || 0}));
