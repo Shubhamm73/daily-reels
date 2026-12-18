@@ -26,6 +26,7 @@ const san=p=>{p=p&&typeof p=='object'?p:{};const lg=typeof p.key=='string'&&/\s/
  facts:Array.isArray(p.facts)?p.facts.filter(f=>Array.isArray(f)&&f.length>1).slice(0,3).map(f=>[str(f[0],20),str(String(f[1]??''),24)]):[],
  v:p.v&&typeof p.v=='object'?sv(p.v):null,s:Array.isArray(p.s)?p.s.filter(s=>Array.isArray(s)&&ok(s[1])).slice(0,3).map(s=>[str(s[0],40),s[1]]):[],tp:T[p.tp]?p.tp:undefined,
  dt:typeof SDT!=='undefined'?SDT(p.dt):undefined,mood:str(p.mood,12).toLowerCase().replace(/[^a-z]/g,''),tone:TONES.includes(p.tone)?p.tone:undefined,ty:typeof TY!='undefined'&&TY[p.ty]?p.ty:undefined,hero:p.hero?1:undefined,ic:typeof p.ic=='string'&&/^[a-z]{2,12}$/.test(p.ic)?p.ic:undefined,prop:typeof p.prop=='string'?p.prop.toLowerCase().replace(/[^a-z:,]/g,'').slice(0,24):undefined,art:p.art&&typeof p.art=='object'&&!Array.isArray(p.art)?sv(p.art):undefined,ill:typeof SILL!=='undefined'?SILL(p.ill):undefined,
+ rl:p.rl&&typeof p.rl=='object'&&typeof p.rl.s=='string'&&typeof p.rl.x=='string'&&p.rl.s.trim()&&p.rl.x.trim()?{s:str(p.rl.s,400),x:str(p.rl.x,640)}:undefined,
  ask:p.ask&&typeof p.ask=='object'&&typeof p.ask.q=='string'&&typeof p.ask.a=='string'&&p.ask.q.trim()?{q:str(p.ask.q,160),a:str(p.ask.a,240)}:undefined,
  q:p.q&&Array.isArray(p.q.o)?{q:str(p.q.q,160),o:p.q.o.slice(0,4).map(o=>str(o,80)),a:Math.min(3,Math.max(0,+p.q.a|0)),w:str(p.q.w,200)}:undefined}};
 const clean=d=>{if(!d||typeof d.date!='string'||!/^\d{4}-\d\d-\d\d$/.test(d.date)||!Array.isArray(d.news)||!Array.isArray(d.markets))return null;

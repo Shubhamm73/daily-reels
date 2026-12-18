@@ -639,7 +639,7 @@ def check_format1(D):
 
 # ---------- emphasis: key words, key points and quotes (DATA-SPEC 5.1) ----------
 MARK = re.compile(r'\*([^*\n]+)\*')
-MARK_OK = re.compile(r'^[a-z]+\[\d+\]\.(b|why|take|try|dt\.[dn]\.p|dt\.[dw]\.pts\[\d+\])$')
+MARK_OK = re.compile(r'^[a-z]+\[\d+\]\.(b|rl\.[sx]|why|take|try|dt\.[dn]\.p|dt\.[dw]\.pts\[\d+\])$')
 
 
 def check_emphasis(D):
@@ -1938,6 +1938,7 @@ def check(path, raw=None):
     check_picture(D)
     check_go(D)
     check_timeless(D)
+    check_levels(D)
     return D
 
 
@@ -2017,7 +2018,7 @@ TIMELESS_FROM = '2026-12-19'
 TIMELESS_COUNT = (7, 10)
 TIMELESS_TOPICS = ('hist', 'how', 'big', 'story', 'nature', 'words')
 TL_MIN_TOPICS = 4
-TL_FIELDS = {'key', 'tp', 'sh', 't', 'hook', 'b', 'take', 'see', 's', 'go', 'ask', 'v'}
+TL_FIELDS = {'key', 'tp', 'sh', 't', 'hook', 'b', 'take', 'see', 's', 'go', 'ask', 'v', 'rl'}
 TL_LIMITS = {'sh': (3, 16), 't': (12, 89), 'hook': (40, 109), 'b': (160, 379), 'take': (20, 150), 'ask.q': (15, 150), 'ask.a': (15, 200)}
 LIBRARY = os.path.join(ROOT, 'lib', 'timeless.json')
 KEY_RX = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -2156,6 +2157,85 @@ def check_timeless(D):
         D.bad('day', 'no ask card: at least one timeless card asks a question first, with the answer behind Show me')
 
 
+# ---------- reading levels: Simple, Standard and Expert on every card (Shubham, 18 Dec) ----------
+# DATA-SPEC 3.3, QUALITY-RULES 4d, DAILY-EDITION "Reading levels". From RL_FROM every news, markets, world, lessons
+# and timeless card has rl {s, x}: s tells b simply, x tells it in expert depth. Standard is b. Poems have none.
+RL_FROM = '2026-12-19'
+RL_KINDS = ('news', 'markets', 'world', 'lessons', 'timeless')
+RL_S = (100, 320)
+RL_X = (220, 600)
+RL_S_OVER_B = 40       # s is at most this many characters longer than b
+RL_X_OVER_B = 40       # x is at least this many characters longer than b
+RL_S_WORDS = (16, 24)  # s: at most 16 words a sentence on average, and no sentence over 24
+
+
+def level_problems(kind, c):
+    """the rules a card's rl meets, in a day file or in the library; a list of (field, problem)"""
+    out = []
+    rl, b = c.get('rl'), c.get('b')
+    if not isinstance(b, str) or not b.strip():
+        return out
+    if not isinstance(rl, dict) or set(rl) != {'s', 'x'} or not all(isinstance(rl[k], str) and rl[k].strip() for k in 'sx'):
+        return [('rl', 'rl must be {"s": the simple telling, "x": the expert telling} (DATA-SPEC 3.3)')]
+    pb = _plain(b)
+    for k, (lo, hi), name in (('s', RL_S, 'simple'), ('x', RL_X, 'expert')):
+        t = rl[k]
+        n = len(_plain(t))
+        if not lo <= n <= hi:
+            out.append((f'rl.{k}', f'the {name} telling is {n} characters; {lo} to {hi}'))
+        if _plain(t).strip() == pb.strip():
+            out.append((f'rl.{k}', f'the {name} telling is b word for word; tell it {name}'))
+        ms = [m.strip().lower() for m in MARK.findall(t)]
+        if not 1 <= len(ms) <= 2:
+            out.append((f'rl.{k}', f'the {name} telling marks {len(ms)} key phrases; mark 1 or 2 with *stars* (DATA-SPEC 5.1)'))
+        if t.count('*') % 2:
+            out.append((f'rl.{k}', 'an unpaired * (DATA-SPEC 5.1)'))
+        bm = {m.strip().lower() for m in MARK.findall(b)}
+        if bm and not bm & set(ms):
+            out.append((f'rl.{k}', f'the {name} telling keeps the key phrase that b marks ({", ".join(sorted(bm))}), marked the same way'))
+    ns, nx = len(_plain(rl['s'])), len(_plain(rl['x']))
+    if ns > len(pb) + RL_S_OVER_B:
+        out.append(('rl.s', f'the simple telling is {ns - len(pb)} characters longer than b; at most {RL_S_OVER_B} longer'))
+    if nx < len(pb) + RL_X_OVER_B:
+        out.append(('rl.x', f'the expert telling is {nx} characters against {len(pb)} in b; it goes deeper, at least {RL_X_OVER_B} longer than b'))
+    ss = face_sents(_plain(rl['s']))
+    wc = [len(re.findall(r"[\w'’-]+", x)) for x in ss] or [0]
+    if sum(wc) / len(wc) > RL_S_WORDS[0]:
+        out.append(('rl.s', f'the simple telling averages {sum(wc) / len(wc):.0f} words a sentence; at most {RL_S_WORDS[0]}'))
+    if max(wc) > RL_S_WORDS[1]:
+        out.append(('rl.s', f'a sentence of the simple telling has {max(wc)} words; at most {RL_S_WORDS[1]}'))
+    extra = sorted(_nums(rl['s']) - _nums(b))
+    if extra:
+        out.append(('rl.s', f'the simple telling has figures b does not ({", ".join(extra)}); simpler means fewer figures, never new ones'))
+    # each fact in one place: s and x stand in for b, so they share nothing with the card's other parts
+    others = [(n, t) for n, t in places_of(kind, c) if n != 'b']
+    for k in 'sx':
+        for n in sorted(_nums(rl[k])):
+            hit = next((nm for nm, t in others if n in _nums(t)), None)
+            if hit:
+                out.append((f'rl.{k}', f'number {n} is also in {hit}; say it in one place (DATA-SPEC 5.2)'))
+        for g in sorted(_grams(rl[k])):
+            hit = next((nm for nm, t in others if nm not in CHARTS and g in _grams(t)), None)
+            if hit:
+                out.append((f'rl.{k}', f'the words "{g}" are also in {hit}; say it in one place (DATA-SPEC 5.2)'))
+    return out
+
+
+def check_levels(D):
+    d = D.d
+    if str(d.get('date', '')) < RL_FROM:
+        return
+    for kind, i, c in all_cards(d):
+        if kind not in RL_KINDS:
+            continue
+        w = where(kind, i, c)
+        if c.get('rl') is None and isinstance(c.get('b'), str) and c['b'].strip():
+            D.bad(w, 'rl is missing: a simple and an expert telling of b, {"s": ..., "x": ...} (DATA-SPEC 3.3)')
+            continue
+        for f, p in level_problems(kind, c):
+            D.bad(w, f'{f}: {p}')
+
+
 def list_keys():
     """every key a card's go may point at: python3 scripts/check_day.py --keys"""
     for e in sorted(history_entries(), key=lambda e: (str(e.get('d')), str(e.get('k')))):
@@ -2178,7 +2258,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM')
 
 
 def apply_rules_as_of(day):

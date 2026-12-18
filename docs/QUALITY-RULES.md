@@ -113,6 +113,20 @@ library. `scripts/check_library.py` holds the library to the same rules, at leas
 claim matches its sources and whether a legend or disputed origin is called disputed. The reviewer scores that
 under story (section 12), and the writer checks it by hand.
 
+## 4d. Simple, Standard and Expert on every card (from 19 Dec) **[checked]**
+
+Shubham, 18 Dec: every card, news included, can be read at three depths, with a default under You. Standard is
+`b`; `rl.s` tells it simply and `rl.x` in expert depth (DATA-SPEC 3.3). A good simple telling is what you would say
+to a curious 14-year-old: the same point, the one idea they need, no new figures. A good expert telling is what a
+specialist would add: the mechanism, the right terms, the number that matters, what to watch, every claim on the
+card's sources. The checker refuses a news, markets, world, lessons or timeless card without `rl`; a telling outside
+its length (simple 100 to 320 and at most 40 longer than `b`, expert 220 to 600 and at least 40 longer than `b`), a
+telling that is `b` word for word, one that drops or unstars `b`'s key phrase, a simple telling with long sentences
+(over 16 words on average, or one over 24) or a figure `b` lacks, and a number or four-word run in either telling
+that also sits in another part of the card. The starter library meets the same rules. What it cannot judge: whether
+the simple telling keeps the point and stays right, and whether the expert telling adds real, sourced depth. The
+reviewer scores that under depth and story (section 12).
+
 ## 5. Charts and numbers
 
 - Readable at a glance on a phone: one idea per chart, 2 to 6 bars, labels that fit. **[checked]**

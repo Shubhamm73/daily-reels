@@ -4,7 +4,8 @@
   python3 scripts/check_library.py          every card meets the timeless card rules; keys and ideas are unique
   python3 scripts/check_library.py --live   also opens every source page (GitHub Actions: workflow "Library sources")
 
-Each card follows the same rules as a day's timeless cards (check_day.timeless_card_problems). A card's `go` is
+Each card follows the same rules as a day's timeless cards (check_day.timeless_card_problems), reading levels
+included (check_day.level_problems, DATA-SPEC 3.3). A card's `go` is
 optional here; when given, every `to` is another library card, a card on a published day or a built-in lesson.
 The topics stay balanced: each timeless topic has at least LIB_MIN_SHARE of the cards. Standard library only.
 """
@@ -28,6 +29,8 @@ def problems():
         w = f'cards[{i}] {c.get("key", "?")}'
         for p in C.timeless_card_problems(c):
             out.append(f'{w}: {p}')
+        for f, p in C.level_problems('timeless', c):
+            out.append(f'{w}: {f}: {p}')
         k = c.get('key')
         if k in keys:
             out.append(f'{w}: key {k!r} is also cards[{keys[k]}]')

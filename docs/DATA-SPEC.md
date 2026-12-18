@@ -56,6 +56,7 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 | `links` | `[{to, r <90, an:1 if it is our analysis}]`; every `to` is a key in this day; each news card links to at least one card |
 | `s` | sources `[[name, https url], ...]` from pages actually read that day |
 | `go` | from 19 Dec, checked (section 3.1): 2 or 3 onward ideas `[{to, w}]`; `to` a key today, on an earlier day or of a built-in lesson, at least one beyond today; `w` 20 to 80 characters, what the reader finds there |
+| `rl` | from 19 Dec, checked (section 3.3): on news, markets, world, lessons and timeless cards, `{s, x}`: `b` told simply and told in expert depth |
 | `see` | from 19 Dec, checked (section 6.7): one plain sentence, 40 to 110 characters, drawn on the picture: what the picture shows and what that means for this card. No digits, no question, not the headline again |
 
 Only the fields named in this spec reach the screen: the app keeps the card fields listed in `scripts/vocab.json`
@@ -119,6 +120,7 @@ keeps going with timeless cards the reader hasn't read (earlier days' first, the
 | `s` | 1 to 3 sources `[name, https address]`, no cache copies, none twice. Every claim is on these pages |
 | `ask` | optional `{q, a}`: a question (15 to 150 characters, ends with ?) shown on the card, and its answer (15 to 200) behind a "Show me" button. Not word for word in `b`. At least one card a day has `ask` |
 | `go` | in a day file, 2 or 3 onward ideas as in section 3.1 (library cards may leave it out) |
+| `rl` | required, as in section 3.3: the simple and the expert telling of `b` |
 
 No other field. A day's timeless cards cover at least 4 of the 6 topics and never put two of one topic next to
 each other. History, word origins and famous stories carry myths: a claim that is disputed is called disputed.
@@ -128,6 +130,29 @@ The starter library `lib/timeless.json` (`{"v": 1, "cards": [...]}`) holds at le
 with at least 10 percent of them in each topic and at least 10 percent with `ask`. `python3 scripts/check_library.py`
 checks it and `--live` opens every source; both run on GitHub (Checks, and "Library sources" when lib/ changes).
 Adding to the library is an upgrade (AGENTS.md); a library card is never removed once published.
+
+### 3.3 Reading levels: `rl` (from 19 Dec, checked)
+
+Shubham, 18 Dec: Simple, Standard and Expert on every card, news included, with a default. Standard is `b` itself;
+`rl` carries the other two, written by the daily run from the same sources (the app never makes them up):
+
+```json
+"rl": {"s": "In one day, drones hit oil ships in three places near the Gulf ... Most carried *crude oil*.",
+       "x": "Strikes landed off Fujairah, near Basra and well out to sea ... Most hulls were laden with *crude oil*. The spread matters more than the count: ..."}
+```
+
+| Part | Rule |
+|---|---|
+| `s` Simple | 100 to 320 characters, at most 40 longer than `b`. Everyday words, short sentences: at most 16 words a sentence on average and none over 24. Explains the one idea a newcomer needs. No figure that `b` does not have; fewer is better |
+| `x` Expert | 220 to 600 characters, at least 40 longer than `b`. The mechanism, the right terms, the numbers that matter and what an expert watches next. Every claim is on the card's own sources (`s`, or `dt.s`) |
+| both | Not `b` word for word. Each marks 1 or 2 `*key phrases*`, and keeps the phrase that `b` marks, starred the same way. Each fact in one place (section 5.2): a number or a run of four words in `s` or `x` is in no other part of the card except `b` |
+
+- Required from 19 Dec on every news, markets, world, lessons and timeless card that has `b`, and on every card in
+  the starter library. Poems have none. Cards before 19 Dec and the built-in lessons have none: they read as
+  Standard and show no switch.
+- On screen: a three-way switch (Simple, Standard, Expert) under the headline on the card's page swaps `b` in place;
+  the card in a list shows the first sentence of the chosen telling. The default level is under You, Settings, and a
+  choice made on one card is kept for that card (src/js/15v-levels.js, 24v-levels.js).
 
 ## 4. Fields by kind
 
@@ -244,7 +269,7 @@ typeface does not change.
 | Short quotation inside the text | curly quotes: `“all is well, Ma”` (6 to 240 characters inside) | italic, set apart |
 | Pull quote | `qt`: `{"q": the exact words, "by": who said them}` (optional) | a set-apart block with a large quote mark and the speaker underneath, on the story page; poems' lines use the same look |
 
-- **Every card's `b` marks 1 or 2 key words or phrases** with stars. Stars may also go in `why`, `take`,
+- **Every card's `b` marks 1 or 2 key words or phrases** with stars. Stars may also go in `rl.s`, `rl.x` (each as `b`, section 3.3), `why`, `take`,
   `try`, `dt.d.p`, `dt.n.p` and the `dt.d` / `dt.w` points; nowhere else (never in `t`, `sh`, `hook`,
   `facts`, `lines`, sources or links). At most 2 per field; each 1 to 8 words, at most 60 characters,
   no space just inside a star. Mark the words a reader should remember: the decision, the thing that

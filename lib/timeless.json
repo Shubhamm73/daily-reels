@@ -9,6 +9,10 @@
    "t": "Lloyd’s of London began as a coffee house",
    "hook": "The world’s best-known insurance market started with ship owners swapping news over coffee.",
    "b": "In the late 1680s Edward Lloyd ran a coffee house in London where merchants and captains met for *shipping news*. People there began to share the risk of voyages, each signing for a part of it. The market moved to the Royal Exchange in 1774 but kept his name.",
+   "rl": {
+    "s": "In the late 1680s, Edward Lloyd ran a London coffee house. Ship owners and captains went there for *shipping news*. People began to share the risk of a voyage, each taking a small part. If a ship sank, no one lost everything. The market still carries his name.",
+    "x": "Lloyd’s was never one insurer. Merchants at the coffee house wrote their names under the terms of a voyage, each accepting a fixed share, which is where the word underwriter comes from. *Shipping news* priced the risk: Lloyd’s List, first printed in 1734, turned gossip into a published record. Today Lloyd’s is still a market of syndicates rather than a company, backed by members who take on the risk."
+   },
    "take": "Insurance began as strangers sharing one risk in small parts.",
    "see": "Many people each take a small part of one big risk, so no one is ruined by a lost ship.",
    "s": [
@@ -29,6 +33,10 @@
    "t": "The first written rules for calculating with zero",
    "hook": "Zero as a number you can add and subtract, not just an empty place, was written down in India.",
    "b": "In 628 CE the astronomer *Brahmagupta* set out rules for zero: a number plus zero stays the same, a number minus itself is zero, and zero times any number is zero. His one slip was dividing by zero, which he said gives zero.",
+   "rl": {
+    "s": "Long ago, people used zero only as an empty place in a number. *Brahmagupta*, an Indian astronomer, treated it as a real number. He wrote rules for adding, taking away and multiplying with zero. He got one rule wrong: he said zero divided by zero is zero.",
+    "x": "In the Brahmasphutasiddhanta of 628 CE, *Brahmagupta* also gave rules for negative numbers, which he called debts, beside positive fortunes: a debt minus zero is a debt, and a debt times a debt is a fortune. These are the sign rules taught in schools today. Modern maths leaves division by zero undefined, because no value makes the arithmetic consistent."
+   },
    "take": "Zero became a number once someone wrote down how it behaves.",
    "see": "Zero stops being an empty seat and becomes a number with rules of its own.",
    "s": [
@@ -49,6 +57,10 @@
    "t": "Pāṇini described all of Sanskrit in short rules called sutras",
    "hook": "More than two thousand years ago one scholar described a whole language in under four thousand rules.",
    "b": "Pāṇini’s *Aṣṭādhyāyī*, from around the fourth century BCE, has nearly 4,000 sutras. Each is a few syllables long and works a little like a line of code: rules call other rules, and short markers switch rules on. Linguists still study it as an early formal grammar.",
+   "rl": {
+    "s": "Pāṇini was a scholar of Sanskrit. His book, the *Aṣṭādhyāyī*, explains how the language works in short rules. Each rule is tiny. Rules point to other rules, like steps in a computer program. Experts on language still study it today.",
+    "x": "The *Aṣṭādhyāyī* is a generative grammar: start from roots and endings, apply ordered rules, and you derive correct words. It uses metarules to settle conflicts, such as a later rule winning over an earlier one, and markers called anubandhas that tag elements for special treatment. The Backus–Naur notation used to define programming languages has been compared to it, and some have called it Pāṇini–Backus form."
+   },
    "take": "A whole language can be packed into short, precise rules.",
    "see": "Short rules call other rules, so a few thousand lines can build every word.",
    "s": [
@@ -69,6 +81,10 @@
    "t": "Gutenberg’s press made books cheap enough to spread ideas",
    "hook": "Before movable type, copying one book by hand could keep a scribe busy for months.",
    "b": "Around 1440 Johannes Gutenberg combined *movable metal type*, oil-based ink and a screw press. A page could now be printed in hundreds of copies. By 1500 presses were running in hundreds of European towns and had printed millions of books.",
+   "rl": {
+    "s": "Before printing, books were copied by hand, so they were rare. Gutenberg used *movable metal type*: small letters you could set, print and reuse. With good ink and a press, one page could be printed again and again. Books became cheaper and ideas spread fast.",
+    "x": "The key step was a hand mould that cast many identical letters from a matrix, so type could be made in bulk. With *movable metal type*, an oil-based ink that stuck to metal and a press adapted from wine and paper presses, Gutenberg printed his Bible in the 1450s, about 180 copies. Books printed before 1501 are called incunabula, and historians link the print boom to the Reformation and the spread of science."
+   },
    "take": "When copying gets cheap, ideas spread faster than anyone can control.",
    "see": "One set of metal letters prints page after page, so a book stops being rare.",
    "s": [
@@ -89,6 +105,10 @@
    "t": "Railways are why clocks across a country show the same time",
    "hook": "Before trains, every town set its clocks by its own noon, a few minutes apart from the next town.",
    "b": "Local sun time differed from town to town, which made train timetables a mess. British railways adopted *railway time*, set by Greenwich, from the 1840s. In 1883 North American railroads agreed on time zones, and countries later wrote standard time into law.",
+   "rl": {
+    "s": "Each town once set its clock by its own sun, so clocks did not agree. That made train timetables confusing. British railways chose one clock for all stations, called *railway time*. Later, countries split the world into time zones.",
+    "x": "Local mean time changes by four minutes for every degree of longitude, so Bristol ran about ten minutes behind London. The Great Western Railway moved to London time in 1840, and the telegraph carried Greenwich signals to stations; *railway time* became the norm before the law caught up. The 1884 International Meridian Conference then made Greenwich the prime meridian."
+   },
    "take": "Shared timetables forced a shared clock.",
    "see": "Each town’s own noon gives way to one clock for a whole zone.",
    "s": [
@@ -109,6 +129,10 @@
    "t": "The digits you write every day were invented in India",
    "hook": "Europe called them Arabic numerals, but the ten digits and place value began in India.",
    "b": "Indian mathematicians wrote numbers with *place value* and a sign for zero by about the sixth century. Scholars in Baghdad, al-Khwarizmi among them, spread the system, and Fibonacci brought it to Europe in his Liber Abaci of 1202. Roman numerals had no zero and made sums slow.",
+   "rl": {
+    "s": "The ten digits we use began in India. A digit’s *place value* tells you its worth: in a two-digit number, the left digit counts tens. Zero holds an empty place. Traders and scholars carried the idea west, and it made sums much easier than Roman numbers.",
+    "x": "*Place value* means one symbol’s worth depends on its column, a base-ten positional system, and zero is what lets columns stay empty. Al-Khwarizmi’s book on Indian numerals, translated into Latin, gave Europe the word algorithm from his name. Europe was slow to switch: Florence banned the new digits in account books in 1299, fearing they were easy to forge."
+   },
    "take": "A good notation can make hard sums easy.",
    "see": "Ten symbols and their place in a row can write any number at all.",
    "s": [
@@ -129,6 +153,10 @@
    "t": "The first postage stamp made the sender pay, not the receiver",
    "hook": "Before 1840, letters in Britain were usually paid for by the person who received them.",
    "b": "Rowland Hill argued that a cheap flat rate, paid in advance, would bring more letters and less fraud. The *Penny Black*, issued in May 1840, let anyone send a letter anywhere in Britain for one penny. The number of letters more than doubled within a year.",
+   "rl": {
+    "s": "Sending a letter in Britain once cost more the further it went, and the person receiving it often paid. Rowland Hill said one low price, paid first, would be better. The *Penny Black* stamp made that real. People started sending many more letters.",
+    "x": "Before reform, charges rose with distance and sheets of paper, and many receivers refused to pay. Hill’s 1837 pamphlet Post Office Reform showed that carrying a letter cost little and handling the money cost most. The *Penny Black* paid in advance with a gummed label, and its black ink let red cancels be removed, so it was swapped for the Penny Red in 1841."
+   },
    "take": "Make the right thing cheap and simple, and people do more of it.",
    "see": "A flat price paid up front replaces a fee that changed with every mile.",
    "s": [
@@ -149,6 +177,10 @@
    "t": "Why keyboards start with the letters Q W E R T Y",
    "hook": "The letter layout on your phone was designed for a typewriter in the eighteen seventies.",
    "b": "Christopher Latham Sholes and his partners arranged the keys of the typewriter Remington sold from 1874 in the layout now called *QWERTY*. A common story says it slowed typists to stop jams; historians dispute that. Once typists had learned it, the layout stuck.",
+   "rl": {
+    "s": "The *QWERTY* layout comes from a typewriter sold from 1874. Some say it was made to slow typists down. Historians are not sure that is true. What is sure: once people learned it, nobody wanted to switch.",
+    "x": "Sholes rearranged keys over several years; one account ties the order to type bars jamming, another to telegraph operators taking Morse. Economists such as Paul David use *QWERTY* to explain path dependence, where early choices lock in. Others argue the evidence for faster rivals like the Dvorak layout is weak, so the lock-in story is itself debated."
+   },
    "take": "An early standard can outlive the reason it was chosen.",
    "see": "Once millions learn one layout, switching costs more than living with its flaws.",
    "s": [
@@ -165,6 +197,10 @@
    "t": "Why some countries skipped days to fix the calendar",
    "hook": "In October 1582 people in parts of Europe went to bed on the fourth and woke up on the fifteenth.",
    "b": "The Julian calendar ran about eleven minutes a year longer than the Sun’s year, so Easter drifted. Pope Gregory XIII’s reform dropped ten days and changed the *leap year rule*: a century year is a leap year only if it divides by 400. Britain switched in 1752 and dropped eleven days.",
+   "rl": {
+    "s": "The old calendar was a tiny bit too long each year. Over many years, the dates slipped. A new calendar then removed ten days. It also changed the *leap year rule*, so the slip would stop. Britain changed later.",
+    "x": "The Julian year was 365.25 days against a solar year near 365.2422, a drift of about one day every 128 years. The Gregorian *leap year rule* drops three leap days every 400 years, leaving an error of about one day in 3,000 years. Adoption was political: Catholic states moved first, Protestant ones later, and Greece only in 1923, so historians mark old style and new style dates."
+   },
    "take": "Small errors add up over centuries until they have to be fixed at once.",
    "see": "A few extra minutes each year add up to days, which then must be cut at once.",
    "s": [
@@ -185,6 +221,10 @@
    "t": "Indus Valley cities had covered drains along their streets",
    "hook": "Long before Rome, towns like Mohenjo-daro ran baked-brick drains under their streets.",
    "b": "Cities of the *Indus Valley Civilisation*, at their height from about 2600 to 1900 BCE, were laid out on grids. Many houses had bathing areas linked to covered street drains of fired brick, with places to clear blockages. Few cities anywhere matched this for a long time.",
+   "rl": {
+    "s": "The *Indus Valley Civilisation* built big, planned cities. Streets ran in straight lines. Many homes had a place to wash, joined to covered drains under the street. Workers could open them to clear blockages. Few cities were this clean for a very long time.",
+    "x": "Cities of the *Indus Valley Civilisation*, such as Mohenjo-daro and Harappa, used standard brick proportions of roughly 1:2:4 across a vast area, a sign of shared planning. Drains sloped to carry water, and soak pits let solids settle before water flowed on. Mohenjo-daro also had the Great Bath and many wells, though its script is still undeciphered, so we know the plumbing better than the people."
+   },
    "take": "Clean water and drains are among the oldest signs of a well-run city.",
    "see": "Every house drain joins a covered street drain, so waste is carried out of the city.",
    "s": [
@@ -205,6 +245,10 @@
    "t": "The Library of Alexandria faded slowly rather than burning in one night",
    "hook": "The famous library is remembered for one great fire, but its decline took centuries.",
    "b": "Built under the Ptolemies in the third century BCE, the library gathered scrolls from across the Mediterranean. Julius Caesar’s fire in 48 BCE may have damaged part of it, but the real decline came from *lost funding* and purges of scholars over the centuries that followed.",
+   "rl": {
+    "s": "The great library in ancient Egypt was huge and famous. Many believe one fire destroyed it. The truth is slower. A fire may have hurt part of it, but *lost funding* and scholars being forced out over many years did most of the damage.",
+    "x": "The library sat inside the Mouseion, a research institute where scholars like Eratosthenes worked. Under Ptolemy VIII, around 145 BCE, scholars were expelled, and Roman rule cut royal support. *Lost funding* left fewer copyists, and papyrus rots unless it is recopied. Later stories of a final burning by a caliph are widely seen by historians as legend."
+   },
    "take": "Knowledge is lost less often by disaster than by neglect.",
    "see": "Money and scholars slip away year by year until little is left on the shelves.",
    "s": [
@@ -221,6 +265,10 @@
    "t": "Emperor Ashoka carved his rules on rocks for everyone to read",
    "hook": "After a bloody war, an emperor had his promises cut into stone across his empire.",
    "b": "After conquering Kalinga around 261 BCE, Ashoka of the Maurya empire turned to Buddhism. His *edicts*, carved on rocks and pillars from Afghanistan to Karnataka, urged kindness to animals, respect for all faiths and care for travellers. They are among the oldest readable writing in India.",
+   "rl": {
+    "s": "Ashoka ruled a big empire in ancient India. After a cruel war at Kalinga, he changed. He had his *edicts* cut into rocks and pillars. They asked people to be kind, to respect all religions and to treat animals well.",
+    "x": "The *edicts* are mostly in Prakrit in the Brahmi script, with Greek and Aramaic versions in the northwest, so different subjects could read them. Rock Edict XIII records Ashoka’s regret over the Kalinga dead. James Prinsep deciphered Brahmi in 1837, which let historians read them again. The lion capital from the pillar at Sarnath is now India’s national emblem."
+   },
    "take": "Rules written where everyone can read them are harder to quietly break.",
    "see": "Promises cut into stone by the roadside can be read by anyone who passes.",
    "s": [
@@ -241,6 +289,10 @@
    "t": "Double-entry bookkeeping made mistakes show up by themselves",
    "hook": "Merchants in Italy found that writing each sum down twice catches errors on its own.",
    "b": "In *double-entry bookkeeping* every transaction is written twice, as a debit in one account and a credit in another, so the books must balance. Italian merchants used it by the fourteenth century, and Luca Pacioli described it in print in 1494. Company accounts still work this way.",
+   "rl": {
+    "s": "In *double-entry bookkeeping*, every deal is written down twice. One entry shows where money comes from, the other where it goes. The two sides must match. If they don’t, you know there is a mistake. Businesses still keep their books this way.",
+    "x": "*Double-entry bookkeeping* rests on an identity: assets equal liabilities plus equity, so every entry has equal debits and credits. A trial balance tests the books, though it cannot catch an error made the same way on both sides. Pacioli’s Summa de arithmetica spread the Venetian method; Goethe later called it one of the finest inventions of the human mind."
+   },
    "take": "Record each change from both sides, and errors reveal themselves.",
    "see": "Every sum lands on both sides of the book, so a mismatch points to a mistake.",
    "s": [
@@ -261,6 +313,10 @@
    "t": "A smelly summer gave London its sewers",
    "hook": "In the hot summer of 1858 the Thames smelled so bad that Parliament finally paid for sewers.",
    "b": "London’s waste flowed straight into the Thames. During the *Great Stink* of 1858 the smell reached Parliament, and within weeks it approved Joseph Bazalgette’s plan for sewers that caught waste before the river. The system also helped end London’s cholera outbreaks.",
+   "rl": {
+    "s": "Waste from London’s homes went straight into the River Thames. In a hot summer, the smell became terrible. Lawmakers could smell it too, so they acted fast. This was the *Great Stink*. Joseph Bazalgette then built sewers that took waste away.",
+    "x": "Bazalgette built interceptor sewers running parallel to the river that carried waste east to outfalls downstream, and the Victoria Embankment hides one. He sized pipes for double the expected flow, which is part of why they lasted. Before the *Great Stink*, John Snow had traced cholera to a water pump in 1854, but many still blamed bad air; the sewers helped either way."
+   },
    "take": "Problems that leaders can smell for themselves get fixed faster.",
    "see": "Pipes catch the waste before the river does and carry it away from the city.",
    "s": [
@@ -281,6 +337,10 @@
    "t": "India’s hundi let traders move money without carrying it",
    "hook": "Long before modern banks, Indian merchants sent money across the land on a slip of paper.",
    "b": "A *hundi* was a written order from one trader to another to pay a sum, used across India for centuries. A merchant could pay in one city and a partner far away would pay out. Trust and reputation kept the system honest, and informal versions are still used.",
+   "rl": {
+    "s": "A *hundi* was a note one trader wrote to another, asking them to pay someone. You paid money in one city. A partner in another city paid it out. Nobody had to carry coins. It worked because traders trusted each other.",
+    "x": "A *hundi* worked like a bill of exchange: a darshani hundi paid on sight, a muddati hundi after a set term, so it also served as credit. Merchant families such as the Marwaris and Chettiars ran networks of agents. Colonial law later taxed and regulated them. Hawala, an informal system run on the same trust, still moves money today and is watched closely by regulators."
+   },
    "take": "Money can travel as a promise when people trust each other.",
    "see": "A slip of paper travels between cities while the coins stay where they are.",
    "s": [
@@ -297,6 +357,10 @@
    "t": "Magna Carta put the king under the law",
    "hook": "In 1215 rebel barons made King John agree that even a king must follow the law.",
    "b": "The charter sealed at Runnymede promised that no free man would be imprisoned except by the *lawful judgement* of his peers or the law of the land. The Pope annulled it within months, but later versions became a lasting symbol of limits on power.",
+   "rl": {
+    "s": "Angry nobles forced King John to agree to Magna Carta. It said the king could not jail free men without a *lawful judgement*. The Pope cancelled it soon after. But later versions kept coming back, and it became a symbol of fair rule.",
+    "x": "Most clauses dealt with baronial grievances such as feudal fees and forests, not rights for everyone. Reissued in 1216, 1217 and 1225, it entered English statute, and its promise of *lawful judgement* still stands in English law. In the seventeenth century Edward Coke used it against royal power, and American colonists later cited it, which shows its afterlife grew larger than its text."
+   },
    "take": "A promise of limits can matter long after it is first broken.",
    "see": "The ruler sits under the law instead of above it.",
    "s": [
@@ -313,6 +377,10 @@
    "t": "The Rosetta Stone let scholars read hieroglyphs again",
    "hook": "One stone carried the same decree in three scripts, and that cracked a lost writing system.",
    "b": "Found by French soldiers in 1799, the stone repeats a decree of 196 BCE in hieroglyphs, demotic and Greek. Scholars could read the Greek, and in 1822 *Jean-François Champollion* showed that hieroglyphs mix signs for sounds with signs for ideas.",
+   "rl": {
+    "s": "The Rosetta Stone has one message written three ways. One of them is Greek, which scholars could read. By comparing them, *Jean-François Champollion* worked out how Egyptian hieroglyphs work. Some signs stand for sounds, and some for ideas.",
+    "x": "Thomas Young had already linked royal cartouches to names like Ptolemy. *Jean-François Champollion* went further, using his Coptic, the late form of Egyptian, to match signs to sounds and showing the script mixes phonetic signs with determinatives that mark meaning. The decree came from priests at Memphis. The stone passed to Britain under the 1801 treaty and sits in the British Museum."
+   },
    "take": "A language you know can unlock one you don’t.",
    "see": "The same message in a known script works as a key to the unknown one.",
    "s": [
@@ -333,6 +401,10 @@
    "t": "Nalanda drew students from across Asia for centuries",
    "hook": "For about seven centuries, a Buddhist university in Bihar drew scholars from China, Korea and Tibet.",
    "b": "*Nalanda*, near today’s Rajgir, flourished from the fifth century CE. Its library and teachers drew travellers such as the Chinese monk Xuanzang, who studied there in the seventh century. It declined after attacks around 1200 CE, and its ruins are now a World Heritage Site.",
+   "rl": {
+    "s": "*Nalanda* was a great Buddhist university in Bihar. It had a big library and many teachers. Students came from China, Korea and Tibet. It lasted about seven hundred years. Its ruins are now protected for the world.",
+    "x": "*Nalanda* was a mahavihara, a monastic university, supported by the Gupta and later Pala kings. Xuanzang described entrance tests at the gate and a large community of monks, and took hundreds of texts back to China. Teaching covered Buddhist philosophy, logic, grammar and medicine. A new Nalanda University opened nearby in 2014, inspired by the old one."
+   },
    "take": "Great places of learning draw people from far beyond their borders.",
    "see": "Scholars from many lands meet at one library and carry its ideas home.",
    "s": [
@@ -353,6 +425,10 @@
    "t": "Paper money was first used in China",
    "hook": "Merchants in Song dynasty China grew tired of carrying heavy strings of iron coins.",
    "b": "In Sichuan in the eleventh century, merchants issued deposit notes called *jiaozi*, and the Song government soon took over printing them. Notes were far lighter than coins, but printing too many led to inflation, a lesson later rulers had to learn again.",
+   "rl": {
+    "s": "Iron coins in China were heavy to carry. So merchants gave out paper notes called *jiaozi* instead. The government later printed them itself. Paper was easier to use. But when too many notes were printed, prices went up.",
+    "x": "Sichuan used iron coins, worth little by weight, which is why paper made sense there first. Sixteen merchant houses issued *jiaozi* against deposits; after some failed, the state set up a note office in 1023. Notes had issue limits and fixed terms at first. Later dynasties dropped the backing, and the Yuan and early Ming over-issued, a textbook case of money losing value."
+   },
    "take": "Money is a promise, and printing too much of it weakens the promise.",
    "see": "Light paper notes stand in for heavy coins, until too many are printed.",
    "s": [
@@ -369,6 +445,10 @@
    "t": "After the war, the world tied its money to the dollar",
    "hook": "In 1944, delegates from forty-four countries met at a New Hampshire hotel to plan postwar money.",
    "b": "The *Bretton Woods* system fixed currencies to the US dollar, and the dollar to gold at 35 dollars an ounce. It also created the IMF and the World Bank. The gold link ended in 1971, when the United States stopped swapping dollars for gold.",
+   "rl": {
+    "s": "After World War Two, countries agreed on *Bretton Woods*. Each currency was tied to the US dollar. The dollar itself could be swapped for gold. This kept money values steady. In 1971 the US ended the gold link.",
+    "x": "Under *Bretton Woods*, currencies held pegs within narrow bands, and the IMF lent to countries short of reserves. The design held a flaw, the Triffin dilemma: the world needed more dollars, but more dollars abroad made the gold promise less believable. When Nixon closed the gold window, floating rates followed by 1973, and money became fiat, backed by trust in governments."
+   },
    "take": "Fixed exchange rates last only while the anchor can keep its promise.",
    "see": "Currencies hang on the dollar, and the dollar hangs on gold, until that link breaks.",
    "s": [
@@ -385,6 +465,10 @@
    "t": "New seeds helped India feed itself within a few years",
    "hook": "In the mid-1960s India relied on wheat shipments; a few years later its harvests had jumped.",
    "b": "High-yield wheat from Norman Borlaug’s work in Mexico, plus irrigation and fertiliser, raised Punjab’s harvests fast, and M. S. Swaminathan helped bring the seeds to India. The *Green Revolution* ended famine fears, but later brought falling water tables and tired soil.",
+   "rl": {
+    "s": "In the 1960s, India needed to buy wheat from abroad. Then farmers in Punjab used new seeds that grew much more grain, with water and fertiliser. This was the *Green Revolution*. Food grew fast, but the land and water later paid a price.",
+    "x": "The dwarf wheat varieties put energy into grain rather than stalks, so they did not fall over with heavy fertiliser. They paid off only with assured water, which is why canal and tube-well Punjab gained first and dry regions far less. Free power for pumps later deepened the *Green Revolution*’s costs: groundwater falling year on year and a rice-wheat cycle that tires the soil."
+   },
    "take": "A big gain often brings a slower cost that shows up later.",
    "see": "Bigger harvests come with deeper wells: a gain and a cost growing together.",
    "s": [
@@ -405,6 +489,10 @@
    "t": "Why ships pay extra to sail near a war zone",
    "hook": "When fighting breaks out near a shipping lane, the cost of sailing there can jump within days.",
    "b": "Ordinary marine insurance usually leaves out war. Ships entering waters that insurers list as risky buy separate *war risk cover*, priced per voyage as a share of the ship’s value. When attacks rise, the rate rises, and some owners choose a longer route instead.",
+   "rl": {
+    "s": "Normal ship insurance does not pay for damage from war. So ships going into risky waters buy extra *war risk cover* for each trip. When attacks go up, this cover costs more. Some ship owners take a longer, safer route instead.",
+    "x": "In London’s marine market, the Joint War Committee publishes Listed Areas where hulls need extra *war risk cover*. Underwriters quote an additional premium for each transit, set as a percentage of hull value and often valid for about a week, and can cancel cover at short notice. Owners then weigh that premium, crew danger pay and delay against the fuel cost of a longer route."
+   },
    "take": "Risk has a price, and the price moves faster than the ships do.",
    "see": "The danger in a strait shows up first as a higher price on each voyage.",
    "s": [
@@ -425,6 +513,10 @@
    "t": "Why the sky is blue and sunsets are red",
    "hook": "Sunlight holds every colour, yet the sky overhead glows blue.",
    "b": "Air molecules scatter short wavelengths of light far more than long ones, an effect called *Rayleigh scattering*. Blue light is bounced around the whole sky, so blue reaches your eyes from every direction. At sunset light crosses much more air, so the blue is scattered away and reds remain.",
+   "rl": {
+    "s": "Sunlight looks white, but it holds every colour. Tiny bits of air bounce blue light around much more than red. So blue reaches your eyes from every part of the sky. That bouncing is *Rayleigh scattering*. At sunset, light goes through more air, so mostly red gets through.",
+    "x": "*Rayleigh scattering* applies to particles far smaller than the wavelength, and its strength rises with the inverse fourth power of wavelength, so blue near 450 nm scatters nearly six times more than red near 700 nm. Larger droplets in clouds scatter all colours about equally, which is Mie scattering and why clouds look white. Scattered skylight is also partly polarised, which bees use to navigate."
+   },
    "take": "The same air makes a blue noon and a red evening.",
    "see": "Tiny air molecules knock blue light all over the sky and let red pass straight through.",
    "s": [
@@ -449,6 +541,10 @@
    "t": "GPS finds you by timing signals from space",
    "hook": "Your phone knows where it is because satellites tell it what time it is, very precisely.",
    "b": "Each GPS satellite carries an *atomic clock* and broadcasts the time and its position. A receiver compares the arrival times from at least four satellites to work out its distance from each, and so its place. The clocks even need tiny corrections for relativity.",
+   "rl": {
+    "s": "GPS satellites each carry a very exact *atomic clock*. They keep sending out the time and where they are. Your phone checks how long each signal took to arrive. From that, it works out how far each satellite is, and where you are.",
+    "x": "A receiver solves for four unknowns, its three coordinates and its own clock error, which is why it needs four satellites. Light covers about 30 cm in a nanosecond, so timing must be exact. Each *atomic clock* runs about 38 microseconds a day fast in orbit: weaker gravity speeds it up and orbital speed slows it down. Uncorrected, positions would drift by kilometres within a day."
+   },
    "take": "Knowing exactly when lets you work out exactly where.",
    "see": "Distances to several satellites cross at one point, and that point is you.",
    "s": [
@@ -469,6 +565,10 @@
    "t": "A vaccine is a practice round for your immune system",
    "hook": "Your body can learn to fight a germ before it ever meets the real thing.",
    "b": "A vaccine shows the immune system a harmless piece or copy of a germ. The body makes antibodies and keeps *memory cells* that recognise it. If the real germ arrives later, those cells respond much faster, often before you feel ill.",
+   "rl": {
+    "s": "A vaccine shows your body a safe piece of a germ. Your body learns to fight it and makes *memory cells*. Later, if the real germ comes, your body knows it. It fights back fast, often before you get sick.",
+    "x": "Vaccines present antigens, such as an inactivated virus, a protein subunit or an mRNA recipe for one, so B cells make matching antibodies and T cells learn the target. Long-lived *memory cells* allow a faster, stronger secondary response. Adjuvants boost that first reaction, and boosters refresh fading protection. Herd immunity follows when enough people are immune that spread stalls."
+   },
    "take": "The body remembers a threat it has practised against.",
    "see": "The first meeting builds memory, so the second response is quicker and stronger.",
    "s": [
@@ -489,6 +589,10 @@
    "t": "Noise-cancelling headphones fight sound with sound",
    "hook": "To make a plane cabin quieter, your headphones add more sound, not less.",
    "b": "A small microphone picks up the steady noise around you. The headphones play the same wave flipped upside down, so peaks meet troughs and the two largely cancel. This *destructive interference* works best on low, steady hums like engines.",
+   "rl": {
+    "s": "Sound travels as waves. Headphones listen to the noise around you with a small microphone. Then they play the opposite wave. The two waves cancel each other out. This is *destructive interference*. It works best on steady hums, like a plane engine.",
+    "x": "Active noise control needs the anti-noise to arrive in time, so it works best below about 1 kHz, where wavelengths are long and the processing delay is small. Feedforward microphones outside and feedback microphones inside the ear cup feed an adaptive filter. Higher pitches are blocked mostly by the passive seal of the cushions, which is why *destructive interference* and padding work as a pair."
+   },
    "take": "Two waves that are opposite can add up to almost nothing.",
    "see": "A wave and its mirror image meet and flatten into near silence.",
    "s": [
@@ -509,6 +613,10 @@
    "t": "A fridge moves heat out rather than making cold",
    "hook": "A fridge doesn’t create cold; it carries heat from inside the box to the coils at the back.",
    "b": "A refrigerant liquid evaporates inside the cold box, absorbing heat as it turns to gas. A compressor squeezes the gas, making it hot, and the coils at the back release that heat into the room. This *vapour compression* loop runs again and again.",
+   "rl": {
+    "s": "A fridge does not make cold. It moves heat. A special liquid turns to gas inside the fridge and soaks up heat. A pump squeezes that gas, so it gets hot. Coils at the back give the heat to the room. This is *vapour compression*.",
+    "x": "*Vapour compression* runs four steps: evaporator, compressor, condenser and expansion valve. Dropping the pressure lets the refrigerant boil cold, and compressing it raises its boiling point so it can shed heat to warmer room air. Efficiency is measured as a coefficient of performance, often above two, since moving heat costs less energy than the heat it moves. Old CFC refrigerants damaged the ozone layer and were banned."
+   },
    "take": "Cooling one place always means warming another.",
    "see": "Heat is picked up inside, carried round a loop, and dumped behind the fridge.",
    "s": [
@@ -529,6 +637,10 @@
    "t": "Your phone screen feels your touch through tiny electric changes",
    "hook": "A phone screen ignores a gloved finger because it senses electricity, not pressure.",
    "b": "Most phone screens are *capacitive*: a grid of transparent conductors holds a small electric field. A fingertip conducts and changes the charge at the nearest crossing points. The phone measures those changes many times a second to find where, and how many, fingers touch.",
+   "rl": {
+    "s": "Most phone screens are *capacitive*. They have a see-through grid holding a tiny electric charge. Your finger carries electricity, so it changes the charge where it touches. The phone checks the grid very often to find your fingers.",
+    "x": "*Capacitive* screens use projected capacitance: rows and columns of indium tin oxide form a grid, and a controller scans each crossing for a change in mutual capacitance. Scanning every node is what makes multi-touch possible, unlike older resistive screens that sensed pressure. Water can fool the sensor, and styluses for these screens use a conductive tip that stands in for a finger."
+   },
    "take": "The screen notices you because your body conducts electricity.",
    "see": "A fingertip disturbs the charge at grid crossings, and the phone reads that spot.",
    "s": [
@@ -553,6 +665,10 @@
    "t": "How UPI sends money between any two banks in seconds",
    "hook": "A shopkeeper with one bank can be paid instantly from a customer at another bank.",
    "b": "The *Unified Payments Interface*, launched in 2016 by NPCI, sits between banks and apps. Your app sends a request with a virtual address; NPCI routes it to both banks, which debit and credit at once after you enter your PIN. Any app can join, so no one app owns the network.",
+   "rl": {
+    "s": "The *Unified Payments Interface* links all banks and payment apps in India. You pay to a simple address, not a long account number. After you enter your PIN, one bank takes the money and the other gets it at once. Any app can join.",
+    "x": "NPCI runs the *Unified Payments Interface* as a switch: a payer’s app passes the request through its bank to NPCI, which resolves the virtual payment address to the payee bank. The PIN is checked by the payer’s own bank. Settlement between banks happens later in net batches, but credit to the customer is immediate. Its open design lets apps compete, though a few now carry most volume."
+   },
    "take": "A shared network lets rivals compete on apps while money flows freely.",
    "see": "Every app talks to one shared switch, and the switch talks to every bank.",
    "s": [
@@ -573,6 +689,10 @@
    "t": "Index funds win by not trying to beat the market",
    "hook": "Most fund managers who pick stocks end up doing worse than a fund that simply buys everything.",
    "b": "An *index fund* holds every company in an index, such as the Nifty or the S&P 500, in proportion. It does no stock picking, so fees stay very low. Over long periods most actively managed funds trail their index after fees, which is why John Bogle pushed index funds from 1976.",
+   "rl": {
+    "s": "An *index fund* buys every company in a list like the Nifty. Nobody picks winners, so it costs very little to run. Over many years, most funds that pick stocks do worse than the whole market after their fees. John Bogle made these funds popular.",
+    "x": "Gross of costs, active funds as a group must match the market, since together they own it; after fees, the average active rupee must trail, which is William Sharpe’s arithmetic. SPIVA scorecards find most active funds lag their benchmark over fifteen years. An *index fund* still carries tracking error, and cap weighting means it holds more of whatever has risen most."
+   },
    "take": "Low cost and patience often beat cleverness.",
    "see": "Small yearly fees, taken every year, open a wide gap over decades.",
    "s": [
@@ -593,6 +713,10 @@
    "t": "A lift barely lifts anything thanks to its counterweight",
    "hook": "A lift motor doesn’t have to haul the whole car up; a hidden weight does much of the work.",
    "b": "A traction lift hangs the car on cables that pass over a pulley to a *counterweight*, usually set to the car plus about half a full load. The motor only lifts the difference. That saves energy and lets a small motor move a heavy car.",
+   "rl": {
+    "s": "A lift car hangs on cables over a wheel at the top. On the other side hangs a heavy *counterweight*. The two nearly balance each other. So the motor only has to move the small difference, which saves a lot of power.",
+    "x": "A traction lift relies on friction between the ropes and a grooved drive sheave, so the *counterweight* also keeps the ropes gripping. Set to the car plus roughly 40 to 50 percent of rated load, it means the motor works hardest when the car is empty or full. Modern drives regenerate power while braking, and every car has a governor that sets safety brakes if it overspeeds."
+   },
    "take": "Balance the load first, and the effort left is small.",
    "see": "The car and a heavy weight hang on one rope, so the motor moves only the difference.",
    "s": [
@@ -613,6 +737,10 @@
    "t": "A quick rule shows how fast money doubles",
    "hook": "A quick sum in your head shows how long savings take to double.",
    "b": "Divide 72 by the yearly interest rate, and you get roughly the years for money to double. At 8 percent that is about nine years; at 6 percent about twelve. The *rule of 72* works because compound growth speeds up, and 72 divides by many numbers.",
+   "rl": {
+    "s": "Want to know how long your money takes to double? Divide 72 by the yearly interest rate. At 8 percent, it takes about nine years. That is the *rule of 72*. Small changes in the rate make a big change in time.",
+    "x": "The exact doubling time is ln 2 divided by ln(1 + r), and ln 2 is about 0.693, so a rule of 69.3 is more accurate for continuous compounding. The *rule of 72* stays popular because 72 has many divisors and it fits annual rates in the 6 to 10 percent range well. It runs both ways: at 6 percent inflation, prices double in about twelve years."
+   },
    "take": "Small differences in rate become big differences in time.",
    "see": "Growth on growth makes the curve bend upward faster each year.",
    "s": [
@@ -637,6 +765,10 @@
    "t": "DNS turns website names into the numbers computers use",
    "hook": "When you type a web address, your device first has to look up a number it can actually use.",
    "b": "Computers find each other by IP addresses, which are strings of numbers. The *Domain Name System* is a huge, shared directory: your device asks a resolver, which asks root, top-level and site servers in turn, then remembers the answer for a while so the next visit is faster.",
+   "rl": {
+    "s": "Computers find each other using number addresses. People prefer names. The *Domain Name System* turns a name into its number. Your device asks a helper server, which asks others until it gets the answer. It then remembers it for a while.",
+    "x": "The *Domain Name System* is a hierarchy: a resolver starts at one of 13 named root server addresses, is referred to the top-level domain servers, then to the domain’s authoritative servers. Each answer carries a time to live that sets how long it is cached. DNSSEC adds signatures so answers can be verified, and DNS over HTTPS hides lookups from the local network."
+   },
    "take": "Names are for people; numbers are for machines; DNS joins the two.",
    "see": "A name is passed from one directory to the next until a number comes back.",
    "s": [
@@ -653,6 +785,10 @@
    "t": "Why salt melts ice on roads",
    "hook": "In cold countries, trucks scatter salt on icy roads before a frosty night.",
    "b": "Salt dissolves in the thin film of water on ice and lowers the temperature at which that water freezes, an effect called *freezing point depression*. So the ice melts even below zero. Below about minus nine degrees Celsius, ordinary road salt works poorly.",
+   "rl": {
+    "s": "Ice on a road has a thin layer of water on top. Salt mixes into that water. Salty water needs to get colder before it freezes. So the ice melts even when it is below zero. This is *freezing point depression*.",
+    "x": "*Freezing point depression* depends on how many dissolved particles there are, a colligative property. Each unit of sodium chloride splits into two ions, and calcium chloride into three, so the latter works colder. A salt and water mix bottoms out near minus 21 degrees Celsius, the eutectic point, but melting slows long before that, which is why crews switch to other chemicals or grit."
+   },
    "take": "Dissolving something in water changes when it freezes.",
    "see": "Salt in the water drags its freezing point below the air temperature.",
    "s": [
@@ -677,6 +813,10 @@
    "t": "A microwave heats food by shaking its water",
    "hook": "A microwave oven heats food from the inside of its outer layers, not from a hot surface.",
    "b": "A *magnetron* fills the box with microwaves that flip direction billions of times a second. Water molecules have charged ends, so they keep turning to follow the field, and that jostling becomes heat. Dry plates warm only from the food on them.",
+   "rl": {
+    "s": "A *magnetron* fills the oven with microwaves. Water in food has a plus end and a minus end. As the waves flip, the water keeps turning to follow them. All that turning makes heat. A dry plate stays cooler.",
+    "x": "Home ovens run near 2.45 GHz. Polar water molecules try to align with the oscillating field and lag behind it, so energy turns into heat by dielectric loss. The *magnetron* sets up standing waves with hot and cold spots, hence the turntable. Microwaves reach only a few centimetres in, so thick food cooks inward by conduction, and ice heats poorly because its molecules cannot rotate freely."
+   },
    "take": "Heat is just molecules moving faster.",
    "see": "The field flips back and forth and water molecules spin to keep up.",
    "s": [
@@ -697,6 +837,10 @@
    "t": "How a price index measures rising prices",
    "hook": "Inflation figures come from tracking the cost of one fixed basket of things people buy.",
    "b": "Statisticians choose a *basket* of goods and services, weighted by how much households spend on each: food, rent, fuel, school fees. Each month they price the same basket again. The change in its total cost is the inflation rate; in India the CPI is published by NSO.",
+   "rl": {
+    "s": "To measure rising prices, experts pick a *basket* of things people buy, like food, rent and fuel. Each month they check the price of the same basket. How much more it costs tells us the inflation rate.",
+    "x": "India’s CPI weights come from household spending surveys, and food carries a large share, so vegetable prices swing headline inflation. Statisticians collect prices from many markets and combine them by category weights, a Laspeyres style index that holds the *basket* fixed. Since spending patterns shift, the base year is updated, and core inflation leaves out food and fuel to show the steadier trend."
+   },
    "take": "Inflation is measured on a typical basket, which may not match yours.",
    "see": "One basket of goods priced again every month shows how far costs have moved.",
    "s": [
@@ -717,6 +861,10 @@
    "t": "Why bridges and rails have gaps in them",
    "hook": "The small gaps in a long bridge are there on purpose, so it doesn’t crack in summer.",
    "b": "Steel and concrete grow slightly longer when hot and shrink when cold. A long bridge can change length by several centimetres between seasons. *Expansion joints* give it room to move, so the structure doesn’t push against itself and buckle.",
+   "rl": {
+    "s": "Metal and concrete get a little longer when hot and shorter when cold. On a long bridge, that adds up. *Expansion joints* are gaps that give the bridge room to grow and shrink. Without them, it would push on itself and crack.",
+    "x": "Steel expands about 12 millionths of its length per degree Celsius, so a 500 m deck can move about 30 cm over a year’s range. *Expansion joints* such as finger joints, sliding plates and modular rubber seals take that movement, while bearings let the deck slide. Modern rails are often welded into continuous lengths and fixed in tension, so the stress builds without buckling."
+   },
    "take": "Leave room for things to change, or they will make room themselves.",
    "see": "A gap opens in the cold and closes in the heat, so the bridge never jams.",
    "s": [
@@ -737,6 +885,10 @@
    "t": "A QR code still scans when part of it is torn",
    "hook": "You can tear a corner off a QR code and your phone may still read it.",
    "b": "Invented in 1994 at Denso Wave to track car parts, a QR code stores data in black and white squares. It adds extra *error correction* data, so up to about thirty percent of the code can be damaged and the message still rebuilt. The three big corner squares tell the phone which way is up.",
+   "rl": {
+    "s": "A QR code holds information in small black and white squares. It also holds extra copies of clues, called *error correction*. So even if part of it is torn or dirty, your phone can still read it. The big squares in the corners show which way is up.",
+    "x": "QR codes use Reed–Solomon *error correction*, the same family used on CDs, at four levels: L, M, Q and H, recovering about 7, 15, 25 and 30 percent of codewords. Higher levels store less data in the same area. A mask pattern stops large blank blocks that confuse scanners, and Denso Wave chose not to enforce its patent, which helped the codes spread."
+   },
    "take": "Adding the right extra information makes a message hard to break.",
    "see": "Extra data hidden in the pattern rebuilds what a damaged corner lost.",
    "s": [
@@ -757,6 +909,10 @@
    "t": "How carbon dating tells the age of old bones and wood",
    "hook": "Living things carry a natural clock that starts ticking the day they die.",
    "b": "Plants and animals take in a little radioactive *carbon-14* while alive. After death they stop, and it decays with a half-life of about 5,730 years. Comparing what is left with ordinary carbon gives an age up to about fifty thousand years. Willard Libby won a Nobel Prize for it in 1960.",
+   "rl": {
+    "s": "Living things take in a little *carbon-14*. When they die, they stop. Then it slowly goes away at a steady pace. Scientists measure how much is left. That tells them how long ago the plant or animal died.",
+    "x": "Cosmic rays make *carbon-14* from nitrogen in the upper air, and it enters food chains. Because production varied over time, raw ages are calibrated against tree rings and other records. Accelerator mass spectrometry counts atoms directly from milligram samples. Nuclear tests in the 1950s and 60s nearly doubled atmospheric levels, the bomb pulse, which now helps date recent tissue."
+   },
    "take": "A steady rate of decay can work as a clock.",
    "see": "Half of what is left fades away in each equal stretch of time.",
    "s": [
@@ -781,6 +937,10 @@
    "t": "How a phone battery stores energy and slowly wears out",
    "hook": "Charging your phone moves tiny lithium ions from one side of the battery to the other.",
    "b": "In a *lithium-ion* battery, charging pushes lithium ions into the graphite side; using the phone lets them flow back while electrons power the circuit. Each cycle causes small side reactions that trap some lithium, so capacity fades. Heat and long stays at full charge speed this up.",
+   "rl": {
+    "s": "In a *lithium-ion* battery, tiny lithium bits move to one side when you charge. When you use the phone, they move back and make power. Each time, a few get stuck. So the battery slowly holds less. Heat makes this faster.",
+    "x": "In a *lithium-ion* cell, ions intercalate between graphite layers at the anode and into a metal oxide cathode. A thin film called the solid electrolyte interphase forms on the graphite, protects it, and slowly grows, consuming lithium. High voltage at full charge and heat speed up these reactions, which is why phones cap charging near 80 percent and cool batteries last longer."
+   },
    "take": "Every use wears a little away, faster when hot.",
    "see": "Ions shuttle back and forth, and each trip leaves a few stuck behind.",
    "s": [
@@ -797,6 +957,10 @@
    "t": "Traffic jams can start with no accident at all",
    "hook": "Sometimes a jam has no cause you can see: it began when one driver braked a little too hard.",
    "b": "In dense traffic, one driver brakes, the next brakes a bit harder, and the slowdown grows as it passes back. This *traffic wave* travels backwards along the road. A Japanese experiment in 2008 showed it forming among cars driving in a circle.",
+   "rl": {
+    "s": "On a busy road, one driver brakes a little. The car behind brakes a bit more. The next brakes more still. The slowdown moves backwards down the road, like a wave. This *traffic wave* can make a jam with no crash at all.",
+    "x": "Traffic theory treats flow like a fluid: above a critical density, small disturbances grow instead of fading, because drivers react late and overcorrect. A *traffic wave* typically moves backwards at roughly 15 to 20 km/h. The Nagoya experiment ran 22 cars on a circuit with no bottleneck. Keeping even gaps, or adaptive cruise control, can damp the waves."
+   },
    "take": "Small overreactions, passed along, become large problems.",
    "see": "A small brake grows as it is passed back car by car, a wave moving the wrong way.",
    "s": [
@@ -817,6 +981,10 @@
    "t": "Why water is cheap and diamonds are dear",
    "hook": "Water keeps us alive and costs little; diamonds do almost nothing and cost a fortune.",
    "b": "Adam Smith called this the *paradox of value*. Economists later answered it with the margin: price follows the value of one more unit. Water is plentiful, so one more glass is worth little; diamonds are scarce, so one more is worth a lot. In a desert the order flips.",
+   "rl": {
+    "s": "Water keeps us alive but is cheap. Diamonds are not needed but cost a lot. Adam Smith called this the *paradox of value*. The answer: price depends on how much one more of it is worth. We have lots of water, so one more glass is cheap.",
+    "x": "The marginalist revolution of the 1870s, led by Jevons, Menger and Walras, resolved the *paradox of value*: total utility differs from marginal utility, and price is set where the last unit’s value meets its cost. Water’s total utility is huge but its marginal utility is low where it is abundant. Smith’s own split between value in use and value in exchange named the puzzle without solving it."
+   },
    "take": "Price reflects the next unit, not the total usefulness.",
    "see": "The first glass of water is priceless; the hundredth is worth almost nothing.",
    "s": [
@@ -841,6 +1009,10 @@
    "t": "Shared resources don’t always get ruined",
    "hook": "A shared pasture is said to be doomed to overuse, but many villages have managed one for centuries.",
    "b": "Garrett Hardin argued in 1968 that shared resources get used up. *Elinor Ostrom* studied real fisheries, forests and irrigation systems and found many lasting ones, run by locals with clear boundaries, their own rules, watchers and graded penalties. She won the economics Nobel in 2009.",
+   "rl": {
+    "s": "Some people said shared land or fish always get used up. *Elinor Ostrom* checked real villages. Many shared forests and fish well for hundreds of years. They had clear borders, their own rules and people who kept watch. She won a Nobel Prize for this.",
+    "x": "In Governing the Commons, from 1990, *Elinor Ostrom* set out design principles for lasting common-pool resources: clear boundaries, rules matched to local conditions, users helping make the rules, monitors accountable to users, graduated sanctions, cheap ways to settle conflicts, outside recognition of the right to organise, and nested layers for larger systems. Hardin’s tragedy holds for open access, not for communities that manage access."
+   },
    "take": "Communities can govern what they share when they make and police the rules.",
    "see": "Clear borders, local rules and watchful neighbours keep a shared resource alive.",
    "s": [
@@ -861,6 +1033,10 @@
    "t": "When a measure becomes a target, it stops measuring well",
    "hook": "Count the wrong thing, and people will deliver exactly that thing and miss the point.",
    "b": "Economist Charles Goodhart noted that a figure used to steer policy loses its meaning once people aim at it. Pay call-centre staff for short calls and they hang up early; reward test scores and teaching narrows to the test. This is *Goodhart’s law*.",
+   "rl": {
+    "s": "A number can tell you how things are going. But if people are rewarded for that number, they chase it. They may cheat or cut corners. Then the number stops telling the truth. That is *Goodhart’s law*.",
+    "x": "Goodhart made the point about Bank of England monetary targets in 1975: once a money supply measure became a target, its link to the economy shifted. Anthropologist Marilyn Strathern gave the popular wording. Related ideas include Campbell’s law on social indicators and the Lucas critique. A common fix under *Goodhart’s law* is to track several measures and to keep checking them against direct observation."
+   },
    "take": "Watch what a number is meant to show, not just the number.",
    "see": "Once people chase the number, it drifts away from the thing it measured.",
    "s": [
@@ -877,6 +1053,10 @@
    "t": "Learn why a rule exists before you remove it",
    "hook": "A fence across a road looks pointless, until you learn why someone built it.",
    "b": "G. K. Chesterton described a reformer who sees a fence and wants it gone. A wiser one says: first learn why it was put there. *Chesterton’s fence* applies to rules, habits and code: things that look useless may solve a problem you can’t see.",
+   "rl": {
+    "s": "Imagine a fence on a road that seems to do nothing. One person wants to tear it down at once. A wiser person first asks why it was built. That is *Chesterton’s fence*. A rule that looks useless may still have a good reason.",
+    "x": "The parable comes from Chesterton’s 1929 book The Thing. In software, *Chesterton’s fence* argues for reading the commit history before deleting odd code; in policy, for asking what failure a regulation once answered. It is not a ban on change: once you know the reason and it no longer holds, the fence can go. The burden is on knowing, not on keeping."
+   },
    "take": "Understand before you remove.",
    "see": "Before pulling down a barrier, look for the reason someone put it up.",
    "s": [
@@ -897,6 +1077,10 @@
    "t": "A few causes often produce most of the effects",
    "hook": "In many systems a small share of the inputs does most of the work.",
    "b": "Vilfredo Pareto noticed that about 80 percent of Italy’s land was owned by about 20 percent of the people. The *Pareto principle* says such skewed splits are common: a few customers bring most sales, a few bugs cause most crashes. The exact numbers vary; the lopsidedness is the point.",
+   "rl": {
+    "s": "Pareto saw that a few people owned most of the land in Italy. Many things work like this. A few customers make most of a shop’s sales. A few bugs cause most crashes. This is the *Pareto principle*. Find those few first.",
+    "x": "Joseph Juran named the *Pareto principle* in quality control, calling it the vital few and the trivial many. Skewed splits often follow power-law distributions, where the share held by the top keeps concentrating at every level. The 80 and 20 need not add to 100 meaningfully; they describe two different quantities, causes and effects, so splits like 90 to 10 are common."
+   },
    "take": "Find the vital few before spreading effort evenly.",
    "see": "A small slice of causes accounts for the large slice of results.",
    "s": [
@@ -917,6 +1101,10 @@
    "t": "Rare surprises shape history more than steady trends",
    "hook": "Europeans were sure all swans were white until they reached Australia.",
    "b": "Nassim Nicholas Taleb uses *black swan* for events that are rare, have a huge impact and seem obvious only afterwards. Plans built on what usually happens break when one arrives. His advice is to build things that can survive the shocks no one predicted.",
+   "rl": {
+    "s": "A *black swan* is a rare event with a huge effect. Before it happens, almost no one expects it. Afterwards, people say it was obvious. Plans that only expect normal days can break. Taleb says build things that can take a hard hit.",
+    "x": "Taleb separates mild randomness, where no single observation changes the average much, from wild randomness, where one event dominates the total, such as market crashes or wars. Models that assume a bell curve badly underrate the tails. His later idea, antifragility, describes systems that gain from shocks. A *black swan* is relative to an observer: the turkey is surprised, the butcher is not."
+   },
    "take": "Prepare for surprises you can’t predict, not just the ones you can.",
    "see": "Most days look the same, then one rare day changes everything after it.",
    "s": [
@@ -937,6 +1125,10 @@
    "t": "Old ideas that have lasted are likely to last longer",
    "hook": "A book still read after a century is more likely to be read in another century than a new bestseller.",
    "b": "For things that don’t wear out, like ideas, books and technologies, the *Lindy effect* says expected future life grows with age. Survival so far is evidence of usefulness. It doesn’t apply to people or machines, which do wear out.",
+   "rl": {
+    "s": "Some things do not wear out, like ideas and books. For these, the *Lindy effect* says: the longer they have lasted, the longer they will likely last. An old book still read today has proved itself. This does not work for people or machines.",
+    "x": "Named after a New York deli where comedians gossiped, the idea was set out by Albert Goldman and later by Benoit Mandelbrot and Taleb. Mathematically, the *Lindy effect* fits power-law lifetimes, where expected remaining life rises in proportion to age so far. It is a statement about probabilities across many items, not a guarantee for any one, and new things can still beat old ones."
+   },
    "take": "Time is a filter; what has passed it has earned some trust.",
    "see": "The longer an idea has already lasted, the longer it is likely to keep lasting.",
    "s": [
@@ -953,6 +1145,10 @@
    "t": "A map is never the place it describes",
    "hook": "Every model leaves things out, which is what makes it useful and also what makes it dangerous.",
    "b": "Alfred Korzybski said *the map is not the territory*. A map that showed everything would be as large as the land. Budgets, forecasts and theories are all maps: helpful for finding the way, misleading when you forget what they leave out.",
+   "rl": {
+    "s": "A map is not the land itself. It leaves things out, which is why it is useful. Plans, budgets and theories are maps too. *The map is not the territory*: keep checking the real world, because the gaps can mislead you.",
+    "x": "Korzybski, founder of general semantics, said in 1931 that *the map is not the territory*. In statistics the same warning reads all models are wrong, some are useful, from George Box. Models fail most where they abstract away a variable that later matters, like housing risk models that assumed prices could not fall everywhere at once before the 2008 crisis."
+   },
    "take": "Use the model, but keep checking the ground.",
    "see": "A map simplifies the land, and the gaps are where travellers get lost.",
    "s": [
@@ -973,6 +1169,10 @@
    "t": "More efficient engines can lead to burning more fuel",
    "hook": "Making something cheaper to use can make people use so much more of it that total use rises.",
    "b": "In 1865 William Stanley Jevons saw that more efficient steam engines made coal worth using in many more places, so Britain burned more coal, not less. The *Jevons paradox* shows up when savings per use are outweighed by new uses.",
+   "rl": {
+    "s": "When engines used coal more wisely, coal became cheaper to use. So people used it in many new places. In the end, Britain burned more coal, not less. That is the *Jevons paradox*: saving per use can lead to more use overall.",
+    "x": "Economists call the smaller version the rebound effect: some of an efficiency saving is spent on extra use. The *Jevons paradox* is backfire, when the rebound exceeds the saving, which is likelier when the resource is a big share of costs and demand is elastic. Lighting is an example: each lumen became vastly cheaper over two centuries, and total light use rose far more."
+   },
    "take": "Efficiency alone doesn’t guarantee less consumption.",
    "see": "Each use gets cheaper, then the number of uses grows faster than the saving.",
    "s": [
@@ -997,6 +1197,10 @@
    "t": "A good theory says what would prove it wrong",
    "hook": "A claim that fits every possible outcome tells you nothing about the world.",
    "b": "Philosopher Karl Popper argued that a scientific theory must risk being wrong. Einstein’s relativity predicted exactly how much starlight bends near the Sun, a test it could have failed. A theory that explains every result in hindsight lacks *falsifiability*.",
+   "rl": {
+    "s": "A good scientific idea names a result that would show it is false. Einstein’s theory made a risky guess about starlight near the Sun, and it passed. A theory that explains everything after the fact cannot be tested. It lacks *falsifiability*.",
+    "x": "Popper proposed *falsifiability* as a demarcation criterion between science and non-science, contrasting relativity with theories he saw as able to absorb any outcome. Eddington’s 1919 eclipse measurements were the famous test. Later philosophers such as Kuhn and Lakatos noted that scientists rarely drop a theory after one failed prediction; they adjust auxiliary assumptions first, so testing is messier than the ideal."
+   },
    "take": "Be wary of ideas that can never be shown wrong.",
    "see": "A bold claim sticks its neck out where a single result could knock it down.",
    "s": [
@@ -1017,6 +1221,10 @@
    "t": "Some products get more useful as more people join",
    "hook": "A single telephone is useless; a phone grows more valuable with every person you can call.",
    "b": "With *network effects*, each new user adds value for everyone else, as with telephones, payment apps and messaging. This helps the leader pull further ahead and makes switching hard, because leaving means losing your contacts, not just the product.",
+   "rl": {
+    "s": "Some things get better when more people use them. One phone alone is useless. With *network effects*, each new user helps everyone else. That is why big apps get bigger. Leaving is hard, because your friends stay behind.",
+    "x": "*Network effects* can be direct, as in messaging, or indirect, where more users attract more sellers or developers, as in app stores. Metcalfe’s law claims value grows with the square of users, though real networks gain less, since not every link matters. Strong network effects favour winner-take-most markets, which is why regulators look at interoperability and data portability."
+   },
    "take": "Value can live in the crowd, not the product.",
    "see": "Each new member adds links to everyone already there.",
    "s": [
@@ -1037,6 +1245,10 @@
    "t": "The thrill of a new thing fades back to normal",
    "hook": "A raise, a new phone or a bigger flat feels wonderful, then soon feels ordinary.",
    "b": "Psychologists call this the *hedonic treadmill*: people adapt to good and bad changes and drift back towards their usual mood. Studies suggest experiences, close relationships and variety resist this fading better than new possessions do.",
+   "rl": {
+    "s": "A new phone or a pay rise makes you happy at first. Soon, it feels normal. Then your mood goes back to how it was. This is the *hedonic treadmill*. Time with people you love and new experiences tend to last longer.",
+    "x": "Brickman and Campbell named the *hedonic treadmill* in 1971, and a 1978 study comparing lottery winners and accident victims became its famous example. Later research found adaptation is incomplete for some changes, such as long unemployment or disability, and people have different set points. Experiences tend to resist adaptation because they are varied, social and retold, while possessions sit unchanged."
+   },
    "take": "Spend on what keeps renewing itself, not on what you’ll get used to.",
    "see": "Happiness jumps with a change, then slides back towards where it started.",
    "s": [
@@ -1053,6 +1265,10 @@
    "t": "Computer chips doubled their power for decades",
    "hook": "The phone in your pocket has far more computing power than the computers that guided the Moon landings.",
    "b": "In 1965 Gordon Moore noticed the number of transistors on a chip was doubling regularly; in 1975 he set the pace at about every two years. *Moore’s law* was a forecast the industry then worked to meet. It has slowed as transistors near the size of a few atoms.",
+   "rl": {
+    "s": "Gordon Moore saw that computer chips held twice as many tiny switches every couple of years. The chip industry then worked hard to keep that pace. That is *Moore’s law*. Today the switches are so small, near the size of atoms, that it has slowed.",
+    "x": "Moore’s observation tracked the cost-minimising number of components per chip. For decades Dennard scaling also let smaller transistors use less power, so clock speeds rose; that broke down around 2005, and chips turned to multiple cores. *Moore’s law* continues more slowly through 3D designs, chiplets and new transistor shapes such as FinFETs and gate-all-around, at rising cost per factory."
+   },
    "take": "Steady doubling turns small gains into enormous ones.",
    "see": "Doubling again and again climbs slowly, then shoots almost straight up.",
    "s": [
@@ -1073,6 +1289,10 @@
    "t": "Good enough is often better than best",
    "hook": "Searching for the perfect choice can cost more than the gap between good and perfect.",
    "b": "Herbert Simon coined *satisficing* for choosing the first option that meets your needs, instead of checking every option. Research by Barry Schwartz suggests people who satisfice are often happier with their choices than those who chase the best.",
+   "rl": {
+    "s": "Some people look at every choice to find the very best. Others pick the first one that is good enough. Herbert Simon called that *satisficing*. Studies suggest people who settle for good enough often feel happier with what they chose.",
+    "x": "Simon tied *satisficing* to bounded rationality: real people have limited time, information and attention, so optimising every decision is itself irrational. Schwartz and colleagues built a maximisation scale and found maximisers earned slightly better outcomes in job searches yet felt worse about them, with more regret. A practical tactic is to fix your criteria before you start looking."
+   },
    "take": "Set a bar, take the first thing that clears it, and move on.",
    "see": "Search stops at the first option over the bar, saving the long hunt for the best.",
    "s": [
@@ -1093,6 +1313,10 @@
    "t": "Breaking a window doesn’t make a town richer",
    "hook": "A smashed shop window gives the glazier work, so is the vandal helping the economy?",
    "b": "Frédéric Bastiat answered in 1850: no. The shopkeeper’s money pays for glass instead of something else, such as new shoes. The glazier’s gain is seen; the shoemaker’s loss is *unseen*. The fallacy is counting only what is seen.",
+   "rl": {
+    "s": "If someone breaks a shop window, the glass maker gets work. Is that good for the town? No. The shopkeeper now cannot spend that money on something else. We see the glass maker’s job, but the lost one is *unseen*.",
+    "x": "Bastiat’s essay That Which Is Seen, and That Which Is Not Seen frames opportunity cost: every use of money displaces another. The same logic answers claims that disasters or wars boost growth; output may rise as things are rebuilt, but wealth has fallen. GDP counts spending, not the stock of what exists, which is why rebuilding can look like growth while the *unseen* loss stays off the books."
+   },
    "take": "Ask what else the money would have done.",
    "see": "The visible job hides the job that never happened somewhere else.",
    "s": [
@@ -1117,6 +1341,10 @@
    "t": "Flocks move as one without any leader",
    "hook": "A starling flock swirls like one creature, yet no bird is in charge.",
    "b": "In 1986 Craig Reynolds showed with his *boids* program that three simple rules make lifelike flocks: stay close to neighbours, match their direction, avoid crowding. Complex group behaviour that arises from simple local rules is called emergence. Ant trails and traffic work similarly.",
+   "rl": {
+    "s": "A flock of birds turns together, but no bird leads. Craig Reynolds made a computer program called *boids* to show why. Each bird follows three simple rules about its neighbours. Together, those rules make the whole flock move as one.",
+    "x": "Reynolds named the rules separation, alignment and cohesion, and each *boids* agent reacts only to nearby agents. Studies of real starlings found each bird tracks about seven neighbours regardless of distance, which keeps flocks cohesive as density changes. The same agent-based approach models crowds, swarm robots and film effects, where it animated bat swarms in Batman Returns."
+   },
    "take": "Simple rules followed by many can create complex order.",
    "see": "Each bird follows its neighbours, and the whole flock turns as one.",
    "s": [
@@ -1137,6 +1365,10 @@
    "t": "Engineers build things much stronger than they need",
    "hook": "A bridge rated for a given load could usually carry several times more before failing.",
    "b": "Engineers multiply the expected load by a *factor of safety* to cover unknowns: weak batches of steel, rare storms, mistakes in the sums. Lifts and aircraft parts use different factors depending on how bad a failure would be.",
+   "rl": {
+    "s": "Engineers add a big margin to everything they build. They multiply the expected weight by a *factor of safety*. This covers surprises, like weak metal or big storms. If a failure would be very dangerous, they add even more strength.",
+    "x": "A *factor of safety* compares a structure’s failure load with its design load. Codes often use load and resistance factors instead: loads are scaled up, material strengths scaled down. Aircraft design typically uses about 1.5 because extra weight is costly, while lift ropes use far higher factors. Too large a margin wastes material, and margins can erode quietly through corrosion or changed use."
+   },
    "take": "Build in a margin for what you didn’t foresee.",
    "see": "The design limit sits far above the heaviest load the bridge should ever meet.",
    "s": [
@@ -1153,6 +1385,10 @@
    "t": "Work expands to fill the time you give it",
    "hook": "Give a task a week and it takes a week; give it a day and it often fits in a day.",
    "b": "In a 1955 essay in The Economist, historian C. Northcote Parkinson joked that *work expands* to fill the time available, and that offices grow staff whatever the workload. The joke stuck because people recognise it. Short, firm deadlines are the usual cure.",
+   "rl": {
+    "s": "Give someone a week for a task, and it often takes a week. Give them a day, and it fits in a day. Parkinson joked that *work expands* until the deadline arrives. A short, clear deadline helps.",
+    "x": "Parkinson’s essay used data from the British Admiralty, where officials multiplied while ships fell, and suggested officials make work for each other. Later research on student syndrome and deadlines finds people start late and use up slack. Pairing a tight time box with a clear definition of done is the usual remedy, since a deadline alone just moves where *work expands*."
+   },
    "take": "Set the time a task deserves, or it will take all the time it gets.",
    "see": "The same task stretches to fill a long box of time or shrinks to fit a short one.",
    "s": [
@@ -1173,6 +1409,10 @@
    "t": "We can keep only about a hundred and fifty real friendships",
    "hook": "However many contacts your phone holds, the people you truly keep up with stay limited.",
    "b": "Anthropologist Robin Dunbar linked brain size in primates to group size and estimated that humans manage about *150 stable relationships*. Inside that sit smaller circles of closer people. The figure is debated, but the idea of layered, limited circles holds up well.",
+   "rl": {
+    "s": "Robin Dunbar compared brain size and group size in apes and monkeys. He guessed people can keep about *150 stable relationships*. Inside that, there are smaller rings of closer friends. Experts still argue about the exact number.",
+    "x": "Dunbar’s social brain hypothesis ties neocortex ratio to group size, and he cites clan sizes and army companies near his figure. His layers grow roughly threefold: about 5 intimates, 15 close friends, 50 good friends and *150 stable relationships*. A 2021 reanalysis using other methods found confidence intervals too wide to fix one number, so the layered pattern is firmer than the figure."
+   },
    "take": "Attention for people is limited, so spend it on purpose.",
    "see": "Rings widen from a few close people to a larger circle of acquaintances.",
    "s": [
@@ -1193,6 +1433,10 @@
    "t": "Trying to hide something can make everyone see it",
    "hook": "A lawsuit to remove one photo of a house made millions of people curious about it.",
    "b": "In 2003 Barbra Streisand sued to remove an aerial photo of her Malibu home from a website of coastal pictures. Before the suit it had been downloaded only a handful of times; afterwards hundreds of thousands of people looked. The *Streisand effect* names how suppression can spread what it targets.",
+   "rl": {
+    "s": "Barbra Streisand sued to take down a photo of her home. Almost no one had seen it. The lawsuit made news, and then lots of people looked. The *Streisand effect* means fighting to hide a thing often spreads it further.",
+    "x": "The photo came from the California Coastal Records Project, which documents erosion, and her case was dismissed. Mike Masnick of Techdirt coined the term in 2005. The *Streisand effect* works through reactance, people valuing what is forbidden, and through news value: a takedown is a story. Mirrors and reposts then make removal impossible, as many later censorship attempts showed."
+   },
    "take": "Drawing attention to a secret is a poor way to keep it.",
    "see": "A push to bury one picture sends it rippling out to far more people.",
    "s": [
@@ -1213,6 +1457,10 @@
    "t": "Why the safest place for armour was where no bullet holes were",
    "hook": "In the Second World War, planes came back riddled with holes, and the obvious fix was the wrong one.",
    "b": "Officers wanted armour where returning bombers had the most holes. Statistician *Abraham Wald* pointed out that these were the planes that survived; planes hit in the engines mostly never came back. Armour belonged where the survivors had no holes.",
+   "rl": {
+    "s": "In a big war, bombers came home full of holes. Officers wanted to add armour where the holes were. *Abraham Wald* said no. These were the planes that made it back. Planes hit in other places, like the engines, had crashed.",
+    "x": "*Abraham Wald* worked at Columbia’s Statistical Research Group, and his memos modelled how likely a hit in each area was to down a plane. The lesson is survivorship bias: a sample filtered by survival hides the cases that matter most. The same error appears in studies of successful firms, long-lived buildings and mutual fund records that drop closed funds."
+   },
    "take": "Ask what is missing from the data, not only what is in it.",
    "see": "The holes you can count belong to survivors; the fatal hits never came home to be counted.",
    "s": [
@@ -1237,6 +1485,10 @@
    "t": "A map of deaths showed where cholera was coming from",
    "hook": "In 1854 a doctor stopped a cholera outbreak by asking officials to take the handle off a pump.",
    "b": "Most people thought cholera spread through bad air. John Snow marked each death in Soho on a map and found they *clustered* around the Broad Street water pump. The handle was removed and new cases fell, though the outbreak was already easing. It helped found modern epidemiology.",
+   "rl": {
+    "s": "People once thought cholera spread through bad air. Doctor John Snow put each death on a map. The deaths *clustered* around one water pump. When its handle was taken off, fewer people fell ill. His map helped start the study of how diseases spread.",
+    "x": "Snow also ran a natural experiment: households supplied by the Southwark and Vauxhall company, drawing sewage-tainted Thames water, had far higher cholera deaths than neighbours served by the Lambeth company upstream. The Broad Street well had been fouled by a nearby cesspit. Deaths *clustered* by water source, not by air, though miasma theory held on until Koch isolated the bacterium in 1883."
+   },
    "take": "Put the cases on a map and the pattern may name the cause.",
    "see": "Deaths bunch around one pump, and the bunching points to the water.",
    "s": [
@@ -1257,6 +1509,10 @@
    "t": "Paying for dead snakes can breed more snakes",
    "hook": "A reward meant to remove a pest can end up farming it.",
    "b": "A story from British India says officials in Delhi paid for each dead cobra, so people bred cobras to collect the bounty. When the reward ended, the breeders freed their snakes. The tale may be partly legend, but a well-documented rat bounty in Hanoi in 1902 backfired the same way. Economists call this the *cobra effect*.",
+   "rl": {
+    "s": "In one story, officials paid people for every dead cobra. So people started breeding cobras for money. When the payments stopped, they let the snakes go. Now there were more cobras. A reward that makes the problem worse is the *cobra effect*.",
+    "x": "The Delhi tale comes mainly from economist Horst Siebert’s 2001 book, and historians have found little record of it. The Hanoi case is documented by Michael Vann: French officials paid per rat tail, and people cut tails and released rats to breed. The *cobra effect* is a case of perverse incentives, close to Goodhart’s law, and a reason to pay for outcomes rather than counts."
+   },
    "take": "People respond to the reward, not to its purpose.",
    "see": "The reward paid per snake grows the very thing it was meant to remove.",
    "s": [
@@ -1277,6 +1533,10 @@
    "t": "A mouldy dish led to the first great antibiotic",
    "hook": "A messy lab and a holiday helped change medicine.",
    "b": "In 1928 Alexander Fleming returned from holiday to find mould on a dish of bacteria, with a clear ring where the bacteria had died. He named the substance *penicillin*. It took Howard Florey and Ernst Chain’s team over a decade more to purify it and make it a working drug.",
+   "rl": {
+    "s": "Alexander Fleming came back from a holiday. Mould had grown on one of his dishes. Around it, the germs were dead. He called the germ killer *penicillin*. Other scientists worked for years more to turn it into a medicine.",
+    "x": "The mould was Penicillium notatum, and Fleming found the substance hard to isolate and unstable. In 1940 Florey and Chain’s Oxford team, with Norman Heatley’s extraction method, showed it cured infected mice. US labs then grew it in deep tanks, using a strain found on a mouldy cantaloupe in Peoria, so *penicillin* reached Allied troops by D-Day. The three shared the 1945 Nobel Prize."
+   },
    "take": "Discovery needs an alert eye, and then years of patient work.",
    "see": "A clear ring around the mould shows bacteria dying wherever its juice spreads.",
    "s": [
@@ -1297,6 +1557,10 @@
    "t": "The Swedish warship that sank on its first voyage",
    "hook": "In 1628 Sweden’s grand new warship sailed about a kilometre and a half, tipped over and sank.",
    "b": "King Gustavus Adolphus pushed for an extra gun deck and a fast launch. The *Vasa* was too tall and too light below the waterline. A stability test before sailing went badly, but no one dared stop it. Raised in 1961, it now stands in a Stockholm museum.",
+   "rl": {
+    "s": "The king of Sweden wanted a mighty warship with extra guns, built fast. The *Vasa* was too tall and too light at the bottom. A test showed it was shaky, but nobody stopped it. It sank minutes into its first trip.",
+    "x": "Shipbuilders then worked without stability calculations, relying on rules of thumb, and the two gun decks put heavy cannon high. When thirty men ran across the deck in a stability test, the *Vasa* rolled so far that the trial was stopped, yet the launch went ahead. Brackish Baltic water lacked the shipworm that eats wood, which is why the hull survived to be raised largely whole."
+   },
    "take": "A test that fails is a warning, whoever wants to ignore it.",
    "see": "Heavy guns high up and little weight low down let one gust tip the ship.",
    "s": [
@@ -1313,6 +1577,10 @@
    "t": "A spacecraft was lost because two teams used different units",
    "hook": "A mix-up between pounds and newtons cost NASA a whole spacecraft.",
    "b": "In 1999 the *Mars Climate Orbiter* came in far too low and was lost. One team’s software reported thrust in pound-force seconds; the navigation team expected newton seconds. The small error built up over months of flight, and checks didn’t catch it.",
+   "rl": {
+    "s": "Two teams worked on the *Mars Climate Orbiter*. One used American units for engine push. The other expected metric units. The tiny mismatch grew over the long trip. The craft flew too close to Mars and was lost.",
+    "x": "Lockheed Martin’s ground software produced small-forces data in pound-force seconds, while JPL’s navigation expected newton seconds, a factor of about 4.45. Thruster firings to unload the reaction wheels were frequent, so the error accumulated. The *Mars Climate Orbiter* reached about 57 km above Mars instead of the planned 150 or so and was destroyed. The board blamed missed interface checks and warnings that were not escalated."
+   },
    "take": "Small mismatches grow on long journeys.",
    "see": "A tiny steady error adds up over months until the path misses by miles.",
    "s": [
@@ -1329,6 +1597,10 @@
    "t": "Mumbai’s lunchbox carriers rarely deliver to the wrong door",
    "hook": "Thousands of home-cooked lunches cross Mumbai each day, carried by men who use no apps.",
    "b": "Since 1890, Mumbai’s *dabbawalas* have collected lunchboxes from homes, carried them by train and bicycle to offices, and brought them back. A simple code of colours and symbols on each lid shows where it goes. Their accuracy is often praised, though some famous figures for it are hard to verify.",
+   "rl": {
+    "s": "In Mumbai, *dabbawalas* pick up lunchboxes from homes. They carry them by train and bicycle to offices, then bring them back. Each lid has a simple code of colours and marks. It tells every carrier where the box goes.",
+    "x": "Boxes pass through several hands: collected near home, sorted at the origin station, carried in crates on suburban trains, re-sorted at the destination station and delivered, with empties returning the same way. The *dabbawalas* work as a cooperative, the Nutan Mumbai Tiffin Box Suppliers Charity Trust, and each member is a shareholder. Many cannot read much, so the code uses colours, letters and numerals."
+   },
    "take": "A clear system can beat technology.",
    "see": "Boxes join at stations, ride together, then split again by the code on each lid.",
    "s": [
@@ -1345,6 +1617,10 @@
    "t": "The officer who decided a missile alarm was false",
    "hook": "In 1983 a Soviet screen showed missiles on the way, and one officer judged it a false alarm.",
    "b": "On the night of 26 September, Lieutenant Colonel *Stanislav Petrov* saw the warning system report launches. He reasoned that a real first strike would use many more missiles and the radar showed none, so he reported a false alarm. Sunlight on clouds had fooled a satellite.",
+   "rl": {
+    "s": "*Stanislav Petrov* was a Soviet officer. One night, his screen warned of American missiles. He thought a real attack would use far more missiles. Radar showed nothing. So he called it a false alarm. He was right.",
+    "x": "The Oko early warning satellites reported first one, then several launches from the US. *Stanislav Petrov*’s duty was to pass reports up the chain, where they could feed a retaliation decision. He judged the alert false because it showed only a handful of missiles and ground radar did not confirm it. The cause was sunlight reflecting off high clouds into a satellite sensor."
+   },
    "take": "When a system’s answer looks wrong, a person’s judgement still matters.",
    "see": "The alarm says attack, but the other signals don’t agree with it.",
    "s": [
@@ -1365,6 +1641,10 @@
    "t": "A steel box made global trade cheap",
    "hook": "Loading a ship used to mean dockers carrying sacks and crates one by one, for days.",
    "b": "In 1956 trucker Malcolm McLean sent the Ideal X from New Jersey to Houston carrying fifty-eight truck boxes. The *shipping container* could move from truck to ship to train without unpacking. Loading costs fell steeply, and once sizes were standard, trade grew.",
+   "rl": {
+    "s": "Ships were once loaded one sack at a time. Malcolm McLean put goods in big metal boxes. The *shipping container* moved from truck to ship to train without unpacking. Loading got much cheaper, and world trade grew.",
+    "x": "Break-bulk loading meant ships spent much of their life in port. McLean’s Sea-Land showed the *shipping container* cut handling costs dramatically, and standard ISO sizes in the late 1960s let any crane, ship or truck carry any box. The Vietnam War supply run proved the system at scale. Studies credit containerisation with a large share of postwar growth in trade."
+   },
    "take": "A simple standard can change a whole industry.",
    "see": "One box moves from road to sea to rail without anyone opening it.",
    "s": [
@@ -1385,6 +1665,10 @@
    "t": "A man cut his own lift rope to show it was safe",
    "hook": "At an exhibition in New York in 1854, Elisha Otis rode a lift platform and had its rope cut.",
    "b": "Before then, people feared lifts because ropes could snap. Otis fitted a spring that, if the rope went slack, pushed *safety catches* into teeth along the guide rails. The platform stopped after a short drop. Trust in that brake helped make tall buildings practical.",
+   "rl": {
+    "s": "People were scared of lifts because ropes could snap. Elisha Otis added *safety catches*. If the rope went slack, a spring pushed them into teeth on the rails, and the lift stopped. Trust in that brake helped tall buildings rise.",
+    "x": "Otis’s catch used a wagon spring that stayed bent under rope tension; slack released it, driving pawls into ratchet teeth on the guide rails. The first passenger lift with *safety catches* went into the Haughwout Building in 1857. Modern lifts add an overspeed governor, which grips the car if it moves too fast even while the rope holds, and buffers in the pit."
+   },
    "take": "Making something safe can matter more than making it possible.",
    "see": "If the rope goes slack, catches spring out and lock into the rails.",
    "s": [
@@ -1405,6 +1689,10 @@
    "t": "A doctor showed handwashing saved mothers, and was ignored",
    "hook": "In 1847 a Vienna doctor cut deaths on his ward sharply by making staff wash their hands.",
    "b": "Ignaz Semmelweis noticed that a ward run by doctors who came from autopsies had far more deaths from childbed fever than one run by midwives. He made staff wash in *chlorinated lime*, and deaths fell. Many doctors rejected the idea, and germ theory came only years later.",
+   "rl": {
+    "s": "Doctor Semmelweis saw that one hospital ward had far more mothers dying than another. Its doctors came straight from cutting up dead bodies. He made them wash with *chlorinated lime*, and deaths dropped. But most doctors would not listen to him.",
+    "x": "At Vienna General Hospital the doctors’ ward had a puerperal fever death rate several times the midwives’ ward. After a colleague died from a scalpel cut during an autopsy, Semmelweis guessed cadaverous particles carried the disease and found *chlorinated lime* removed the smell that soap left. Without a germ theory to explain it, his idea seemed to blame doctors; Pasteur and Lister later supplied the mechanism."
+   },
    "take": "Being right isn’t enough; ideas need a reason others can accept.",
    "see": "Deaths drop sharply on the ward the month washing starts.",
    "s": [
@@ -1421,6 +1709,10 @@
    "t": "Kodak built the first digital camera and stuck with film",
    "hook": "The company that shrank from digital photography had invented the digital camera.",
    "b": "In 1975 Kodak engineer *Steven Sasson* built a camera that stored a small black-and-white image on tape. Managers saw it as a threat to film, which made huge profits. Kodak did make digital cameras later, but rivals and phones moved faster, and it filed for bankruptcy in 2012.",
+   "rl": {
+    "s": "*Steven Sasson* at Kodak made a camera with no film inside. It saved a small black and white picture on tape. His bosses worried it would hurt film sales, which made lots of money. Kodak moved too slowly, and others took over.",
+    "x": "*Steven Sasson*’s prototype weighed about 3.6 kg, used a CCD sensor with 0.01 megapixels and took 23 seconds to record each image. Kodak held key digital patents and earned licensing income, and it led US digital camera sales in the mid-2000s. Its margins came from film, chemicals and paper, though, and smartphones collapsed the camera market, a classic case of the innovator’s dilemma."
+   },
    "take": "Protecting today’s profits can cost you tomorrow’s market.",
    "see": "The new idea is born inside the old firm, then grows up somewhere else.",
    "s": [
@@ -1441,6 +1733,10 @@
    "t": "A Greek scholar measured the Earth with shadows",
    "hook": "Over two thousand years ago, someone worked out the size of the Earth without leaving Egypt.",
    "b": "Eratosthenes knew that at noon on midsummer the Sun shone straight down a well at Syene, while at Alexandria a stick cast a shadow at about one fiftieth of a circle. Multiplying the *distance between the cities* by fifty gave the Earth’s circumference, close to the true value.",
+   "rl": {
+    "s": "Eratosthenes heard that at noon one summer day, the Sun shone straight down a well in one city. In his city, a stick made a short shadow. He used that angle and the *distance between the cities* to work out the size of the whole Earth.",
+    "x": "The shadow angle at Alexandria was about 7.2 degrees, which is the angle between the two cities measured at Earth’s centre. With the *distance between the cities* taken as about 5,000 stadia, he got 250,000 stadia. How close that is depends on the length of a stadion, which is uncertain, so estimates of his error range from about 2 to 16 percent."
+   },
    "take": "A clever angle can measure what you can’t walk around.",
    "see": "Sunlight falls straight in one city and slanted in another, showing how the Earth curves.",
    "s": [
@@ -1465,6 +1761,10 @@
    "t": "A letter from a Madras clerk astonished a Cambridge mathematician",
    "hook": "In 1913 a Cambridge professor opened a letter of formulas too strange for anyone to invent.",
    "b": "Srinivasa Ramanujan, largely self-taught, was a clerk at the Madras Port Trust. Hardy brought him to Cambridge, where he made deep discoveries in *number theory* and infinite series. He died in 1920 at thirty-two; his notebooks still feed new research.",
+   "rl": {
+    "s": "Ramanujan was a clerk in Madras who taught himself maths. He sent his ideas in a letter to Hardy in Cambridge. Hardy saw his genius and invited him over. There, Ramanujan made great discoveries in *number theory*. He died young.",
+    "x": "With Hardy, Ramanujan found an asymptotic formula for the partition function, which counts the ways to write a number as a sum. His work on mock theta functions and highly composite numbers still drives *number theory*. He became a Fellow of the Royal Society in 1918. The lost notebook, found by George Andrews in 1976, held formulas still being proved decades later."
+   },
    "take": "Talent can come from anywhere; someone has to read the letter.",
    "see": "One letter crosses an ocean and joins two minds working on the same questions.",
    "s": [
@@ -1485,6 +1785,10 @@
    "t": "Toyota let any worker stop the assembly line",
    "hook": "At Toyota, a worker who spotted a problem was expected to stop the whole line.",
    "b": "In the *Toyota Production System*, any worker could pull the andon cord when something went wrong. A leader came at once; small issues were fixed in seconds and big ones stopped the line until solved. Catching faults early proved cheaper than fixing finished cars.",
+   "rl": {
+    "s": "At Toyota, any worker could pull a cord if something went wrong. A leader came at once to help. Small problems were fixed fast. Big ones stopped the line until fixed. This is part of the *Toyota Production System*.",
+    "x": "The *Toyota Production System* rests on two pillars: just-in-time production and jidoka, automation with a human touch, which means stopping at the first abnormality. The andon board shows where a cord was pulled; a team leader has a set time to fix it before the line halts. Root causes are traced with the five whys, so each defect is cured at its source rather than inspected out later."
+   },
    "take": "Stopping to fix a problem now costs less than many problems later.",
    "see": "One pull halts the line so a fault is fixed before it repeats on every car.",
    "s": [
@@ -1505,6 +1809,10 @@
    "t": "A wave of molasses flooded Boston streets",
    "hook": "In January 1919 a huge storage tank burst and sent a wave of molasses through a Boston neighbourhood.",
    "b": "The tank had leaked from the start; the company painted it brown to hide the leaks. When it split, a wave several metres high killed twenty-one people. A court found the tank was *badly built* and poorly tested, and stricter rules for checking structures followed.",
+   "rl": {
+    "s": "A huge tank of molasses in Boston leaked from the start. The owners painted it brown to hide the leaks. One day it burst. A sticky wave rushed through the streets and killed many people. A court said the tank was *badly built*.",
+    "x": "The tank held about 8.7 million litres; a cold snap followed by a warm day may have raised its pressure. Investigators later found its steel walls were too thin and brittle and the rivet holes weakened them. The lengthy court case found the company liable; Massachusetts then required engineers to sign off on building plans, a response to a structure that was *badly built*."
+   },
    "take": "Hiding a warning sign doesn’t remove the danger.",
    "see": "Small leaks are ignored until the whole tank gives way at once.",
    "s": [
@@ -1521,6 +1829,10 @@
    "t": "The Wright brothers flew because they tested their own data",
    "hook": "Their gliders kept lifting less than the published tables promised, so they built their own test.",
    "b": "In 1901 Wilbur and Orville Wright built a small *wind tunnel* in their bicycle shop and tested about two hundred wing shapes. Their new figures fixed errors in older tables and shaped the wings of the 1903 Flyer.",
+   "rl": {
+    "s": "The Wright brothers’ gliders kept lifting less than the books said they would. So they built a small *wind tunnel* in their bike shop. They tested many wing shapes. Their own numbers helped them build a plane that flew.",
+    "x": "Their *wind tunnel* used balances made from bicycle spoke wire and hacksaw blades to measure lift and drag on small metal wings. They found Smeaton’s coefficient, used in older lift equations, was too high, and that long narrow wings with gentle camber worked best. The data also guided propeller design, which they treated as a rotating wing."
+   },
    "take": "When the data disagrees with reality, measure for yourself.",
    "see": "Small model wings in a box of moving air show which shape lifts best.",
    "s": [
@@ -1541,6 +1853,10 @@
    "t": "Apollo astronauts made a square filter fit a round hole",
    "hook": "On a crippled spacecraft, carbon dioxide was rising and the spare filters were the wrong shape.",
    "b": "After an oxygen tank burst in 1970, Apollo 13’s crew sheltered in the lunar module, whose round filters couldn’t clean air for three. Engineers on the ground used only items on board, such as card, tape and plastic bags, to design an *adapter* for the square command module filters. The crew built it and got home.",
+   "rl": {
+    "s": "An oxygen tank exploded on the way to the Moon. The crew moved into the small moon lander. Its air filters were round, but the spares were square. Engineers on Earth used tape, card and bags to make an *adapter*. It worked, and they got home.",
+    "x": "The lunar module’s lithium hydroxide canisters were built for two men for about two days, and carbon dioxide climbed when three sheltered for four. Engineers in Houston tested a fix with flight-identical parts, then read the steps up; the crew built the *adapter* using a flight plan cover, duct tape and a sock among other items. The Apollo 13 review board traced the fire to damaged insulation in the tank."
+   },
    "take": "Work with what you have, not what you wish you had.",
    "see": "Tape and card join a square filter to a round hole, buying time to get home.",
    "s": [
@@ -1557,6 +1873,10 @@
    "t": "An Indian eye hospital made cataract surgery cheap and excellent",
    "hook": "A hospital in Madurai treats huge numbers of patients, many for free, and still pays its way.",
    "b": "Dr Govindappa Venkataswamy founded *Aravind Eye Hospitals* in 1976. Borrowing ideas from fast-food assembly lines, surgeons focus on surgery while trained staff do the rest. Paying patients help cover free care, and Aurolab makes low-cost lenses.",
+   "rl": {
+    "s": "Dr Venkataswamy started *Aravind Eye Hospitals* in Madurai. He copied ideas from fast-food kitchens. Surgeons only do surgery, and trained helpers do the rest. Patients who can pay help cover free care for those who cannot.",
+    "x": "*Aravind Eye Hospitals* use two operating tables per surgeon, so one patient is prepared while another is operated on. Its surgeons perform far more cataract operations each year than typical peers, with outcomes reported as comparable to wealthy countries. Aurolab, its manufacturing arm, cut lens prices sharply. Paying patients choose rooms and lens types, while care follows the same clinical standard."
+   },
    "take": "A good process can make quality and low cost go together.",
    "see": "Each person does one step well, so more patients pass through in a day.",
    "s": [
@@ -1577,6 +1897,10 @@
    "t": "A glue that didn’t stick well became a hit",
    "hook": "A failed attempt at a strong glue sat unused for years before finding its purpose.",
    "b": "At 3M in 1968, Spencer Silver made an adhesive that stuck lightly and could be peeled off. Years later colleague Art Fry wanted bookmarks that wouldn’t fall out of his hymn book. The *weak glue* was the answer, and Post-it notes went on sale in 1980.",
+   "rl": {
+    "s": "At 3M, Spencer Silver made a *weak glue*. It stuck lightly and peeled off cleanly. For years, no one knew what to do with it. Then Art Fry wanted bookmarks that would stay in his hymn book. That idea became the Post-it note.",
+    "x": "Silver’s *weak glue* used acrylate microspheres that touch a surface only at points, so it holds lightly and reattaches. 3M first trialled the product as Press ’n Peel in 1977 with poor sales; free samples in Boise, Idaho, in 1978 changed that. The yellow colour came by chance, from scrap paper available in the lab next door."
+   },
    "take": "A failure for one job can be a success for another.",
    "see": "Glue that peels away cleanly becomes a note you can stick anywhere.",
    "s": [
@@ -1597,6 +1921,10 @@
    "t": "Villagers hugged trees to stop them being cut",
    "hook": "In the Himalayan hills in the 1970s, women stood between loggers and the forests they relied on.",
    "b": "In 1973 villagers in Uttarakhand began the *Chipko movement*, from the Hindi word for hugging. In 1974 Gaura Devi led the women of Reni to block loggers. The movement led to a ban on felling in the Himalayan forests of Uttar Pradesh in 1980.",
+   "rl": {
+    "s": "In the hills of Uttarakhand, forests gave villagers food, fuel and water. When loggers came, villagers wrapped their arms round the trunks. Women led the way. This was the *Chipko movement*. It helped win a ban on cutting trees there.",
+    "x": "The *Chipko movement* grew from local groups such as Chandi Prasad Bhatt’s cooperative at Gopeshwar, which protested contracts handed to outside firms while villagers were denied wood for tools. Sunderlal Bahuguna later spread it through long foot marches. Its demands moved from local rights to forest protection, and it shaped India’s Forest Conservation Act and debates on community forest rights."
+   },
    "take": "People who live with a forest can be its best guardians.",
    "see": "A ring of people around a trunk stands between the axe and the tree.",
    "s": [
@@ -1617,6 +1945,10 @@
    "t": "Most of an octopus’s neurons sit in its arms",
    "hook": "An octopus arm can reach and grip with little help from the brain.",
    "b": "An octopus has around five hundred million neurons, and about two thirds of them are in its eight arms. Each arm can sense, taste with its suckers and make simple choices locally. The brain sets goals; the arms work out many details. This *distributed* control has no close match in our bodies.",
+   "rl": {
+    "s": "An octopus has a huge number of nerve cells. Most of them are in its arms, not its head. Each arm can feel, taste and make small choices by itself. The brain decides what to do. The arms work out how. This is *distributed* control.",
+    "x": "Each arm has an axial nerve cord with ganglia at every sucker, and severed arms still reach and grasp in experiments. The central brain sends broad commands and gets limited feedback on exact arm position, which suits a body with nearly unlimited ways to bend. Engineers study this *distributed* design for soft robots, where computing every joint centrally would be too slow."
+   },
    "take": "Control doesn’t have to sit in one place to work well.",
    "see": "The brain sends a goal and each arm works out its own moves.",
    "s": [
@@ -1637,6 +1969,10 @@
    "t": "Why most coasts get two high tides a day",
    "hook": "The Moon pulls the sea towards it, yet the ocean also bulges on the far side of the Earth.",
    "b": "The Moon’s pull is stronger on the near side of the Earth than at the centre, and weaker on the far side. The difference stretches the oceans into *two bulges*, one facing the Moon and one away. As the Earth turns through both each day, most coasts see two high tides.",
+   "rl": {
+    "s": "The Moon pulls hardest on the side of Earth that faces it. It pulls least on the far side. That difference stretches the sea into *two bulges*. As Earth spins, most places pass through both bulges each day. So the water rises there twice.",
+    "x": "The tidal force is the difference between the Moon’s pull at a point and at Earth’s centre, and it falls with the cube of distance, so the nearer Moon beats the far heavier Sun. When Sun and Moon line up, spring tides form; at right angles, neap tides. Real tides are shaped by basins and coastlines, so the *two bulges* are a model and some coasts get one tide a day."
+   },
    "take": "It’s the difference in a pull, not the pull itself, that stretches things.",
    "see": "The ocean stretches into two bulges and the Earth turns through both each day.",
    "s": [
@@ -1657,6 +1993,10 @@
    "t": "Honeybees dance to give directions to food",
    "hook": "A bee that finds flowers comes home and tells the others where they are with a dance.",
    "b": "On the vertical comb, a forager runs a straight line while waggling, then loops back and repeats. The angle of the run from straight up shows the direction of the food relative to the Sun; the length of the waggle shows the distance. Karl von Frisch decoded the *waggle dance* and shared a Nobel in 1973.",
+   "rl": {
+    "s": "A bee that finds flowers flies home and dances on the comb. It runs straight, shaking its body. The direction of that run tells others which way to fly. The Sun is the guide. How long it lasts tells them how far. This is the *waggle dance*.",
+    "x": "In the *waggle dance*, gravity stands in for the Sun: a run straight up the comb means fly towards the Sun, and an angle to the right means that angle right of it. Bees correct for the Sun’s movement through the day. Robot bee studies and radar tracking confirmed recruits use the information, though they also use scent. Close food gets a round dance instead."
+   },
    "take": "A simple code can carry precise directions.",
    "see": "The angle of the run points the way and its length gives the distance.",
    "s": [
@@ -1677,6 +2017,10 @@
    "t": "Tiny water bears survive almost total drying out",
    "hook": "An animal smaller than a grain of sand can dry up, wait for years and come back to life.",
    "b": "Tardigrades, or water bears, can lose almost all their water and curl into a *tun*. In this state they survive cold, radiation and even the vacuum of space, as a 2007 experiment in orbit showed. Add water and many revive within hours.",
+   "rl": {
+    "s": "Tardigrades are tiny animals, also called water bears. They can dry out almost completely and curl into a ball called a *tun*. In this state, they can live through cold, rays and even space. Add water, and many wake up again.",
+    "x": "Entering a *tun*, tardigrades cut metabolism to almost nothing, a state called cryptobiosis, and make protective molecules: sugars like trehalose in some species, and unique proteins that form glass-like gels in others. A damage suppressor protein, Dsup, shields DNA from radiation. The 2007 FOTON-M3 mission showed some survived open space, though ultraviolet exposure killed most."
+   },
    "take": "Shutting down can be a way to survive.",
    "see": "Dried up, the animal waits out conditions that would kill it, then wakes when water returns.",
    "s": [
@@ -1697,6 +2041,10 @@
    "t": "Many animals can sense the Earth’s magnetic field",
    "hook": "Turtles, birds and some fish find their way across oceans by feeling the planet’s magnetism.",
    "b": "Young sea turtles seem to read the *magnetic field* to find their way around ocean basins. Migrating birds may sense it through light-sensitive proteins in their eyes. Scientists are still working out exactly how this sense works.",
+   "rl": {
+    "s": "Earth acts like a giant magnet. Young sea turtles seem to feel this *magnetic field* and use it to find their way. Some birds may sense it through their eyes. Scientists still do not fully know how it works.",
+    "x": "The *magnetic field* varies in strength and inclination across the globe, so animals could use it as a map, not only a compass. Kenneth Lohmann showed hatchling loggerheads change swimming direction when exposed to fields matching different Atlantic locations. In birds, cryptochrome proteins may form radical pairs whose reactions depend on field direction, which would make the field something they see."
+   },
    "take": "Some animals navigate by a map we can’t feel at all.",
    "see": "Invisible field lines run pole to pole, and animals read their angle like a compass.",
    "s": [
@@ -1713,6 +2061,10 @@
    "t": "Tiny microbes filled the air with oxygen",
    "hook": "The oxygen you breathe was put there over many millions of years by bacteria.",
    "b": "About 2.4 billion years ago, cyanobacteria had been releasing oxygen through photosynthesis for a long time. Once iron in the seas and rocks could soak up no more, oxygen built up in the air: the *Great Oxidation Event*. It made later complex life possible and wiped out many microbes for which oxygen was poison.",
+   "rl": {
+    "s": "Long ago, the air had almost no oxygen. Tiny bacteria made oxygen as they used sunlight. At first, iron in the sea soaked it up. When the iron was used up, oxygen filled the air. This was the *Great Oxidation Event*.",
+    "x": "Banded iron formations record oxygen reacting with dissolved iron before the *Great Oxidation Event*. Geologists date the change partly from sulphur isotopes, whose odd pattern in older rocks needs an oxygen-poor atmosphere. Oxygen then helped build the ozone layer. Levels stayed low for a long time and rose again in the Neoproterozoic, shortly before animals appeared."
+   },
    "take": "Small things, given enough time, can change a planet.",
    "see": "Oxygen is soaked up by iron for ages, then the air begins to fill.",
    "s": [
@@ -1733,6 +2085,10 @@
    "t": "Leafcutter ants grow fungus to eat",
    "hook": "Leafcutter ants don’t eat the leaves they carry home; they feed them to a garden.",
    "b": "Leafcutter ants of the Americas chew cut leaves into a paste that feeds a fungus in their nests. The ants eat the fungus, which grows nowhere else. They even weed their gardens and use bacteria that fight a pest mould. This *farming* began millions of years before human farming.",
+   "rl": {
+    "s": "Leafcutter ants cut leaves but do not eat them. They chew them into a paste. The paste feeds a fungus in their nest, and the ants eat the fungus. They even weed their garden. This *farming* began long before people farmed.",
+    "x": "The fungus, a cultivar that depends on the ants, produces swollen tips called gongylidia rich in sugars and lipids. A specialised mould, Escovopsis, attacks the gardens, and the ants carry Pseudonocardia bacteria on their bodies that make antibiotics against it. Colonies of millions split work by size, from tiny gardeners to large soldiers, making ant *farming* an industry."
+   },
    "take": "Partnerships can be older and deeper than they look.",
    "see": "Leaves feed the fungus, the fungus feeds the ants, and the ants tend the fungus.",
    "s": [
@@ -1753,6 +2109,10 @@
    "t": "The monsoon is a giant sea breeze",
    "hook": "India’s summer rains come from the same cause as an afternoon breeze on a beach.",
    "b": "In summer the land heats faster than the ocean, so air rises over the Indian subcontinent and moist air from the sea flows in to replace it. As it climbs over land and the Western Ghats it cools and drops rain. In winter the *winds reverse*. The word comes from Arabic mausim, season.",
+   "rl": {
+    "s": "In summer, land heats up faster than the sea. Hot air over India rises. Wet air from the sea rushes in to take its place. As it climbs hills, it cools and rains. In winter, the *winds reverse*. That is the monsoon.",
+    "x": "The monsoon is driven by a land and sea heating contrast and by the seasonal shift of the Intertropical Convergence Zone, with the Tibetan Plateau acting as an elevated heat source. Southwest winds pick up moisture over the Arabian Sea and Bay of Bengal. Its strength varies with El Niño and the Indian Ocean Dipole. In winter the *winds reverse* and the northeast monsoon wets Tamil Nadu."
+   },
    "take": "A difference in heating can move a whole ocean’s worth of air.",
    "see": "Hot land draws in moist sea air, which climbs, cools and falls as rain.",
    "s": [
@@ -1773,6 +2133,10 @@
    "t": "Salmon find their home river by smell",
    "hook": "After years at sea, a salmon swims back to the very stream where it hatched.",
    "b": "Young salmon learn the *scent* of their home stream before heading to sea. Years later they navigate the ocean, possibly by magnetic sense, then follow that smell up the right river. Many die after spawning, and their bodies feed the streams and forests.",
+   "rl": {
+    "s": "Baby salmon learn the *scent* of their home stream. Then they swim out to sea for years. When grown, they come back. They follow that smell up the right river to lay their eggs. Many die after, and their bodies feed the stream.",
+    "x": "Imprinting happens during smoltification, when young fish change to live in salt water and their nose locks in the stream’s chemical *scent*. Arthur Hasler’s experiments in the 1950s showed salmon with blocked noses chose streams at random. At sea, magnetic imprinting may guide them to the right coast. Marine nitrogen from their carcasses has been traced into riverside trees."
+   },
    "take": "Early memories can guide a whole lifetime.",
    "see": "Each fork in the river is chosen by following the stronger smell of home.",
    "s": [
@@ -1793,6 +2157,10 @@
    "t": "Bamboo flowering brings plagues of rats",
    "hook": "In Mizoram, the flowering of bamboo forests is feared because rats follow.",
    "b": "The bamboo species Melocanna baccifera flowers all at once roughly every half century, then dies. The huge crop of seeds feeds a boom in rats, which then eat farm crops. The famine linked to the *mautam* of 1959 fed political unrest in Mizoram; the next flowering came around 2006 to 2008.",
+   "rl": {
+    "s": "A kind of bamboo in Mizoram flowers all at once, about every fifty years, then dies. The many seeds feed lots of rats. When the seeds run out, the rats eat the farm crops. This event is called the *mautam*.",
+    "x": "Melocanna baccifera flowers gregariously over vast areas, a strategy called predator satiation: more seed than eaters can consume. Rat numbers explode and then turn on rice paddies, causing famine. The *mautam* famine of 1959 brought complaints of a slow response, and the Mizo National Front grew from that anger, leading to an insurgency until the 1986 peace accord."
+   },
    "take": "A rare natural rhythm can shape human history.",
    "see": "One burst of seeds feeds a burst of rats, which then turns on the crops.",
    "s": [
@@ -1813,6 +2181,10 @@
    "t": "Lightning is a spark between a cloud and the ground",
    "hook": "A thundercloud builds up charge like a rubbed balloon, then lets it go all at once.",
    "b": "In a storm cloud, ice crystals and soft hail collide and swap charge; light crystals carry positive charge up and heavier pellets carry negative charge down. When the difference grows large enough, air breaks down and a *channel* of current flashes. The heated air expands so fast it bangs: thunder.",
+   "rl": {
+    "s": "Inside a storm cloud, bits of ice bump into each other. They swap tiny electric charges. Light ice goes up, heavy ice goes down. When the charges grow too big, a bright *channel* of electricity flashes. The hot air bursts outward, and we hear thunder.",
+    "x": "A stepped leader of ionised air works down from the cloud in jumps, and a positive streamer rises from tall objects to meet it; the return stroke then lights the *channel* and can heat it to around 30,000 degrees Celsius, hotter than the Sun’s surface. Most flashes stay inside clouds. Charge separation needs updrafts plus ice and soft hail, which is why lightning is rare in warm rain clouds."
+   },
    "take": "Charge that builds quietly can release all at once.",
    "see": "Charges separate inside the cloud until the air between can no longer hold them apart.",
    "s": [
@@ -1837,6 +2209,10 @@
    "t": "Seasons come from the Earth’s tilt, not its distance from the Sun",
    "hook": "The Earth is actually closest to the Sun in early January, during northern winter.",
    "b": "The Earth’s axis is tilted by about 23.4 degrees. For half the year the north leans towards the Sun, getting *steeper sunlight* and longer days: summer. Half a year later it leans away. Distance changes only slightly over the year and matters far less.",
+   "rl": {
+    "s": "Earth leans to one side as it goes round the Sun. When your half leans toward the Sun, you get *steeper sunlight* and longer days. That is summer. When it leans away, that is winter. How far we are from the Sun matters very little.",
+    "x": "The tilt, or obliquity, sets the solar elevation: at the summer solstice the Sun stands overhead at the Tropic of Cancer, and *steeper sunlight* delivers more energy per square metre. Day length adds to it, which is why the poles get round-the-clock light in summer. Earth’s orbit is nearly circular, so solar input changes only a few percent through the year. Obliquity itself shifts slowly over tens of thousands of years."
+   },
    "take": "The angle of sunlight matters more than how far away the Sun is.",
    "see": "Steep sunlight packs energy into a small patch; slanted sunlight spreads it thin.",
    "s": [
@@ -1861,6 +2237,10 @@
    "t": "Geckos climb walls with millions of tiny hairs",
    "hook": "A gecko can hang from a glass ceiling with no glue and no suction.",
    "b": "Each gecko toe is covered in millions of tiny hairs that split into even finer tips. Every tip gets so close to the surface that weak *van der Waals* forces between molecules add up to a strong grip. Peeling the toe at an angle lets go instantly.",
+   "rl": {
+    "s": "A gecko’s toes are covered in very fine hairs. Each one splits into even finer tips. The tips get so close to a wall that weak pulls between molecules add up. These are *van der Waals* forces, and their sum holds the gecko up.",
+    "x": "The hairs, called setae, branch into hundreds of spatulae a few hundred nanometres wide. Kellar Autumn’s team measured single setae in 2000 and showed *van der Waals* forces explain the grip, not suction or glue. Adhesion depends on angle, so the grip is directional and peels easily. Gecko-inspired dry adhesives now appear in grippers and climbing robots."
+   },
    "take": "Many tiny forces together can make a strong one.",
    "see": "Countless fine tips each grip a little, and together they hold the whole animal.",
    "s": [
@@ -1881,6 +2261,10 @@
    "t": "Corals turn white when the sea gets too hot",
    "hook": "A bleached reef isn’t dead yet, but it has lost the partners that feed it.",
    "b": "Corals live with tiny algae inside their tissues that give them food and colour. When water stays too warm, the partnership breaks and corals expel the algae, turning white: *bleaching*. If temperatures fall soon, corals can recover; if not, many starve.",
+   "rl": {
+    "s": "Corals have tiny algae living inside them. The algae give the coral food and colour. When the water stays too warm for too long, the coral pushes the algae out. It turns white. This is *bleaching*. If the water cools soon, it can recover.",
+    "x": "The algae, zooxanthellae, supply much of a coral’s energy from photosynthesis. Under heat stress their photosynthesis makes harmful reactive oxygen, so the coral expels them. Scientists track risk in degree heating weeks, how much and how long water exceeds its normal summer maximum. Mass *bleaching* events have become more frequent as oceans warm, leaving less time for reefs to recover."
+   },
    "take": "A partnership can break under stress before either partner dies.",
    "see": "Water warms past a limit and the coral pushes out the algae that feed it.",
    "s": [
@@ -1897,6 +2281,10 @@
    "t": "A banyan tree can spread into a small forest",
    "hook": "Some banyan trees cover so much ground that they look like a whole grove.",
    "b": "The banyan sends *aerial roots* down from its branches. When they reach the soil they thicken into new trunks that hold up wider branches. The Great Banyan in Kolkata’s botanical garden lost its main trunk in the 1920s yet still spreads as a single tree.",
+   "rl": {
+    "s": "A banyan tree grows *aerial roots* from its branches. They hang down and reach the ground. Then they grow thick, like new trunks, and hold up the branches. So the tree keeps spreading. One in Kolkata looks like a small forest.",
+    "x": "Banyans are figs, Ficus benghalensis, and often start as epiphytes: a seed lands on a host tree, and its *aerial roots* grow down and may strangle the host. Prop roots thicken into pillar roots, letting the crown spread far beyond a normal trunk’s reach. Figs depend on tiny wasps to pollinate their hidden flowers, and their fruit feeds many birds and bats, making them keystone trees."
+   },
    "take": "Strength can come from many supports, not one trunk.",
    "see": "Roots drop from the branches, become new trunks, and the tree walks outward.",
    "s": [
@@ -1917,6 +2305,10 @@
    "t": "A cattle drug nearly wiped out India’s vultures",
    "hook": "India’s vultures crashed in the 1990s and 2000s, and the cause took years to find.",
    "b": "Vultures feeding on cattle treated with the painkiller *diclofenac* suffered kidney failure. Several species fell by more than ninety-five percent. With fewer vultures to clean carcasses, stray dogs grew and so did rabies risk. India banned veterinary diclofenac in 2006.",
+   "rl": {
+    "s": "Many cows were given a painkiller called *diclofenac*. When vultures ate dead cows, the drug made them sick, and most died. With fewer vultures, more stray dogs ate the dead animals. That raised the risk of rabies.",
+    "x": "Gyps vultures lack enough of the liver enzymes that break down *diclofenac*, so even small residues cause gout-like kidney failure. Researchers in Pakistan traced the cause in 2004 after earlier suspects like infection were ruled out. Even a small share of contaminated carcasses could explain the crash. Meloxicam proved safe, and captive breeding centres now release birds into drug-free zones."
+   },
    "take": "Removing one species can ripple through a whole system.",
    "see": "A drug passes from cattle to vultures, and the loss passes on to dogs and people.",
    "s": [
@@ -1937,6 +2329,10 @@
    "t": "A rainbow is sunlight bent and bounced inside raindrops",
    "hook": "You can only see a rainbow with the Sun behind you.",
    "b": "Sunlight enters a raindrop, bends, reflects off the back and bends again as it leaves. Each colour bends a slightly different amount, so colours fan out at about forty-two degrees from the point directly opposite the Sun. Every viewer sees their *own* rainbow from different drops.",
+   "rl": {
+    "s": "When sunlight goes into a raindrop, it bends. It bounces off the back of the drop and bends again as it comes out. Each colour bends a little differently, so the colours spread apart. Everyone sees their *own* rainbow, from different drops.",
+    "x": "The 42 degree angle is where light bunches up after one internal reflection, the angle of minimum deviation found by Descartes. Red comes out at a slightly larger angle than violet, so red is outermost. A second reflection makes the fainter secondary bow, about 51 degrees out, with colours reversed, and the darker band between is Alexander’s band. Each eye forms its *own* bow from its own drops."
+   },
    "take": "What you see depends on where you stand.",
    "see": "Light bends into a drop, bounces off its back and leaves split into colours.",
    "s": [
@@ -1957,6 +2353,10 @@
    "t": "Cuckoos trick other birds into raising their chicks",
    "hook": "Some cuckoos never build a nest or feed a chick of their own.",
    "b": "The common cuckoo lays an egg in a smaller bird’s nest, often matching the host’s egg colour. The cuckoo chick hatches early and pushes the host’s eggs out. Hosts evolve to spot fakes and cuckoos evolve better fakes, an *arms race* that has run for ages.",
+   "rl": {
+    "s": "A cuckoo lays its egg in another bird’s nest. Its egg often looks like the host’s eggs. The cuckoo chick hatches first and pushes the other eggs out. Hosts learn to spot fakes, and cuckoos make better fakes. It is an *arms race*.",
+    "x": "Common cuckoos split into host races called gentes, each laying eggs that mimic one host’s colour; the trait passes down the female line. Hosts like reed warblers reject odd eggs, so mimicry improves, and some hosts evolve signature egg patterns that are harder to copy. The chick also imitates a whole brood’s begging calls to get enough food, extending the *arms race* to sound."
+   },
    "take": "Tricks and defences push each other to improve.",
    "see": "Each better fake meets a sharper eye, and each sharper eye meets a better fake.",
    "s": [
@@ -1977,6 +2377,10 @@
    "t": "Autumn yellows were in the leaf all summer",
    "hook": "Many autumn colours aren’t made in autumn; they were hidden all along.",
    "b": "Leaves are green because chlorophyll swamps other pigments. As days shorten, trees break down chlorophyll and pull back its nutrients. Yellow and orange *carotenoids*, present all summer, show through. Reds are different: some trees make new pigments in autumn.",
+   "rl": {
+    "s": "Leaves are green because of chlorophyll. It hides other colours. In autumn, trees break the chlorophyll down. Then the yellow and orange *carotenoids* show through. They were there all summer. Red is different: some trees make it new in autumn.",
+    "x": "Chlorophyll is broken down so trees can recover nitrogen before leaves fall, while *carotenoids*, which help harvest light and protect against excess sun, break down more slowly. Reds come from anthocyanins made fresh from sugars trapped in the leaf; sunny days and cool nights boost them. A layer of cells at the leaf stalk, the abscission zone, then seals the wound and lets the leaf drop."
+   },
    "take": "Sometimes change just reveals what was already there.",
    "see": "Green fades from the leaf and the yellow that sat underneath shows through.",
    "s": [
@@ -1997,6 +2401,10 @@
    "t": "Darwin’s last book was about earthworms",
    "hook": "Charles Darwin spent decades measuring how earthworms slowly bury old stones.",
    "b": "In 1881 Darwin published a book showing that earthworms drag leaves underground and pass soil through their guts, leaving it on the surface as casts. Over years this *slowly buries* stones and ruins and keeps soil fertile. It sold faster than On the Origin of Species at first.",
+   "rl": {
+    "s": "Darwin wrote a book about earthworms. They pull leaves under the ground and eat soil. They leave little piles of soil on top, called casts. Over many years, this *slowly buries* stones and old ruins. It also keeps soil rich.",
+    "x": "Darwin set marked stones in fields and measured how fast they sank, estimating that worms bring up many tonnes of soil per acre each year. He studied old Roman ruins and Stonehenge stones buried this way. The worm’s gut mixes minerals with organic matter, and burrows let air and water in, so soil fertility depends on them. Ecologists now call earthworms ecosystem engineers, since what they do *slowly buries* and rebuilds the ground."
+   },
    "take": "Tiny, steady work can reshape the ground beneath us.",
    "see": "Each worm cast adds a thin layer, and the layers slowly bury what lies on top.",
    "s": [
@@ -2017,6 +2425,10 @@
    "t": "We always see the same side of the Moon",
    "hook": "The Moon does spin, but at exactly the pace that keeps one face towards us.",
    "b": "Long ago the Moon spun faster. Earth’s gravity stretched it slightly, and the drag on that bulge slowed its spin until one rotation took as long as one orbit. This *tidal locking* is common: many moons in the solar system keep one face to their planet.",
+   "rl": {
+    "s": "The Moon does spin. But it spins once in the same time it takes to go round Earth. So the same side always faces us. Earth’s pull slowed its spin long ago. This is called *tidal locking*.",
+    "x": "Earth raised a tidal bulge on the young Moon; because the Moon spun faster, the bulge was carried ahead of the Earth-Moon line, and Earth’s pull on it acted as a brake. The same drag works the other way, slowly lengthening Earth’s day and pushing the Moon about 3.8 cm farther away each year. Libration lets us see slightly more than half the surface over time, despite *tidal locking*."
+   },
    "take": "Steady small forces settle things into a stable pattern.",
    "see": "The Moon turns once on its axis for each lap around the Earth, so one face stays towards us.",
    "s": [
@@ -2041,6 +2453,10 @@
    "t": "Did Roman soldiers really get paid in salt?",
    "hook": "The word salary is linked to salt, but the famous story behind it is shaky.",
    "b": "Salary comes from Latin *salarium*, which is related to sal, salt. A popular story says Roman soldiers were paid in salt, or given money to buy it. Historians find little evidence for either, and the exact link between the word and salt is still unclear.",
+   "rl": {
+    "s": "Salary comes from the Latin word *salarium*. It is linked to sal, which means salt. Many say Roman soldiers were paid in salt. There is little proof of that. How salt and the word connect is still not clear.",
+    "x": "Roman writers never plainly say what *salarium* first paid for: salt itself, a soldier’s allowance, or something else. Pliny the Elder, writing in the first century, ties the word to salt, and later writers built the payroll story on that. Salt was valuable and taxed, and the Via Salaria near Rome was an old salt road, which is why the link feels natural. Linguists keep the root but doubt the tale."
+   },
    "take": "A neat word story isn’t always a true one.",
    "see": "Salt sits at the root of the word, but the payroll story above it is uncertain.",
    "s": [
@@ -2061,6 +2477,10 @@
    "t": "Jungle once meant dry, open land",
    "hook": "The word for a thick, wet forest began as a Sanskrit word for dry country.",
    "b": "English took jungle from Hindi *jaṅgal*, from Sanskrit jaṅgala, which meant arid, sparsely wooded land. In Hindi it came to mean wild, uncultivated ground of any kind. In English it shifted again to mean dense tropical forest.",
+   "rl": {
+    "s": "English got jungle from the Hindi word *jaṅgal*. In Sanskrit it meant dry land with few trees. In Hindi it meant any wild ground. In English it came to mean thick tropical forest, almost the reverse.",
+    "x": "Sanskrit jāṅgala described arid, open country, and old Ayurvedic texts set jāṅgala land against wet, marshy anūpa land, even sorting the meat of their animals. Hindi *jaṅgal* widened to wasteland or wild scrub. British writers in India picked it up in the eighteenth century, and by Kipling’s Jungle Book it suggested dense forest full of animals."
+   },
    "take": "Words can travel so far they end up meaning the opposite.",
    "see": "One word moves from dry plains to wild land to thick green forest.",
    "s": [
@@ -2081,6 +2501,10 @@
    "t": "Shampoo began as an Indian head massage",
    "hook": "The word on your shampoo bottle first meant pressing and kneading, not soap.",
    "b": "Shampoo comes from Hindi *chāmpo*, from chāmpnā, to press or massage. Sake Dean Mahomed, who came to Britain from Bihar, opened a famous shampooing bath house in Brighton in 1814, offering massage with oils. Only later did the word come to mean washing hair.",
+   "rl": {
+    "s": "Shampoo comes from the Hindi *chāmpo*, from a verb meaning to press or massage. In 1814, Sake Dean Mahomed opened a bath house in Brighton. He offered massage with oils. Later, the word moved to washing hair.",
+    "x": "Dean Mahomed had served in the East India Company’s army and earlier published The Travels of Dean Mahomet, often called the first book written in English by an Indian. At Brighton he billed himself as a shampooing surgeon, and his steam baths with *chāmpo* massage drew wealthy patients and royal favour. The hair-washing sense spread in the nineteenth century, and bottled liquid shampoo came later still."
+   },
    "take": "A word can keep its name while its meaning moves on.",
    "see": "Kneading hands become a bottle of soap, but the name stays the same.",
    "s": [
@@ -2101,6 +2525,10 @@
    "t": "Avatar meant a god coming down to Earth",
    "hook": "Your profile picture carries a name from Hindu scripture.",
    "b": "Avatar comes from Sanskrit *avatāra*, descent, used for a god taking form on Earth, as Vishnu does as Rama and Krishna. In the 1980s game makers used it for a player’s figure in a virtual world, and Neal Stephenson’s 1992 novel Snow Crash spread the idea.",
+   "rl": {
+    "s": "Avatar comes from the Sanskrit *avatāra*, which means descent. It is used for a god who takes a form on Earth. Vishnu comes as Rama and Krishna. Game makers in the 1980s used it for a player’s figure.",
+    "x": "*avatāra* joins ava, down, with a root meaning to cross over. Lists of Vishnu’s ten forms, the Dashavatara, include the fish Matsya and the dwarf Vamana as well as Rama and Krishna. The computing sense appeared in Lucasfilm’s Habitat, an early online world, and in the Ultima games, before Snow Crash made it widely known."
+   },
    "take": "A sacred idea can find a second life in technology.",
    "see": "Something from another world steps down into this one and takes a form.",
    "s": [
@@ -2121,6 +2549,10 @@
    "t": "Thug comes from the Hindi word for a swindler",
    "hook": "A word for street toughs anywhere in English began on the roads of India.",
    "b": "Thug comes from Hindi *ṭhag*, a cheat or swindler. British officials in the 1830s used it for gangs said to rob and kill travellers, known as Thuggee. Historians now think colonial accounts exaggerated these gangs, but the word spread across English.",
+   "rl": {
+    "s": "In Hindi, a *ṭhag* is a cheat. In the 1830s, British officials used it for gangs who robbed and killed people on the road. Historians now say those reports were overblown. Still, the word spread.",
+    "x": "William Sleeman led the campaign against Thuggee from the 1830s, relying heavily on informers’ confessions, and a Thuggee and Dacoity Department lasted long after. Historians such as Kim Wagner argue the bandits were real but the picture of a vast hereditary cult devoted to Kali was largely built from those confessions. In Hindi *ṭhag* still means a con artist, while English thug drifted to mean a violent tough."
+   },
    "take": "Words can carry the story the teller wanted to tell.",
    "see": "A word for a trickster crosses oceans and comes back meaning a brute.",
    "s": [
@@ -2141,6 +2573,10 @@
    "t": "Robot comes from a Czech word for forced labour",
    "hook": "The word robot first appeared in a play, a century ago.",
    "b": "Czech writer Karel Čapek used robot in his 1920 play R.U.R., about made workers who rebel. His brother Josef suggested the word, from Czech *robota*, forced labour of the kind serfs owed their lords. The play was a hit and the word spread worldwide.",
+   "rl": {
+    "s": "Karel Čapek, a Czech writer, used the word robot in his 1920 play R.U.R. The play is about made workers who rise up. His brother Josef came up with the word. It comes from *robota*, the forced work serfs owed their lords.",
+    "x": "R.U.R. stands for Rossumovi Univerzální Roboti, Rossum’s Universal Robots. Čapek’s robots were not metal machines but artificial people grown from a chemical substance, closer to clones than to tin men. Čapek had first thought of calling them labori, and Josef suggested *robota*. Isaac Asimov later coined robotics, in a short story, and wrote his Three Laws of Robotics."
+   },
    "take": "The first robots were imagined as workers without rights.",
    "see": "A word for unpaid serf labour becomes the name for machines that work.",
    "s": [
@@ -2161,6 +2597,10 @@
    "t": "Quarantine means forty days",
    "hook": "The word for isolating the sick comes from a number in old Venetian.",
    "b": "In the plague years of the fourteenth and fifteenth centuries, Venice and other ports made ships from infected places wait at anchor before landing. The wait was often forty days, in Venetian *quaranta giorni*. The word stayed even when the number of days changed.",
+   "rl": {
+    "s": "During the plague years, Venice and other ports made ships from sick places wait offshore. Often the wait was forty days. In Venetian, that is *quaranta giorni*. The word stuck, even when the wait got shorter or longer.",
+    "x": "Ragusa, today’s Dubrovnik, ordered a thirty-day isolation, a trentino, in 1377, and Venice later stretched it to forty, with a lazaretto island for the sick. Forty may echo Lent and other biblical forty-day periods, or old medical ideas about how long acute illness lasts. The *quaranta giorni* rule became a model for ports across Europe."
+   },
    "take": "Rules often outlive the details they started with.",
    "see": "A ship waits offshore through a long run of days before anyone comes ashore.",
    "s": [
@@ -2181,6 +2621,10 @@
    "t": "Bungalow means a house in the Bengal style",
    "hook": "A word for a single-storey house around the world started as a word for Bengal.",
    "b": "Bungalow comes from Hindi *banglā*, meaning Bengali. It described low houses with wide verandas common in Bengal. British officials built them across India as rest houses, and the style and word spread to Britain, America and Australia.",
+   "rl": {
+    "s": "Bungalow comes from the Hindi *banglā*, which means from Bengal. It named a one-storey house with deep, shady porches. British officials built them as rest houses across India. Later the style and the word spread to Britain, America and Australia.",
+    "x": "The word *banglā* first described the rural hut of Bengal, with a thatched roof sloping on all sides and a veranda shading the walls from the heat. Dak bungalows were government rest houses along postal routes, where travelling officials stayed. In the late nineteenth century the bungalow became a seaside home in England, and it boomed in California in the early twentieth century."
+   },
    "take": "A home style can carry the name of the land it came from.",
    "see": "A low house with a wide veranda travels from Bengal to suburbs worldwide.",
    "s": [
@@ -2201,6 +2645,10 @@
    "t": "Muscle means little mouse",
    "hook": "Romans thought a flexing muscle looked like a mouse moving under the skin.",
    "b": "Muscle comes from Latin *musculus*, little mouse, from mus, mouse. A tensing bicep rippling under the skin reminded people of a small animal moving. Mussel, the shellfish, comes from the same word.",
+   "rl": {
+    "s": "Muscle comes from the Latin *musculus*, which means little mouse. When an arm muscle tightens, it bulges and shifts. People saw a small mouse in it. The shellfish called mussel has the same root.",
+    "x": "Latin *musculus* adds the small ending -culus to mus, mouse, and Greek did the same: mys meant both mouse and muscle. Mussel kept the root through Old English, and its spelling split from the body sense only later. Medical words still show the Greek, as in myology, the study of muscles."
+   },
    "take": "Old names often began as a picture someone could see.",
    "see": "A bulge moves under the skin, like a small animal running beneath a cloth.",
    "s": [
@@ -2221,6 +2669,10 @@
    "t": "Sincere probably doesn’t mean “without wax”",
    "hook": "A favourite story says honest sculptors sold statues without wax to hide cracks.",
    "b": "The tale says sincere comes from Latin sine cera, without wax. Linguists call this a *folk etymology*, made up later to fit the word. Sincere comes from Latin sincerus, clean or pure, whose deeper origin is unclear.",
+   "rl": {
+    "s": "A popular tale says sincere comes from sine cera, Latin for without wax. Linguists call such a tale a *folk etymology*. It was made up later to fit. The real source is sincerus, which means clean or pure.",
+    "x": "The story says dishonest sculptors filled cracks in marble with wax, so honest work was sine cera. No ancient writer records it; it appeared many centuries later. Sincerus is used in Latin for things unmixed or whole, and its deeper root is disputed. Such a *folk etymology* can even reshape words, as when asparagus became sparrow-grass in English speech."
+   },
    "take": "A tidy origin story can be invented after the fact.",
    "see": "The real root is plain and uncertain, while the made-up story is neat and memorable.",
    "s": [
@@ -2245,6 +2697,10 @@
    "t": "Loot is a Hindi word that came home with soldiers",
    "hook": "English soldiers in India picked up a word for plunder and took it back with them.",
    "b": "Loot comes from Hindi *lūṭ*, plunder, from Sanskrit luṇṭh, to rob. It entered English in the late eighteenth century, during wars of the East India Company, and soon meant any stolen or valuable goods.",
+   "rl": {
+    "s": "Loot comes from the Hindi *lūṭ*, which means plunder. English took it in the late eighteenth century, during the East India Company’s wars. Soon it meant any stolen or prized goods.",
+    "x": "The Sanskrit root luṇṭh, to rob, also gives Hindi lootna, to rob, and loot-maar, plunder with violence. Early English writers printed *lūṭ* as a foreign term, but soldiers’ letters and memoirs from campaigns in India helped make it everyday English by the nineteenth century. Today it also means prize items in video games and, as slang, money."
+   },
    "take": "Words often travel with armies and trade.",
    "see": "A word for plunder crosses from Hindi into English with returning soldiers.",
    "s": [
@@ -2261,6 +2717,10 @@
    "t": "Disaster means a bad star",
    "hook": "When something goes terribly wrong, English still blames the stars without knowing it.",
    "b": "Disaster comes from Italian *disastro*, ill-starred, from dis, bad, and astro, star. In older belief the positions of stars and planets shaped events, so bad luck came from a bad star.",
+   "rl": {
+    "s": "Disaster comes from the Italian *disastro*, which means ill-starred. Dis means bad, and astro means star. People once believed the stars shaped events. So bad luck meant a star was against you.",
+    "x": "Astro comes from Greek astron, star, the root of astronomy and astrology; aster, the star-shaped flower, shares it. English borrowed *disastro* through French désastre in the late sixteenth century, when astrology still guided medicine and politics. In Hamlet, Horatio lists disasters in the sun among the omens before Caesar’s death."
+   },
    "take": "Old beliefs live on inside everyday words.",
    "see": "A star in the wrong place above, and things go wrong below.",
    "s": [
@@ -2277,6 +2737,10 @@
    "t": "Pyjamas means leg clothing",
    "hook": "The clothes you sleep in carry a Persian name brought to English through India.",
    "b": "Pyjamas comes from Persian and Hindi *pāy jāma*, leg garment, for loose trousers tied at the waist. Britons in India adopted them for comfort in the heat, and back home they became nightwear. American English spells it pajamas.",
+   "rl": {
+    "s": "Pyjamas comes from the Persian and Hindi *pāy jāma*, which means leg garment. They were loose trousers tied at the waist. British people in India wore them for comfort in the heat. Back home, they became clothes for sleeping.",
+    "x": "In *pāy jāma*, pāy is Persian for leg, from the same ancient root as English foot, and jāma means garment, as in the long jama coat of Mughal court dress. The drawstring trousers, worn across South Asia with a kurta, came to Britain with returning officials. Matching jackets and trousers for sleep gradually replaced the nightshirt for many British men."
+   },
    "take": "Comfort travels across cultures faster than formality.",
    "see": "Loose trousers from Indian streets turn into nightwear in British homes.",
    "s": [
@@ -2297,6 +2761,10 @@
    "t": "A clue was once a ball of thread",
    "hook": "Following a clue started with following a thread out of a maze.",
    "b": "Clue comes from clew, a ball of yarn. In the Greek myth, Ariadne gave Theseus a *ball of thread* to unwind in the labyrinth and follow back out. So a clew came to mean anything that guides you through a puzzle, and the spelling changed to clue.",
+   "rl": {
+    "s": "Clue comes from clew, a ball of yarn. In a Greek myth, Ariadne handed Theseus her *ball of thread*. He let it out in the maze, then followed it back. So a clew came to mean anything that guides you. Then the spelling changed.",
+    "x": "Theseus used the *ball of thread* to escape the labyrinth of Crete after killing the Minotaur. Chaucer retells the story with a clewe of twine, and over time clew came to mean any hint that leads to a solution. The clue spelling won out, while sailors kept clew for the lower corner of a sail, where a line is fastened."
+   },
    "take": "A good clue is a thread you can follow back.",
    "see": "A thread unrolls behind the explorer, leading the way out of the maze.",
    "s": [
@@ -2317,6 +2785,10 @@
    "t": "A companion is someone you share bread with",
    "hook": "The word for a friend on the journey is built from the word for bread.",
    "b": "Companion comes from Late Latin *companio*, from com, with, and panis, bread. Company and companionship share the root. The image is plain: the people you trust are the people you eat with.",
+   "rl": {
+    "s": "Companion comes from the Late Latin *companio*. Com means with, and panis means bread. So your companion is the one you eat bread with. Company comes from the same root.",
+    "x": "*companio* may copy a Germanic word: Gothic gahlaiba, messmate, also joins with and loaf. Old French compaignon carried it into English, and pantry and pannier, a bread basket, share panis. A company of soldiers keeps the same idea of people bound by shared meals and shared risks."
+   },
    "take": "Sharing food has long meant sharing trust.",
    "see": "Two people break one loaf between them, and become companions.",
    "s": [
@@ -2337,6 +2809,10 @@
    "t": "Guru means heavy, as in weighty with knowledge",
    "hook": "A teacher you look up to is, in the original Sanskrit, someone heavy.",
    "b": "Guru comes from Sanskrit *guru*, heavy or weighty, the opposite of laghu, light. A teacher is weighty because of knowledge and respect. English took the word for spiritual teachers and then for any expert.",
+   "rl": {
+    "s": "The word *guru* is Sanskrit for heavy. Its opposite is laghu, which means light. A teacher is heavy because of knowledge and respect. English took it for spiritual teachers, then for any expert.",
+    "x": "Sanskrit *guru* shares a root with Latin gravis, heavy, which gives English grave and gravity. Traditional texts gloss gu as darkness and ru as remover, a teaching about the word rather than its actual origin. In the guru–shishya tradition knowledge passed by mouth from teacher to student, and English used guru loosely for any expert by the mid-twentieth century."
+   },
    "take": "Respect was once measured in weight.",
    "see": "Knowledge sits heavy on one side of the scale, outweighing everything else.",
    "s": [
@@ -2357,6 +2833,10 @@
    "t": "The mare in nightmare isn’t a horse",
    "hook": "A bad dream was once blamed on a spirit sitting on your chest.",
    "b": "Nightmare joins night with Old English *mære*, a goblin or spirit believed to sit on sleepers and choke them. It has nothing to do with a mare, the horse. The old belief may describe sleep paralysis, when people wake unable to move and feel a weight on them.",
+   "rl": {
+    "s": "Nightmare joins night with the Old English *mære*. That was a spirit thought to sit on sleepers and choke them. It has no link to the horse. The belief may describe sleep paralysis.",
+    "x": "The same spirit appears as mara in Scandinavian folklore and survives in French cauchemar, whose second half comes from a related Germanic word. Henry Fuseli’s 1781 painting The Nightmare shows a demon squatting on a sleeper. Only in the nineteenth century did nightmare come to mean any frightening dream, not the *mære* attack itself."
+   },
    "take": "Old words can hold an early attempt to explain real experiences.",
    "see": "A shadow sits on a sleeper’s chest, the old picture of a bad night.",
    "s": [
@@ -2381,6 +2861,10 @@
    "t": "To calculate is to count with pebbles",
    "hook": "Doing sums in your head shares a root with kidney stones.",
    "b": "Calculate comes from Latin calculare, from *calculus*, a small pebble. Romans counted with pebbles on a board, an early abacus. Calculus in medicine still means a stone, and in maths it names the system Newton and Leibniz developed.",
+   "rl": {
+    "s": "Calculate comes from the Latin calculare. It is built on *calculus*, a small pebble. Romans counted by moving pebbles on a board. In medicine, a calculus is still a stone, such as a kidney stone.",
+    "x": "Latin *calculus* is the small form of calx, limestone, which also gives chalk and calcium. Roman counting boards had lines for units, fives and tens, and merchants slid pebbles between them. Newton called his method fluxions; the name calculus for it came from Leibniz’s calculus differentialis. Dental calculus is the hard tartar on teeth."
+   },
    "take": "Maths began with physical things you could hold.",
    "see": "Pebbles move across a counting board, the first calculator.",
    "s": [
@@ -2401,6 +2885,10 @@
    "t": "A candidate is someone dressed in white",
    "hook": "Roman politicians chalked their togas white when seeking office.",
    "b": "Candidate comes from Latin *candidatus*, clothed in white. Romans running for office wore togas whitened with chalk to stand out and to suggest honesty. The same root gives candid, meaning frank, and candle, something that shines.",
+   "rl": {
+    "s": "Candidate comes from the Latin *candidatus*, which means dressed in white. Romans seeking office wore togas made white with chalk. It helped them stand out and look honest. Candid and candle share the root.",
+    "x": "The toga candida was rubbed with chalk to look brighter than the usual off-white toga, so a man seeking election could be spotted in the Forum. Candidus meant bright, shining white, unlike albus, plain white. A short handbook said to be by Quintus Cicero advised his brother Marcus on canvassing, a reminder that a *candidatus* worked hard for votes."
+   },
    "take": "Looking trustworthy has long been part of politics.",
    "see": "One bright white robe stands out in a crowd of plain ones.",
    "s": [
@@ -2421,6 +2909,10 @@
    "t": "Bankrupt means a broken bench",
    "hook": "The word for financial ruin comes from Italian moneylenders’ benches.",
    "b": "Bankrupt comes from Italian *banca rotta*, broken bench or broken bank. Early bankers did business at benches in the market. A popular tale says a failed banker’s bench was smashed in public; the story may be later colour, but the image stuck.",
+   "rl": {
+    "s": "Bankrupt comes from the Italian *banca rotta*, a broken bench. Early bankers did their business at benches in the market. A story says a failed banker’s bench was smashed. It may not be true, but the image stuck.",
+    "x": "Banca, a bench or counter, is also the root of bank itself, from the money-changers’ tables of medieval Italian cities like Florence and Venice. *banca rotta* reached English in the sixteenth century, partly through French banqueroute. Bench and bank are the same word underneath: English bench, Italian banca and German Bank share one Germanic root."
+   },
    "take": "Banks began as tables in a market.",
    "see": "A money table splits in two, the picture of a business that has failed.",
    "s": [
@@ -2441,6 +2933,10 @@
    "t": "Mantra means a tool for the mind",
    "hook": "Business talk borrows a word that began as an instrument of thought.",
    "b": "Mantra comes from Sanskrit man, to think, and -tra, a suffix for tools. So a *mantra* is an instrument of the mind: a sound or verse repeated to focus thought. English now uses it for any slogan repeated often.",
+   "rl": {
+    "s": "Mantra comes from the Sanskrit man, to think, and -tra, a tool. So a *mantra* works as an instrument of the mind. It is a sound or verse said again and again to focus thought. Now English uses it for any slogan.",
+    "x": "The same suffix shows in yantra, a device for holding, and tantra, a loom or framework. Man- is the root of manas, mind, and is related to English mind and mental. In the Vedas a *mantra* is a sacred formula whose exact sound matters, which is why recitation was taught syllable by syllable. Om and the Gayatri are famous examples."
+   },
    "take": "Repetition shapes how we think.",
    "see": "A short phrase repeats again and again, steadying the mind like a tool.",
    "s": [
@@ -2461,6 +2957,10 @@
    "t": "Alphabet is just the first two Greek letters",
    "hook": "The name for all the letters is made of only the first two.",
    "b": "Alphabet comes from Greek alpha and beta, the first two letters, which came from Phoenician aleph, ox, and beth, house. Each letter began as a *picture* of a thing, then stood for the first sound of its name.",
+   "rl": {
+    "s": "Alphabet joins alpha and beta, the first two letters in Greek. They came from the Phoenician aleph, meaning ox, and beth, meaning house. Each letter began as a *picture* of a thing. Then it stood for the first sound of its name.",
+    "x": "This trick, using a *picture* for the first sound of its name, is called acrophony. Turn the ox head over and it becomes our A; the house shape became B. The Phoenicians wrote only consonants, so the Greeks reused letters they did not need for vowels, and aleph became alpha with the sound a. Latin took the letters through the Etruscans."
+   },
    "take": "Our letters began as small pictures.",
    "see": "An ox head and a house shape slowly turn into the letters A and B.",
    "s": [
@@ -2481,6 +2981,10 @@
    "t": "Cheetah means the spotted one",
    "hook": "The name of the fastest land animal comes from Sanskrit, by way of Hindi.",
    "b": "Cheetah comes from Hindi *cītā*, from Sanskrit citraka, speckled or spotted. Cheetahs once lived across India and were used in royal hunts. They died out there by the mid-twentieth century; a reintroduction began at Kuno National Park in 2022.",
+   "rl": {
+    "s": "Cheetah comes from the Hindi *cītā*. That came from the Sanskrit citraka, which means spotted. Cheetahs once lived across India and were used in royal hunts. They died out there. In 2022, a return began at Kuno National Park.",
+    "x": "Mughal emperors kept trained hunting cheetahs; Akbar is said to have owned hundreds, hooded and carried to the hunt on carts. The last Indian cheetahs are widely reported shot in the late 1940s, and India declared them extinct in 1952. The Kuno project brought animals from Namibia and South Africa. Spots gave *cītā* its name, and the same root gives chital, the spotted deer."
+   },
    "take": "A name can outlive the animal in its homeland.",
    "see": "Spots scattered across a coat give the animal its name.",
    "s": [
@@ -2501,6 +3005,10 @@
    "t": "Serendipity comes from an old name for Sri Lanka",
    "hook": "A word for happy accidents was invented in a letter in 1754.",
    "b": "Horace Walpole coined *serendipity* after a Persian tale, The Three Princes of Serendip, whose heroes keep finding things they weren’t looking for. Serendip is an old name for Sri Lanka. The word says discovery often comes sideways.",
+   "rl": {
+    "s": "Horace Walpole made up the word *serendipity*. He took it from a Persian tale about three princes of Serendip. They kept finding things they were not looking for. Serendip was what Arabs and Persians called Sri Lanka.",
+    "x": "Walpole coined it in a letter to his friend Horace Mann, after princes who were always making discoveries by accidents and sagacity, as he put it. Sagacity matters: *serendipity* rewards a prepared mind that notices. The word stayed rare until the twentieth century; sociologist Robert Merton studied its spread, and Fleming’s penicillin is a favourite example."
+   },
    "take": "Stay open to what you didn’t set out to find.",
    "see": "Searching for one thing, you stumble upon another that matters more.",
    "s": [
@@ -2521,6 +3029,10 @@
    "t": "Juggernaut comes from Lord Jagannath of Puri",
    "hook": "A word for an unstoppable force began with a temple chariot in Odisha.",
    "b": "Juggernaut comes from Jagannath, lord of the world, worshipped at Puri. At the yearly Rath Yatra, huge wooden chariots are pulled through the streets. European travellers wrote, with *exaggeration*, that devotees threw themselves under the wheels, and the word came to mean a crushing force.",
+   "rl": {
+    "s": "Juggernaut comes from Jagannath, which means lord of the world. At Puri, huge wooden chariots carry him through the streets each year. Europeans wrote, with *exaggeration*, that people threw themselves under the wheels. So the word came to mean a crushing force.",
+    "x": "The tale goes back to Odoric of Pordenone, a friar who visited India in the fourteenth century, and grew in British missionary writing. Deaths did occur, mostly accidents in the packed crowds, and a few were acts of devotion, but writers turned them into a spectacle of *exaggeration*. Jagannath, with Balabhadra and Subhadra, rides in three chariots at the Rath Yatra each summer."
+   },
    "take": "How outsiders describe something can change a word’s meaning.",
    "see": "A giant chariot rolls forward, pulled by a crowd too large to stop.",
    "s": [

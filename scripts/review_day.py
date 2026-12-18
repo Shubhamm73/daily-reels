@@ -84,6 +84,10 @@ Score every card from 1 to 5 on four points:
   what they find there. A go that only shares a word with the card, or a w that oversells, lowers depth by one.
   A timeless card's hook, b and take each add something new; its ask (when present) is a question worth a moment's
   thought before Show me reveals the answer, and the answer is right.
+  From 19 Dec most cards carry rl {s, x}: b told simply (s) and in expert depth (x). s must be right, plain enough
+  for a newcomer and keep the point; x must add real depth (the mechanism, the right terms, what to watch) that its
+  sources support. An s that drops the point or adds a mistake, or an x that only pads b, lowers depth by one; a
+  claim in x that the card's sources cannot support lowers story.
 - writing: plain words a 16-year-old follows, short sentences, kind and calm, no stock phrases or teasers, no
   loaded words, jargon explained.
 5 = as good as the gold card of its kind below. 4 = good, a small fix would help. 3 = acceptable but plain or

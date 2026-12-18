@@ -47,6 +47,8 @@ Where things live
 - Timeless cards (DATA-SPEC 3.2): each day's `timeless` list and the starter library lib/timeless.json, checked by
   scripts/check_library.py (--live opens every source); the app side is src/js/24t-timeless.js (the endless tail of
   For you, the Lessons tab "Timeless", the "Show me" answer). Adding library cards is an upgrade like any other.
+- Reading levels (DATA-SPEC 3.3): `rl` {s, x} beside `b`; the app side is src/js/15v-levels.js (bOf, the level
+  of a card) and 24v-levels.js (the switch on a card's page, the default under You); checked by check_levels.
 - Read and seen: a post opened past 1.5 seconds in focus is "seen" (dr_seen); a post read to its end or marked
   read is "read" (dr_read). Home shows only unread posts, shuffled once per app open; History shows every post by
   day with a Read badge. src/js/12-overlays…js (markSeen, markRead), 18-what-goes-in-each-list.js (compose).
@@ -62,7 +64,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never

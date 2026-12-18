@@ -59,3 +59,13 @@
 .quiz .qk span{flex:1 1 100%}
 .quiz .qk button{width:auto;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--xl,#2f3336);font-weight:700;font-size:13.5px;color:var(--xt,#e7e9ea);justify-content:center}
 .quiz .qk button:first-of-type{border-color:#3ddc97}
+/* reading levels (item 103): a quiet three-way switch under the headline, and the default under You */
+.lvb{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;margin:4px 0 10px;padding:2px;border:1px solid var(--xl);border-radius:999px;background:transparent}
+.lvb button{min-width:76px;min-height:32px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--xg);font:600 13px/1 var(--xf);letter-spacing:-.01em;transition:background-color .2s ease,color .2s ease}
+.lvb button.on{background:var(--xt);color:#000}
+.lvb button:not(.on):active{background:#ffffff14}
+.lvb button:focus-visible{outline:2px solid var(--xb);outline-offset:1px}
+.lvset{padding-bottom:12px}
+.lvset .lvrow{padding-bottom:4px}
+.lvdef{margin:0 16px;display:grid}
+.lvdef button{min-height:36px}
