@@ -208,5 +208,5 @@ Built in this order, each part live only after its checks pass: layout and rabbi
 - [ ] 106. Both sides, story arcs, the knowledge map, a recap on Sundays only, share as an image.
 - [ ] 107. Commute voice: Chatterbox Turbo, English, made on GitHub and kept 14 days outside git history (the briefing stays Gemini Kore in Hinglish).
 - [ ] 108. Text size and the back button's layering.
-- [ ] 109. A new app icon, a lettermark he picks from mockup-flow/icons, in every size: icon.svg, 180, 192, 512, the round (maskable) 192 and 512, the browser tab icon. The current icon stays until he picks.
+- [ ] 109. A new app icon: the सू lettermark he picked (18 Dec, option 3 in mockup-flow/icons), drawn from plain lines, in every size, and the same mark at the top of the app: icon.svg, 180, 192, 512, the round (maskable) 192 and 512, the browser tab icon.
 - [ ] 110. Install from the You page on every device (Chrome: one tap; iPhone and iPad: Share, then Add to Home Screen; hidden once installed) and Fresh install: drops the saved copy of the app, keeps likes, saves, notes, history and audio, loads the newest version and offers Install again. A web app cannot uninstall itself; the You page says how to remove it by hand.
