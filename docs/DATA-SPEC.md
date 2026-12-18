@@ -175,6 +175,10 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   `why`) to carry and the next part of a series. "Share as a picture" in the ⋯ sheet draws `t`, the first two
   sentences of the chosen telling of `b` (a poem's `lines`) and `take` (else `why`) as a 1080 by 1350 picture with a
   link back. So `t` and `take` read well with nothing around them. src/js/24yb-map-week-share.js.
+- Back (Android's back gesture, the browser's back) closes the top layer first: the ⋯ sheet or the idea peek, then the
+  picture viewer, then the story, never the app. You → Settings → Text size (Standard, Larger, Largest; dr_tsz) grows a
+  card's body and the story's parts as a whole, pictures included, so a day needs nothing for it: a `see` line and
+  a chart still have to fit the standard size. src/js/24yc-back-size.js.
 
 ### 3.5 Both sides: `sides` (from 19 Dec, checked)
 

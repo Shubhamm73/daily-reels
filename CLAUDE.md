@@ -58,6 +58,9 @@ Where things live
   src/css/30a-sides-series.css; check_day.py check_sides and check_arcs (SIDES_FROM, ARC_FROM).
 - The map of what was read (You, Map), Your week in ideas (the Sunday card) and Share as a picture:
   src/js/24yb-map-week-share.js (DATA-SPEC 3.4). feel_check.mjs taps Both sides, a series, the picture and the map.
+- Back closes the ⋯ sheet and the idea peek before the story under them, and Text size (Standard, Larger, Largest,
+  dr_tsz): src/js/24yc-back-size.js with src/css/30c-size.css (DATA-SPEC 3.4). A new layer that opens over a story
+  takes a history step the same way (ovPush) so Back never skips past it or leaves the app.
 - Publishing: .github/workflows/import-day.yml runs scripts/import_day.py; a day file sent as a pull request is
   checked by check-day-pr.yml; a rehearsal by rehearse-day.yml; the spoken briefing:
   .github/workflows/briefing.yml runs scripts/make_briefing.py; checks on every push to main: checks.yml.

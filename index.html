@@ -1797,6 +1797,9 @@ html.late body::after{content:"";position:fixed;inset:0;z-index:60;pointer-event
 .wkc2{display:grid;gap:3px;padding-left:10px;border-left:3px solid var(--ac)}.wkc2 p{margin:0;font-size:14.5px;line-height:1.45;color:var(--xt)}
 .wks2{margin:0;font-size:13.5px;color:var(--xg)}
 .wkg2{justify-self:start;background:none;border:0;padding:4px 0;color:#1d9bf0;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+/* item 108: text size (zoom keeps every line, gap and picture in proportion, and lines still wrap to the column) */
+html.tsl .post>.pb,html.tsl .dbody>.dtop,html.tsl .dbody>.dsec,html.tsl .dbody>.srcs{zoom:1.1}
+html.tsx .post>.pb,html.tsx .dbody>.dtop,html.tsx .dbody>.dsec,html.tsx .dbody>.srcs{zoom:1.2}
 /* light mode, by hand: what the automatic light twins can't reach (colours written inside drawn pictures and overlays) */
 html.lt svg:not(:is(.md,.cine,.ill) *) :is([fill="#fff"],[fill="#ffffff"],[fill="#e7e9ea"]){fill:#0f1419}
 html.lt svg:not(:is(.md,.cine,.ill) *) :is([stroke="#fff"],[stroke="#ffffff"]){stroke:#0f1419}
@@ -5707,6 +5710,38 @@ async function sharePic(p){if(!p)return;prep(p);const C=document.createElement('
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Picture saved to your downloads')}
 {const _o=mshOpen;mshOpen=function(p,from){_o(p,from);const s=msh.querySelector('[data-mo="share"]');if(s&&!msh.querySelector('[data-mo="pic"]'))s.insertAdjacentHTML('afterend',mshRow('pic','image','Share as a picture','A clean image of this card, with a link back'))}}
 msh.addEventListener('click',e=>{const b=e.target.closest('[data-mo="pic"]');if(!b)return;e.stopImmediatePropagation();const p=mshP;mshClose();if(p)setTimeout(()=>sharePic(p),60)},true);
+/* ---------- item 108: the back button closes what is on top first, and a text size ----------
+   The ⋯ sheet and the idea peek each take a step in the browser's history, so Back (Android's back gesture, the
+   browser's back) closes them before the story under them. Closed by a tap, their step is taken back at once (or,
+   when a story opened over it in the same moment, skipped the next time Back lands on it), as is a story's step
+   once the story is already closed. */
+let ovOn=null;
+function ovPush(k){if(ovOn)return;try{history.pushState({dr:1,ov:k,srch:SX.open?1:undefined},'',location.href);ovOn=k}catch(e){ovOn=null}}
+const ovOpen=()=>msh.classList.contains('on')||ipk.classList.contains('on');
+let ovSkip=false;
+/* a story opened from search keeps search under it when Back skips a step */
+{const _o=open;open=function(p,how){_o(p,how);if(SX.open&&state.det)try{const h=history.state;if(h&&h.dr&&!h.srch)history.replaceState({...h,srch:1},'',location.href)}catch(e){}}}
+{const _o=mshOpen;mshOpen=function(p,from){_o(p,from);if(!msh.hidden)ovPush('msh')}}
+{const _s=ipkShow;ipkShow=function(s){_s(s);if(!ipk.hidden)ovPush('ipk')}}
+function ovDead(){const h=history.state;if(!h||!h.dr||h.lb)return false;if(h.ov)return !ovOpen();return !state.det&&!lbOpen()}
+const ovNext=()=>setTimeout(()=>{if(ovDead()){ovSkip=true;try{history.back()}catch(e){ovSkip=false}}},0);
+/* closed by a tap, the overlay's step is taken back at once, so the next Back does what it shows */
+{const _c=mshClose;mshClose=function(){_c();if(ovOn=='msh'){ovOn=null;ovNext()}}}
+{const _h=ipkHide;ipkHide=function(){_h();if(ovOn=='ipk'){ovOn=null;ovNext()}}}
+{const _l=lbPop;lbPop=function(){if(ovSkip){ovSkip=false;return true}
+ if(ovOn&&ovOpen()){const k=ovOn;ovOn=null;if(k=='msh')mshClose();else ipkHide();ovNext();return true}
+ const r=_l();ovNext();return r}}
+
+/* text size: Standard, Larger, Largest for the posts and the story page; kept on the device (dr_tsz) */
+const TSZ={m:'Standard',l:'Larger',x:'Largest'};
+const tszOf=()=>{const v=ls.get('dr_tsz','m');return TSZ[v]?v:'m'};
+function tszApply(){const v=tszOf();document.documentElement.classList.toggle('tsl',v=='l');document.documentElement.classList.toggle('tsx',v=='x')}
+tszApply();
+{const _s=setRows;setRows=function(){const v=tszOf();
+ return `<div class="sets lvset"><div class="setr lvrow"><span><b>Text size</b><small>For posts and stories. Pictures grow with the text.</small></span></div><div class="lvb lvdef" role="radiogroup" aria-label="Text size">${Object.keys(TSZ).map(k=>`<button type="button" role="radio" data-tsz="${k}" aria-checked="${v==k}" class="${v==k?'on':''}">${TSZ[k]}</button>`).join('')}</div></div>`+_s()}}
+dev.addEventListener('click',e=>{const b=e.target.closest('[data-tsz]');if(!b)return;e.stopPropagation();const v=b.dataset.tsz,was=tszOf();if(v==was)return;ls.set('dr_tsz',v);buzz(6);tszApply();
+ b.parentNode.querySelectorAll('button').forEach(x=>{const on=x.dataset.tsz==v;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
+ toast(`Text size: ${TSZ[v].toLowerCase()}`,()=>{ls.set('dr_tsz',was);tszApply();render(true)})},true);
 /* What the app can draw, read by scripts/vocab.cjs so the day checker always matches the app. */
 globalThis.DR_VOCAB=()=>({cardFields:Object.keys(san({})),scenes:Object.keys(SC).filter(k=>k!='line'),poemScenes:Object.keys(SP),kitSets:Object.keys(KSET),kitSkies:Object.keys(KSKY),kitParts:Object.keys(KP),charts:Object.keys(V),chartForms:Object.keys(CF),ty:Object.keys(TY),headlineFx:HDS.slice(),props:PROPS.slice(),icons:Object.keys(IIC),tones:Object.keys(TPAL),poemMotifs:Object.keys(LPOEM),lineCharts:Object.keys(LCH).filter(k=>!['icon','trolley','crowd'].includes(k))});
 /* one card's timeline picture as SVG, for scripts/picture_sheet.cjs (no browser needed) */

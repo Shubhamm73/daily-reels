@@ -225,6 +225,36 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
     if (!(await page.evaluate(() => document.querySelector('.dp').classList.contains('open')))) problems.push('map: tapping a dot did not open its story'); }
   for (const e of errs) problems.push('both sides: ' + e);
   await ctx.close(); }
+/* item 108: Back closes the ⋯ sheet before anything under it and never leaves the app; a sheet closed by a tap leaves
+   no dead step; text size Larger grows the posts and is kept */
+{ const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 3, hasTouch: true, isMobile: true, serviceWorkers: 'block'});
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1200);
+  const sheet = () => page.evaluate(() => document.querySelector('.msh').classList.contains('on'));
+  const openSheet = () => page.evaluate(() => { const b = document.querySelector('article.post .pmo'); b.scrollIntoView({block: 'center'}); b.click(); });
+  await openSheet(); await wait(500);
+  if (!(await sheet())) problems.push('back: the ⋯ sheet did not open');
+  else { await page.goBack().catch(() => {}); await wait(700);
+    const st = await page.evaluate(() => ({on: document.querySelector('.msh').classList.contains('on'), app: !!document.querySelector('article.post'), url: location.href}));
+    if (st.on) problems.push('back: Back did not close the ⋯ sheet');
+    if (!st.app || !st.url.startsWith(BASE)) problems.push('back: Back with the ⋯ sheet open left the app'); }
+  await openSheet(); await wait(500); await page.evaluate(() => document.querySelector('.msh').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await wait(700);
+  const dead = await page.evaluate(() => !!(history.state && history.state.ov));
+  if (dead) problems.push('back: a ⋯ sheet closed by a tap left its step in the history');
+  await page.evaluate(() => document.querySelector('article.post .ph1').click()); await wait(1000);
+  if (await page.evaluate(() => document.querySelector('.dp').classList.contains('open'))) { await page.goBack().catch(() => {}); await wait(800);
+    if (await page.evaluate(() => document.querySelector('.dp').classList.contains('open'))) problems.push('back: Back after a tapped-shut ⋯ sheet did not close the story'); }
+  await page.evaluate(() => { const b = [...document.querySelectorAll('[data-f="you"]')].find(b => b.offsetParent); b && b.click(); }); await wait(800);
+  const tz = await page.evaluate(() => { const b = document.querySelector('[data-tsz="l"]'); if (!b) return null; b.scrollIntoView({block: 'center'}); b.click(); return {cls: document.documentElement.classList.contains('tsl'), kept: localStorage.getItem('dr_tsz')}; });
+  if (!tz) problems.push('text size: no Text size choice in Settings');
+  else { if (!tz.cls || !String(tz.kept).includes('l')) problems.push(`text size: Larger did not take (class ${tz.cls}, kept ${tz.kept})`);
+    await wait(500); await page.screenshot({path: path.join(OUT, 'phone-26-text-size.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
+    await page.evaluate(() => { const b = [...document.querySelectorAll('[data-f="all"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
+    const w = await page.evaluate(() => { const pb = document.querySelector('article.post .pb'); if (!pb) return null; const r = pb.getBoundingClientRect(); return {right: r.right, vw: innerWidth}; });
+    if (w && w.right > w.vw + 1) problems.push(`text size: a post at Larger runs past the screen (${w.right.toFixed(0)} of ${w.vw})`);
+    await page.screenshot({path: path.join(OUT, 'phone-27-text-larger.jpg'), type: 'jpeg', quality: 62, scale: 'css'}); }
+  for (const e of errs) problems.push('back and size: ' + e);
+  await ctx.close(); }
 await browser.close(); server.close();
 let miss = 0;
 for (const r of results) { const bad = r.p95 > 34 || r.slow > 0.15; if (bad) miss++;
