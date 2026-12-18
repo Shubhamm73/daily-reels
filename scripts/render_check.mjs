@@ -226,10 +226,14 @@ for (const [W, H] of SIZES) {
                 };
                 requestAnimationFrame(tick);
               }));
+              const barNow = () => page.evaluate(() => { const b = document.querySelector('.dp.open .prog'), r = b && b.getBoundingClientRect();
+                return b ? `${b.children.length} chips, scrolled ${b.scrollLeft}, ${r.left.toFixed(2)} to ${r.right.toFixed(2)}, ${document.querySelectorAll('.dp.open .dsec').length} sections, page at ${(document.querySelector('.dp.open .dbody') || {}).scrollTop}` : ''; });
+              const before = await barNow();
               const a1 = PNG.sync.read(await page.screenshot({clip}));
               await s.evaluate(sec => sec.style.visibility = 'hidden');
               const a2 = PNG.sync.read(await page.screenshot({clip}));
               await s.evaluate(sec => sec.style.visibility = '');
+              const after = await barNow();
               let diff = 0, bx = [1e9, 1e9, -1, -1];
               for (let k = 0; k < a1.data.length; k += 4) if (Math.abs(a1.data[k] - a2.data[k]) + Math.abs(a1.data[k + 1] - a2.data[k + 1]) + Math.abs(a1.data[k + 2] - a2.data[k + 2]) > 24) {
                 diff++; const i = k / 4, x = i % a1.width, y = Math.floor(i / a1.width); bx = [Math.min(bx[0], x), Math.min(bx[1], y), Math.max(bx[2], x), Math.max(bx[3], y)]; }
@@ -237,7 +241,7 @@ for (const [W, H] of SIZES) {
                 /* say where: the box of changed pixels (CSS px from the bar's top left) and what the page has at its middle */
                 const sc = a1.width / clip.width, mx = clip.x + (bx[0] + bx[2]) / 2 / sc, my = clip.y + (bx[1] + bx[3]) / 2 / sc;
                 const at = await page.evaluate(([x, y]) => document.elementsFromPoint(x, y).slice(0, 5).map(e => e.tagName.toLowerCase() + (e.className && typeof e.className == 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : '')).join(' > '), [mx, my]);
-                hit.push(`${diff} pixels of the section (at ${Math.round(bx[0] / sc)},${Math.round(bx[1] / sc)} to ${Math.round(bx[2] / sc)},${Math.round(bx[3] / sc)} in the bar, under: ${at}; offset ${off})`); }
+                hit.push(`${diff} pixels of the section (at ${Math.round(bx[0] / sc)},${Math.round(bx[1] / sc)} to ${Math.round(bx[2] / sc)},${Math.round(bx[3] / sc)} in the bar, under: ${at}; offset ${off}; clip ${clip.x.toFixed(2)}+${clip.width.toFixed(2)}; bar ${before}${after !== before ? '; then ' + after : ''})`); }
             }
             const h4 = await s.evaluate(e => (e.querySelector('h4')?.textContent || '').trim());
             if (hit.length) at('over-tab-bar', `${hit[0]} show on top of or through the tab bar`, `story, ${h4}`);
