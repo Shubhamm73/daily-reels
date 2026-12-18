@@ -220,30 +220,30 @@ Built in this order, each part live only after its checks pass: layout and rabbi
 - [x] 112. Daily edition from the Gemini app's daily task, and no AI key for the edition (his asks, 18 Dec night). DAILY-EDITION START HERE has a third line for a tool that can save to his Google Drive but not to GitHub; way 3e saves the day in the Drive folder "Daily reels inbox", which "Import today's feed" reads from 7:05 AM IST (retries until 9:49 AM). scripts/fetch_inbox.py now also takes a Google Doc named daily-reels-DATE holding only the JSON, and drops code fences or words around it. The Gemini reviewer step is gone from import-day.yml, rehearse-day.yml and check-day-pr.yml: his AI Studio key is used only for the spoken briefing. Scoring against the gold cards is Claude's morning review after the day is live (QUALITY-RULES 12), first on 19 and 20 Dec. (Numbered 112 because 111 is taken on the redesign branch.)
   Tested here: fetch_inbox.py against a made-up folder listing (a .json file, a Google Doc with a code fence and a BOM, a test-named file that must be skipped, a missing day); every published day still passes --all; workflows parse; AGENTS.md = CLAUDE.md; build current. Not tested: the real Drive listing for a Google Doc (drive.google.com is blocked from this machine), and whether the Gemini app's task can save into that folder; 19 Dec is the first real try.
 - [ ] 111. Unread lessons, verses and poems from earlier days stay on For you until read (his ask, 18 Dec): after today's posts, under "Still unread from earlier days", newest day first, each marked "From 17 Dec", no limit, from the first edition on. Read one and it moves to History under its day. News, markets and world never carry over as their own post; follow-up chips still open the earlier story. Per person (device when signed out, synced when signed in). src/js/18 (compose, CY), 24yh-carry.js, 30g-carry.css; feel_check "carry" checks it at phone, tablet landscape and laptop.
-- [ ] 112. For you as the mockup showed it (his ask, 18 Dec: "is it missed?"): filter chips (All, News, Markets, Ideas, Verses & poems, Timeless, Wait, what?), The thread (today's story joined to the idea behind it), Back again (a card liked days ago, once a day), big-number news cards, question cards with Show me in place, quote cards, verses with tappable words. The markets snapshot already draws its tile board, so no second ticker (each fact in one place). src/js/24yi-home.js, src/css/30h-home.css; feel_check "home" at phone, tablet landscape and laptop.
-- [ ] 113. Wait, what? facts: new day field `wow` (1 or 2 a day, required from 20 Dec, WOW_FROM): DATA-SPEC 3.9, QUALITY-RULES 4h, DAILY-EDITION 5d and Sections, check_day.py check_wow (and --live opens its pages). 20 Dec because the 19 Dec edition may be written before this goes live.
-- [ ] 114. Pacing on For you (mockup "Pacing"): never three hard-news cards in a row, and a lighter card after a Sombre one (src/js/24yhp-pace.js, DATA-SPEC 3.4, QUALITY-RULES 10, DAILY-EDITION tone rule; feel_check "finish").
-- [ ] 115. Calm motion in You, Settings (mockup Settings): pictures draw once and then stay still, nothing loops or shimmers, kept after a reload.
-- [ ] 116. A thin reading line under the top bar of a long story, and about 65 letters a line for story text on a wide screen (mockup "small things you'd expect").
-- [ ] 117. Explore: Start a rabbit hole (up to four unread ideas, each leading on to at least two more, from different topics) and Ideas map (opens You, Map), as the mockup's Explore showed.
-- [ ] 118. Saved trails (mockup Trails): Save trail on the trail bar, Trails at the top of You, Saved, a tap walks the trail again from its last idea with Back stepping along it, Remove with Undo; synced when signed in.
+- [ ] 113. For you as the mockup showed it (his ask, 18 Dec: "is it missed?"): filter chips (All, News, Markets, Ideas, Verses & poems, Timeless, Wait, what?), The thread (today's story joined to the idea behind it), Back again (a card liked days ago, once a day), big-number news cards, question cards with Show me in place, quote cards, verses with tappable words. The markets snapshot already draws its tile board, so no second ticker (each fact in one place). src/js/24yi-home.js, src/css/30h-home.css; feel_check "home" at phone, tablet landscape and laptop.
+- [ ] 114. Wait, what? facts: new day field `wow` (1 or 2 a day, required from 20 Dec, WOW_FROM): DATA-SPEC 3.9, QUALITY-RULES 4h, DAILY-EDITION 5d and Sections, check_day.py check_wow (and --live opens its pages). 20 Dec because the 19 Dec edition may be written before this goes live.
+- [ ] 115. Pacing on For you (mockup "Pacing"): never three hard-news cards in a row, and a lighter card after a Sombre one (src/js/24yhp-pace.js, DATA-SPEC 3.4, QUALITY-RULES 10, DAILY-EDITION tone rule; feel_check "finish").
+- [ ] 116. Calm motion in You, Settings (mockup Settings): pictures draw once and then stay still, nothing loops or shimmers, kept after a reload.
+- [ ] 117. A thin reading line under the top bar of a long story, and about 65 letters a line for story text on a wide screen (mockup "small things you'd expect").
+- [ ] 118. Explore: Start a rabbit hole (up to four unread ideas, each leading on to at least two more, from different topics) and Ideas map (opens You, Map), as the mockup's Explore showed.
+- [ ] 119. Saved trails (mockup Trails): Save trail on the trail bar, Trails at the top of You, Saved, a tap walks the trail again from its last idea with Back stepping along it, Remove with Undo; synced when signed in.
 
 ## Every promise, one by one (his ask, 18 Dec night: "create a checklist so you don't miss anything")
 Checked against the mockup (mockup-flow/, both rounds), its "What's cut, what's new" page, the ten extra ideas and his asks on 18 Dec. Live = on the site now; Tonight = built and checked on the work branch, going live in tonight's release (ticked once it is live); Dropped or Skipped = his call or a rule, with the reason.
 
 The screens
 - Live: four tabs on the phone (For you, Explore, Listen, You); counters moved to You (99, 100).
-- Live: Explore shelves for every section, the four Lessons shelves, Poems, Past days, then older ideas to wander into (99). Tonight: Start a rabbit hole and Ideas map (117).
+- Live: Explore shelves for every section, the four Lessons shelves, Poems, Past days, then older ideas to wander into (99). Tonight: Start a rabbit hole and Ideas map (118).
 - Live: Listen tab with the Kore Hinglish briefing (99).
-- Live: You with Saved, Liked, Notes, Highlights, Map and the quiet record. Tonight: Settings as a cog tab, Your mix, accounts (102), Trails (118).
-- Tonight: Settings: Reading level, Text size, Calmer after 10 pm, Light mode, Soft sounds (live), Calm motion (115), Fresh install (live, 110).
+- Live: You with Saved, Liked, Notes, Highlights, Map and the quiet record. Tonight: Settings as a cog tab, Your mix, accounts (102), Trails (119).
+- Tonight: Settings: Reading level, Text size, Calmer after 10 pm, Light mode, Soft sounds (live), Calm motion (116), Fresh install (live, 110).
 - Tonight: Your mix: Off, Less, Auto, More per topic; Stretch from Never to 1 in 2 (default 1 in 5); What's in your life; Reset what Sutras learned (102).
 - Live: Your map (106). Live: Your week on Sundays with what you met, trails, the map, one line to carry and the next part of a series (106).
 - Live: Search finds cards, your notes and your highlights.
-- Tonight: For you as the mockup drew it: filter chips, Wait, what?, The thread, Back again, the big-number, question, quote and verse-word looks (112, 113).
+- Tonight: For you as the mockup drew it: filter chips, Wait, what?, The thread, Back again, the big-number, question, quote and verse-word looks (113, 114).
 
 The ten extra ideas
-- Live: knowledge map (106); Simple, Standard and Expert on every card with a default (103); both sides (106); story arcs and series (106); why it matters ("For you" line, 102 tonight); a recap on Sundays only (106); share as a picture (106); the time chooser (102 tonight); old favourites return (Back again, 112 tonight).
+- Live: knowledge map (106); Simple, Standard and Expert on every card with a default (103); both sides (106); story arcs and series (106); why it matters ("For you" line, 102 tonight); a recap on Sundays only (106); share as a picture (106); the time chooser (102 tonight); old favourites return (Back again, 113 tonight).
 - Dropped: commute mode and its voice (107). His call on 18 Dec: robotic and hard to follow; all of its code is gone.
 
 What's cut
@@ -251,11 +251,11 @@ What's cut
 
 Small things you'd expect
 - Live: opens where you left off, offline too; double-tap to like with a small heart; the ⋯ sheet and long-press with More like this, Less like this, Not interested in a topic, the reading level, Share and Copy, each with Undo (105, 102 tonight); Back closes the top sheet, never the app (108); Simple, Standard, Expert (103); Text size (108); a soft tick on like, save and rabbit holes; search covers notes and highlights.
-- Tonight: a thin reading line in long stories (116).
+- Tonight: a thin reading line in long stories (117).
 
 Things you wouldn't think of
 - Live: Peek on underlined ideas; Remember this?; a good place to stop with tomorrow's question; calmer after 10 pm; learns from what you finish and linger on; the card grows into the story (105).
-- Tonight: pacing (114); about 65 letters a line on a laptop (116).
+- Tonight: pacing (115); about 65 letters a line on a laptop (117).
 
 His asks on 18 Dec night
 - Tonight: unread lessons, verses and poems from earlier days stay until read, news never does, follow-ups kept and the whole story so far shown (111).
