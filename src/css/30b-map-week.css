@@ -1,0 +1,16 @@
+/* item 106b: the map of what you read, your week in ideas, share as a picture */
+.kmb{padding:12px 16px 4px}
+.kms{font-size:14px;line-height:1.45;color:var(--xg);margin:0 0 8px;text-wrap:pretty}.kms b{color:var(--xt);font-weight:700}
+.kmap{display:block;width:100%;max-width:520px;margin:0 auto;height:auto;overflow:visible}
+.kmap line{stroke:#ffffff26;stroke-width:1}.kmap line.kmw{stroke:#ffffffa6;stroke-width:1.6}
+.kmap .kmh{fill:transparent}.kmap [data-km]{cursor:pointer;outline:none}
+@media (hover:hover){.kmap [data-km]:hover circle:last-of-type{stroke:#fff;stroke-width:1.5}}
+.kmap [data-km]:focus-visible .kmh{stroke:#1d9bf0;stroke-width:2}
+.kmap .kml{font-size:11px;font-weight:700;fill:#8b98a5;letter-spacing:.02em}
+.kmap.mini{max-width:220px;margin:6px auto 2px}
+.wki{display:grid;gap:6px;padding:12px 14px;border-radius:14px;border:1px solid #2f3336}
+.wki>small,.wkc2>small{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--xg,#71767b)}
+.wki>p{margin:0;font-size:14px;line-height:1.45;color:var(--xg)}.wki>p b{color:var(--xt);font-weight:700}
+.wkc2{display:grid;gap:3px;padding-left:10px;border-left:3px solid var(--ac)}.wkc2 p{margin:0;font-size:14.5px;line-height:1.45;color:var(--xt)}
+.wks2{margin:0;font-size:13.5px;color:var(--xg)}
+.wkg2{justify-self:start;background:none;border:0;padding:4px 0;color:#1d9bf0;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}

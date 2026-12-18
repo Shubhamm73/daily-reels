@@ -209,6 +209,20 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
     await page.evaluate(() => document.querySelector('.srt').closest('article.post').querySelector('.ph1').click()); await wait(1300);
     if (!(await page.evaluate(() => !!document.querySelector('.dp.open .srl')))) problems.push('series: the story page has no part "The series"');
     else { await page.evaluate(() => document.querySelector('.dp .srl').closest('.dsec').scrollIntoView({block: 'center'})); await wait(600); await page.screenshot({path: path.join(OUT, 'phone-23-series.jpg'), type: 'jpeg', quality: 62, scale: 'css'}); } }
+  /* share as a picture from the ⋯ sheet, then the map of what was read (two cards marked read first) */
+  await page.evaluate(() => { document.querySelectorAll('article.post .act.rd').forEach((b, i) => { if (i < 2) b.click(); }); }); await wait(600);
+  await page.evaluate(() => { const b = document.querySelector('article.post .pmo'); b.scrollIntoView({block: 'center'}); b.click(); }); await wait(500);
+  if (!(await page.evaluate(() => !!document.querySelector('.msh [data-mo="pic"]')))) problems.push('share as a picture: no row in the ⋯ sheet');
+  else { const dl = page.waitForEvent('download', {timeout: 6000}).catch(() => null); const t0 = Date.now(); await page.evaluate(() => document.querySelector('.msh [data-mo="pic"]').click()); const d = await dl;
+    if (!d) problems.push('share as a picture: no picture was made'); else { await d.saveAs(path.join(OUT, 'phone-24-share-picture.png')); console.log(`NOTE share as a picture: drawn in ${Date.now() - t0} ms`); } }
+  await wait(600);
+  await page.evaluate(() => { const b = [...document.querySelectorAll('[data-f="you"]')].find(b => b.offsetParent); b && b.click(); }); await wait(800);
+  await page.evaluate(() => { const b = document.querySelector('[data-yt="map"]'); b && b.click(); }); await wait(800);
+  const km = await page.evaluate(() => ({svg: !!document.querySelector('.kmap'), dots: document.querySelectorAll('.kmap [data-km]').length}));
+  if (!km.svg) problems.push('map: You, Map shows no map'); else if (km.dots < 2) problems.push(`map: ${km.dots} dots after reading 2 cards`);
+  else { await page.evaluate(() => document.querySelector('.kmap').scrollIntoView({block: 'center'})); await wait(400); await page.screenshot({path: path.join(OUT, 'phone-25-map.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
+    await page.evaluate(() => document.querySelector('.kmap [data-km]').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await wait(1000);
+    if (!(await page.evaluate(() => document.querySelector('.dp').classList.contains('open')))) problems.push('map: tapping a dot did not open its story'); }
   for (const e of errs) problems.push('both sides: ' + e);
   await ctx.close(); }
 await browser.close(); server.close();

@@ -56,6 +56,8 @@ Where things live
   after 10 pm: src/js/24y-more.js (DATA-SPEC 3.4); scripts/feel_check.mjs taps each of them.
 - Both sides (`sides`, DATA-SPEC 3.5) and series (`arc`, 3.6): src/js/24ya-sides-series.js with
   src/css/30a-sides-series.css; check_day.py check_sides and check_arcs (SIDES_FROM, ARC_FROM).
+- The map of what was read (You, Map), Your week in ideas (the Sunday card) and Share as a picture:
+  src/js/24yb-map-week-share.js (DATA-SPEC 3.4). feel_check.mjs taps Both sides, a series, the picture and the map.
 - Publishing: .github/workflows/import-day.yml runs scripts/import_day.py; a day file sent as a pull request is
   checked by check-day-pr.yml; a rehearsal by rehearse-day.yml; the spoken briefing:
   .github/workflows/briefing.yml runs scripts/make_briefing.py; checks on every push to main: checks.yml.

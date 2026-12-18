@@ -169,6 +169,12 @@ Nothing new goes in a day file for these; they reuse fields already described, s
 - Every card in a list has a ⋯ (also a right-click, or More in the long-press peek): its reading level, Not for me
   (hidden from every list but History, Saved, Liked and Notes; kept on the device, dr_hid), Share and Copy text.
   src/js/24y-more.js.
+- You, Map draws every card read on the device as a dot, grouped by section, with a line between two cards that
+  `go` or `links` connect and a brighter line for each hop the reader made (Wander on, an underlined idea, a series
+  part; kept as dr_walk). On Sundays the week card adds "Your week in ideas": the count, a small map, one `take` (else
+  `why`) to carry and the next part of a series. "Share as a picture" in the ⋯ sheet draws `t`, the first two
+  sentences of the chosen telling of `b` (a poem's `lines`) and `take` (else `why`) as a 1080 by 1350 picture with a
+  link back. So `t` and `take` read well with nothing around them. src/js/24yb-map-week-share.js.
 
 ### 3.5 Both sides: `sides` (from 19 Dec, checked)
 
