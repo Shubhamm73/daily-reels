@@ -230,9 +230,14 @@ for (const [W, H] of SIZES) {
               await s.evaluate(sec => sec.style.visibility = 'hidden');
               const a2 = PNG.sync.read(await page.screenshot({clip}));
               await s.evaluate(sec => sec.style.visibility = '');
-              let diff = 0;
-              for (let k = 0; k < a1.data.length; k += 4) if (Math.abs(a1.data[k] - a2.data[k]) + Math.abs(a1.data[k + 1] - a2.data[k + 1]) + Math.abs(a1.data[k + 2] - a2.data[k + 2]) > 24) diff++;
-              if (diff > 12) hit.push(`${diff} pixels of the section`);
+              let diff = 0, bx = [1e9, 1e9, -1, -1];
+              for (let k = 0; k < a1.data.length; k += 4) if (Math.abs(a1.data[k] - a2.data[k]) + Math.abs(a1.data[k + 1] - a2.data[k + 1]) + Math.abs(a1.data[k + 2] - a2.data[k + 2]) > 24) {
+                diff++; const i = k / 4, x = i % a1.width, y = Math.floor(i / a1.width); bx = [Math.min(bx[0], x), Math.min(bx[1], y), Math.max(bx[2], x), Math.max(bx[3], y)]; }
+              if (diff > 12) {
+                /* say where: the box of changed pixels (CSS px from the bar's top left) and what the page has at its middle */
+                const sc = a1.width / clip.width, mx = clip.x + (bx[0] + bx[2]) / 2 / sc, my = clip.y + (bx[1] + bx[3]) / 2 / sc;
+                const at = await page.evaluate(([x, y]) => document.elementsFromPoint(x, y).slice(0, 5).map(e => e.tagName.toLowerCase() + (e.className && typeof e.className == 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : '')).join(' > '), [mx, my]);
+                hit.push(`${diff} pixels of the section (at ${Math.round(bx[0] / sc)},${Math.round(bx[1] / sc)} to ${Math.round(bx[2] / sc)},${Math.round(bx[3] / sc)} in the bar, under: ${at}; offset ${off})`); }
             }
             const h4 = await s.evaluate(e => (e.querySelector('h4')?.textContent || '').trim());
             if (hit.length) at('over-tab-bar', `${hit[0]} show on top of or through the tab bar`, `story, ${h4}`);
