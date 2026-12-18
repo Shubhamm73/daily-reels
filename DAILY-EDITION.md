@@ -84,7 +84,9 @@ Facts and sources
   snippet, an AI summary, a cached copy (Google cache), an archive copy (web.archive.org, archive.ph and the like),
   a reader or translate proxy or a page you read on an earlier day does not count, and never goes in s. A
   publisher's own AMP or print page counts. If the only way to read a page is a copy, use another source. The
-  checker refuses cache, archive and proxy addresses.
+  checker refuses cache, archive and proxy addresses. Your fetch tool may also hand back its own stored copy of a
+  page, with an older retrieval date: for a news or market fact that is not a read today, so open the page again
+  or use another source; if a lesson's background page came that way, say so in your STEP 8 review.
 - Market figures, which number wins. These rules apply from 18 Dec. The checker enforces item 5 from 18 Dec and
   item 2 from 19 Dec, because comparing with yesterday's tile only works once yesterday's tile was made by the same
   rules; on 18 Dec you meet item 2 by reading it.
@@ -94,6 +96,8 @@ Facts and sources
      intraday price or a "last" price for one tile on one day and a settlement on another.
   2. c is the percent change from the previous official close or settlement, which must equal the move from the
      level on yesterday's tile (within 0.15 points). If it doesn't, one of the two figures is the wrong kind.
+     Work c out yourself from yesterday's tile rather than copying a page's percent: on 18 Dec two gold pages
+     both printed 2.67%, but the move from 17 Dec's $3,638.80 settlement was 2.07%.
   3. Two sources agree when they show the same figure to the tile's decimals (gold to the dollar). If two
      sources disagree, read a third: the figure two of them share wins. The exchange or index provider's own
      page (S&P Dow Jones Indices, Nasdaq, BSE, NSE, ICE, CME, Cboe) beats a news site, a news wire (AP, Reuters)
@@ -129,7 +133,8 @@ No repeats, ever (DATA-SPEC 9, QUALITY-RULES 6b and 9)
   ref = the earlier key. Check with python3 scripts/check_day.py --ideas before writing.
 Tone and respect (QUALITY-RULES 3)
 - tone and mood are honest and agree: grim for deaths, disasters and war; tense for conflict and risk; steady for
-  routine; hopeful and upbeat only when the facts are good. Markets mood from the real move.
+  routine; hopeful and upbeat only when the facts are good. Markets mood from the real move, and a market card's
+  mood is only up, down or flat (tense and neutral are news moods).
 - Grim and tense cards: no cheerful scene, sky, pose, prop or motion, soft motion only (defined below), quiet lettering, show the
   response (rescuers, aid), never the hurt. No gore, no jokes, no loaded words, no sides.
 - No person or likeness of a real person in any picture; leaders appear only as a label and a flag.
@@ -173,6 +178,12 @@ Writing (DATA-SPEC 3 to 5, QUALITY-RULES 1, 6a, 6b)
   backslashes; curly quotes, balanced.
 - 1 or 2 key words in b marked with stars. One fact lives in one place on a card. Quotes word for word from a page
   read today and listed in s.
+- "One place" is strict, and it caused most of the 198 problems on the first check of 18 Dec, so write with it
+  from the start: a number appears only once across a card's fields (headline, hook, b, facts, why, chart,
+  picture, every detail frame, take, try), and no run of 4 or more words repeats between two fields. Across the
+  day a figure lives on one card only: a lesson that uses today's news says "almost five times" or "rose
+  sharply", never the news card's figure, and a market card's b never repeats a snapshot level. Each briefing
+  part speaks only figures that are on the card it reads.
 - Every news card links to at least one other card today; a link that is your own analysis carries an:1.
 - Every card has its detail frames (dt) where DATA-SPEC asks for them, each adding something new.
 Sections
