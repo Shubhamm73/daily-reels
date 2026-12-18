@@ -227,6 +227,9 @@ Built in this order, each part live only after its checks pass: layout and rabbi
 - [ ] 117. A thin reading line under the top bar of a long story, and about 65 letters a line for story text on a wide screen (mockup "small things you'd expect").
 - [ ] 118. Explore: Start a rabbit hole (up to four unread ideas, each leading on to at least two more, from different topics) and Ideas map (opens You, Map), as the mockup's Explore showed.
 - [ ] 119. Saved trails (mockup Trails): Save trail on the trail bar, Trails at the top of You, Saved, a tap walks the trail again from its last idea with Back stepping along it, Remove with Undo; synced when signed in.
+- [ ] 120. Upgrade beyond the mockup (his ask, 18 Dec night: "small-small, big-big"): Pick up where you left off. A story closed part-way comes back at the top of For you with how far you got, and opens at the same spot.
+- [ ] 121. Upgrade: Why this card? One line in the ⋯ sheet saying why a card is on For you (today's news, carried over, outside your usual, a topic you asked for more of or often finish, timeless).
+- [ ] 122. Upgrade: keys on a laptop (j, k, o or Enter, l, s, /, ?).
 
 ## Every promise, one by one (his ask, 18 Dec night: "create a checklist so you don't miss anything")
 Checked against the mockup (mockup-flow/, both rounds), its "What's cut, what's new" page, the ten extra ideas and his asks on 18 Dec. Live = on the site now; Tonight = built and checked on the work branch, going live in tonight's release (ticked once it is live); Dropped or Skipped = his call or a rule, with the reason.

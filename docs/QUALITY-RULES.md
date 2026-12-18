@@ -296,6 +296,8 @@ whether the page truly says it; the reviewer and the writer's own read decide th
 - Explore offers rabbit holes to start and the Ideas map; long stories show a reading line; story text keeps to about
   65 letters a line on a wide screen; trails can be saved and walked again; Calm motion stops every loop and stays
   on after a reload. None of it may scroll sideways. **[checked by feel_check]**
+- A story left half-read comes back under Pick up where you left off and opens where it was left; the ⋯ sheet says
+  why the card is on For you; on a laptop the j, k and o keys move through and open cards. **[checked by feel_check]**
 
 ## 11. Good and bad, by example
 

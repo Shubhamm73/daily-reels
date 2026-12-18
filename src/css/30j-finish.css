@@ -28,3 +28,18 @@ html.cm *{scroll-behavior:auto!important}
 .trlx svg{width:16px;height:16px}
 @media (hover:hover){.trlw:hover{background:#ffffff0c}.trlx:hover{color:var(--xb)}}
 @media (prefers-reduced-motion:reduce){.rdl{transition:none}}
+/* Pick up where you left off (top of For you) */
+.half{margin:10px 16px 4px;padding:12px;border:1px solid var(--xl);border-radius:16px}
+.hft{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--xg)}
+.hft svg{width:15px;height:15px}
+.hfr{display:block;width:100%;text-align:left;margin-top:10px;min-width:0}
+.hfr b{display:block;font-size:15px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.hfr small{display:block;font-size:12.5px;color:var(--xg);margin-top:2px}
+.hfb{display:block;height:3px;border-radius:2px;background:var(--xl);margin-top:6px;overflow:hidden}
+.hfb i{display:block;height:100%;background:var(--ac);transform-origin:0 50%}
+@media (hover:hover){.hfr:hover b{text-decoration:underline}}
+/* Why this card? in the ⋯ sheet */
+.mwhy{margin:2px 18px 8px;font-size:13.5px;line-height:1.4;color:var(--xg)}
+.mwhy b{color:inherit;font-weight:700}
+/* the card the laptop keys are on */
+.post.kcur{box-shadow:inset 3px 0 0 var(--xb)}

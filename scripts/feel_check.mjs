@@ -454,9 +454,10 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     await ctx.close(); } }
 /* The last mockup promises (18 Dec night): pacing on For you, Calm motion, the reading line on a long story, Start a rabbit
    hole and Ideas map on Explore, and saved trails, at phone, tablet landscape and laptop; nothing may scroll sideways */
+const halfId = (() => { try { const prev = [...(index.days || []).map(d => d.date || d)].sort().filter(d => d < NEWEST).pop(); const L = (JSON.parse(fs.readFileSync(path.join(ROOT, `data/day-${prev}.json`), 'utf8')).lessons || []).find(l => l.key); return L ? 'x:' + L.key : null; } catch (e) { return null; } })();
 for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'tablet-landscape', true], [1280, 800, 'laptop', false]]) {
   const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
-  await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}})()`);
+  await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}${halfId ? `try{if(!localStorage.getItem('dr_half'))localStorage.setItem('dr_half',JSON.stringify({'${halfId}':{f:0.5,dsa:{i:2,dy:0},at:R.now()+off-3600e3}}))}catch(e){}` : ''}})()`);
   const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
   const E = (f, a) => page.evaluate(f, a), S = k => page.screenshot({path: path.join(OUT, `${name}-47-${k}.jpg`), type: 'jpeg', quality: 62, scale: 'css'});
   const wide = async what => { const o = await E(() => document.documentElement.scrollWidth - innerWidth); if (o > 1) problems.push(`finish ${name} ${what}: the page runs ${o}px past the screen sideways`); };
@@ -465,6 +466,15 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     for (let i = 0; i < L.length; i++) { if (!L[i][1]) l++; if (i >= 2 && L[i][1] && L[i - 1][1] && L[i - 2][1]) r++; if (i >= 1 && L[i - 1][2] && L[i][1]) g++; } return {r, g, l}; });
   if (!pc) problems.push(`finish ${name}: the pacing hook DR_PACE is missing`);
   else if (pc.l >= 2) { if (pc.r) problems.push(`finish ${name}: For you shows three hard-news cards in a row ${pc.r} time(s)`); if (pc.g) problems.push(`finish ${name}: hard news follows a sombre story ${pc.g} time(s)`); }
+  if (!(await E(() => !!document.querySelector('.feedin .half [data-half]')))) problems.push(`finish ${name}: a story left half-read does not come back under Pick up where you left off`);
+  else { await S('pick-up'); await E(() => document.querySelector('.feedin .half [data-half]').click()); await wait(900);
+    const hs = await E(() => ({open: (document.querySelector('.dp.open') || {}).dataset?.id || '', y: (document.querySelector('.dp.open .dbody') || {}).scrollTop || 0}));
+    if (!hs.open) problems.push(`finish ${name}: Pick up where you left off opened nothing`); else { if (hs.y < 50) problems.push(`finish ${name}: Pick up where you left off opened the story at the top, not where it was left`); await E(() => history.back()); await wait(700); } }
+  const why = await E(() => new Promise(res => { const b = document.querySelector('.feedin article.post .pmo'); if (!b) return res(null); b.click(); setTimeout(() => { const w = document.querySelector('.mwhy'); const t = w ? w.textContent : ''; const c = document.querySelector('[data-mo="close"]'); if (c) c.click(); res(t); }, 400); }));
+  if (why === '') problems.push(`finish ${name}: the ⋯ sheet does not say why the card is on For you`); await wait(400);
+  if (!touch) { await page.keyboard.press('j'); await wait(500); await page.keyboard.press('j'); await wait(500);
+    if (!(await E(() => document.querySelectorAll('.feedin .post.kcur').length === 1))) problems.push(`finish ${name}: the j key did not move to a card`);
+    await page.keyboard.press('o'); await wait(900); if (!(await E(() => !!document.querySelector('.dp.open')))) problems.push(`finish ${name}: the o key did not open the card`); else { await page.keyboard.press('Escape'); await wait(700); } }
   await E(() => document.querySelector('[data-f="explore"]').click()); await wait(600);
   const xs = await E(() => ({n: document.querySelectorAll('.xrh .lk[data-hopen]').length, map: !!document.querySelector('.xmap')}));
   if (!xs.n) problems.push(`finish ${name}: Explore has no Start a rabbit hole ideas`); if (!xs.map) problems.push(`finish ${name}: Explore has no Ideas map`);

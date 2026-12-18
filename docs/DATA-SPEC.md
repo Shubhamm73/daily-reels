@@ -210,6 +210,10 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   has a thin reading line under its top bar; on a wide screen story text keeps to about 65 letters a line. Save trail
   on the trail bar keeps the ideas walked through (dr_trails, synced when signed in) and You, Saved lists them under
   Trails. You, Settings has Calm motion: pictures draw once and then stay still, nothing loops (src/js/24yj-finish.js).
+- Pick up where you left off: a story closed part-way and not marked read comes back at the top of For you for up to
+  three days with how far you got (dr_half, on the device), and opens at the same spot. The ⋯ sheet says in one line
+  why a card is on For you. On a laptop, j and k move card by card, o or Enter opens, l likes, s saves, / searches and
+  ? lists the keys (src/js/24yk-upgrades.js). The card's `sh` names it in Pick up where you left off.
 
 ### 3.5 Both sides: `sides` (from 19 Dec, checked)
 
