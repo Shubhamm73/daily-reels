@@ -183,8 +183,8 @@ Nothing new goes in a day file for these; they reuse fields already described, s
 - You keeps its settings (text size, reading level, light mode, sound, calmer after 10 pm, install, Fresh install and
   the account) in a tab of their own, the last one, drawn as a cog with no word, so Saved, Liked, Notes and
   Highlights start right under the tabs. Nothing in the app scrolls sideways: a story's buttons share its width, each
-  an icon over a short word. You's tabs sit in a grid of four, two rows, every label whole. A story's part tabs that don't fit one row wrap as chips
-  and no longer stick to the top, and For you's filter chips, the briefing's chapters
+  an icon over a short word that may take two lines but is never cut. You's tabs sit in a grid of four, two rows, every label whole. A story's part tabs that don't fit one row wrap as small chips
+  and still stay at the top while you read, and For you's filter chips, the briefing's chapters
   and search's "Also searching" chips wrap onto a second line. Only the X-style tab rows of Lessons and Search scroll
   sideways, following the swipe between their lists. src/js/24yg-fit.js,
   src/css/30f-fit.css, src/css/30h-home.css.
