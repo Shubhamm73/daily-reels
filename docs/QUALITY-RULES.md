@@ -87,6 +87,67 @@ could sit under any story. The reviewer scores that (section 12; a `see` that fi
 writer looks at the pictures with `node scripts/picture_sheet.cjs` before saving the day.
 A card field the app does not keep (vocab `cardFields`) is refused too, because it would never be drawn.
 
+## 4b. Every card opens onward ideas (from 19 Dec) **[checked]**
+
+Shubham, 18 Dec: he wants to open Sutras and get lost in it, following one idea into the next, the way a feed pulls
+you along, but ending wiser. Every card names 2 or 3 onward ideas in `go`, and the app shows them as chips under the
+card and as "Wander on" at the end of its story, with a trail back. The checker refuses a card without 2 or 3, a
+`to` that is not a card today, on an earlier day or in the built-in lessons, a card with no idea beyond today, the
+same idea twice or the card itself, a `w` outside 20 to 80 characters, a question, stock phrase or teaser in `w`, a
+`w` that only repeats the headline it points at, and a day where one card is named by more than 3 cards (DATA-SPEC
+3.1). What it cannot judge: whether each idea is one a curious reader would want next and whether `w` tells them
+truly what they will find. The reviewer scores that under depth (section 12).
+
+## 4c. Timeless cards keep the feed going (from 19 Dec) **[checked]**
+
+Shubham, 18 Dec: an endless feed that replaces scrolling and leaves you wiser, never forced. Each day adds 7 to 10
+timeless cards (history, how things work, big ideas, true stories, nature, words) and the starter library
+`lib/timeless.json` keeps For you going after the day is read (DATA-SPEC 3.2). A good one opens on a real surprise,
+tells it with names and dates in under a minute, and leaves one line worth keeping. The checker refuses a day
+without 7 to 10, with fewer than 4 topics, with two of one topic side by side or with no `ask` card; and a card
+with a field outside the list, a part outside its length, a digit in `t` or `see`, not exactly one key phrase, an
+`ask` that is not a question or whose answer is copied from `b`, no `see` or one that won't fit the picture, a
+stock phrase or teaser, no source or a cache copy, or a key or headline already used on an earlier day or in the
+library. `scripts/check_library.py` holds the library to the same rules, at least 120 cards, every topic at least
+10 percent, at least 10 percent with `ask`; with `--live` it opens every source. What it cannot judge: whether each
+claim matches its sources and whether a legend or disputed origin is called disputed. The reviewer scores that
+under story (section 12), and the writer checks it by hand.
+
+## 4d. Simple, Standard and Expert on every card (from 19 Dec) **[checked]**
+
+Shubham, 18 Dec: every card, news included, can be read at three depths, with a default under You. Standard is
+`b`; `rl.s` tells it simply and `rl.x` in expert depth (DATA-SPEC 3.3). A good simple telling is what you would say
+to a curious 14-year-old: the same point, the one idea they need, no new figures. A good expert telling is what a
+specialist would add: the mechanism, the right terms, the number that matters, what to watch, every claim on the
+card's sources. The checker refuses a news, markets, world, lessons or timeless card without `rl`; a telling outside
+its length (simple 100 to 320 and at most 40 longer than `b`, expert 220 to 600 and at least 40 longer than `b`), a
+telling that is `b` word for word, one that drops or unstars `b`'s key phrase, a simple telling with long sentences
+(over 16 words on average, or one over 24) or a figure `b` lacks, and a number or four-word run in either telling
+that also sits in another part of the card. The starter library meets the same rules. What it cannot judge: whether
+the simple telling keeps the point and stays right, and whether the expert telling adds real, sourced depth. The
+reviewer scores that under depth and story (section 12).
+
+## 4e. Both sides of a hard question (from 19 Dec) **[checked]**
+
+Shubham, 18 Dec: one or two stories a day ask a real question and give the strongest case each way, so the reader
+thinks rather than is told (DATA-SPEC 3.5). A good one is a question informed people truly split on, each side put
+as its best defenders would put it, in calm words, with neither a straw man. The checker refuses a day with no
+`sides` or more than two, `sides` on a card that is not news or world, a question outside 30 to 140 characters or
+without "?", labels outside 3 to 28 characters or the same on both sides, anything but exactly two points a side,
+a point outside 40 to 170 characters, a figure or a *star* anywhere in `sides`, one side more than 1.4 times as long
+as the other, and a run of four words shared by the two sides or with another part of the card. What it cannot
+judge: whether the question is real and each case is fair and strong; the reviewer scores that under depth (12).
+
+## 4f. Series that build over days (optional, from 19 Dec) **[checked]**
+
+A lesson may be part of a short series (DATA-SPEC 3.6). Each part is a full lesson that stands alone and builds on
+the part before; `next` names a real next step of the same idea. The checker refuses a malformed `arc`, a series of
+fewer than 2 or more than 7 parts, a missing `next` before the last part or one on the last, a part 1 whose key ran
+in the last 21 days, a later part whose part before it did not run on an earlier day within 21 days or that changes
+the series name or length, a part that already ran, two parts of one series in a day, more than 2 series parts a
+day, and `arc` on anything but a lessons card. What it cannot judge: whether the parts truly build; the reviewer
+scores that under depth.
+
 ## 5. Charts and numbers
 
 - Readable at a glance on a phone: one idea per chart, 2 to 6 bars, labels that fit. **[checked]**
@@ -302,3 +363,5 @@ the reviewer (section 12) judges items 3 to 6 and 8 too, but it cannot open sour
 7. Real devices: 120 Hz scrolling, Safari, and a physical S23. The checks run in Chrome at 60 Hz.
 8. Whether a lesson's idea is really new (the same idea under a new name passes the checker), whether its real
    example is true and told fairly, and whether a Wisdom card's summary, credit, year and quote match the work.
+9. Whether a timeless card (section 4c) is true to its sources, really new (the same idea under new words passes the
+   checker) and calls a legend or disputed origin disputed. The same goes for every card added to lib/timeless.json.

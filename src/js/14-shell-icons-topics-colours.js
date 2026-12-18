@@ -7,13 +7,16 @@ const X={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0
  full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',upa:'<path d="M12 19V5M6 11l6-6 6 6"/>',chk:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
  dl:'<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',share2:'<path d="M12 15V3M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/>',dots:'<circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>',
- logo:'<rect x="3.5" y="3.5" width="17" height="17" rx="5.5"/><path d="M8 9h8M8 12h8M8 15h5"/>'};
+ wander:'<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h5a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',headph:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4" height="6.5" rx="1.6"/>',refresh:'<path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/>',
+ logo:'<path d="M4.9 5.5H19.1M15.9 5.5V14.1M10.8 5.5V7.7C10.8 9.3 9.7 10.2 8 10.2H15.9M6.3 8L10.9 14"/><path stroke="#1d9bf0" d="M15.9 14.1C15.9 15.5 14.9 16.1 13.9 16.6C12.8 17.2 12.9 18.4 14 18.3C15.5 18.1 16.5 16.6 18.1 17.1C18.9 17.3 19.3 18 19.4 18.7"/>'};
 const ic=(k,c)=>`<svg class="i${c?' '+c:''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${X[k]||IIC[k]||IIC.target}</svg>`;
 const TOP={news:{n:'World news',h:'news',ac:'#7c9cff',bg2:'#1b2340',bg3:'#121933',ic:'globe'},markets:{n:'Markets',h:'markets',ac:'#3ddc97',bg2:'#13302a',bg3:'#0e211d',ic:'up'},
  world:{n:'World now',h:'worldnow',ac:'#4fd1e8',bg2:'#123038',bg3:'#0c2128',ic:'eye'},lessons:{n:'Lessons',h:'lessons',ac:'#ffc857',bg2:'#33280f',bg3:'#221a0a',ic:'bulb'},poems:{n:'Poetry & shayari',h:'poetry',ac:'#ff7aa8',bg2:'#351a2a',bg3:'#22101b',ic:'heart'}};
-const SUBJ={micro:'Economics',game:'Game theory',psych:'Psychology',pers:'Persuasion',ethics:'Ethics',math:'Math',ml:'Machine learning',philo:'Philosophy',veda:'Shastras and Vedas',macro:'The economy',fin:'Finance',wis:'Wisdom',cs:'Computing',ai:'AI',power:'Power',hist:'History',money:'Money',stat:'Statistics',bio:'Biology',phys:'Physics'};
+const SUBJ={micro:'Economics',game:'Game theory',psych:'Psychology',pers:'Persuasion',ethics:'Ethics',math:'Math',ml:'Machine learning',philo:'Philosophy',veda:'Shastras and Vedas',macro:'The economy',fin:'Finance',wis:'Wisdom',cs:'Computing',ai:'AI',power:'Power',hist:'History',how:'How things work',big:'Big ideas',story:'True stories',nature:'Nature',words:'Words',money:'Money',stat:'Statistics',bio:'Biology',phys:'Physics'};
+/* the phone's bottom menu: For you, Explore (every section and past days), Listen (the spoken briefing) and You */
+const NAV=[['all','For you','home'],['explore','Explore','compass'],['listen','Listen','headph'],['you','You','user']];
 const MENU=[['all','For you','home'],['news','News','globe'],['markets','Markets','up'],['world','World now','eye'],['lessons','Lessons','bulb'],['poems','Poems','heart']];
-const TITLE={all:'For you',news:'News',markets:'Markets',world:'World now',lessons:'Lessons',poems:'Poetry',saved:'Saved',you:'You',archive:'Archive'};
+const TITLE={all:'For you',news:'News',markets:'Markets',world:'World now',lessons:'Lessons',poems:'Poetry',saved:'Saved',you:'You',archive:'Archive',explore:'Explore'};
 const vars=t=>`--ac:${tc(t.ac)};--bg2:${tc(t.bg2,'bg')};--bg3:${tc(t.bg3,'bg')};--fg:${tc('#eef2f8')};--mu:${tc('#8b98a5')};--up:${tc('#00ba7c')};--dn:${tc('#f4212e')}`;
 /* headline lettering: each card names its style (p.ty), else the story's kind and mood choose one; body text stays in one readable face.
    [face, weight, tracking, size, italic, width, variable-font settings, line height, motion length, stagger, easing] */
@@ -30,9 +33,9 @@ const TY={
  ink:["'DR Cormorant',Georgia,serif",620,'0em',1.3,'italic','100%','normal',1.18,'1.2s','.09s','ease'],
  atlas:["'DR Anybody','DR Inter',system-ui,sans-serif",720,'-.012em',1.04,'normal','118%','normal',1.18,'.7s','.05s','cubic-bezier(.16,1,.3,1)']};
 /* Lessons tabs (24l): which topics each tab holds, and what it says when it is empty */
-const LTABS=[['Lessons'],['Economics',['micro','macro','money']],['Finance',['fin']],['Wisdom',['wis']],['Shastras and Vedas',['veda']]];
+const LTABS=[['Lessons'],['Economics',['micro','macro','money']],['Finance',['fin']],['Wisdom',['wis']],['Shastras and Vedas',['veda']],['Timeless',['hist','how','big','story','nature','words']]];
 const ltOf=tp=>{for(let i=1;i<LTABS.length;i++)if(LTABS[i][1].includes(tp))return i;return 0};
-const LTEMPTY=n=>[['All caught up here','New lessons arrive every morning.'],['No economics lessons yet','How the whole economy works, one idea each morning.'],['No finance lessons yet','World, country, business and personal finance, one idea each morning.'],['No Wisdom yet','One great book, novel, life story or essay each morning, credited and explained.'],['No verses yet','Shastras and Vedas posts arrive with each morning’s lessons.']][n]||['All caught up here','New posts arrive every morning.'];
+const LTEMPTY=n=>[['All caught up here','New lessons arrive every morning.'],['No economics lessons yet','How the whole economy works, one idea each morning.'],['No finance lessons yet','World, country, business and personal finance, one idea each morning.'],['No Wisdom yet','One great book, novel, life story or essay each morning, credited and explained.'],['No verses yet','Shastras and Vedas posts arrive with each morning’s lessons.'],['No timeless cards yet','History, how things work, big ideas, true stories, nature and words.']][n]||['All caught up here','New posts arrive every morning.'];
 /* a finance lesson names its side; a Wisdom card its kind of work */
 const FSN={world:'World finance',country:'Country finance',business:'Business finance',personal:'Personal finance'};
 const WKN={book:'Book',novel:'Novel',biography:'Biography',autobiography:'Autobiography',memoir:'Memoir',essay:'Essay',article:'Article',speech:'Speech',letter:'Letter',poem:'Poem',play:'Play',story:'Story',note:'Note',talk:'Talk',diary:'Diary'};

@@ -6,6 +6,13 @@ T.veda={n:'Shastras and Vedas',bg:'#2e1805',bg2:'#6e3510',bg3:'#1c0e03',fg:'#fff
 T.macro={n:'The economy',bg:'#0b2f3a',bg2:'#176075',bg3:'#061c24',fg:'#eefaff',ac:'#4fd1c5',mu:'#7fb3bf'};
 T.fin={n:'Finance',bg:'#0d2a17',bg2:'#1d5a33',bg3:'#07190d',fg:'#effbf2',ac:'#5fd38d',mu:'#7fb08f'};
 T.wis={n:'Wisdom',bg:'#2b0f2e',bg2:'#5e2463',bg3:'#1a081c',fg:'#fff2fb',ac:'#ffc46b',mu:'#c08bbd'};
+/* timeless topics (DATA-SPEC 3.2): the short cards that keep For you going after today's posts */
+T.hist={n:'History',bg:'#2f2111',bg2:'#6b4a23',bg3:'#1c1309',fg:'#fbf3e6',ac:'#d4a373',mu:'#b39470'};
+T.how={n:'How things work',bg:'#06302c',bg2:'#0f6159',bg3:'#031c19',fg:'#eafbf8',ac:'#2ec4b6',mu:'#6fb3aa'};
+T.big={n:'Big ideas',bg:'#2f2a05',bg2:'#6b5f0b',bg3:'#1c1903',fg:'#fffbe5',ac:'#ffd400',mu:'#bfae5a'};
+T.story={n:'True stories',bg:'#35170b',bg2:'#723219',bg3:'#200d06',fg:'#fff1ea',ac:'#ef8354',mu:'#c9876a'};
+T.nature={n:'Nature',bg:'#0d2e12',bg2:'#1c6226',bg3:'#071b0a',fg:'#effbef',ac:'#6bd66b',mu:'#7fb381'};
+T.words={n:'Words',bg:'#1d1838',bg2:'#3b3274',bg3:'#110e22',fg:'#f2f0ff',ac:'#9aa5ff',mu:'#8f8bbd'};
 T.poem={n:'Poetry & shayari',bg:'#1a1020',bg2:'#3a2240',bg3:'#0d0710',fg:'#fbf3ea',ac:'#e9b872',mu:'#a88a9a'};
 const HOOK=[
 'Why does a bad harvest make so much of what you buy pricier?','Why can a fuel pump raise prices while a café can’t?','What did that “free” evening really cost you?',

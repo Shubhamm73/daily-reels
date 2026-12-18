@@ -55,6 +55,9 @@ This file is written for any AI assistant, agent or person, on any account. Noth
 5. Nothing for the spoken briefing audio. You only write the listen script inside the day file. GitHub makes the
    audio by itself after the day goes live (the workflow "Make the spoken briefing"); no tool, key or account of yours
    is needed for it. If the audio step fails, the day still shows; say so as WHEN TO TELL, AND WHAT says.
+   The same holds for the commute voice (DATA-SPEC 3.7): GitHub reads each English card's t, b and why aloud
+   afterwards (the workflow "Commute voice"), so write them to read well aloud too: no "see the chart" and no
+   symbol that only makes sense on screen. Nothing else to do; if that workflow fails, the phone's voice reads them.
 6. Reading GitHub Actions results (STEP 7): the repository is public, so plain HTTPS reads work with no sign-in, for
    example https://api.github.com/repos/Shubhamm73/sutras/actions/runs?per_page=5 (gh api or curl both work).
 In this file TODAY means today's date in India as YYYY-MM-DD, and "tell" means tell the person or schedule that started
@@ -206,6 +209,18 @@ Every card's picture must give the reader one insight that belongs to its post:
 - Look before you publish: node scripts/picture_sheet.cjs /tmp/day.json writes every card's picture to
   /tmp/sutras-pictures-DATE (SVG, an index page and PNG sheets when npm i --no-save jsdom @resvg/resvg-js is
   installed; jsdom alone is enough for SVG). Read the sheets. Any … in a picture means text was cut.
+Wander on (Shubham, 18 Dec: rabbit holes; the checker enforces it from 19 Dec; DATA-SPEC 3.1, QUALITY-RULES 4b)
+Readers should be able to get lost in ideas: every card offers its next steps, shown as chips under the card and as
+"Wander on" at the end of its story.
+- go on every card: 2 or 3 entries {to, w}. to is the key of another card today, of a card on an earlier day, or of a
+  built-in lesson: list every key with python3 scripts/check_day.py --keys. At least one to is from an earlier day
+  or the built-in lessons, never the card itself, never the same to twice, and no card is named by more than 3
+  cards' go in one day.
+- w is 20 to 80 characters, a plain statement of what the reader finds there and why it follows from this card
+  ("The idea behind why a falling price can still draw buyers"). No question, no stock phrase or teaser, and not
+  the headline it points at. Pick ideas a curious reader would really want next: the lesson that explains the
+  mechanism, the earlier day's story this one continues, the poem or verse that speaks to the same feeling. A go
+  that only shares a word with the card is a weak one, and the reviewer marks it down.
 Pictures, charts, lettering and motion (DATA-SPEC 5 to 8, QUALITY-RULES 4 to 6)
 - Original art only, drawn from the app's kit: no photos, logos, copied art, X or Twitter branding, and no owl.
   Every news, markets and poem card has art planned from its own facts; 3 to 5 hero news cards get composed
@@ -262,6 +277,28 @@ Sections
 - Poems in Roman script (Hindi and Urdu in English letters) with word notes, original ("Original for Sutras") or
   truly public domain with the poet and years. Never copyrighted lines. Never glorify despair, self-harm or giving
   up; a sad poem ends on reflection, dignity or a small way forward.
+- Timeless cards, from 19 Dec (DATA-SPEC 3.2, QUALITY-RULES 4c): 7 to 10 short cards in `timeless` that will still
+  be worth reading in ten years: history (hist), how things work (how), big ideas (big), true stories (story),
+  nature (nature) and words (words, where a word comes from). At least 4 of the 6 topics, never two of one topic
+  next to each other, at least one with an ask question behind "Show me". Each is a new idea: not a headline that
+  ran before, not one in lib/timeless.json (python3 scripts/check_day.py --keys lists the keys taken). A disputed
+  story or word origin is called disputed. They mix into For you, and once the day is read the feed keeps going
+  with them.
+- Lines that show on their own (DATA-SPEC 3.4): a card's `take` (and a news card's `why`) can appear alone as "One
+  line to carry" at the end of For you, and a connected idea's `sh` is what gets underlined in a story's text. So a
+  take or why makes sense without its card, and an `sh` is the short name a reader would actually write.
+- Reading levels, from 19 Dec (DATA-SPEC 3.3, QUALITY-RULES 4d): every news, markets, world, lessons and timeless
+  card has rl {s, x}, the reader's Simple and Expert next to b (Standard). s: the same point in everyday words,
+  short sentences, no figure b lacks. x: what a specialist adds (the mechanism, the right terms, the number that
+  matters, what to watch), from the card's own sources. Both keep b's *key phrase*, starred, and share no number or
+  phrase with the card's other parts. Poems have none.
+- Both sides, from 19 Dec (DATA-SPEC 3.5, QUALITY-RULES 4e): 1 or 2 news or world cards carry sides {q, yes, no}:
+  a question the story raises that fair people answer both ways, and the strongest 2 points for each answer, each
+  side as its best defenders would put it. No figures and no *stars* in sides, no phrase shared with the card's
+  other parts, and the two sides about the same length.
+- Series, optional (DATA-SPEC 3.6, QUALITY-RULES 4f): a lesson can be part i of a short series, arc {k, n, i, of,
+  next}. Start one only when an idea truly needs 2 to 7 days; continue one by writing part i + 1 the day after part i
+  ran (python3 scripts/check_day.py --keys and the last few day files show what ran).
 Spoken briefing (DATA-SPEC 12)
 - Required every day: 5 to 6 minutes when read (about 650 to 760 words), Hinglish, chapters in order, every figure
   from the card it reads. The checker rejects shorter or longer.
@@ -303,14 +340,20 @@ Search widely and read the pages themselves, not search snippets, cached or arch
 - Shastras and Vedas: one real verse or passage. Copy the Devanagari from one source page and check it character by character against a second; if they differ or can't be read, choose another verse. The citation must not have run in the last 60 days.
   "Copy exactly" works like this. The first page in s is the canonical text: prefer a scholarly or trust edition (for example gitasupersite.iitk.ac.in, sanskritdocuments.org, wikisource.org, a temple or math's own site) over a blog. Copy its letters exactly, in NFC Unicode, and use its punctuation. Differences with the second page that do not count: the danda and double danda (। ॥) and where they sit, verse numbers such as ॥१॥, spaces and line breaks, hyphens and zero-width joiners. Every other difference counts and means choose another verse: any letter, vowel sign, virama (्), anusvara (ं), chandrabindu (ँ), visarga (ः), nukta or avagraha (ऽ). The transliteration in tr follows the canonical page's letters.
 - Poems: original ("Original for Sutras") or truly public domain with the poet named. Never copyrighted lines.
+- Timeless cards: for each, read one or two good reference pages on the subject today (an encyclopedia, a museum, a
+  university or the original paper; Wiktionary or a good dictionary for a word's origin) and write only what they say.
+  Where they say a story is a legend or an origin is uncertain, the card says so too.
 
 STEP 4. WRITE THE DAY
 Write the whole day to a working file outside the repository first (for example /tmp/day.json). Follow DATA-SPEC and QUALITY-RULES for every field. In particular:
-1. Counts: news 8 to 10 (3 to 5 of them hero cards with composed kit pictures), markets 5 to 7 (the first is the day's snapshot), world 0 to 5, lessons 14 to 18 with every lesson topic at least once (micro game psych pers ethics math cs ai ml philo veda macro fin wis; exactly one wis), poems 2 to 3. Keep close to the recent days' mix.
-2. Every card: a key never used before, a headline with no numbers, sources from pages read today, 1 or 2 key words in b marked with stars, a picture planned from the story's own facts with its see sentence (every lesson with its diagram v; see "A picture that says something"), lettering and motion that fit its tone, and links between related cards. One fact lives in one place on a card.
+1. Counts: news 8 to 10 (3 to 5 of them hero cards with composed kit pictures), markets 5 to 7 (the first is the day's snapshot), world 0 to 5, lessons 14 to 18 with every lesson topic at least once (micro game psych pers ethics math cs ai ml philo veda macro fin wis; exactly one wis), poems 2 to 3, timeless 7 to 10 (from 19 Dec). Keep close to the recent days' mix.
+2. Every card: a key never used before, a headline with no numbers, sources from pages read today, 1 or 2 key words in b marked with stars, a picture planned from the story's own facts with its see sentence (every lesson with its diagram v; see "A picture that says something"), lettering and motion that fit its tone, links between related cards, and go: 2 or 3 onward ideas, at least one beyond today (see "Wander on"). One fact lives in one place on a card.
 3. Tone is honest. Deaths and disasters are grim, quiet and respectful, and show the response, never the hurt. No cheerful scenes, skies, poses or motions on grim or tense cards.
 4. Lessons: one idea each, never taught before (check python3 scripts/check_day.py --ideas), tied to today's news when there is an honest link. Every lesson has all its parts, full but brisk: hook, b, dt.d (how it works, with 3 or 4 steps), dt.e (a real example), dt.m (watch out), dt.w (in your life), take, try, a quiz with one clearly right answer, idea and an https source. Economics (macro), Finance (fin, with fs, turning sides) and one Wisdom card (wis, with wk, amp and at most one short quote) every day, as in the list above and DATA-SPEC 11.4, 11.7 and 11.8. A chart with four boxes (quad) has a short label, one big word and a short caption in each box.
 5. Poems in Roman script (Hindi and Urdu in English letters) with word notes; a sad poem ends on reflection, dignity or a small way forward.
+5a. Timeless cards (DATA-SPEC 3.2): key, tp, sh, t, hook, b with one *key phrase*, take, see, 1 to 3 sources, go and rl; ask {q, a} on at least one; v only when a chart truly helps. No other field, no digits in t or see.
+5b. Reading levels (DATA-SPEC 3.3): write rl {s, x} for every news, markets, world, lessons and timeless card once its b is final: s simple (100 to 320 characters, at most 40 longer than b, about 12 words a sentence), x expert (220 to 600, at least 40 longer than b). Write them last, after the card's other parts, so they repeat nothing that already sits there.
+5c. Both sides (DATA-SPEC 3.5): on 1 or 2 news or world cards write sides {q, yes: {l, pts: [2]}, no: {l, pts: [2]}}: q 30 to 140 characters ending in ?, labels 3 to 28 characters, points 40 to 170 characters, no figures or stars, sides about equal in length. A lesson in a series carries arc (DATA-SPEC 3.6).
 6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.
 8. self (from 19 Dec): leave it for STEP 5.6, after the checks; the checker reminds you if it is missing.

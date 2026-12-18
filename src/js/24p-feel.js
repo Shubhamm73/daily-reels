@@ -26,7 +26,7 @@ function clk(kind){if(!SET.snd)return;try{if(navigator.audioSession&&navigator.a
 {const _f=setF;setF=function(f,lib){if(f!==state.f||lib){buzz(8)}return _f(f,lib)}}
 
 /* ---- instant press: the thing under the finger answers in the same frame, before anything loads ---- */
-const PRESS='button,.post,.lk,.brief li,[role="button"],.sxr-row,.sxtr,.sxsg,.mk,.lsn,.achips button,.htabs button,.lcard';
+const PRESS='button,.wch,.xt,.post,.lk,.brief li,[role="button"],.sxr-row,.sxtr,.sxsg,.mk,.lsn,.achips button,.htabs button,.lcard';
 let prsEl=null,prsX=0,prsY=0;
 function cancelPress(){if(prsEl){prsEl.classList.remove('prs');prsEl=null}}
 document.addEventListener('pointerdown',e=>{if(e.button>0)return;const el=e.target.closest(PRESS);if(!el||el.disabled)return;cancelPress();prsEl=el;prsX=e.clientX;prsY=e.clientY;el.classList.add('prs')},{passive:true,capture:true});

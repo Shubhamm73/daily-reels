@@ -95,9 +95,59 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   await run('search tabs', async () => { for (const k of ['News', 'Markets', 'Top']) { await E(k => { const b = [...document.querySelectorAll('.sxtabs button')].find(b => b.textContent.trim().startsWith(k)); b && b.click(); }, k); await wait(500); } });
   await shot('11-search-tab');
   await E(() => { const b = document.querySelector('.sxr-row'); b && b.click(); }); await wait(1000); await shot('12-search-opened-story');
-  await E(() => history.back()); await wait(700); await E(() => { if (typeof closeSearch === 'function') closeSearch(); }); await page.keyboard.press('Escape'); await wait(400);
+  /* Back closes the story opened from search; with no story open, Back would leave the app, so say so instead */
+  if (await E(() => !!document.querySelector('.dp.open'))) { await E(() => history.back()); await wait(700); } else problems.push(`${name}: a search result opened no story`);
+  await E(() => { if (typeof closeSearch === 'function') closeSearch(); }); await page.keyboard.press('Escape'); await wait(400);
   await E(() => { const c = document.querySelector('.sxc,.sxbk'); if (document.querySelector('.sx.in') && c) c.click(); }); await wait(500);
+  /* rabbit holes: a Wander chip opens an idea; inside the story, Wander on keeps a trail and back steps along it */
+  await run('wander', async () => {
+    await E(() => { const c = document.querySelector('.feedin .wch'); if (c) { c.scrollIntoView({block: 'center'}); } }); await wait(500);
+    const has = await E(() => !!document.querySelector('.feedin .wch')); if (!has) { problems.push(`${name}: no Wander chips under the cards`); return; }
+    await E(() => document.querySelector('.feedin .wch').click()); await wait(1200);
+    if (!(await E(() => document.querySelector('.dp').classList.contains('open')))) { problems.push(`${name}: a Wander chip did not open its idea`); return; }
+    await E(() => { const w = document.querySelector('.dp .wlk'); if (w) w.scrollIntoView({block: 'center'}); }); await wait(600); await shot('12a-wander-on');
+    const id0 = await E(() => document.querySelector('.dp').dataset.id);
+    await E(() => { const w = document.querySelector('.dp .wlk'); w && w.click(); }); await wait(1300); await shot('12b-wander-trail');
+    const tr = await E(() => ({id: document.querySelector('.dp').dataset.id, trail: !!document.querySelector('.dp .wtr')}));
+    if (tr.id === id0 || !tr.trail) problems.push(`${name}: Wander on did not move along with a trail (moved ${tr.id !== id0}, trail ${tr.trail})`);
+    await E(() => history.back()); await wait(900);
+    const bk = await E(() => ({open: document.querySelector('.dp').classList.contains('open'), id: document.querySelector('.dp').dataset.id}));
+    if (!bk.open || bk.id !== id0) problems.push(`${name}: back did not step back along the trail`);
+    await E(() => history.back()); await wait(900);
+    if (await E(() => document.querySelector('.dp').classList.contains('open'))) problems.push(`${name}: back at the start of the trail did not close the story`);
+  });
+  /* item 105: the ⋯ sheet, Not for me with Undo, and a peek on an idea inside a story */
+  await E(() => scrollTo(0, 0)); await wait(500);
+  await run('open ⋯ sheet', async () => { await tap('article.post .pmo'); await wait(550); });
+  if (!(await E(() => !!document.querySelector('.msh.on')))) problems.push(`${name}: the ⋯ on a card did not open its sheet`);
+  if (await E(() => !!document.querySelector('.dp.open'))) { problems.push(`${name}: the ⋯ on a card opened the story`); await page.keyboard.press('Escape'); await wait(600); }
+  await shot('12d-more-sheet');
+  await run('close ⋯ sheet', async () => { if (touch) await tap('.msh .mcl'); else await page.keyboard.press('Escape'); await wait(450); });
+  if (await E(() => !!document.querySelector('.msh.on'))) problems.push(`${name}: the ⋯ sheet did not close`);
+  { const id = await E(() => document.querySelector('article.post').dataset.id);
+    await tap('article.post .pmo'); await wait(500);
+    await run('not for me', async () => { await tap('.msh [data-mo="hide"]'); await wait(800); });
+    const h = await E(id => ({gone: !document.querySelector(`article.post[data-id="${CSS.escape(id)}"]`), kept: !!JSON.parse(localStorage.getItem('dr_hid') || '{}')[id]}), id);
+    if (!h.gone || !h.kept) problems.push(`${name}: Not for me did not hide the card (gone ${h.gone}, kept ${h.kept})`);
+    await shot('12e-not-for-me'); await tap('.toast .tu'); await wait(600);
+    if (!(await E(id => !!document.querySelector(`article.post[data-id="${CSS.escape(id)}"]`) && !JSON.parse(localStorage.getItem('dr_hid') || '{}')[id], id))) problems.push(`${name}: Undo did not bring the hidden card back`); }
+  { let found = false; const ids = await E(() => [...document.querySelectorAll('.feedin > article.post')].slice(0, 8).map(e => e.dataset.id));
+    for (const id of ids) { if (!(await tap(`article.post[data-id="${id}"] .ph1`))) continue; await wait(1500);
+      if (await E(() => !!document.querySelector('.dp.open .go[data-ik]'))) { found = true;
+        await run('idea peek', async () => { await tap('.dp .go[data-ik]'); await wait(450); });
+        if (!(await E(() => !!document.querySelector('.ipk.on')))) problems.push(`${name}: tapping an underlined idea did not show its peek`);
+        await shot('12f-idea-peek');
+        const id0 = await E(() => document.querySelector('.dp').dataset.id);
+        await run('idea go deeper', async () => { await tap('.ipk .ipg'); await wait(1300); });
+        if (await E(id0 => document.querySelector('.dp').dataset.id === id0, id0)) problems.push(`${name}: Go deeper in an idea peek did not open the idea`);
+        await E(() => history.back()); await wait(900); }
+      await page.keyboard.press('Escape'); await wait(700); if (await E(() => document.querySelector('.dp').classList.contains('open'))) { await E(() => history.back()); await wait(800); }
+      if (found) break; }
+    if (!found) console.log(`NOTE ${name}: none of the first cards had an underlined idea in its story`); }
+  /* Explore on the phone; the side menu on tablet and laptop */
+  await E(() => { const x = [...document.querySelectorAll('[data-f="explore"]')].find(b => b.offsetParent); x && x.click(); }); await wait(900); await shot('12c-explore');
   /* lessons tabs */
+  await E(() => { if (![...document.querySelectorAll('[data-f="lessons"]')].some(b => b.offsetParent)) { const x = [...document.querySelectorAll('[data-f="explore"]')].find(b => b.offsetParent); x && x.click(); } }); await wait(700);
   await E(() => { const b = [...document.querySelectorAll('[data-f="lessons"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
   await shot('13-lessons');
   await run('lessons tab swipe', async () => { if (touch) { await drag(W * .8, H * .55, W * .2, H * .55, 300); await wait(700); } else { await page.click('.htabs [data-lt="1"]'); await wait(700); } });
@@ -107,6 +157,10 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   /* You page with the two switches */
   await E(() => { const b = [...document.querySelectorAll('[data-f="you"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
   await shot('15-you-switches');
+  /* the app rows: Fresh install asks for a second tap first (the reload itself is not run here) */
+  { const r = await E(() => { const b = document.querySelector('[data-app="fresh"]'); if (!b) return null; b.scrollIntoView({block: 'center'}); const t0 = b.querySelector('small').textContent; b.click(); return {t0, t1: b.querySelector('small').textContent, inst: !!document.querySelector('[data-app="inst"]')}; });
+    if (!r) problems.push(`${name}: no Fresh install row on the You page`); else if (r.t0 === r.t1) problems.push(`${name}: Fresh install did not ask for a second tap`);
+    await wait(200); await shot('15b-you-app-rows'); await wait(4300); }
   /* the end of For you */
   await E(() => { const b = [...document.querySelectorAll('[data-f="all"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
   await E(() => { const c = document.querySelector('.cup'); if (c) c.scrollIntoView({block: 'center'}); }); await wait(900); await shot('16-caught-up');
@@ -115,6 +169,124 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   for (const e of errs) problems.push(`${name}: ${e}`);
   await ctx.close();
 }
+/* item 105: after 10 pm For you is calmer and the screen warmer (phone only); a card read on an earlier day may come back */
+{ const lib = JSON.parse(fs.readFileSync(path.join(ROOT, 'lib/timeless.json'), 'utf8')).cards || [];
+  const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 3, hasTouch: true, isMobile: true, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
+  const old = {}; for (const c of lib) old['t:' + c.key] = Date.parse(`${NEWEST}T08:00:00+05:30`) - 864e5;
+  await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T23:10:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}try{localStorage.setItem('dr_kn',JSON.stringify(['x']));if(!localStorage.getItem('dr_read'))localStorage.setItem('dr_read',${JSON.stringify(JSON.stringify(old))})}catch(e){}})()`);
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(4500);
+  const st = await page.evaluate(() => ({late: document.documentElement.classList.contains('late'), calm: !!document.querySelector('.calm'), mk: document.querySelectorAll('article.post.ar-mkt').length, recall: !!document.querySelector('.rcl')}));
+  if (!st.late) problems.push('late phone: the screen did not turn warmer after 10 pm');
+  if (st.mk) problems.push(`late phone: For you still shows ${st.mk} market posts after 10 pm`);
+  console.log(`NOTE late phone: calm note ${st.calm ? 'shown' : 'not needed (nothing to hold back)'}, Remember this? ${st.recall ? 'shown' : 'not shown'}`);
+  await page.screenshot({path: path.join(OUT, 'phone-18-late.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
+  if (st.recall) { await page.evaluate(() => document.querySelector('.rcl').scrollIntoView({block: 'center'})); await wait(500); await page.evaluate(() => document.querySelector('.rcl .rcq').click()); await wait(400); await page.screenshot({path: path.join(OUT, 'phone-19-remember.jpg'), type: 'jpeg', quality: 62, scale: 'css'}); }
+  if (st.calm) { await page.evaluate(() => document.querySelector('.calm .cmb').click()); await wait(700); if (await page.evaluate(() => !!document.querySelector('.calm'))) problems.push('late phone: Show everything tonight did not bring the posts back'); }
+  for (const e of errs) problems.push('late phone: ' + e);
+  await ctx.close(); }
+/* item 106: Both sides and a series part, on a copy of the newest day with sides and arc added (no published day has them yet) */
+{ const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 3, hasTouch: true, isMobile: true, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
+  await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}try{localStorage.setItem('dr_kn',JSON.stringify(['x']))}catch(e){}})()`);
+  await ctx.route(/\/data\/(day-[\d-]+|latest)\.json/, async route => { const r = await route.fetch(); let j; try { j = await r.json(); } catch (e) { return route.fulfill({response: r}); }
+    if (j && j.date === NEWEST && Array.isArray(j.news) && j.news[0]) {
+      j.news[0].sides = {q: 'Should a hard question like this one be settled by the facts alone?', yes: {l: 'Yes, facts first', pts: ['The facts on the card are the firmest ground anyone has, and they rule out the wildest claims.', 'Waiting for more facts keeps a decision from resting on a hunch or a slogan alone.']}, no: {l: 'No, values too', pts: ['Two people can share every fact and still weigh the costs and the gains quite differently.', 'Some choices cannot wait for every fact, so judgement fills the gap that data leaves.']}};
+      const l = (j.lessons || [])[0]; if (l) l.arc = {k: 'feel-check-series', n: 'A test series', i: 1, of: 3, next: 'The second part of the test series'}; }
+    route.fulfill({response: r, json: j}); });
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1500);
+  const has = await page.evaluate(() => { const b = document.querySelector('.bsr'); if (!b) return false; b.scrollIntoView({block: 'center'}); return true; });
+  if (!has) problems.push('both sides: no Both sides box on a card in For you');
+  else { await wait(500); await page.screenshot({path: path.join(OUT, 'phone-20-both-sides-card.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
+    const t0 = Date.now(); await page.evaluate(() => document.querySelector('.bsr').click()); await page.waitForSelector('.dp.open .bsq', {timeout: 3000}).catch(() => {}); await wait(900);
+    if (!(await page.evaluate(() => !!document.querySelector('.dp.open .bsq')))) problems.push('both sides: tapping the box did not open the story at Both sides');
+    else { await page.screenshot({path: path.join(OUT, 'phone-21-both-sides.jpg'), type: 'jpeg', quality: 62, scale: 'css'}); console.log(`NOTE both sides: story opened in ${Date.now() - t0} ms`);
+      await page.evaluate(() => document.querySelector('.dp [data-lean="n"]').click()); await wait(300);
+      const l = await page.evaluate(() => ({on: document.querySelector('.dp [data-lean="n"]').getAttribute('aria-checked'), kept: Object.values(JSON.parse(localStorage.getItem('dr_lean') || '{}'))[0]}));
+      if (l.on !== 'true' || l.kept !== 'n') problems.push(`both sides: I lean no did not stick (checked ${l.on}, kept ${l.kept})`); }
+    await page.keyboard.press('Escape'); await wait(700); }
+  const arc = await page.evaluate(() => { const t = document.querySelector('.srt'); if (!t) return false; t.scrollIntoView({block: 'center'}); return true; });
+  if (!arc) console.log('NOTE series: no lesson in For you showed its series line (the lesson may sit under Lessons)');
+  else { await wait(500); await page.screenshot({path: path.join(OUT, 'phone-22-series-card.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
+    await page.evaluate(() => document.querySelector('.srt').closest('article.post').querySelector('.ph1').click()); await wait(1300);
+    if (!(await page.evaluate(() => !!document.querySelector('.dp.open .srl')))) problems.push('series: the story page has no part "The series"');
+    else { await page.evaluate(() => document.querySelector('.dp .srl').closest('.dsec').scrollIntoView({block: 'center'})); await wait(600); await page.screenshot({path: path.join(OUT, 'phone-23-series.jpg'), type: 'jpeg', quality: 62, scale: 'css'}); } }
+  /* share as a picture from the ⋯ sheet, then the map of what was read (two cards marked read first) */
+  await page.evaluate(() => { document.querySelectorAll('article.post .act.rd').forEach((b, i) => { if (i < 2) b.click(); }); }); await wait(600);
+  await page.evaluate(() => { const b = document.querySelector('article.post .pmo'); b.scrollIntoView({block: 'center'}); b.click(); }); await wait(500);
+  if (!(await page.evaluate(() => !!document.querySelector('.msh [data-mo="pic"]')))) problems.push('share as a picture: no row in the ⋯ sheet');
+  else { const dl = page.waitForEvent('download', {timeout: 6000}).catch(() => null); const t0 = Date.now(); await page.evaluate(() => document.querySelector('.msh [data-mo="pic"]').click()); const d = await dl;
+    if (!d) problems.push('share as a picture: no picture was made'); else { await d.saveAs(path.join(OUT, 'phone-24-share-picture.png')); console.log(`NOTE share as a picture: drawn in ${Date.now() - t0} ms`); } }
+  await wait(600);
+  await page.evaluate(() => { const b = [...document.querySelectorAll('[data-f="you"]')].find(b => b.offsetParent); b && b.click(); }); await wait(800);
+  await page.evaluate(() => { const b = document.querySelector('[data-yt="map"]'); b && b.click(); }); await wait(800);
+  const km = await page.evaluate(() => ({svg: !!document.querySelector('.kmap'), dots: document.querySelectorAll('.kmap [data-km]').length}));
+  if (!km.svg) problems.push('map: You, Map shows no map'); else if (km.dots < 2) problems.push(`map: ${km.dots} dots after reading 2 cards`);
+  else { await page.evaluate(() => document.querySelector('.kmap').scrollIntoView({block: 'center'})); await wait(400); await page.screenshot({path: path.join(OUT, 'phone-25-map.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
+    await page.evaluate(() => document.querySelector('.kmap [data-km]').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await wait(1000);
+    if (!(await page.evaluate(() => document.querySelector('.dp').classList.contains('open')))) problems.push('map: tapping a dot did not open its story'); }
+  for (const e of errs) problems.push('both sides: ' + e);
+  await ctx.close(); }
+/* item 108: Back closes the ⋯ sheet before anything under it and never leaves the app; a sheet closed by a tap leaves
+   no dead step; text size Larger grows the posts and is kept */
+{ const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 3, hasTouch: true, isMobile: true, serviceWorkers: 'block'});
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1200);
+  const sheet = () => page.evaluate(() => document.querySelector('.msh').classList.contains('on'));
+  const openSheet = () => page.evaluate(() => { const b = document.querySelector('article.post .pmo'); b.scrollIntoView({block: 'center'}); b.click(); });
+  await openSheet(); await wait(500);
+  if (!(await sheet())) problems.push('back: the ⋯ sheet did not open');
+  else { await page.goBack().catch(() => {}); await wait(700);
+    const st = await page.evaluate(() => ({on: document.querySelector('.msh').classList.contains('on'), app: !!document.querySelector('article.post'), url: location.href}));
+    if (st.on) problems.push('back: Back did not close the ⋯ sheet');
+    if (!st.app || !st.url.startsWith(BASE)) problems.push('back: Back with the ⋯ sheet open left the app'); }
+  await openSheet(); await wait(500); await page.evaluate(() => document.querySelector('.msh').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await wait(700);
+  const dead = await page.evaluate(() => !!(history.state && history.state.ov));
+  if (dead) problems.push('back: a ⋯ sheet closed by a tap left its step in the history');
+  await page.evaluate(() => document.querySelector('article.post .ph1').click()); await wait(1000);
+  if (await page.evaluate(() => document.querySelector('.dp').classList.contains('open'))) { await page.goBack().catch(() => {}); await wait(800);
+    if (await page.evaluate(() => document.querySelector('.dp').classList.contains('open'))) problems.push('back: Back after a tapped-shut ⋯ sheet did not close the story'); }
+  await page.evaluate(() => { const b = [...document.querySelectorAll('[data-f="you"]')].find(b => b.offsetParent); b && b.click(); }); await wait(800);
+  const tz = await page.evaluate(() => { const b = document.querySelector('[data-tsz="l"]'); if (!b) return null; b.scrollIntoView({block: 'center'}); b.click(); return {cls: document.documentElement.classList.contains('tsl'), kept: localStorage.getItem('dr_tsz')}; });
+  if (!tz) problems.push('text size: no Text size choice in Settings');
+  else { if (!tz.cls || !String(tz.kept).includes('l')) problems.push(`text size: Larger did not take (class ${tz.cls}, kept ${tz.kept})`);
+    await wait(500); await page.screenshot({path: path.join(OUT, 'phone-26-text-size.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
+    await page.evaluate(() => { const b = [...document.querySelectorAll('[data-f="all"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
+    const w = await page.evaluate(() => { const pb = document.querySelector('article.post .pb'); if (!pb) return null; const r = pb.getBoundingClientRect(); return {right: r.right, vw: innerWidth}; });
+    if (w && w.right > w.vw + 1) problems.push(`text size: a post at Larger runs past the screen (${w.right.toFixed(0)} of ${w.vw})`);
+    await page.screenshot({path: path.join(OUT, 'phone-27-text-larger.jpg'), type: 'jpeg', quality: 62, scale: 'css'}); }
+  for (const e of errs) problems.push('back and size: ' + e);
+  await ctx.close(); }
+/* item 107: Play my feed. Every card of the newest day is pointed at that day's briefing MP3 (a stand-in for the
+   Chatterbox files on the release), then Listen, Play my feed, Play, Back to the small player, Stop */
+{ const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 3, hasTouch: true, isMobile: true, serviceWorkers: 'block'});
+  const dayJ = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', `day-${NEWEST}.json`), 'utf8')), cards = {};
+  for (const k of ['news', 'markets', 'world', 'lessons', 'timeless']) for (const c of dayJ[k] || []) if (c.key) cards[c.key] = {f: `brief-${NEWEST}.mp3`, dur: 30};
+  await ctx.route(new RegExp(`/data/audio/commute-${NEWEST}\\.json`), route => route.fulfill({json: {date: NEWEST, voice: 'test', base: 'data/audio/', keep_days: 99999, cards}}));
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1200);
+  await page.evaluate(() => { const b = [...document.querySelectorAll('[data-f="listen"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
+  if (await page.evaluate(() => !!document.querySelector('.lsh.open .lcm'))) { await page.evaluate(() => document.querySelector('.lsh .lcm').click()); await wait(900); }
+  else await page.evaluate(() => { if (!document.querySelector('.cms.on')) { const b = [...document.querySelectorAll('[data-f="listen"]')].find(b => b.offsetParent); b && b.click(); } }); 
+  await wait(400);
+  if (!(await page.evaluate(() => !!document.querySelector('.cms.on')))) problems.push('play my feed: the sheet did not open from Listen');
+  else { await page.screenshot({path: path.join(OUT, 'phone-28-play-my-feed.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
+    const go = await page.evaluate(() => { const b = document.querySelector('.cms .cmgo'); b && b.click(); return !!b; });
+    if (!go) console.log('NOTE play my feed: nothing unread to play');
+    else { await page.waitForFunction(() => { const b = document.querySelector('.cms .cmbig'); return b && b.getAttribute('aria-label') === 'Pause'; }, null, {timeout: 6000}).catch(() => {});
+      const st = await page.evaluate(() => ({pause: (document.querySelector('.cms .cmbig') || {}).getAttribute?.('aria-label'), now: (document.querySelector('.cmnow b') || {}).textContent || '', marked: !!document.querySelector('.post.cmon')}));
+      if (st.pause !== 'Pause') problems.push('play my feed: Play did not start the audio');
+      console.log(`NOTE play my feed: now reading "${st.now.slice(0, 60)}", card marked in the feed: ${st.marked}`);
+      await wait(600); await page.screenshot({path: path.join(OUT, 'phone-29-feed-playing.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
+      await page.goBack().catch(() => {}); await wait(700);
+      const b = await page.evaluate(() => ({sheet: document.querySelector('.cms').classList.contains('on'), mini: !document.querySelector('.cmm').hidden, app: !!document.querySelector('article.post')}));
+      if (b.sheet) problems.push('play my feed: Back did not close the sheet'); if (!b.app) problems.push('play my feed: Back left the app');
+      if (!b.mini) problems.push('play my feed: no small player after the sheet closed');
+      await page.screenshot({path: path.join(OUT, 'phone-30-feed-mini.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
+      await page.evaluate(() => document.querySelector('.cmm .cmpb').click()); await wait(300); await page.evaluate(() => document.querySelector('.cmm .cmxb').click()); await wait(400);
+      if (await page.evaluate(() => !document.querySelector('.cmm').hidden)) problems.push('play my feed: Stop left the small player up'); } }
+  for (const e of errs) problems.push('play my feed: ' + e);
+  await ctx.close(); }
 await browser.close(); server.close();
 let miss = 0;
 for (const r of results) { const bad = r.p95 > 34 || r.slow > 0.15; if (bad) miss++;

@@ -25,11 +25,13 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 
 ```
 { "fmt": 2, "date": "2026-12-15", "updated": "2026-12-15T06:55:00+05:30", "note": "...",
-  "news": [8–10], "markets": [5–7], "world": [0–5], "lessons": [14–18 from 17 Dec; 13–17 before], "poems": [2–3] }
+  "news": [8–10], "markets": [5–7], "world": [0–5], "lessons": [14–18 from 17 Dec; 13–17 before], "poems": [2–3],
+  "timeless": [7–10 from 19 Dec] }
 ```
 
 - `fmt` — 2 for this format. Every published day is format 2 (13 and 14 Dec were redrawn on 15 Dec).
 - `updated` — IST, `+05:30`.
+- `timeless` — from 19 Dec, required: 7 to 10 short sourced cards that never go out of date (section 3.2).
 - `note` — one line on the day, < 200 characters.
 - `self` (from 19 Dec, required) — the writer's own score of the day against the gold cards in `docs/GOLD.md`:
   `{"story": 4, "picture": 5, "depth": 4, "hinglish": 5, "verse": 5, "weak": "..."}`. Each point is a whole number
@@ -42,7 +44,7 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 | Field | Rule |
 |---|---|
 | `key` | lower-case slug, unique in this day and never used in the last 60 days, world cards included (section 9) |
-| `tp` | `news`, `markets`, `world`, `poem`, or a lesson topic: `micro game psych pers ethics math cs ai ml philo veda macro fin wis` (`veda` is Shastras and Vedas, section 5.4; `macro`, `fin` and `wis` from 17 Dec, section 4) |
+| `tp` | `news`, `markets`, `world`, `poem`, or a lesson topic: `micro game psych pers ethics math cs ai ml philo veda macro fin wis` (`veda` is Shastras and Vedas, section 5.4; `macro`, `fin` and `wis` from 17 Dec, section 4; the timeless topics `hist how big story nature words` are only for the `timeless` list, section 3.2) |
 | `t` | headline, < 90, with no numbers in it (section 5.2) |
 | `sh` | 2–3 word short name |
 | `tone` | `grim tense steady hopeful upbeat` — how the story feels; drives palette, lettering and motion strength |
@@ -53,11 +55,199 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 | `prop` | the story's subject, drawn small on its section pages: one of `oil chip coins bank capitol parl factory ship blast storm tree globe dish house wheat car`, or `flags:xx` / `flags:xx,yy` (2 flags max) |
 | `links` | `[{to, r <90, an:1 if it is our analysis}]`; every `to` is a key in this day; each news card links to at least one card |
 | `s` | sources `[[name, https url], ...]` from pages actually read that day |
+| `go` | from 19 Dec, checked (section 3.1): 2 or 3 onward ideas `[{to, w}]`; `to` a key today, on an earlier day or of a built-in lesson, at least one beyond today; `w` 20 to 80 characters, what the reader finds there |
+| `rl` | from 19 Dec, checked (section 3.3): on news, markets, world, lessons and timeless cards, `{s, x}`: `b` told simply and told in expert depth |
 | `see` | from 19 Dec, checked (section 6.7): one plain sentence, 40 to 110 characters, drawn on the picture: what the picture shows and what that means for this card. No digits, no question, not the headline again |
 
 Only the fields named in this spec reach the screen: the app keeps the card fields listed in `scripts/vocab.json`
 `cardFields` when a day loads and drops any other. From 19 Dec the checker refuses a card with a field outside that
 list, so a new field is added to the app first (AGENTS.md).
+
+### 3.1 Wander on: `go` (from 19 Dec, checked)
+
+Shubham, 18 Dec: rabbit holes. Every card names where a curious reader goes next:
+
+```json
+"go": [{"to": "loss-aversion", "w": "Why a fall in price hurts sellers more than a rise pleases them"},
+       {"to": "ecb-third-hike", "w": "The same rate squeeze, seen from Europe today"}]
+```
+
+- 2 or 3 entries. `to` is the key of another card in this day, of a card on an earlier day, or of a built-in lesson
+  (every key in `data/history-*.json` before this day, `starter` entries included;
+  `python3 scripts/check_day.py --keys` lists them). At least one `to` is beyond today. Never the card itself,
+  never the same `to` twice, and one card is named by at most 3 cards' `go` in a day.
+- `w` is 20 to 80 characters: a plain statement of what the reader finds there and why it follows from this card.
+  No question, no stock phrase or teaser (the face lists), and not the headline it points at.
+- `links` (same day, with `r`) stays as it is; the app shows `go` first, then `links`, then the earlier lesson
+  (`ref`) and the story followed (`fu`), without repeats. Cards before 19 Dec have no `go`: the app joins them to
+  cards that share their words (src/js/24w-wander.js).
+- On screen: two chips under the card in a list ("Wander"), and "Wander on" at the end of its story with all of
+  them and their `w`. Opening one from a story keeps a trail at the top of the story; back steps along it.
+
+### 3.2 Timeless cards: `timeless` (from 19 Dec, checked)
+
+Shubham, 18 Dec: an endless feed that never runs dry and leaves you wiser. Besides the day's sections, each morning
+adds 7 to 10 timeless cards: ideas, true stories and how things work that will still be worth reading in ten years.
+They mix into For you with the day's cards, fill the Lessons tab "Timeless", and once today's cards are read, For you
+keeps going with timeless cards the reader hasn't read (earlier days' first, then the starter library
+`lib/timeless.json`), a few at a time, never two of the same topic in a row (src/js/24t-timeless.js).
+
+```json
+"timeless": [{"key": "wald-bullet-holes", "tp": "story", "sh": "Missing holes",
+  "t": "Why the safest place for armour was where no bullet holes were",
+  "hook": "In the Second World War, planes came back riddled with holes, and the obvious fix was the wrong one.",
+  "b": "Officers wanted armour where returning bombers had the most holes. Statistician *Abraham Wald* ...",
+  "take": "Ask what is missing from the data, not only what is in it.",
+  "see": "The holes you can count belong to survivors; the fatal hits never came home to be counted.",
+  "s": [["Abraham Wald (Wikipedia)", "https://en.wikipedia.org/wiki/Abraham_Wald"]],
+  "ask": {"q": "Why might a list of successful dropouts be a bad reason to drop out?",
+          "a": "You only see the ones who succeeded; the many who struggled aren’t on the list."},
+  "go": [{"to": "confirmation-bias", "w": "Why we look for proof we are right, not proof we are wrong"},
+         {"to": "base-effect", "w": "Another way a number can mislead when you forget what it leaves out"}]}]
+```
+
+| Field | Rule |
+|---|---|
+| `key` | lower-case words joined by hyphens, 3 to 60 characters; never a key used on an earlier day or in the library |
+| `tp` | `hist` History, `how` How things work, `big` Big ideas, `story` True stories, `nature` Nature, `words` Words |
+| `sh` | short name, 3 to 16 characters |
+| `t` | headline, 12 to 89 characters, no digits; a new idea (its words never match an earlier headline or a library card's) |
+| `hook` | 40 to 109 characters: the surprising fact or question that opens the card |
+| `b` | 160 to 379 characters: the facts, with names and dates, and exactly one `*key phrase*` |
+| `take` | 20 to 150 characters: the lasting lesson in one line |
+| `see` | required, 40 to 110 characters, no digits, no question: what the picture shows. With no `v` the app draws `see` beside the topic's icon, in at most 6 lines |
+| `v` | optional chart, one of `vocab.json` `lineCharts` |
+| `s` | 1 to 3 sources `[name, https address]`, no cache copies, none twice. Every claim is on these pages |
+| `ask` | optional `{q, a}`: a question (15 to 150 characters, ends with ?) shown on the card, and its answer (15 to 200) behind a "Show me" button. Not word for word in `b`. At least one card a day has `ask` |
+| `go` | in a day file, 2 or 3 onward ideas as in section 3.1 (library cards may leave it out) |
+| `rl` | required, as in section 3.3: the simple and the expert telling of `b` |
+
+No other field. A day's timeless cards cover at least 4 of the 6 topics and never put two of one topic next to
+each other. History, word origins and famous stories carry myths: a claim that is disputed is called disputed.
+Timeless cards live in `history-*.json` like other cards (kind `timeless`), so a later day never repeats one.
+
+The starter library `lib/timeless.json` (`{"v": 1, "cards": [...]}`) holds at least 120 cards under the same rules,
+with at least 10 percent of them in each topic and at least 10 percent with `ask`. `python3 scripts/check_library.py`
+checks it and `--live` opens every source; both run on GitHub (Checks, and "Library sources" when lib/ changes).
+Adding to the library is an upgrade (AGENTS.md); a library card is never removed once published.
+
+### 3.3 Reading levels: `rl` (from 19 Dec, checked)
+
+Shubham, 18 Dec: Simple, Standard and Expert on every card, news included, with a default. Standard is `b` itself;
+`rl` carries the other two, written by the daily run from the same sources (the app never makes them up):
+
+```json
+"rl": {"s": "In one day, drones hit oil ships in three places near the Gulf ... Most carried *crude oil*.",
+       "x": "Strikes landed off Fujairah, near Basra and well out to sea ... Most hulls were laden with *crude oil*. The spread matters more than the count: ..."}
+```
+
+| Part | Rule |
+|---|---|
+| `s` Simple | 100 to 320 characters, at most 40 longer than `b`. Everyday words, short sentences: at most 16 words a sentence on average and none over 24. Explains the one idea a newcomer needs. No figure that `b` does not have; fewer is better |
+| `x` Expert | 220 to 600 characters, at least 40 longer than `b`. The mechanism, the right terms, the numbers that matter and what an expert watches next. Every claim is on the card's own sources (`s`, or `dt.s`) |
+| both | Not `b` word for word. Each marks 1 or 2 `*key phrases*`, and keeps the phrase that `b` marks, starred the same way. Each fact in one place (section 5.2): a number or a run of four words in `s` or `x` is in no other part of the card except `b` |
+
+- Required from 19 Dec on every news, markets, world, lessons and timeless card that has `b`, and on every card in
+  the starter library. Poems have none. Cards before 19 Dec and the built-in lessons have none: they read as
+  Standard and show no switch.
+- On screen: a three-way switch (Simple, Standard, Expert) under the headline on the card's page swaps `b` in place;
+  the card in a list shows the first sentence of the chosen telling. The default level is under You, Settings, and a
+  choice made on one card is kept for that card (src/js/15v-levels.js, 24v-levels.js).
+
+### 3.4 Where else the app shows a card's fields (app only, from 19 Dec; no new field)
+Nothing new goes in a day file for these; they reuse fields already described, so write those fields to stand alone.
+- `take` (or a news card's `why`) can show on its own as "One line to carry" at the end of today's For you, under
+  "A good place to stop": the line of the last card read today, else of the first news card.
+- A timeless card's `ask.q` can show the evening before as "Tomorrow", and that card comes first in For you the next
+  day until it is read. Only library cards are chosen.
+- `go`, `links`, `ref` and `fu` (and shared words) are the ideas a story connects to. In the story's text, the first
+  mention of each connected idea's short name (`sh`, else `idea`) is underlined; a tap shows its headline and first
+  line with "Go deeper". Once a day, "Remember this?" in For you brings back a card read on an earlier day that one of
+  today's connects to, with the `go` reason (`w`) as the link.
+- Between 10 pm and 5 am (the reader's clock), For you leaves out markets cards and grim news (the disaster area)
+  unless the reader taps "Show everything tonight"; You, Settings, "Calmer after 10 pm" turns this off.
+- Every card in a list has a ⋯ (also a right-click, or More in the long-press peek): its reading level, Not for me
+  (hidden from every list but History, Saved, Liked and Notes; kept on the device, dr_hid), Share and Copy text.
+  src/js/24y-more.js.
+- You, Map draws every card read on the device as a dot, grouped by section, with a line between two cards that
+  `go` or `links` connect and a brighter line for each hop the reader made (Wander on, an underlined idea, a series
+  part; kept as dr_walk). On Sundays the week card adds "Your week in ideas": the count, a small map, one `take` (else
+  `why`) to carry and the next part of a series. "Share as a picture" in the ⋯ sheet draws `t`, the first two
+  sentences of the chosen telling of `b` (a poem's `lines`) and `take` (else `why`) as a 1080 by 1350 picture with a
+  link back. So `t` and `take` read well with nothing around them. src/js/24yb-map-week-share.js.
+- Back (Android's back gesture, the browser's back) closes the top layer first: the ⋯ sheet or the idea peek, then the
+  picture viewer, then the story, never the app. You → Settings → Text size (Standard, Larger, Largest; dr_tsz) grows a
+  card's body and the story's parts as a whole, pictures included, so a day needs nothing for it: a `see` line and
+  a chart still have to fit the standard size. src/js/24yc-back-size.js.
+
+### 3.5 Both sides: `sides` (from 19 Dec, checked)
+
+Shubham, 18 Dec (mockup "Both sides"): one hard question a story raises, the strongest case each way, and the
+reader decides. One or two news or world cards a day carry it:
+
+```json
+"sides": {"q": "Should a central bank keep raising rates when energy is what pushes prices up?",
+          "yes": {"l": "Yes, keep raising", "pts": ["Prices well above target can turn into what people expect ...", "Waiting can mean larger rises later ..."]},
+          "no":  {"l": "No, hold off", "pts": ["A rate rise cannot make oil cheaper or ships safer ...", "If energy prices fall back, the rises will have cost jobs ..."]}}
+```
+
+| Part | Rule |
+|---|---|
+| `q` | 30 to 140 characters, ends with "?". A question fair, informed people answer both ways; the card's facts do not settle it |
+| `yes.l`, `no.l` | 3 to 28 characters each, different: the answer in a few words ("Yes, keep raising") |
+| `pts` | Exactly 2 on each side, 40 to 170 characters each: the strongest case that side's best defenders would make, in calm words |
+| balance | Neither side's points are more than 1.4 times as long as the other's, in characters |
+| one fact, one place | No figures anywhere in `sides` (a side argues; the card holds the facts once), no *stars*, no run of four words on both sides or also in another part of the card (section 5.2) |
+
+- Required from 19 Dec: 1 or 2 news or world cards a day; on no other kind.
+- On screen: the card in a list shows the question in a "Both sides" box (tap opens the story at that part); the story
+  page has a part "Both sides" with the two cases side by side and "I lean yes / Not sure / I lean no". The lean
+  stays on the device (dr_lean); there is no right answer and no score. src/js/24ya-sides-series.js.
+
+### 3.6 Series: `arc` (optional, from 19 Dec, checked)
+
+A short series of lessons that build on each other over a few days, one part a day. A lessons card may carry:
+
+```json
+"arc": {"k": "how-prices-move", "n": "How prices move", "i": 2, "of": 4, "next": "Why some prices rise fast and fall slowly"}
+```
+
+| Part | Rule |
+|---|---|
+| `k` | The series key, lowercase words joined by hyphens. Part 1 takes a key no day in the last 21 days used |
+| `n` | The series name, 3 to 40 characters, the same on every part |
+| `i`, `of` | This part's number and the number of parts, 2 to 7; `of` is the same on every part |
+| `next` | The next part's title, 6 to 80 characters, on every part but the last; the last part has none |
+
+- Part `i` (above 1) runs only after part `i - 1` ran on an earlier day within 21 days, and a part runs once. At most
+  one part of a series a day, and at most 2 series parts a day. Each part is a full lesson that stands alone (every
+  lesson rule holds), and still builds on the part before.
+- On screen: "Series · name · part i of n" with dots above the headline, in a list and on the story page; the story
+  page has a part "The series" listing the parts on hand (tap one to go there) and the next part's title.
+
+### 3.7 Commute voice: data/audio/commute-DATE.json (made on GitHub, nothing to write)
+
+"Play my feed" (Listen, or the briefing player) reads the unread posts of For you aloud in English, one after another.
+After a day goes live, the workflow "Commute voice" (.github/workflows/commute.yml, scripts/make_commute.py) reads
+each news, markets, world, lesson and timeless card with Chatterbox Turbo, a free open model run on the GitHub
+runner (no account, key or secret). Poems and Shastras and Vedas cards are not read. What it says for a card: `t`,
+the standard `b`, then "Why it matters:" and `why` (or `take`), with `*` marks, links and Devanagari left out, cut at
+a sentence end near 900 characters. So `t`, `b` and `why` must read well aloud with nothing on screen: no "see the
+chart", no symbol that only makes sense printed. The MP3s go on a GitHub release named commute-DATE (outside the git
+history) and are deleted after 14 days. The manifest committed to data/audio/ is:
+
+| Field | What it holds |
+|---|---|
+| `date` | The day |
+| `voice` | "Chatterbox Turbo" |
+| `base` | The release's download address, ending in / |
+| `keep_days` | 14; the app ignores an older manifest |
+| `src` | A short hash of the words read, so a redo of the day makes the voice again |
+| `cards` | `key` to {`f`: file name under base, `dur`: seconds} |
+
+A card with no file, or a file that won't load, is read by the phone's own voice. The listener picks how long it
+plays (2, 10 or 20 minutes or no limit, dr_cmt; the card in progress finishes) and whether it starts by itself when
+the briefing ends (dr_cmaft). A card heard to its end counts as read. src/js/24yd-commute.js.
 
 ## 4. Fields by kind
 
@@ -102,6 +292,11 @@ world story has no world cards; the app shows an empty World list.
 `h` on `dt.e` and `dt.m` is optional (3–24 characters); the app's headings are "A real example" and "Watch out",
 and for Wisdom "From the work" and "Where it can mislead". The card in the list stays clean: subject, hook,
 headline and picture; the depth is on the lesson's page. Lessons a day: 14 to 18 from 17 Dec (13 to 17 before).
+
+On screen the quiz `q` is "Show me" (his pick, 18 Dec, in place of a test): under "Think first" the question and its
+options sit as a plain list; Show me marks the right one and shows `q.w`, then the reader says "I knew it" (counts
+toward the day, like a right answer did) or "Not yet" (the idea comes back for review tomorrow). The data is the
+same: `q` `{q, o, a, w}` with one clearly right answer, so `w` must explain why it is right in its own words.
 
 **Economics (`macro`, from 17 Dec)**: the whole economy: growth, inflation, money and interest rates, jobs, trade,
 budgets and policy. Shown in the Economics tab with `micro` (everyday choices, prices and markets). At least one a day.
@@ -169,7 +364,7 @@ typeface does not change.
 | Short quotation inside the text | curly quotes: `“all is well, Ma”` (6 to 240 characters inside) | italic, set apart |
 | Pull quote | `qt`: `{"q": the exact words, "by": who said them}` (optional) | a set-apart block with a large quote mark and the speaker underneath, on the story page; poems' lines use the same look |
 
-- **Every card's `b` marks 1 or 2 key words or phrases** with stars. Stars may also go in `why`, `take`,
+- **Every card's `b` marks 1 or 2 key words or phrases** with stars. Stars may also go in `rl.s`, `rl.x` (each as `b`, section 3.3), `why`, `take`,
   `try`, `dt.d.p`, `dt.n.p` and the `dt.d` / `dt.w` points; nowhere else (never in `t`, `sh`, `hook`,
   `facts`, `lines`, sources or links). At most 2 per field; each 1 to 8 words, at most 60 characters,
   no space just inside a star. Mark the words a reader should remember: the decision, the thing that

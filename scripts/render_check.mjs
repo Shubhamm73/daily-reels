@@ -152,6 +152,7 @@ for (const [W, H] of SIZES) {
   if (errs.length) { errs.splice(0).forEach(e => problems.push({size, day: 'start', card: '', type: 'console-error', detail: e})); }
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   if (wide > 1) problems.push({size, day: 'start', card: '', type: 'too-wide', detail: `page is ${wide}px wider than the screen`});
+  if (!(await page.locator('button[data-f="archive"]:visible').count())) { await page.locator('button[data-f="explore"]:visible').first().click(); await page.waitForTimeout(600); }
   await page.locator('button[data-f="archive"]:visible').first().click();
   await page.waitForSelector('.arch button[data-lib]', {timeout: 15000}).catch(() => {});
   const libs = await page.$$eval('button[data-lib]', b => b.map(x => x.dataset.lib));
@@ -192,8 +193,11 @@ for (const [W, H] of SIZES) {
       if (!FEED_ONLY) {
         const btn = await card.$('.act.dd');
         if (btn) {
-          await btn.click();
+          await btn.click(); const opened = Date.now();
           await page.waitForSelector('.dp.open', {timeout: 5000}).catch(() => {});
+          /* the story finishes a few parts a moment after it opens (Wander on, the underlined ideas): look at it once they are in */
+          await page.waitForFunction(() => !document.querySelector('.dp.open .wono'), null, {timeout: 3000}).catch(() => {});
+          await page.waitForTimeout(Math.max(0, 750 - (Date.now() - opened)));
           const secs = await page.$$('.dp.open .dsec');
           for (const s of secs) {
             await s.scrollIntoViewIfNeeded(); await page.waitForTimeout(120);
@@ -208,17 +212,51 @@ for (const [W, H] of SIZES) {
                 const r = sec.getBoundingClientRect(), b = bar.getBoundingClientRect();
                 sc.scrollTop += r.top - b.bottom + Math.min(r.height * off, 400);
                 const b2 = bar.getBoundingClientRect();
-                return b2.height < 4 ? null : {x: Math.max(0, b2.left), y: Math.max(0, b2.top), width: Math.min(innerWidth, b2.right) - Math.max(0, b2.left), height: b2.height};
+                /* whole pixels only, inside the bar: a picture taken from half a pixel blends that pixel with what lies beside the bar */
+                const x0 = Math.ceil(Math.max(0, b2.left)), y0 = Math.ceil(Math.max(0, b2.top)), x1 = Math.floor(Math.min(innerWidth, b2.right)), y1 = Math.floor(b2.bottom);
+                return y1 - y0 < 4 ? null : {x: x0, y: y0, width: x1 - x0, height: y1 - y0};
               }, off);
               if (!clip) continue;
               await page.waitForTimeout(60);
+              /* the bar's own section chips slide and fade to the section in view; wait until the bar is still,
+                 so the two pictures differ only by the section itself */
+              await page.evaluate(() => new Promise(done => {
+                const bar = document.querySelector('.dp.open .prog'), t0 = performance.now();
+                let last = -1, calm = 0;
+                const tick = () => {
+                  const busy = bar && bar.getAnimations({subtree: true}).some(a => a.playState === 'running');
+                  const x = bar ? bar.scrollLeft : 0;
+                  calm = !busy && x === last ? calm + 1 : 0; last = x;
+                  if (calm >= 3 || performance.now() - t0 > 1500) done(); else requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+              }));
+              const barNow = () => page.evaluate(() => { const b = document.querySelector('.dp.open .prog'), r = b && b.getBoundingClientRect();
+                return b ? `${b.children.length} chips, scrolled ${b.scrollLeft}, ${r.left.toFixed(2)} to ${r.right.toFixed(2)}, ${document.querySelectorAll('.dp.open .dsec').length} sections, page at ${(document.querySelector('.dp.open .dbody') || {}).scrollTop}` : ''; });
+              const before = await barNow();
               const a1 = PNG.sync.read(await page.screenshot({clip}));
               await s.evaluate(sec => sec.style.visibility = 'hidden');
               const a2 = PNG.sync.read(await page.screenshot({clip}));
               await s.evaluate(sec => sec.style.visibility = '');
-              let diff = 0;
-              for (let k = 0; k < a1.data.length; k += 4) if (Math.abs(a1.data[k] - a2.data[k]) + Math.abs(a1.data[k + 1] - a2.data[k + 1]) + Math.abs(a1.data[k + 2] - a2.data[k + 2]) > 24) diff++;
-              if (diff > 12) hit.push(`${diff} pixels of the section`);
+              await page.waitForTimeout(60);
+              /* the section shown again, after a repaint: a pixel counts only if it differs from the hidden picture both
+                 before and after (a section that really reaches the bar does so every time; Chrome can redraw the bar's
+                 last pixel column at the gutter a shade lighter on any repaint, with nothing over it) */
+              const a3 = PNG.sync.read(await page.screenshot({clip}));
+              const after = await barNow();
+              const dif = (p, q, k) => Math.abs(p.data[k] - q.data[k]) + Math.abs(p.data[k + 1] - q.data[k + 1]) + Math.abs(p.data[k + 2] - q.data[k + 2]) > 24;
+              let diff = 0, flick = 0, bx = [1e9, 1e9, -1, -1];
+              for (let k = 0; k < a1.data.length; k += 4) if (dif(a1, a2, k)) {
+                if (!dif(a3, a2, k)) { flick++; continue; }
+                diff++; const i = k / 4, x = i % a1.width, y = Math.floor(i / a1.width); bx = [Math.min(bx[0], x), Math.min(bx[1], y), Math.max(bx[2], x), Math.max(bx[3], y)]; }
+              if (flick) console.log(`render: ${size} ${day} ${name}: ${flick} bar pixels changed with a repaint alone, not counted`);
+              if (diff > 12) {
+                /* say where: the box of changed pixels (CSS px from the bar's top left) and what the page has at its middle */
+                const sc = a1.width / clip.width, mx = clip.x + (bx[0] + bx[2]) / 2 / sc, my = clip.y + (bx[1] + bx[3]) / 2 / sc;
+                const at = await page.evaluate(([x, y]) => document.elementsFromPoint(x, y).slice(0, 5).map(e => e.tagName.toLowerCase() + (e.className && typeof e.className == 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : '')).join(' > '), [mx, my]);
+                const tagd = `over-bar-${String(n).padStart(2, '0')}-${off}`;
+                for (const [nm, a] of [['a', a1], ['b', a2]]) fs.writeFileSync(path.join(dir, `${tagd}-${nm}.png`), PNG.sync.write(a));
+                hit.push(`${diff} pixels of the section (at ${Math.round(bx[0] / sc)},${Math.round(bx[1] / sc)} to ${Math.round(bx[2] / sc)},${Math.round(bx[3] / sc)} in the bar, under: ${at}; offset ${off}; bar ${before}${after !== before ? '; then ' + after : ''})`); }
             }
             const h4 = await s.evaluate(e => (e.querySelector('h4')?.textContent || '').trim());
             if (hit.length) at('over-tab-bar', `${hit[0]} show on top of or through the tab bar`, `story, ${h4}`);

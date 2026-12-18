@@ -42,9 +42,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const lines = [], problems = [];
 const log = s => { lines.push(s); console.log(s); };
 const BUDGET = {tap: 120, slow: .12, switch: 120};
+/* --size phone,laptop runs only those screens (a part run while fixing); with no --size every screen runs */
+const ONLY = arg('--size', '').split(',').map(x => x.trim()).filter(Boolean);
 
 /* phone-grow-test is the same phone with the picture-grow transition forced on (it is off on phone-sized screens), to keep comparing the two; phone-light is light mode */
 for (const [W, H, rate, name, touch, q] of [[390, 844, PCPU, 'phone', true], [390, 844, PCPU, 'phone-grow-test', true, '?perf=grow'], [390, 844, PCPU, 'phone-light', true, '?theme=light'], [1024, 768, 4, 'tablet-landscape', true], [1280, 800, 3, 'laptop', false]]) {
+  if (ONLY.length && !ONLY.includes(name)) continue;
   const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: touch ? (W < 600 ? 3 : 2) : 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
   /* the same order of posts on every run: For you shuffles per app session (dr_shuf), so a fixed seed keeps runs comparable */
   await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}
@@ -105,6 +108,7 @@ for (const [W, H, rate, name, touch, q] of [[390, 844, PCPU, 'phone', true], [39
       await E(() => { const k = document.querySelector('.dp .back'); k && k.click(); }); await wait(150); await page.screenshot({path: path.join(OUT, `${name}-grow-close-mid.jpg`), type: 'jpeg', quality: 60, scale: 'css'}); await wait(700); }
     const g = await E(() => +document.querySelector('.dp').dataset.g || 0); log(`      picture grew on ${g} of the opens and closes`); if (!g && (W >= 700 || /perf=grow/.test(q || ''))) problems.push(`${name}: the picture never grew into the story`); }
   /* 3. Lessons: switch tabs both ways, by tap and (touch) by swipe; the list must not be rebuilt */
+  await E(() => { if (![...document.querySelectorAll('[data-f="lessons"]')].some(b => b.offsetParent)) { const x = [...document.querySelectorAll('[data-f="explore"]')].find(b => b.offsetParent); x && x.click(); } }); await wait(700);
   await E(() => { const b = [...document.querySelectorAll('[data-f="lessons"]')].find(b => b.offsetParent); b && b.click(); }); await wait(1200);
   await E(() => { window.__mut = 0; window.__mo = new MutationObserver(m => { for (const x of m) window.__mut += x.addedNodes.length; }); window.__mo.observe(document.querySelector('.feedin'), {childList: true}); window.__first = document.querySelector('.feedin .post'); });
   for (const [k, how] of [[1, 'tap'], [0, 'tap'], [1, touch ? 'swipe' : 'tap'], [0, touch ? 'swipe' : 'tap']]) {

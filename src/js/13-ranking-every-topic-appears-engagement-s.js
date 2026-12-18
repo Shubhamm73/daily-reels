@@ -15,6 +15,7 @@ const san=p=>{p=p&&typeof p=='object'?p:{};const lg=typeof p.key=='string'&&/\s/
  wk:p.wk&&typeof p.wk=='object'&&typeof p.wk.w=='string'&&typeof p.wk.a=='string'?{a:str(p.wk.a,60),w:str(p.wk.w,90),k:str(p.wk.k,16),y:typeof p.wk.y=='number'||typeof p.wk.y=='string'?String(p.wk.y).slice(0,6):undefined}:undefined,
  qt:p.qt&&typeof p.qt=='object'&&typeof p.qt.q=='string'&&p.qt.q.trim()?{q:str(p.qt.q,240),by:str(p.qt.by,80)}:undefined,
  lines:Array.isArray(p.lines)?p.lines.slice(0,6).map(l=>str(l,90)):undefined,
+ go:Array.isArray(p.go)?p.go.filter(g=>g&&typeof g.to=='string').slice(0,3).map(g=>({to:sk(g.to),w:str(g.w,100)})):undefined,
  links:Array.isArray(p.links)?p.links.filter(l=>l&&typeof l.to=='string').slice(0,4).map(l=>({to:sk(l.to),r:str(l.r,140),an:!!l.an})):[],
  st:str(p.st,24)||undefined,term:p.term&&typeof p.term=='object'&&typeof p.term.w=='string'?{w:str(p.term.w,30),m:str(p.term.m,120)}:undefined,
  said:Array.isArray(p.said)?p.said.filter(x=>x&&typeof x.by=='string'&&typeof x.w=='string').slice(0,3).map(x=>({by:str(x.by,40),w:str(x.w,140),r:str(x.r,40)})):undefined,
@@ -25,12 +26,17 @@ const san=p=>{p=p&&typeof p=='object'?p:{};const lg=typeof p.key=='string'&&/\s/
  facts:Array.isArray(p.facts)?p.facts.filter(f=>Array.isArray(f)&&f.length>1).slice(0,3).map(f=>[str(f[0],20),str(String(f[1]??''),24)]):[],
  v:p.v&&typeof p.v=='object'?sv(p.v):null,s:Array.isArray(p.s)?p.s.filter(s=>Array.isArray(s)&&ok(s[1])).slice(0,3).map(s=>[str(s[0],40),s[1]]):[],tp:T[p.tp]?p.tp:undefined,
  dt:typeof SDT!=='undefined'?SDT(p.dt):undefined,mood:str(p.mood,12).toLowerCase().replace(/[^a-z]/g,''),tone:TONES.includes(p.tone)?p.tone:undefined,ty:typeof TY!='undefined'&&TY[p.ty]?p.ty:undefined,hero:p.hero?1:undefined,ic:typeof p.ic=='string'&&/^[a-z]{2,12}$/.test(p.ic)?p.ic:undefined,prop:typeof p.prop=='string'?p.prop.toLowerCase().replace(/[^a-z:,]/g,'').slice(0,24):undefined,art:p.art&&typeof p.art=='object'&&!Array.isArray(p.art)?sv(p.art):undefined,ill:typeof SILL!=='undefined'?SILL(p.ill):undefined,
+ rl:p.rl&&typeof p.rl=='object'&&typeof p.rl.s=='string'&&typeof p.rl.x=='string'&&p.rl.s.trim()&&p.rl.x.trim()?{s:str(p.rl.s,400),x:str(p.rl.x,640)}:undefined,
+ sides:p.sides&&typeof p.sides=='object'&&typeof p.sides.q=='string'&&p.sides.q.trim()&&['yes','no'].every(k=>p.sides[k]&&typeof p.sides[k].l=='string'&&Array.isArray(p.sides[k].pts)&&p.sides[k].pts.length)?{q:str(p.sides.q,160),yes:{l:str(p.sides.yes.l,32),pts:p.sides.yes.pts.slice(0,2).map(x=>str(x,200))},no:{l:str(p.sides.no.l,32),pts:p.sides.no.pts.slice(0,2).map(x=>str(x,200))}}:undefined,
+ arc:p.arc&&typeof p.arc=='object'&&typeof p.arc.k=='string'&&typeof p.arc.n=='string'&&+p.arc.i>=1&&+p.arc.of>=+p.arc.i?{k:sk(p.arc.k),n:str(p.arc.n,44),i:+p.arc.i|0,of:Math.min(9,+p.arc.of|0),next:str(p.arc.next,90)||undefined}:undefined,
+ ask:p.ask&&typeof p.ask=='object'&&typeof p.ask.q=='string'&&typeof p.ask.a=='string'&&p.ask.q.trim()?{q:str(p.ask.q,160),a:str(p.ask.a,240)}:undefined,
  q:p.q&&Array.isArray(p.q.o)?{q:str(p.q.q,160),o:p.q.o.slice(0,4).map(o=>str(o,80)),a:Math.min(3,Math.max(0,+p.q.a|0)),w:str(p.q.w,200)}:undefined}};
 const clean=d=>{if(!d||typeof d.date!='string'||!/^\d{4}-\d\d-\d\d$/.test(d.date)||!Array.isArray(d.news)||!Array.isArray(d.markets))return null;
  const arr=(a,n)=>Array.isArray(a)?a.slice(0,n).map(san):[];
  return {date:d.date,updated:str(d.updated,40),note:str(d.note,200),news:arr(d.news,14),markets:arr(d.markets,10),
   world:arr(d.world,8).map(p=>({...p,tp:'world'})),
   lessons:lessonIcons(arr(d.lessons,24).filter(p=>p.q&&p.tp&&LT.includes(p.tp))),
+  timeless:lessonIcons(arr(d.timeless,12).filter(p=>p.tp&&TLT.includes(p.tp)&&p.b).map(p=>({...p,q:undefined}))),
   poems:arr(d.poems,6).filter(p=>p.lines&&p.lines.length).map(p=>({...p,tp:'poem',q:undefined}))}};
 let db=null,pending=null,profReady=false,inflight=false,dirty=false,syncT;
 function compact(){const tps={};for(const tp of AT){const s=prof.t[tp];tps[tp]=s?{w:+weight(tp).toFixed(2),views:s.v,sec:Math.round(s.dw/1000),saves:s.s,deeper:s.dp,right:s.r,wrong:s.w,skips:s.sk}:{w:1,views:0,sec:0,saves:0,deeper:0,right:0,wrong:0,skips:0}}

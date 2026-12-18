@@ -1,6 +1,6 @@
 name: Checks
 # Runs on every push to main and on demand: AGENTS.md and CLAUDE.md match, the build is current, the vocabulary list is current,
-# every day file passes the day checker, and every card renders cleanly in Chrome at phone and laptop size.
+# every day file passes the day checker, the timeless library passes its checker, and every card renders cleanly in Chrome at phone and laptop size.
 on:
   push:
     branches: [main]
@@ -8,6 +8,10 @@ on:
     inputs:
       day:
         description: Only this day (YYYY-MM-DD); empty means every day
+        required: false
+        default: ''
+      size:
+        description: 'Render only these sizes while fixing, e.g. 390x844 (space-separated); empty means phone and laptop'
         required: false
         default: ''
 permissions:
@@ -18,7 +22,7 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Tools
@@ -31,12 +35,16 @@ jobs:
         run: node scripts/vocab.cjs --check
       - name: Every day passes the day checker
         run: python3 scripts/check_day.py --all
+      - name: The timeless library passes its checker
+        run: python3 scripts/check_library.py
       - name: Every card renders cleanly
         env:
           DAY: ${{ github.event.inputs.day }}
+          SIZE: ${{ github.event.inputs.size }}
         run: |
-          if [ -n "$DAY" ]; then node scripts/render_check.mjs --day "$DAY" --out render-check
-          else node scripts/render_check.mjs --out render-check; fi
+          a=(); for d in $DAY; do a+=(--day "$d"); done
+          for z in $SIZE; do a+=(--size "$z"); done
+          node scripts/render_check.mjs "${a[@]}" --out render-check
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v4
