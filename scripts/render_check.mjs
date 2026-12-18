@@ -248,6 +248,12 @@ for (const [W, H] of SIZES) {
                 const edges = await page.evaluate(([x, y]) => { const f = n => n.toFixed(3), q = e => { const r = e.getBoundingClientRect(); return `${e.tagName.toLowerCase()}${e.className && typeof e.className == 'string' ? '.' + e.className.trim().split(/\s+/)[0] : ''} ${f(r.left)}-${f(r.right)}`; };
                   const dp = document.querySelector('.dp.open'), cs = dp && getComputedStyle(dp);
                   return `inner ${innerWidth}, root ${document.documentElement.clientWidth}, --cw ${cs && cs.getPropertyValue('--cw')}, dp transform ${cs && cs.transform}; at ${x + 0.5}: ` + document.elementsFromPoint(Math.min(x + 0.5, innerWidth - 1), Math.max(1, y)).slice(0, 8).map(q).join(' | '); }, [clip.x + bx[0] / sc, my]);
+                const ys = []; for (let y = bx[1]; y <= bx[3]; y++) { const i = y * a1.width + bx[0]; if (Math.abs(a1.data[i * 4] - a2.data[i * 4]) > 8) ys.push(y); }
+                const probe = hid => s.evaluate((sec, [hid, x, ys]) => { if (hid) sec.style.visibility = 'hidden';
+                  const out = ys.slice(0, 3).map(y => `y${y}: ` + document.elementsFromPoint(x, y).slice(0, 7).map(e => { const c = getComputedStyle(e), r = e.getBoundingClientRect();
+                    return `${e.tagName.toLowerCase()}${e.className && typeof e.className == 'string' ? '.' + e.className.trim().split(/\s+/).slice(0, 3).join('.') : ''}[${r.left.toFixed(2)}-${r.right.toFixed(2)} ${r.top.toFixed(1)}-${r.bottom.toFixed(1)} bg ${c.backgroundColor} bd ${c.borderRightWidth} ${c.borderRightColor} sh ${c.boxShadow} op ${c.opacity} z ${c.zIndex} pos ${c.position}]`; }).join(' / '));
+                  sec.style.visibility = ''; return out.join('\n    '); }, [hid, clip.x + bx[0] + 0.5, ys.map(y => clip.y + y + 0.5)]);
+                console.log(`OVER-BAR-HIT shown:\n    ${await probe(false)}\n  hidden:\n    ${await probe(true)}`);
                 const tagd = `over-bar-${String(n).padStart(2, '0')}-${off}`;
                 for (const [nm, a] of [['a', a1], ['b', a2]]) fs.writeFileSync(path.join(dir, `${tagd}-${nm}.png`), PNG.sync.write(a));
                 const cols = []; for (let y = bx[1]; y <= bx[3]; y += 4) { const row = []; for (let x = Math.max(0, bx[0] - 3); x <= Math.min(a1.width - 1, bx[2] + 1); x++) { const i = y * a1.width + x; row.push(`${x}:${rgb(a1, i)}/${rgb(a2, i)}`); } cols.push(`y${y} ` + row.join(' ')); }
