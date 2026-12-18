@@ -193,8 +193,11 @@ for (const [W, H] of SIZES) {
       if (!FEED_ONLY) {
         const btn = await card.$('.act.dd');
         if (btn) {
-          await btn.click();
+          await btn.click(); const opened = Date.now();
           await page.waitForSelector('.dp.open', {timeout: 5000}).catch(() => {});
+          /* the story finishes a few parts a moment after it opens (Wander on, the underlined ideas): look at it once they are in */
+          await page.waitForFunction(() => !document.querySelector('.dp.open .wono'), null, {timeout: 3000}).catch(() => {});
+          await page.waitForTimeout(Math.max(0, 750 - (Date.now() - opened)));
           if (process.env.RC_GEO) console.log(`GEO ${size} ${day} ${name}: ` + await page.evaluate(() => { const d = document.documentElement, cs = getComputedStyle(d), dp = document.querySelector('.dp.open'), r = dp && dp.getBoundingClientRect();
             return `root ${d.clientWidth}/${innerWidth} html.${d.className.split(' ').join('.')} ov ${cs.overflowY} gutter ${cs.scrollbarGutter} doc h ${d.scrollHeight} body ${document.body.className} --cw ${getComputedStyle(document.querySelector('.device')).getPropertyValue('--cw')} dp ${r && r.left.toFixed(2)}-${r && r.right.toFixed(2)}`; }));
           const secs = await page.$$('.dp.open .dsec');
