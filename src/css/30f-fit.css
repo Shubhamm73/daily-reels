@@ -20,5 +20,3 @@ html,body{overflow-x:clip}
 .ytabs button.on::after{width:40px}
 /* a story's part tabs: when they don't fit one row they wrap as chips and stop sticking to the top, so nothing in a
    story scrolls sideways (the reading line under the top bar still shows how far you are) */
-.dp .prog.tall button{flex:1 1 0;min-width:0;white-space:normal;text-wrap:balance;padding:12px 6px;font-size:14px;line-height:1.25;text-align:center}
-.dp .prog.tall button.on::after{left:10px;right:10px}

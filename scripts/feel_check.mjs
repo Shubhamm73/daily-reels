@@ -83,9 +83,8 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   /* nothing runs past the screen sideways: the page, the story, and the story's row of buttons */
   const side = async (what) => { const o = await E(() => { const d = document.querySelector('.dp.open .dbody'), a = d && d.querySelector('.dacts'), vw = innerWidth, sc = document.scrollingElement;
       const r = a ? Math.max(...[...a.children].map(b => b.getBoundingClientRect().right)) - d.getBoundingClientRect().right : 0;
-      const pg = d && d.querySelector('.prog');
-      return {page: Math.max(sc.scrollWidth - vw, document.body.scrollWidth - vw), story: d ? d.scrollWidth - d.clientWidth : 0, row: r, parts: pg ? pg.scrollWidth - pg.clientWidth : 0}; });
-    if (o.page > 1 || o.story > 1 || o.row > 1 || o.parts > 1) problems.push(`${name} ${what}: runs past the screen sideways (page ${o.page}px, story ${o.story}px, buttons ${Math.round(o.row)}px, part tabs ${o.parts}px)`); };
+      return {page: Math.max(sc.scrollWidth - vw, document.body.scrollWidth - vw), story: d ? d.scrollWidth - d.clientWidth : 0, row: r}; });
+    if (o.page > 1 || o.story > 1 || o.row > 1) problems.push(`${name} ${what}: runs past the screen sideways (page ${o.page}px, story ${o.story}px, buttons ${Math.round(o.row)}px)`); };
   await side('a news story');
   await run('story mode', async () => { await tap('.dp .cgo'); await wait(2600); });
   await shot('08-story-mode');

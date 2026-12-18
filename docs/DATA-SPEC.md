@@ -183,10 +183,9 @@ Nothing new goes in a day file for these; they reuse fields already described, s
 - You keeps its settings (text size, reading level, light mode, sound, calmer after 10 pm, install, Fresh install and
   the account) in a tab of their own, the last one, drawn as a cog with no word, so Saved, Liked, Notes and
   Highlights start right under the tabs. Nothing in the app scrolls sideways: a story's buttons share its width, each
-  an icon over a short word that may take two lines but is never cut. You's tabs sit in a grid of four, two rows, every label whole. A story's part tabs that don't fit one row share it, each name on up to two lines,
-  and still stay at the top while you read, and For you's filter chips, the briefing's chapters
-  and search's "Also searching" chips wrap onto a second line. Only the X-style tab rows of Lessons and Search scroll
-  sideways, following the swipe between their lists. src/js/24yg-fit.js,
+  an icon over a short word that may take two lines but is never cut. You's tabs sit in a grid of four, two rows, every label whole. For you's filter chips, the briefing's chapters
+  and search's "Also searching" chips wrap onto a second line. Only the X-style tab rows of Lessons and Search, which
+  follow the swipe between their lists, and a story's part tabs scroll sideways. src/js/24yg-fit.js,
   src/css/30f-fit.css, src/css/30h-home.css.
 
 - Unread lessons and poems from earlier days stay on For you until read (18 Dec, app only): after today's posts,

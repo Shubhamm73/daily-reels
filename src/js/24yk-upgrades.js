@@ -59,7 +59,3 @@ addEventListener('keydown',e=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.al
 {const _f=first;first=function(){const r=_f.apply(this,arguments);try{const g=new URLSearchParams(location.search).get('go');
  if(g){history.replaceState(history.state,'',location.pathname+location.hash);
   setTimeout(()=>{if(g==='saved'){if(state.det)closeP(true);state.yt='saved';if(state.f==='you')render();else setF('you')}else if(g==='search')openSearch('');else if(g==='listen'){const b=document.querySelector('[data-f="listen"]');b&&b.click()}},60)}}catch(e){}return r}}
-/* a story's part tabs never scroll sideways: when they don't fit one row (with room for a tab that turns bold) they share the row, each name on up to two lines (class tall, 30f-fit.css) */
-function progFit(){const pr=dp.querySelector('.prog');if(!pr)return;pr.classList.remove('tall');if(pr.scrollWidth>pr.clientWidth-16)pr.classList.add('tall')}
-{const _o=open;open=function(){const r=_o.apply(this,arguments);try{progFit();requestAnimationFrame(progFit);setTimeout(progFit,260);document.fonts&&document.fonts.ready.then(()=>{if(state.det)progFit()})}catch(e){}return r}}
-{let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(state.det)progFit()},180)},{passive:true})}
