@@ -61,10 +61,8 @@ Where things live
 - Back closes the ⋯ sheet and the idea peek before the story under them, and Text size (Standard, Larger, Largest,
   dr_tsz): src/js/24yc-back-size.js with src/css/30c-size.css (DATA-SPEC 3.4). A new layer that opens over a story
   takes a history step the same way (ovPush) so Back never skips past it or leaves the app.
-- Play my feed (commute mode, DATA-SPEC 3.7): src/js/24yd-commute.js with src/css/30d-commute.css; the voice is made
-  by .github/workflows/commute.yml with scripts/make_commute.py (Chatterbox Turbo on the runner, MP3s on a release
-  commute-DATE kept 14 days, data/audio/commute-DATE.json committed). A push to a claude/ branch that changes either
-  makes a test release (commute-test) and commits nothing.
+- You's Settings tab (the cog) and the rule that nothing scrolls sideways: src/js/24yg-fit.js with src/css/30f-fit.css;
+  feel_check.mjs measures the page, the story and its buttons at each size.
 - Your mix, the time chooser, the stretch card and For you lines (`mine`, DATA-SPEC 3.8): src/js/24ye-mix.js with
   src/css/30e-mix-accounts.css; check_day.py check_mine (MINE_FROM). Accounts and sync: src/js/00b-account-return.js
   (reads the sign-in return first) and src/js/24yf-accounts.js (ACC_CFG holds the Supabase address and publishable

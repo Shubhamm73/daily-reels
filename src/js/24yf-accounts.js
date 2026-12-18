@@ -100,8 +100,8 @@ function acBox(){if(!acCfg())return '';
  return `<div class="acb on"><div class="acx"><b>${esc(s.name||s.email||'Signed in')}</b><span>${s.name&&s.email?esc(s.email)+' · ':''}Synced on ${n} ${n==1?'device':'devices'}${AC.last?' · '+acAgo(AC.last):''}</span>${AC.err?`<em>${esc(AC.err)}</em>`:''}</div>
  <div class="acr"><button type="button" data-ac="now">Sync now</button><button type="button" data-ac="out">Sign out</button><button type="button" class="acdel" data-ac="del">Delete synced copy</button></div></div>`}
 {const _y=youHead;youHead=function(all){let h=_y(all);if(!acCfg())return h;
- h=h.replace('Kept on this device only. Nothing here is shared or synced.',acIn()?'Synced with your Google account. Only you can see it.':'Kept on this device. Sign in to keep it on every device.');
- return h.replace(/(<div class="yh">[\s\S]*?<\/div><\/div>)/,'$1'+acBox())}}
+ h=h.replace('Kept on this device only. Nothing here is shared or synced.',acIn()?'Synced with your Google account. Only you can see it.':'Kept on this device. Sign in under the gear to keep it on every device.');
+ return h.replace('<div class="yset">','<div class="yset">'+acBox())}}
 function acPaint(){const b=fin.querySelector('.acb');if(!b)return;const t=document.createElement('template');t.innerHTML=acBox();b.replaceWith(t.content)}
 dev.addEventListener('click',e=>{const b=e.target.closest('[data-ac]');if(!b)return;e.stopPropagation();const k=b.dataset.ac;buzz(6);
  if(k=='in')acSignIn();

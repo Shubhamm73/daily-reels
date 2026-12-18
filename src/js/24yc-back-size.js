@@ -5,7 +5,7 @@
    once the story is already closed. */
 let ovOn=null;
 function ovPush(k){if(ovOn)return;try{history.pushState({dr:1,ov:k,srch:SX.open?1:undefined},'',location.href);ovOn=k}catch(e){ovOn=null}}
-/* other layers register here: {k, on: is it showing, close} (the commute sheet and the briefing player, 24yd) */
+/* other layers register here: {k, on: is it showing, close} (such as the briefing player) */
 const OVX=[];
 const ovOpen=()=>msh.classList.contains('on')||ipk.classList.contains('on')||OVX.some(o=>o.on());
 let ovSkip=false;

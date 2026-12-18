@@ -80,12 +80,23 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   await run('open story', async () => { await tap('article.post .ph1'); await wait(1100); });
   if (!(await E(() => !!document.querySelector('.dp.open')))) problems.push(`${name}: tapping a card did not open the story`);
   await shot('07-story');
+  /* nothing runs past the screen sideways: the page, the story, and the story's row of buttons */
+  const side = async (what) => { const o = await E(() => { const d = document.querySelector('.dp.open .dbody'), a = d && d.querySelector('.dacts'), vw = innerWidth, sc = document.scrollingElement;
+      const r = a ? Math.max(...[...a.children].map(b => b.getBoundingClientRect().right)) - d.getBoundingClientRect().right : 0;
+      return {page: Math.max(sc.scrollWidth - vw, document.body.scrollWidth - vw), story: d ? d.scrollWidth - d.clientWidth : 0, row: r}; });
+    if (o.page > 1 || o.story > 1 || o.row > 1) problems.push(`${name} ${what}: runs past the screen sideways (page ${o.page}px, story ${o.story}px, buttons ${Math.round(o.row)}px)`); };
+  await side('a news story');
   await run('story mode', async () => { await tap('.dp .cgo'); await wait(2600); });
   await shot('08-story-mode');
   if (!(await E(() => !!document.querySelector('.cine.on')))) problems.push(`${name}: story mode did not open`);
   await page.keyboard.press('Escape'); await wait(500);
   await run('close story', async () => { if (touch) await drag(6, H / 2, W * .7, H / 2, 260); else { await page.keyboard.press('Escape'); } await wait(900); });
   if (await E(() => !!document.querySelector('.dp.open'))) { problems.push(`${name}: story did not close`); await page.keyboard.press('Escape'); await wait(600); }
+  /* a lesson story has the most buttons (Show me, Mark read, Like, Save, Note, Share): all of them fit the width */
+  if (await E(() => { const a = [...document.querySelectorAll('article.post')].find(x => x.querySelector('.act.qz') && x.querySelector('h3')); if (!a) return false; a.setAttribute('data-fc', '1'); return true; })) {
+    await tap('article.post[data-fc="1"] h3'); await wait(1100);
+    if (await E(() => !!document.querySelector('.dp.open'))) { await E(() => { const a = document.querySelector('.dp.open .dacts'); a && a.scrollIntoView({block: 'center'}); }); await wait(300); await side('a lesson story'); await shot('07c-lesson-buttons'); await E(() => history.back()); await wait(900); }
+    else problems.push(`${name}: tapping a lesson card did not open its story`); }
   /* search */
   await run('open search', async () => { if (W >= 1100) await page.click('.srch input'); else await tap('.hb.sxo'); await wait(700); });
   await shot('09-search-start');
@@ -161,6 +172,10 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   await E(() => { const b = [...document.querySelectorAll('[data-f="you"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
   await shot('15-you-switches');
   /* the app rows: Fresh install asks for a second tap first (the reload itself is not run here) */
+  /* Settings is its own tab on You, drawn as a cog; the lists start right under the tabs */
+  if (!(await E(() => { const t = document.querySelector('.ytabs [data-yt="set"]'); if (!t || !t.querySelector('svg')) return false; const r = t.getBoundingClientRect(), p = t.parentElement.getBoundingClientRect(); return r.right <= p.right + 1 && r.left >= p.left - 1 && !document.querySelector('.you .setr'); }))) problems.push(`${name}: You has no cog tab in view at the end of its tabs, or settings still sit above the lists`);
+  await E(() => { const b = document.querySelector('[data-yt="set"]'); b && b.click(); }); await wait(700); await shot('15a-you-settings');
+  if (!(await E(() => !!document.querySelector('.yset [data-set="lt"]')))) problems.push(`${name}: the cog tab on You does not show the settings`);
   { const r = await E(() => { const b = document.querySelector('[data-app="fresh"]'); if (!b) return null; b.scrollIntoView({block: 'center'}); const t0 = b.querySelector('small').textContent; b.click(); return {t0, t1: b.querySelector('small').textContent, inst: !!document.querySelector('[data-app="inst"]')}; });
     if (!r) problems.push(`${name}: no Fresh install row on the You page`); else if (r.t0 === r.t1) problems.push(`${name}: Fresh install did not ask for a second tap`);
     await wait(200); await shot('15b-you-app-rows'); await wait(4300); }
@@ -250,6 +265,7 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   if (await page.evaluate(() => document.querySelector('.dp').classList.contains('open'))) { await page.goBack().catch(() => {}); await wait(800);
     if (await page.evaluate(() => document.querySelector('.dp').classList.contains('open'))) problems.push('back: Back after a tapped-shut ⋯ sheet did not close the story'); }
   await page.evaluate(() => { const b = [...document.querySelectorAll('[data-f="you"]')].find(b => b.offsetParent); b && b.click(); }); await wait(800);
+  await page.evaluate(() => { const b = document.querySelector('[data-yt="set"]'); b && b.click(); }); await wait(700);
   const tz = await page.evaluate(() => { const b = document.querySelector('[data-tsz="l"]'); if (!b) return null; b.scrollIntoView({block: 'center'}); b.click(); return {cls: document.documentElement.classList.contains('tsl'), kept: localStorage.getItem('dr_tsz')}; });
   if (!tz) problems.push('text size: no Text size choice in Settings');
   else { if (!tz.cls || !String(tz.kept).includes('l')) problems.push(`text size: Larger did not take (class ${tz.cls}, kept ${tz.kept})`);
@@ -259,36 +275,6 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
     if (w && w.right > w.vw + 1) problems.push(`text size: a post at Larger runs past the screen (${w.right.toFixed(0)} of ${w.vw})`);
     await page.screenshot({path: path.join(OUT, 'phone-27-text-larger.jpg'), type: 'jpeg', quality: 62, scale: 'css'}); }
   for (const e of errs) problems.push('back and size: ' + e);
-  await ctx.close(); }
-/* item 107: Play my feed. Every card of the newest day is pointed at that day's briefing MP3 (a stand-in for the
-   Chatterbox files on the release), then Listen, Play my feed, Play, Back to the small player, Stop */
-{ const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 3, hasTouch: true, isMobile: true, serviceWorkers: 'block'});
-  const dayJ = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', `day-${NEWEST}.json`), 'utf8')), cards = {};
-  for (const k of ['news', 'markets', 'world', 'lessons', 'timeless']) for (const c of dayJ[k] || []) if (c.key) cards[c.key] = {f: `brief-${NEWEST}.mp3`, dur: 30};
-  await ctx.route(new RegExp(`/data/audio/commute-${NEWEST}\\.json`), route => route.fulfill({json: {date: NEWEST, voice: 'test', base: 'data/audio/', keep_days: 99999, cards}}));
-  const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
-  await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1200);
-  await page.evaluate(() => { const b = [...document.querySelectorAll('[data-f="listen"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
-  if (await page.evaluate(() => !!document.querySelector('.lsh.open .lcm'))) { await page.evaluate(() => document.querySelector('.lsh .lcm').click()); await wait(900); }
-  else await page.evaluate(() => { if (!document.querySelector('.cms.on')) { const b = [...document.querySelectorAll('[data-f="listen"]')].find(b => b.offsetParent); b && b.click(); } }); 
-  await wait(400);
-  if (!(await page.evaluate(() => !!document.querySelector('.cms.on')))) problems.push('play my feed: the sheet did not open from Listen');
-  else { await page.screenshot({path: path.join(OUT, 'phone-28-play-my-feed.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
-    const go = await page.evaluate(() => { const b = document.querySelector('.cms .cmgo'); b && b.click(); return !!b; });
-    if (!go) console.log('NOTE play my feed: nothing unread to play');
-    else { await page.waitForFunction(() => { const b = document.querySelector('.cms .cmbig'); return b && b.getAttribute('aria-label') === 'Pause'; }, null, {timeout: 6000}).catch(() => {});
-      const st = await page.evaluate(() => ({pause: (document.querySelector('.cms .cmbig') || {}).getAttribute?.('aria-label'), now: (document.querySelector('.cmnow b') || {}).textContent || '', marked: !!document.querySelector('.post.cmon')}));
-      if (st.pause !== 'Pause') problems.push('play my feed: Play did not start the audio');
-      console.log(`NOTE play my feed: now reading "${st.now.slice(0, 60)}", card marked in the feed: ${st.marked}`);
-      await wait(600); await page.screenshot({path: path.join(OUT, 'phone-29-feed-playing.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
-      await page.goBack().catch(() => {}); await wait(700);
-      const b = await page.evaluate(() => ({sheet: document.querySelector('.cms').classList.contains('on'), mini: !document.querySelector('.cmm').hidden, app: !!document.querySelector('article.post')}));
-      if (b.sheet) problems.push('play my feed: Back did not close the sheet'); if (!b.app) problems.push('play my feed: Back left the app');
-      if (!b.mini) problems.push('play my feed: no small player after the sheet closed');
-      await page.screenshot({path: path.join(OUT, 'phone-30-feed-mini.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
-      await page.evaluate(() => document.querySelector('.cmm .cmpb').click()); await wait(300); await page.evaluate(() => document.querySelector('.cmm .cmxb').click()); await wait(400);
-      if (await page.evaluate(() => !document.querySelector('.cmm').hidden)) problems.push('play my feed: Stop left the small player up'); } }
-  for (const e of errs) problems.push('play my feed: ' + e);
   await ctx.close(); }
 /* item 102: Your mix, the time chooser, a For you line, the ⋯ More, Less and Off rows, and sign-in and sync, at phone,
    tablet landscape and laptop. Supabase is answered by a stand-in (no account, key or network), and the newest day
@@ -357,7 +343,7 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
     if (!(await E(() => { const m = document.querySelector('.feedin .mine'); if (!m) return false; m.scrollIntoView({block: 'center'}); return true; }))) problems.push(`${name}: no "For you · Savings and investing" line after picking money`);
     else { await wait(400); await S('for-you-line'); }
     /* signed out: the box on You offers Google sign-in */
-    await go('you'); await wait(800);
+    await go('you'); await wait(800); await E(() => { const b = document.querySelector('[data-yt="set"]'); b && b.click(); }); await wait(700);
     if (!(await E(() => !!document.querySelector('.acb [data-ac="in"]')))) problems.push(`${name}: no Sign in with Google on the You page`);
     else { await E(() => document.querySelector('.acb').scrollIntoView({block: 'center'})); await wait(300); await S('signed-out'); }
     /* back from Google: the address is cleaned at once, the reader is signed in and the first sync saves the mix */
@@ -373,7 +359,7 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
     if (!acct || !acct.id) problems.push(`${name}: coming back from Google did not sign in`);
     if (!calls.some(c => c === 'POST /rest/v1/sutras_state') || !row) problems.push(`${name}: the first sync saved nothing (${calls.join(', ')})`);
     else if (!((row.v || {}).dr_mix && ((row.v.dr_mix.life) || []).includes('money'))) problems.push(`${name}: the synced copy lacks Your mix`);
-    await go('you'); await wait(900);
+    await go('you'); await wait(900); await E(() => { const b = document.querySelector('[data-yt="set"]'); b && b.click(); }); await wait(700);
     const box = await E(() => { const b = document.querySelector('.acb.on'); if (!b) return null; b.scrollIntoView({block: 'center'}); return b.textContent; });
     if (!box || !/Test Reader/.test(box)) problems.push(`${name}: the You page does not show the signed-in box`);
     else { await wait(300); await S('signed-in');

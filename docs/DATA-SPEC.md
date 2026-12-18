@@ -179,6 +179,10 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   picture viewer, then the story, never the app. You → Settings → Text size (Standard, Larger, Largest; dr_tsz) grows a
   card's body and the story's parts as a whole, pictures included, so a day needs nothing for it: a `see` line and
   a chart still have to fit the standard size. src/js/24yc-back-size.js.
+- You keeps its settings (text size, reading level, light mode, sound, calmer after 10 pm, install, Fresh install and
+  the account) in a tab of their own, the last one, drawn as a cog with no word, so Saved, Liked, Notes and
+  Highlights start right under the tabs. Nothing in the app scrolls sideways: a story's buttons share its width, each
+  an icon over a short word. src/js/24yg-fit.js, src/css/30f-fit.css.
 
 ### 3.5 Both sides: `sides` (from 19 Dec, checked)
 
@@ -225,29 +229,11 @@ A short series of lessons that build on each other over a few days, one part a d
 - On screen: "Series · name · part i of n" with dots above the headline, in a list and on the story page; the story
   page has a part "The series" listing the parts on hand (tap one to go there) and the next part's title.
 
-### 3.7 Commute voice: data/audio/commute-DATE.json (made on GitHub, nothing to write)
+### 3.7 (removed 18 Dec) Commute voice
 
-"Play my feed" (Listen, or the briefing player) reads the unread posts of For you aloud in English, one after another.
-After a day goes live, the workflow "Commute voice" (.github/workflows/commute.yml, scripts/make_commute.py) reads
-each news, markets, world, lesson and timeless card with Chatterbox Turbo, a free open model run on the GitHub
-runner (no account, key or secret). Poems and Shastras and Vedas cards are not read. What it says for a card: `t`,
-the standard `b`, then "Why it matters:" and `why` (or `take`), with `*` marks, links and Devanagari left out, cut at
-a sentence end near 900 characters. So `t`, `b` and `why` must read well aloud with nothing on screen: no "see the
-chart", no symbol that only makes sense printed. The MP3s go on a GitHub release named commute-DATE (outside the git
-history) and are deleted after 14 days. The manifest committed to data/audio/ is:
-
-| Field | What it holds |
-|---|---|
-| `date` | The day |
-| `voice` | "Chatterbox Turbo" |
-| `base` | The release's download address, ending in / |
-| `keep_days` | 14; the app ignores an older manifest |
-| `src` | A short hash of the words read, so a redo of the day makes the voice again |
-| `cards` | `key` to {`f`: file name under base, `dur`: seconds} |
-
-A card with no file, or a file that won't load, is read by the phone's own voice. The listener picks how long it
-plays (2, 10 or 20 minutes or no limit, dr_cmt; the card in progress finishes) and whether it starts by itself when
-the briefing ends (dr_cmaft). A card heard to its end counts as read. src/js/24yd-commute.js.
+Play my feed and its open-source voice were taken out on 18 Dec at the owner's ask: the voice was hard to follow and
+took too long to make each day. Nothing in a day file is read aloud by the phone's own voice; the only audio is the
+spoken briefing (section 12). No day field ever depended on it.
 
 ### 3.8 Your mix, For you lines `mine` (optional, from 19 Dec, checked) and accounts
 
@@ -275,8 +261,8 @@ check_mine (MINE_FROM, MINE_KEYS).
 Google"; once signed in, Sutras keeps one row per person in Supabase (supabase/schema.sql, row-level security: each
 person reads and writes only their own row) and syncs saved, liked, notes, highlights, hidden, read, seen, review
 dates, leanings, activity, done days, the learnt mix (dr_prof), the knowledge map's walk, Your mix and kept verses.
-Lists merge item by item (the newer add or removal wins), counts take the larger, the rest the newer copy. Text size,
-theme and the commute settings stay per device. It syncs 3 seconds after opening, 20 seconds after a change, on
+Lists merge item by item (the newer add or removal wins), counts take the larger, the rest the newer copy. Text size
+and theme stay per device. It syncs 3 seconds after opening, 20 seconds after a change, on
 coming back to the app and when back online; You shows the last sync, Sync now, Sign out and Delete synced copy.
 The project address and publishable key are in src/js/24yf-accounts.js (ACC_CFG; public by design, protected by
 the row rules). Setting it up again: docs/ACCOUNTS.md. src/js/00b-account-return.js, src/js/24yf-accounts.js.

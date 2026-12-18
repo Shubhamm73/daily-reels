@@ -24,6 +24,7 @@ function lists(){const m=known();KN=m;const all=[...m.values()].map(prep);byKey=
 const savedList=all=>marked(saved,all);
 /* the You page (top-bar person icon): one tab per list kept on this device. To add a section later, add a row here. */
 const YOU_TABS=[['saved','Saved','mark',null],['liked','Liked','heartf',null]];
+/* Settings sits in its own tab, drawn as a cog (24yg-fit.js adds it last), so the lists start right under the tabs */
 YOU_TABS.push(['notes','Notes','pen',null]);
 /* highlights: lines picked out of stories (24h-highlights.js paints and saves them) */
 let hls=ls.get('dr_hl',{});const hlOf=id=>{const h=hls[id];return h&&Array.isArray(h._hl)?h._hl:[]};
@@ -31,7 +32,7 @@ YOU_TABS.push(['hl','Highlights','pen',['No highlights yet','Select a few words 
 YOU_TABS[0][3]=['Nothing saved yet','Tap the bookmark on any post to keep it here.'];YOU_TABS[1][3]=['Nothing liked yet','Tap the heart on any post you enjoyed.'];YOU_TABS[2][3]=['No notes yet','Open any story and tap Note to keep a line for yourself.'];
 const marked=(S,all)=>all.filter(p=>S[p.id]).map((p,i)=>[p,+(S[p.id]._at||S[p.id]._sv||0),i]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).map(x=>x[0]);
 function youHead(all){if(!YOU_TABS.some(t=>t[0]==state.yt))state.yt='saved';const n={saved:marked(saved,all).length,liked:marked(liked,all).length,notes:marked(notes,all).length,hl:marked(hls,all).length};
- return `<section class="you"><div class="yh"><span class="yav">${ic('user')}</span><div><h3>You</h3><p>Kept on this device only. Nothing here is shared or synced.</p></div></div>${youStats(all)}<div class="ytabs" role="tablist">${YOU_TABS.map(([k,l])=>`<button role="tab" data-yt="${k}" aria-selected="${state.yt===k}" class="${state.yt===k?'on':''}">${l}${n[k]!=null?` <em>${n[k]}</em>`:''}</button>`).join('')}</div>${setRows()}${appRows()}</section>`}
+ return `<section class="you"><div class="yh"><span class="yav">${ic('user')}</span><div><h3>You</h3><p>Kept on this device only. Nothing here is shared or synced.</p></div></div>${youStats(all)}<div class="ytabs" role="tablist">${YOU_TABS.map(([k,l,i])=>k=='set'?`<button role="tab" data-yt="set" aria-label="${l}" title="${l}" aria-selected="${state.yt===k}" class="ygear${state.yt===k?' on':''}">${ic(i)}</button>`:`<button role="tab" data-yt="${k}" aria-selected="${state.yt===k}" class="${state.yt===k?'on':''}">${l}${n[k]!=null?` <em>${n[k]}</em>`:''}</button>`).join('')}</div>${state.yt=='set'?`<div class="yset">${setRows()}${appRows()}</div>`:''}</section>`}
 const order=a=>[...a.filter(fresh),...a.filter(p=>!fresh(p))];
 function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let head='',list=[],tail='',seenL=[];
  if(f=='news'){list=order(news);head=mapBlock(Lx.td)}else if(f=='markets')list=order(mk);else if(f=='world'){list=order(wd);if(!list.length){/* no new world story today (stories are never copied forward): show the last week's, newest first */
@@ -42,7 +43,7 @@ function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let he
  else if(f=='lessons'){/* tabs: Lessons, Economics, Finance, Wisdom, Shastras and Vedas (LTABS in 14) */const lt=state.lt|0,P=learn.filter(p=>p.tp!='poem'&&ltOf(p.tp)===lt);list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
  else if(f=='explore'){head=exploreHead(Lx);list=wanderStarts(Lx)}
  else if(f=='saved'){list=savedList(all)}
- else if(f=='you'){head=youHead(all);list=state.yt=='liked'?marked(liked,all):state.yt=='notes'?marked(notes,all):state.yt=='hl'?marked(hls,all):savedList(all)}
+ else if(f=='you'){head=youHead(all);list=state.yt=='set'?[]:state.yt=='liked'?marked(liked,all):state.yt=='notes'?marked(notes,all):state.yt=='hl'?marked(hls,all):savedList(all)}
  else if(f=='archive'){head=archHead(all);const k=state.lib;
   if(k=='saved')list=savedList(all);else if(k=='read')list=all.filter(p=>rd[p.id]).sort((a,b)=>rd[b.id]-rd[a.id]);else if(k=='watched')list=all.filter(p=>seen[p.id]).sort((a,b)=>String(seen[b.id]).localeCompare(String(seen[a.id])));
   else if(k=='starter')list=BASE.map(prep);else if(k=='week'){head+=digestCard(true);list=digestList()}else if(k){const d=k===state.data.date?state.data:state.days[k];list=d?dayPosts(d).map(p=>prep(m.get(p.id)||p)):[]}}

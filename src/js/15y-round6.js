@@ -99,8 +99,8 @@ function verseCard(){const [p,kept]=weekVerse();if(!p)return '';const dv=(p.vr.d
  return `<section class="vkeep post0" data-id="${esc(p.id)}" style="${vars(TOP[p.tp]||TOP.news)}"><small>${aic('pin')}${kept?'Your verse this week':'Verse of the week'}</small><div class="vdv" lang="sa">${dv.map(l=>`<span>${esc(l)}</span>`).join('')}</div><cite>${esc(p.vr.src||'')}</cite></section>`}
 function toggleKeep(p,b){const w=wkStart(today()),on=keepV&&keepV.w===w&&keepV.id===p.id;
  if(on){keepV=null;toast('Back to the week’s own verse')}else{const {_rev,_k,_id,_tn,...keep}=p;keepV={w,id:p.id,p:keep};toast('Kept as your verse for this week')}
- ls.set('dr_verse',keepV);b.classList.toggle('on',!on);b.querySelector('span').textContent=!on?'Your verse this week':'Keep this verse'}
-const keepBtn=p=>{if(p.tp!='veda'||!p.vr)return '';const on=keepV&&keepV.w===wkStart(today())&&keepV.id===p.id;return `<button class="act kv${on?' on':''}" aria-label="Keep this verse for the week">${aic('pin')}<span>${on?'Your verse this week':'Keep this verse'}</span></button>`};
+ ls.set('dr_verse',keepV);b.classList.toggle('on',!on);b.querySelector('span').textContent=!on?'Kept':'Keep'}
+const keepBtn=p=>{if(p.tp!='veda'||!p.vr)return '';const on=keepV&&keepV.w===wkStart(today())&&keepV.id===p.id;return `<button class="act kv${on?' on':''}" aria-label="Keep this verse for the week">${aic('pin')}<span>${on?'Kept':'Keep'}</span></button>`};
 
 /* ---------- 3. weekly digest ---------- */
 function weekDays(){const end=state.data.date,start=addDays(end,-6);const S=[state.data,...Object.values(state.days)].filter(d=>d&&d.date>=start&&d.date<=end);
@@ -167,7 +167,7 @@ function ensureAudio(){if(LX.a)return LX.a;const a=new Audio();a.preload='auto';
 async function playListen(){const a=ensureAudio();if(!LX.j)return;if(!LX.url){if(LX.busy)return;LX.busy=true;onState();const u=await audioURL(LX.j.date);LX.busy=false;if(!u){onState();toast('The briefing needs a connection the first time');return}LX.url=u;a.src=u;const p=lpos();if(p>3&&p<LX.j.dur-8)a.currentTime=p}
  a.playbackRate=LX.sp;try{await a.play()}catch(e){onState()}}
 function toggleListen(){if(LX.a&&!LX.a.paused)LX.a.pause();else playListen()}
-function stopListen(){if(LX.a){LX.a.pause();savePos()}$('.lmini:not(.cmm)')&&($('.lmini:not(.cmm)').hidden=true);LX.shown=false;markReading(null)}
+function stopListen(){if(LX.a){LX.a.pause();savePos()}$('.lmini')&&($('.lmini').hidden=true);LX.shown=false;markReading(null)}
 function savePos(){if(LX.a&&LX.j&&LX.a.currentTime>0&&!LX.a.ended)ls.set('dr_lpos',{d:LX.j.date,t:Math.round(LX.a.currentTime)})}
 function seekBy(s){const a=LX.a;if(!a||!LX.url){playListen();return}a.currentTime=Math.max(0,Math.min(a.duration||LX.j.dur,a.currentTime+s));onTime()}
 function seekPart(i){const p=LX.j.parts[i];if(!p)return;if(!LX.url){ls.set('dr_lpos',{d:LX.j.date,t:p.t0});playListen();return}LX.a.currentTime=p.t0+.01;if(LX.a.paused)playListen();onTime()}
@@ -182,13 +182,13 @@ function partAt(t){const P=LX.j.parts;let k=0;for(let i=0;i<P.length;i++){if(t>=
 function markReading(id){fin.querySelectorAll('.post.reading').forEach(e=>{if(e.dataset.id!==id)e.classList.remove('reading')});if(!id)return;const el=fin.querySelector(`.post[data-id="${CSS.escape(id)}"]`);if(el)el.classList.add('reading')}
 function onTime(){if(!LX.j)return;const a=LX.a,t=a?a.currentTime:lpos(),d=(a&&a.duration)||LX.j.dur,i=partAt(t);
  const sh=$('.lsh');if(sh&&!sh.hidden){const r=sh.querySelector('.lrg .bar');if(r)r.style.strokeDashoffset=String(RING*(1-t/d));const tm=sh.querySelector('.ltime b');if(tm)tm.textContent=mmss(t)}
- const mb=$('.lmini:not(.cmm) i.lmb');if(mb)mb.style.transform=`scaleX(${(t/d).toFixed(4)})`;
+ const mb=$('.lmini i.lmb');if(mb)mb.style.transform=`scaleX(${(t/d).toFixed(4)})`;
  const C=chapters();dev.querySelectorAll('.lstrip').forEach(s=>s.querySelectorAll('b').forEach((b,k)=>{const c=C[k];b.style.transform=`scaleX(${c?Math.max(0,Math.min(1,(t-c.t0)/((c.t1-c.t0)||1))).toFixed(3):0})`}));
  if(i!==LX.i){LX.i=i;const p=LX.j.parts[i],c=partCard(p);LX.cur=p;msMeta(p);markReading(c?c.id:null);paintNow()}
  const now=performance.now();if(now-msT>1000){msT=now;msPos();if(a&&!a.paused&&Math.abs(a.currentTime-LX.lastPos)>5){LX.lastPos=a.currentTime;savePos()}}}
 function onState(){const on=LX.a&&!LX.a.paused;dev.querySelectorAll('.lplay,.lbig,.lmp').forEach(b=>{b.innerHTML=LX.busy?'<i class="lspin"></i>':aic(on?'pause':'play');b.setAttribute('aria-label',(on?'Pause':'Play')+' the briefing')});
  dev.querySelectorAll('.lcard').forEach(c=>c.classList.toggle('on',!!on));const sh=$('.lsh');if(sh)sh.classList.toggle('on',!!on);
- const m=$('.lmini:not(.cmm)');if(m){m.hidden=!(LX.shown&&(on||LX.a&&LX.a.currentTime>0)&&(!sh||sh.hidden));m.classList.toggle('on',!!on)}
+ const m=$('.lmini');if(m){m.hidden=!(LX.shown&&(on||LX.a&&LX.a.currentTime>0)&&(!sh||sh.hidden));m.classList.toggle('on',!!on)}
  if(!on&&LX.a&&LX.a.ended)markReading(null)}
 const RING=2*Math.PI*108;
 function paintNow(){const p=LX.cur||LX.j.parts[0],C=chapters(),k=C.findIndex(c=>c.ch===p.ch),c=partCard(p);
@@ -196,7 +196,7 @@ function paintNow(){const p=LX.cur||LX.j.parts[0],C=chapters(),k=C.findIndex(c=>
   sh.querySelectorAll('.lchs button').forEach((b,j)=>b.classList.toggle('on',j===k));
   const tx=sh.querySelector('.ltx');if(tx){tx.querySelectorAll('.lp').forEach(e=>e.classList.toggle('on',+e.dataset.i===LX.i));const on=tx.querySelector('.lp.on');if(on){const top=tx.scrollTop+on.getBoundingClientRect().top-tx.getBoundingClientRect().top-tx.clientHeight*.28;tx.scrollTo({top,behavior:RM.matches?'auto':'smooth'})}}
   const chb=sh.querySelector('.lchs button.on');if(chb){const nav=chb.parentElement;nav.scrollTo({left:chb.offsetLeft-nav.clientWidth/2+chb.offsetWidth/2,behavior:RM.matches?'auto':'smooth'})}}
- const m=$('.lmini:not(.cmm) .lmt');if(m)m.innerHTML=`<small>${esc(CHN[p.ch]||'')}</small><b>${esc(partTitle(p))}</b>`}
+ const m=$('.lmini .lmt');if(m)m.innerHTML=`<small>${esc(CHN[p.ch]||'')}</small><b>${esc(partTitle(p))}</b>`}
 function sheetHTML(){const C=chapters(),j=LX.j,ticks=C.slice(1).map(c=>{const a=c.t0/j.dur*2*Math.PI-Math.PI/2;return `<line x1="${(120+100*Math.cos(a)).toFixed(1)}" y1="${(120+100*Math.sin(a)).toFixed(1)}" x2="${(120+116*Math.cos(a)).toFixed(1)}" y2="${(120+116*Math.sin(a)).toFixed(1)}"/>`}).join('');
  const P=j.parts.map((p,i)=>{const c=partCard(p);const sk=p.ch=='verse'&&c&&c.vr?`<span class="lsk" lang="sa">${(c.vr.dv||[]).map(esc).join('<br>')}</span>`:'';
   return `${i===0||j.parts[i-1].ch!==p.ch?`<h5>${esc(CHN[p.ch]||'')}</h5>`:''}<p class="lp" data-i="${i}" lang="hi">${sk}${esc(p.say||'')}</p>`}).join('');
@@ -216,7 +216,7 @@ function r6tap(T,e){
  if(T.closest('.lsh')){if(T.closest('.lsx')){closeListen();return true}if(T.closest('.lbig')){toggleListen();return true}if(T.closest('.lsp')){setSpeed();return true}
   if(T.closest('.lprv')){jumpCh(-1);return true}if(T.closest('.lnx')){jumpCh(1);return true}if(T.closest('.lbk')){seekBy(-15);return true}if(T.closest('.lfw')){seekBy(15);return true}
   const li=T.closest('[data-li]');if(li){seekPart(+li.dataset.li);return true}const lp=T.closest('.lp');if(lp){seekPart(+lp.dataset.i);return true}return true}
- if(T.closest('.lmini:not(.cmm)')){if(T.closest('.lmp')){toggleListen();return true}if(T.closest('.lmx')){stopListen();return true}openListen(false);return true}
+ if(T.closest('.lmini')){if(T.closest('.lmp')){toggleListen();return true}if(T.closest('.lmx')){stopListen();return true}openListen(false);return true}
  const gd=T.closest('.gd');if(gd){const h=gd.closest('[data-id]');toggleDeep(gd,h?byId(h.dataset.id):null);return true}
  if(T.closest('.gdx'))return true;
  const fu=T.closest('[data-fu]');if(fu){openFu(fu.dataset.fu);return true}
