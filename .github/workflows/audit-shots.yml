@@ -1,0 +1,26 @@
+name: Audit shots
+# Work branch only: pictures of the screens the 19 Dec audit names, committed to _audit/shots-<label>/ on the branch.
+on:
+  push:
+    branches: ['claude/audit-**']
+    paths: ['index.html', '_audit/**', '.github/workflows/audit-shots.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save --no-audit --no-fund playwright-core
+      - run: node _audit/shots.mjs --out /tmp/shots || true
+      - name: Commit the shots to this branch
+        run: |
+          L=$(cat _audit/label 2>/dev/null || echo run)
+          git config user.name "audit-shots" && git config user.email "actions@users.noreply.github.com"
+          rm -rf "_audit/shots-$L" && mkdir -p "_audit/shots-$L" && cp /tmp/shots/* "_audit/shots-$L/" 2>/dev/null || true
+          git add _audit && git commit -q -m "Audit shots $L [part: none]" && for i in 1 2 3; do git pull -q --rebase origin ${GITHUB_REF#refs/heads/} && git push -q origin HEAD:${GITHUB_REF#refs/heads/} && break; sleep 4; done || true
