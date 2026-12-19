@@ -28,5 +28,15 @@ document.addEventListener('click',e=>{const T=e.target;if(!lbOpen()||!T.closest(
 function lbPop(){if(lbSkip){lbSkip=false;return true}if(lbAfter){const q=lbAfter;lbAfter=null;closeLB(true);open(q);return true}if(lbOpen()){closeLB(true);return true}return false}
 
 /* swipe the full-screen picture up or down to close it; only the picture closes, the story or feed stays where it was */
-(()=>{let x0=0,y0=0,on=false;document.addEventListener('touchstart',e=>{on=lbOpen()&&!!e.target.closest('.lbx');if(!on)return;const t=e.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});
- document.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dy)>90&&Math.abs(dx)<Math.abs(dy)*.6)closeLB()},{passive:true})})();
+/* the picture follows the finger while it is dragged (transform and opacity only), closes past 90 px or on a quick flick,
+   and springs back otherwise (audit, 19 Dec) */
+(()=>{let x0=0,y0=0,t0=0,on=false,drag=false;const inn=()=>lbx&&lbx.querySelector('.lbin');
+ const reset=()=>{const i=inn();if(i){i.style.transform='';i.style.transition=''}if(lbx){lbx.style.opacity='';lbx.style.transition=''}};
+ document.addEventListener('touchstart',e=>{on=lbOpen()&&!!e.target.closest('.lbx')&&e.touches.length==1;drag=false;if(!on)return;const t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=performance.now()},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!on||RM.matches)return;const t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+  if(!drag){if(Math.abs(dy)<8||Math.abs(dx)>Math.abs(dy)*.8)return;drag=true}const i=inn();if(!i)return;
+  i.style.transition='none';i.style.transform=`translate3d(0,${dy.toFixed(1)}px,0) scale(${(1-Math.min(.12,Math.abs(dy)/1600)).toFixed(3)})`;lbx.style.transition='none';lbx.style.opacity=(1-Math.min(.6,Math.abs(dy)/320)).toFixed(3)},{passive:true});
+ document.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0,v=Math.abs(dy)/Math.max(1,performance.now()-t0);
+  const close=Math.abs(dx)<Math.abs(dy)*.6&&(Math.abs(dy)>90||drag&&v>.6&&Math.abs(dy)>30);
+  if(close){closeLB();setTimeout(reset,260);return}
+  if(drag){const i=inn();if(i){i.style.transition='transform .24s cubic-bezier(.2,.8,.2,1)';i.style.transform=''}lbx.style.transition='opacity .24s';lbx.style.opacity='';setTimeout(reset,260)}drag=false},{passive:true})})();

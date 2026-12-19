@@ -48,8 +48,8 @@
 .ar-grim .why{border-left-color:#3a3f44!important;background:#ffffff06!important}.ar-grim .why .wh{color:var(--xg)!important}
 .ar-grim .said .av2{border-color:#3a3f44}
 /* markets: green or red boxes, arrows, figures in chips */
-.ar-mkt mark.ky{background:#00ba7c26!important;color:#00ba7c;font-weight:700;border-radius:4px;padding:0 4px}
-.ar-mkt.dn mark.ky{background:#f4212e26!important;color:#ff5c66}
+.ar-mkt mark.ky{background:none!important;color:#e7e9ea;font-weight:700;padding:0;border-radius:0;text-decoration:underline;text-decoration-color:#00ba7c99;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.ar-mkt.dn mark.ky{background:none!important;text-decoration-color:#f4212e99}
 .ar-mkt .nm{font-variant-numeric:tabular-nums;border:1px solid var(--xl);border-radius:6px;padding:0 5px;background:#16181c}
 .ar-mkt .tln li em{background:none!important;color:#00ba7c!important;font-size:0!important}
 .ar-mkt .tln li em svg{display:none}.ar-mkt .tln li em::before{content:'\25B2';font-size:12px}
@@ -66,7 +66,7 @@
 .ar-brief .why{border-left-color:#1d9bf0!important;background:#1d9bf00f!important}.ar-brief .why .wh{color:#1d9bf0!important}
 /* good news: warm marker, ticks, pills */
 .ar-good mark.ky{background:#ffd40040!important;color:#fff;font-weight:700;border-radius:6px 2px 6px 2px;padding:0 4px}
-.ar-good .nm{background:#ffd400;color:#000!important;border-radius:999px;padding:0 8px;font-weight:800;font-variant-numeric:tabular-nums}
+.ar-good .nm{background:color-mix(in srgb,#ffd400 12%,transparent);border:1px solid color-mix(in srgb,#ffd400 35%,transparent);color:#ffd400!important;border-radius:6px;padding:0 6px;font-weight:800;font-variant-numeric:tabular-nums}
 .ar-good .tln li em{background:none!important;color:#ffd400!important;font-size:0!important}
 .ar-good .tln li em svg{display:none}.ar-good .tln li em::before{content:'\2713';font-size:15px;font-weight:900}
 .ar-good .said li{background:#ffd40014;border-radius:12px;padding:8px 10px}.ar-good .said .av2{border-color:#ffd400;color:#ffd400}

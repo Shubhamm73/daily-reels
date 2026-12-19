@@ -24,7 +24,7 @@ dev.addEventListener('click',e=>{const T=e.target;
  if(T.closest('[data-mall]')){mapSelect(null);return}
  const mg=T.closest('[data-mgo]');if(mg){const q=byKey[mg.dataset.mgo];if(q)open(KN.get(q.id)||q);return}
  const go=T.closest('[data-go]');if(go){const q=byId(go.dataset.go);if(q){dp.classList.add('swap');setTimeout(()=>{dp.classList.remove('swap');open(q)},200)}return}
- const fg=T.closest('figure.md');if(fg&&!fg.closest('.lbx,.box')&&!T.closest('a,button,[data-msel],[data-mall],[data-mgo],[data-go],.vzb')&&(p||T.closest('.dp'))){openLB(fg,T.closest('.dp')?state.det:p);return}
+ const fg=T.closest('figure.md,figure.phf');if(fg&&!fg.closest('.lbx,.box')&&!T.closest('a,button,[data-msel],[data-mall],[data-mgo],[data-go],.vzb')&&(p||T.closest('.dp'))){openLB(fg,T.closest('.dp')?state.det:p);return}
  if(T.closest('a'))return;
  if(T.closest('.sres [data-id],.rail [data-id]')&&p){open(p);$('.sres').hidden=true;return}
  if(p&&!T.closest('.dp'))open(p,T.closest('.qz')?'quiz':T.closest('.nb')?'num':'')});

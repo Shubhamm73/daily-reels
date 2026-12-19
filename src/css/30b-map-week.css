@@ -14,3 +14,16 @@
 .wkc2{display:grid;gap:3px;padding-left:10px;border-left:3px solid var(--ac)}.wkc2 p{margin:0;font-size:14.5px;line-height:1.45;color:var(--xt)}
 .wks2{margin:0;font-size:13.5px;color:var(--xg)}
 .wkg2{justify-self:start;background:none;border:0;padding:4px 0;color:#1d9bf0;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+/* a tapped dot: its links light up, the rest steps back, and a small card says what it is (opacity only) */
+.kmap line,.kmap .kmd{transition:opacity .18s}
+.kmap.sel line{opacity:.12}.kmap.sel line.lk{opacity:1;stroke:#1d9bf0;stroke-width:1.8}
+.kmap.sel .kmd{opacity:.25}.kmap.sel .kmd.on,.kmap.sel .kmd.nb{opacity:1}
+.kmap .kmd.on circle:last-of-type{stroke:#fff;stroke-width:2}
+.kmpv{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;margin:10px auto 4px;max-width:520px;padding:10px 12px;border:1px solid var(--xl);border-radius:14px}
+.kmpv[hidden]{display:none}
+.kmpv small{grid-column:1;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--xg)}
+.kmpv b{grid-column:1;font-size:15px;line-height:1.3;color:var(--xt)}
+.kmpv span{grid-column:1;font-size:13px;color:var(--xg)}
+.kmpv .kmgo{grid-column:2;grid-row:1/4;min-height:36px;padding:0 14px;border:1px solid #1d9bf066;border-radius:999px;background:none;color:#1d9bf0;font:700 14px var(--xf);cursor:pointer}
+.kmap .kml{paint-order:stroke;stroke:#000;stroke-width:4px;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.kmap line,.kmap .kmd{transition:none}}

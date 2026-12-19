@@ -78,11 +78,15 @@ function wTap(T){const lt=T.closest('[data-xl]');if(lt){state.lt=+lt.dataset.xl|
  return false}
 /* Explore: every section, the Lessons shelves and past days, then older ideas to wander into */
 const XF=new Set(['explore','news','markets','world','lessons','poems','archive']);
-function exploreHead(Lx){const n=a=>a.filter(unread).length,tile=(f,lbl,i,sub,ex)=>`<button class="xt" ${ex||`data-f="${f}"`} style="${vars(TOP[f]||TOP.news)}"><span class="xi">${ic(i)}</span><b>${esc(lbl)}</b><small>${esc(sub)}</small></button>`;
+/* grouped (audit, 19 Dec): Today's desks, the shelves (each with its own sign), then looking back; 24yj adds Start a
+   rabbit hole between the shelves and looking back, and Ideas map beside Past days */
+const XIC=['bulb','coin','chart','book','spark','leaf','target','hourglass'];
+function exploreHead(Lx){const n=a=>a.filter(unread).length,tile=(f,lbl,i,sub,ex)=>`<button class="xt" ${ex||`data-f="${f}"`} style="${vars(TOP[f]||TOP.news)}"><span class="xi">${i=='spark'?aic(i):ic(i)}</span><b>${esc(lbl)}</b><small>${esc(sub)}</small></button>`;
  const L=Lx.learn.filter(p=>p.tp!='poem'),cnt=i=>L.filter(p=>ltOf(p.tp)===i&&unread(p)).length,un=(k,a)=>a?`${a} unread`:k;
- return `<section class="xp"><h3>Explore</h3><p>Pick a shelf, or wander into something older below.</p><div class="xg">
- ${tile('news','News','globe',un('Read today',n(Lx.news)))}${tile('markets','Markets','up',un('Read today',n(Lx.mk)))}${tile('world','World now','eye',un('Nothing new',n(Lx.wd)))}
- ${LTABS.map((t,i)=>tile('lessons',t[0],'bulb',un('All read',cnt(i)),`data-f="lessons" data-xl="${i}"`)).join('')}
- ${tile('poems','Poems','heart',un('All read',Lx.learn.filter(p=>p.tp=='poem'&&unread(p)).length))}${tile('archive','Past days','arch','Every edition so far')}</div></section>${divider('Wander into something older','Ideas from earlier days you haven’t opened')}`}
+ return `<section class="xp"><h3>Explore</h3><p>Pick a shelf, or wander into something older below.</p>
+ <h4 class="xgh">Today</h4><div class="xg">${tile('news','News','globe',un('Read today',n(Lx.news)))}${tile('markets','Markets','up',un('Read today',n(Lx.mk)))}${tile('world','World now','eye',un('Nothing new',n(Lx.wd)))}</div>
+ <h4 class="xgh">Shelves</h4><div class="xg">${LTABS.map((t,i)=>tile('lessons',t[0],XIC[i]||'bulb',un('All read',cnt(i)),`data-f="lessons" data-xl="${i}"`)).join('')}
+ ${tile('poems','Poems','heart',un('All read',Lx.learn.filter(p=>p.tp=='poem'&&unread(p)).length))}</div>
+ <!--xrh--><h4 class="xgh">Look back</h4><div class="xg xgb">${tile('archive','Past days','arch','Every edition so far')}</div></section>${divider('Wander into something older','Ideas from earlier days you haven’t opened')}`}
 function wanderStarts(Lx){const tdi=new Set(Lx.td.map(p=>p.id));return shuf(Lx.all.filter(p=>!tdi.has(p.id)&&unread(p)&&fresh(p)&&(p.q||p.tp=='poem'||p.tp=='wis'||p.tp=='veda'))).slice(0,10)}
 setTimeout(()=>idle(wLoadHist),2500);
