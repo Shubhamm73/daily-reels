@@ -63,6 +63,8 @@ Where things live
   trails (dr_trails) and the laptop line length: src/js/24yj-finish.js with src/css/30j-finish.css (DATA-SPEC 3.4).
   Pick up where you left off (dr_half), Why this card? in the ⋯ sheet, and the
   app shortcuts (manifest.webmanifest, ?go=): src/js/24yk-upgrades.js.
+- For you drawn card by card as mockup-flow/ draws it (the hook first, never the headline; question, number, verse,
+  quote, board and Both sides cards; the one-row top): src/js/24ym-mockup.js with src/css/30m-mockup.css (DATA-SPEC 3.4).
 - Both sides (`sides`, DATA-SPEC 3.5) and series (`arc`, 3.6): src/js/24ya-sides-series.js with
   src/css/30a-sides-series.css; check_day.py check_sides and check_arcs (SIDES_FROM, ARC_FROM).
 - Every look, every day (DATA-SPEC 3.10, from 20 Dec): check_day.py check_looks (LOOKS_FROM) refuses a day that leaves

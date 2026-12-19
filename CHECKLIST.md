@@ -272,3 +272,18 @@ His asks on 18 Dec night
 - Live: Settings in its own cog tab, and the story's action row fits the screen with no sideways scroll anywhere.
 - Live: commute voice and its code removed.
 - Skipped on purpose: a second markets ticker on For you. The markets snapshot card already draws the day's tiles, and his rule is one fact in one place.
+
+## Mockup match (his check on his phone, 19 Dec: "every post redesign and surprise elements is still not like the mockup")
+The live For you and mockup-flow/ side by side at phone size (19 Dec edition). Every gap found, and what changed.
+- [x] M1. Cards led with a long headline under a hook line. Now they lead with the interesting part only, as the mockup does: a news card with its first sentence and picture, the full headline in the story.
+- [x] M2. Under every card the buttons were "N parts", Mark read, Like, Save, Share, with ⋯ up in the name line. Now: Read, Like, Save, Share and More, as the mockup has them (Mark read stays in the story).
+- [x] M3. Number strips and Why it matters sat on every news card. They live in the story now; the card stays short.
+- [x] M4. Only one lesson in three was a question card, and it also kept its headline and picture. Now every lesson and timeless question is a question card with Show me in place and the answer (the idea in capitals, then why) under it, as the mockup draws it; a lesson right after a question leads with its hook instead, so two question cards never sit together.
+- [x] M5. The big number sat beside the headline, text and figure strip. Now the figure leads alone at the mockup's size with its label and the hook; only plain figures qualify (no "5th, 2024").
+- [x] M6. The verse showed only the Devanagari. Now it sits in the mockup's own warm panel with the meaning, the source and "tap an underlined word".
+- [x] M7. A Wisdom quote and a poem now use the mockup's quote and verse lines; the markets close shows the day's moves as a small board.
+- [x] M8. Both sides was a small link inside the news card. Now it is its own card after the story, with both cases side by side and I lean yes, Not sure, I lean no right there.
+- [x] M9. Wait, what? showed its explanation at once. Now it shows the fact big with its source and "Tap for why", and the why on a tap.
+- [x] M10. The Thread and Back again were plain boxes. Now they are cards: The Thread with today's story → the idea behind it; Back again with what you kept.
+- [x] M11. The top of For you had a big briefing card, a "Here's your world today" list and a Verse of the week box, and a "Today's reading 0 of 5" ring in the header. Now it is the mockup's single row (play, date, how many new today) and no ring on For you.
+- [ ] M12. Still different on purpose: the filter chips wrap onto two lines instead of sliding (his no-sideways rule), and "How long have you got?" lists No limit first. The mockup's notes box and Sunday card come from the mockup's demo, not the edition.

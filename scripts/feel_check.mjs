@@ -430,6 +430,22 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     const chips = await E(() => [...document.querySelectorAll('.ffc [data-ff]')].map(b => b.dataset.ff));
     for (const k of ['all', 'news', 'markets', 'ideas', 'verses', 'timeless', 'wow']) if (!chips.includes(k)) problems.push(`home ${name}: no "${k}" filter chip at the top of For you`);
     await S('chips'); await wide('with the chips');
+    /* the cards look as the mockup drew them (his ask, 19 Dec): no headline on a card, Read, Like, Save, Share and More under
+       each, the top a single row with the briefing and the date, no cover list or verse box, questions with Show me */
+    const mk = await E(() => { const A = [...document.querySelectorAll('.feedin > article.post')];
+      return {n: A.length, h3: A.filter(a => a.querySelector('h3')).length, read: A.filter(a => a.querySelector('.acts .act.dd')).length, more: A.filter(a => a.querySelector('.acts .pmo')).length,
+        top: !!document.querySelector('.feedin .lcard.mkt'), cover: !!document.querySelector('.feedin .brief, .feedin .vkeep'), q: document.querySelectorAll('.feedin .mkq').length,
+        twin: A.some((a, i) => i && a.querySelector('.mkq') && A[i - 1].querySelector('.mkq') && a.previousElementSibling === A[i - 1]), ring: (() => { const r = document.querySelector('.hdr .rit'); return r ? getComputedStyle(r).display : 'none'; })()}; });
+    if (mk.h3) problems.push(`home ${name}: ${mk.h3} cards on For you lead with a headline; the mockup leads with the interesting part`);
+    if (mk.read < mk.n || mk.more < mk.n) problems.push(`home ${name}: not every card on For you has Read and More (${mk.read} and ${mk.more} of ${mk.n})`);
+    if (!mk.top) problems.push(`home ${name}: For you does not open with the briefing row (play, date, new today)`);
+    if (mk.cover) problems.push(`home ${name}: For you still shows the cover list or the verse box the mockup dropped`);
+    if (!mk.q) problems.push(`home ${name}: no question card with Show me on For you`);
+    if (mk.twin) problems.push(`home ${name}: two question cards sit next to each other`);
+    if (mk.ring !== 'none') problems.push(`home ${name}: the reading ring shows on For you`);
+    { const ww = await E(() => { const w = document.querySelector('.feedin > .wowc'); if (!w) return null; const y = w.querySelector('.wwy'); const before = y ? getComputedStyle(y).display : ''; w.click(); const after = y ? getComputedStyle(y).display : ''; w.click(); return {before, after}; });
+      if (ww && ww.before !== 'none') problems.push(`home ${name}: a Wait, what? fact shows its why before the tap`);
+      if (ww && ww.after === 'none') problems.push(`home ${name}: tapping a Wait, what? fact did not show why`); }
     const pick = async k => { const t0 = await E(k => new Promise(res => { const b = document.querySelector(`.ffc [data-ff="${k}"]`); if (!b) return res(-1); const t = performance.now(); b.click(); requestAnimationFrame(() => requestAnimationFrame(() => res(performance.now() - t))); }), k); await wait(400); if (t0 > 250) problems.push(`home ${name}: the ${k} chip took ${t0.toFixed(0)} ms to show its list (over 250)`); return t0; };
     if (chips.includes('news')) { await pick('news'); const ids = await E(() => [...document.querySelectorAll('.feedin > article.post')].map(a => a.dataset.id));
       if (!ids.length) problems.push(`home ${name}: the News chip shows nothing`); else if (ids.some(id => !/^[nw]:/.test(id))) problems.push(`home ${name}: the News chip shows a post that is not news (${ids.find(id => !/^[nw]:/.test(id))})`);

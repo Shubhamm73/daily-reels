@@ -309,6 +309,9 @@ reader would, and the morning review scores it under picture and depth.
 - A story left half-read comes back under Pick up where you left off and opens where it was left; the ⋯ sheet says
   why the card is on For you. **[checked by feel_check]**
 - The installed app's shortcuts (Listen, Saved, Search) open their place and leave a clean address. **[checked by feel_check]**
+- For you matches mockup-flow/: no card leads with a headline, every card has Read and More, the top is one row
+  (briefing, date, new today) with no cover list, verse box or reading ring, questions show Show me and never sit two in
+  a row, and a Wait, what? fact shows its why only on a tap. **[checked by feel_check]**
 - Coming back from Google sign-in, the page stays at phone scale with the phone layout and is never wider than the
   screen, even with a long e-mail address in the signed-in box. **[checked by feel_check]**
 - Nothing in the app scrolls sideways at phone, tablet or laptop size: not the page, not a story's buttons, not You's
