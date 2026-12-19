@@ -79,7 +79,7 @@ const LKEY=[[/earthquake|quake|tremor/,'quake'],[/famine|hunger|food/,'bowl'],[/
  [/stocks fell|fell|drop|slide|slump|plunge|lower/,'down'],[/rise|rose|jump|gain|record high|rally/,'up']];
 const LSC={chip:'chip',oil:'barrel',capitol:'dome',vote:'ballot',dig:'pyramid',blast:'burst',space:'planet',climate:'leaf',deal:'link',peace:'leaf',market:'bars',dial:'gauge',
  council:'seats',bubbles:'globe',levers:'scale',bond:'pct',flows:'ship',strait:'ship',piles:'gold',bank:'bank',map:'globe'};
-const LSUBJ={micro:'coin',money:'coin',game:'target',psych:'spiral',pers:'chat',ethics:'scale',math:'sigma',stat:'bars',cs:'code',ai:'chip',ml:'tree',philo:'book',veda:'book',macro:'globe',fin:'coin',wis:'book',hist:'hourglass',how:'gauge',big:'atom',story:'book',nature:'leaf',words:'chat',power:'bolt',bio:'leaf',phys:'atom'};
+const LSUBJ={micro:'coin',money:'coin',game:'target',psych:'spiral',pers:'chat',ethics:'scale',math:'sigma',stat:'bars',cs:'code',ai:'chip',ml:'tree',philo:'book',veda:'book',macro:'globe',fin:'coin',wis:'book',hist:'hourglass',how:'gauge',big:'atom',story:'book',nature:'leaf',words:'chat',power:'bolt',bio:'leaf',phys:'atom',chem:'atom',envs:'globe',mnat:'leaf',anim:'tree',grit:'target'};
 function lIconFor(o){const T=(o.words||'').toLowerCase();for(const [re,k] of LKEY)if(re.test(T))return k;return LSC[o.base]||LSC[(o.v||{}).k]||{news:'globe',mkt:'bars',world:'globe'}[o.k]||'globe'}
 
 /* ---- the quiet backgrounds: each story gets one, chosen by its section and its own id ---- */

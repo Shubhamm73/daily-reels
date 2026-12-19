@@ -294,6 +294,15 @@ Sections
   says what it strengthens in a reader (60 to 200 characters). dt.d is the big idea, dt.e a scene, story or
   argument from the work, dt.m where it can mislead, dt.w how to bring it into an ordinary day, try a small step
   for today. s lists a page about the work read today. Turn between kinds; never the same work twice.
+- The six topics of 19 Dec, one lesson of each every day from 20 Dec (DATA-SPEC 4.1, QUALITY-RULES 4m): Physics (tp
+  phys), Everyday chemistry (chem: the chemistry of daily life and nature), Environmental science (envs), Mother
+  nature (mnat: weather, oceans, mountains, forests, plants), Animal kingdom (anim: one animal or behaviour, from
+  field studies) and Manhood and mental toughness (grit: discipline, responsibility, courage, keeping your word,
+  handling pressure and failure, from sports and resilience psychology, Stoic and Indian philosophy and real lives,
+  with evidence; positive and respectful to everyone, never manosphere talk such as alpha or sigma or red pill,
+  nothing that speaks down to women or anyone else, no pseudo-science). Each is a full lesson at the usual bar, and
+  never repeats an earlier day's idea, source page, headline or real example: read python3 scripts/check_day.py
+  --ideas first.
 - Shastras and Vedas (tp veda, shown in their own tab beside Lessons): one real verse in Devanagari copied from one
   source and checked against a second (exactly how: STEP 3), with transliteration, meaning and citation; key terms explained; never
   invented or misquoted; respectful, not preachy, no claims that a text proves modern science.
@@ -345,6 +354,11 @@ Sections
   uncertain or argued, 120 to 400), terms (2 to 5) and src (1 to 3 primary sources). rl.s stays the short gist, at
   most 80% of b. Every news, markets and world story carries full: ["Publisher", "https://the exact article"], one of
   its s pages, never a home page; the app shows it as "Read the full story".
+- Photos (DATA-SPEC 3.13, QUALITY-RULES 4l): every news story from 20 Dec carries ph, a real photo, and world,
+  markets, timeless cards and the six topics of 19 Dec carry one where it truly helps (never on poems, verses,
+  quotes or other lessons). Only freely licensed: Wikimedia Commons, Unsplash, Pexels or NASA images, credited (by,
+  lic, pg), never a news site's photo, never one any earlier day used, never graphic or distressing. People may be
+  shown.
 Spoken briefing (DATA-SPEC 12)
 - Required every day: 5 to 6 minutes when read (about 650 to 760 words), Hinglish, chapters in order, every figure
   from the card it reads. The checker rejects shorter or longer.
@@ -387,6 +401,13 @@ Search widely and read the pages themselves, not search snippets, cached or arch
   i.imgur.com, media.giphy.com or i.giphy.com, v.redd.it …mp4, or a YouTube embed) and its width and height
   (Reddit's post page and Giphy's page show them). Skip anything that is not safe for everyone (DATA-SPEC 3.11) and
   anything python3 scripts/check_day.py --memes lists as already shown.
+- Photos: for each news story (and any other card where a photo truly helps), search Wikimedia Commons for the
+  place, thing or people in it with the API, for example
+  https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=Lampedusa%20harbour&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json
+  and take a photo (not a map, chart, PDF or document scan) whose LicenseShortName is in DATA-SPEC 3.13: thumburl
+  becomes u (drop anything after ?), descriptionurl pg, thumbwidth and thumbheight w and h, Artist (its plain name)
+  by, LicenseShortName lic. Unsplash, Pexels or NASA images are fine too. Skip one any earlier day used (the checker
+  says so) and anything graphic.
 - News: the day's most important stories across regions (Americas, Europe, Middle East, Africa, South Asia with India whenever relevant, East Asia and Pacific) and themes (economy, tech and AI, science, climate, health). Pick stories a thoughtful friend would want to know. Merge two stories on the same event into one card.
 - Follow-ups: for every story in the last 14 days of day files, check whether it has real news. If it does, write a follow-up card with fu pointing to its latest card, telling only what changed (DATA-SPEC 9.1).
 - Markets: the latest closes for the same eight snapshot tiles the newest day uses (today they are S&P 500, Dow, Nasdaq, Sensex, Nifty 50, Brent, Gold, VIX), each checked against two sources and picked by "Market figures, which number wins" in the rule list, then the session's real story: the US session, India's session, oil or commodities, big movers, rates or volatility. On a weekend or holiday use the last session, say which day in when, and say so in the note.
@@ -401,7 +422,7 @@ Search widely and read the pages themselves, not search snippets, cached or arch
 
 STEP 4. WRITE THE DAY
 Write the whole day to a working file outside the repository first (for example /tmp/day.json). Follow DATA-SPEC and QUALITY-RULES for every field. In particular:
-1. Counts: news 8 to 10 (3 to 5 of them hero cards with composed kit pictures), markets 5 to 7 (the first is the day's snapshot), world 0 to 5, lessons 14 to 18 with every lesson topic at least once (micro game psych pers ethics math cs ai ml philo veda macro fin wis; exactly one wis), poems 2 to 3, timeless 7 to 10 (from 19 Dec). Keep close to the recent days' mix.
+1. Counts: news 8 to 10 (3 to 5 of them hero cards with composed kit pictures), markets 5 to 7 (the first is the day's snapshot), world 0 to 5, lessons 20 to 24 with every lesson topic at least once (micro game psych pers ethics math cs ai ml philo veda macro fin wis phys chem envs mnat anim grit; exactly one wis; the six topics of 19 Dec come on top of the 14 to 18 others), poems 2 to 3, timeless 7 to 10 (from 19 Dec). Keep close to the recent days' mix.
 2. Every card: a key never used before, a headline with no numbers, sources from pages read today, 1 or 2 key words in b marked with stars, a picture planned from the story's own facts with its see sentence (every lesson with its diagram v; see "A picture that says something"), lettering and motion that fit its tone, links between related cards, and go: 2 or 3 onward ideas, at least one beyond today (see "Wander on"). One fact lives in one place on a card.
 3. Tone is honest. Deaths and disasters are grim, quiet and respectful, and show the response, never the hurt. No cheerful scenes, skies, poses or motions on grim or tense cards.
 4. Lessons: one idea each, never taught before (check python3 scripts/check_day.py --ideas), tied to today's news when there is an honest link. Every lesson has all its parts, full but brisk: hook, b, dt.d (how it works, with 3 or 4 steps), dt.e (a real example), dt.m (watch out), dt.w (in your life), take, try, a quiz with one clearly right answer, idea and an https source. Economics (macro), Finance (fin, with fs, turning sides) and one Wisdom card (wis, with wk, amp and one short quote in qt) every day, as in the list above and DATA-SPEC 11.4, 11.7 and 11.8. A chart with four boxes (quad) has a short label, one big word and a short caption in each box.
@@ -411,6 +432,8 @@ Write the whole day to a working file outside the repository first (for example 
 5c. Both sides (DATA-SPEC 3.5): on 1 or 2 news or world cards write sides {q, yes: {l, pts: [2]}, no: {l, pts: [2]}}: q 30 to 140 characters ending in ?, labels 3 to 28 characters, points 40 to 170 characters, no figures or stars, sides about equal in length. At least one lesson a day is a series part and carries arc (DATA-SPEC 3.6, from 20 Dec). Where a card plainly touches money, tech, business, health, exams, home or travel, add mine {area: one line} (DATA-SPEC 3.8); at least 2 news, world or markets cards a day carry it from 20 Dec, so pick the stories where the link is plain.
 5e. Memes (DATA-SPEC 3.11), from 20 Dec: memes [{key, t, k, m, w, h, by, s: ["Site", "https://the post"], why, alt}] with 3 to 6 of them: t 12 to 90 characters in our words, k pic, gif or clip, m on the original host, w and h in pixels, by the maker, why 40 to 200, alt 20 to 160, from at least 2 sites and 2 kinds, none shown before.
 5f. Expert layer and full story (DATA-SPEC 3.12), from 20 Dec: on every news, markets, world and lessons card write xp {how, data: {cap, rows, s}, past, unk, terms, src} from pages you read today (research the mechanism, a table of context figures, the history and what is uncertain while you research the story, STEP 3), keep rl.s at most 80% of b, and on every news, markets and world story set full to the one page in s that tells the whole story.
+5g. Photos (DATA-SPEC 3.13): on every news card from 20 Dec, and on world, markets, timeless and the six topics of 19 Dec only where a photo truly shows what the card is about, write ph {u, w, h, by, lic, pg, alt}: u the photo file at 320 to 1280 pixels wide on Commons, Unsplash, Pexels or NASA images, pg its own page, by and lic as that page states them, alt 20 to 160 characters on what it shows. Never one an earlier day used.
+5h. The six topics of 19 Dec (DATA-SPEC 4.1): one lesson each of phys, chem, envs, mnat, anim and grit, every part as for any lesson, a source page, headline and real example no earlier day used.
 5d. Wait, what? (DATA-SPEC 3.9), from 20 Dec: wow [{t, why, s: ["Source", "https://..."], k}] with 1 or 2 facts: t 60 to 220 characters, why 40 to 240, each from its own page read today, k only when it belongs to a card of the day, and no figure a card already gives.
 6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.

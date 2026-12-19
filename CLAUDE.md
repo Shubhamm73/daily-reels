@@ -49,6 +49,9 @@ Where things live
   For you, the Lessons tab "Timeless", the "Show me" answer). Adding library cards is an upgrade like any other.
 - Reading levels (DATA-SPEC 3.3): `rl` {s, x} beside `b`; the app side is src/js/15v-levels.js (bOf, the level
   of a card) and 24v-levels.js (the switch on a card's page, the default under You); checked by check_levels.
+- Photos (`ph`, DATA-SPEC 3.13): src/js/24yr-photos.js with src/css/30r-photos.css; check_day.py check_photos
+  (PHOTO_FROM). The six topics of 19 Dec (phys chem envs mnat anim grit, DATA-SPEC 4.1): SUBJ, LTABS and palettes in
+  src/js/06-*.js and 14-*.js, the Science & nature chip in 24yi-home.js; check_day.py check_sci (SCI_FROM).
 - Read and seen: a post opened past 1.5 seconds in focus is "seen" (dr_seen); a post read to its end or marked
   read is "read" (dr_read). Home shows only unread posts, shuffled once per app open, then every unread lesson
   and poem from earlier days ("From 17 Dec"; never news); History shows every post by day with a Read badge.
@@ -99,7 +102,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never
