@@ -29,7 +29,7 @@ if [ -e "\$LOCK" ] && [ \$(( \$(date +%s) - \$(stat -f %m "\$LOCK") )) -lt 10800
 touch "\$LOCK"
 W=$D/work/\$DAY-\$(date +%H%M); mkdir -p "\$W"; cd "\$W"
 echo "\$(date): starting the edition for \$DAY" >> "\$LOG"
-agy -p "Make today's edition of the Sutras app: clone https://github.com/Shubhamm73/sutras and follow DAILY-EDITION.md at the repo root exactly, from start to finish." --dangerously-skip-permissions --print-timeout 3h >> "\$LOG" 2>&1
+agy -p "Make today's edition of the Sutras app (scheduled run): clone https://github.com/Shubhamm73/sutras and follow DAILY-EDITION.md at the repo root exactly, from start to finish." --dangerously-skip-permissions --print-timeout 3h >> "\$LOG" 2>&1
 echo "\$(date): agy finished with code \$?" >> "\$LOG"
 rm -f "\$LOCK"
 find $D/work -mindepth 1 -maxdepth 1 -mtime +3 -exec rm -rf {} +
