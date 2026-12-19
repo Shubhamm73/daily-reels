@@ -172,8 +172,9 @@ whether the page truly says it; the reviewer and the writer's own read decide th
 
 Shubham, 19 Dec: days kept falling back to flat, plain cards because the edition left out the fields the mockup's
 looks are drawn from (DATA-SPEC 3.10). From 20 Dec the checker (check_looks) refuses a day with no series part
-(`arc`), with `mine` on fewer than 2 news, world or markets cards, with no `qt` on the Wisdom card, with a timeless
-card that has no chart `v`, or with fewer than 2 timeless cards that have `ask`. Both sides (4e) and Wait, what? (4h)
+(`arc`), with `mine` on fewer than 2 news, world or markets cards, with no `qt` on the Wisdom card, with a news card
+with facts but no `big` (the plain sentence under a big figure on what it counts; "9%" over "Peak share" tells a
+reader nothing), with a timeless card that has no chart `v`, or with fewer than 2 timeless cards that have `ask`. Both sides (4e) and Wait, what? (4h)
 are checked on their own. What it cannot judge: whether a series truly builds, whether each For you line is an
 honest link and whether a timeless chart shows the idea rather than decorating it; the writer reads each one as a
 reader would, and the morning review scores it under picture and depth.

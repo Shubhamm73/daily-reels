@@ -332,7 +332,8 @@ Sections
   line, For you line, quote card, timeless pictures and questions, Both sides, Wait, what?, big number) only from
   the day's fields, so a day that leaves one out shows flat cards. Every day holds them all: an arc part, mine on 2
   or more stories, qt on the Wisdom card, v on every timeless card, ask on 2 or more timeless cards, sides on 1 or
-  2 stories, 1 or 2 wow facts, and each news card's first fact its main figure, short.
+  2 stories, 1 or 2 wow facts, and each news card's first fact its main figure, short, with big: one plain
+  sentence (40 to 120 characters, no digits) on what that figure counts, for when For you draws it big.
 - Memes, from 20 Dec (DATA-SPEC 3.11, QUALITY-RULES 4j): 3 to 6 of the day's best trending and viral memes in
   `memes`, as pictures, GIFs or short clips, from at least 2 sites and of at least 2 kinds, each shown from its
   original post (m on the original host, by the maker, s the post), never one any earlier day used, and always safe

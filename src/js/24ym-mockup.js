@@ -27,7 +27,7 @@ function mkBody(p){const fig=`<div class="mdh${p.hero?' hero':''}" data-a="1"></
  if(mkQt(p))return `<blockquote class="mkqt"><p>${esc(p.qt.q)}</p><cite>${esc([p.qt.by||(p.wk&&p.wk.a),p.wk&&p.wk.w].filter(Boolean).join(', '))}</cite></blockquote>`;
  if(p._k=='lessons'||p._tl){const a=MK.hk.has(p.id)?'':mkAsk(p);return a||`<p class="pl mkh">${hl(p.hook||sents(bOf(p))[0]||'')}</p>`}
  if(p._k=='markets'&&p.art&&(p.art.tick||[]).length)return `<p class="pl">${mkLead(p)}</p><div class="mktick">${p.art.tick.slice(0,4).map(([n,v])=>`<div><small>${esc(n)}</small><b class="${mkTone(v)}">${esc(v)}</b></div>`).join('')}</div>`;
- if(HM.big.has(p.id)&&(p.facts||[])[0])return `<div class="bign"><b>${esc(p.facts[0][1])}</b><span>${esc(p.facts[0][0])}</span></div><p class="pl mkh">${hl(p.hook||sents(bOf(p))[0]||'')}</p>`;
+ if(HM.big.has(p.id)&&(p.facts||[])[0])return `<div class="bign"><b>${esc(p.facts[0][1])}</b><span>${esc(p.big||p.facts[0][0])}</span></div><p class="pl mkh">${hl(p.hook||sents(bOf(p))[0]||'')}</p>`;
  return `<p class="pl">${mkLead(p)}</p>${fig}`}
 function mkWander(p){const I=wItems(p).slice(0,3);if(!I.length)return '';
  return `<div class="wan" role="group" aria-label="Wander from here"><span class="wlb">${ic('wander')}<span>Wander</span></span>${I.map(n=>`<button class="wch" data-wk="${esc(n.k)}" style="${vars(wTop(n))}"><span>${esc(wLabel(n))}</span></button>`).join('')}</div>`}
