@@ -190,7 +190,9 @@ party politics or election jokes, no jokes about a disaster, a death or an illne
 a day from 20 Dec without 3 to 6, a meme whose media is not on its original host (i.redd.it, i.imgur.com, Giphy's
 media, v.redd.it or a YouTube embed) or whose post is not an original post page, a missing size, maker, why or alt, a
 part outside its length, a key, post, media address or caption that any earlier day used, one site for every meme,
-and one kind for every meme; --live refuses a post or media that is gone. What it cannot judge: whether it is funny,
+and one kind for every meme; from 20 Dec also a meme with no `on` date in the last 7 days, a Know Your Meme page as
+its post, or a post page whose dates are all more than a month old (the 19 Dec test run chose memes from 2007 and
+2013: trending means this week, never a classic); --live refuses a post or media that is gone. What it cannot judge: whether it is funny,
 safe and truly trending; the writer looks at each one in full before choosing, and the morning review checks them.
 
 ## 4k. Simple, Standard and Expert truly differ; the full story is one tap away (from 20 Dec) **[checked]**

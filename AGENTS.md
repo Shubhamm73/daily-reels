@@ -102,7 +102,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM, MEMES_FRESH_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never

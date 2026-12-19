@@ -1917,6 +1917,14 @@ def check_live(D, fetch=None):
     for i, u in meme_urls(d, True):
         if res[u][0] == 'gone':
             D.bad(f'memes[{i}]', f'{u} does not open (not found); pick a meme whose post and media are still up')
+    if ds >= MEMES_FRESH_FROM:
+        for i, x in enumerate(d.get('memes') or [] if isinstance(d.get('memes'), list) else []):
+            s = x.get('s') if isinstance(x, dict) else None
+            u = s[1] if isinstance(s, list) and len(s) == 2 else None
+            if u in res and res[u][0] == 'ok':
+                dts = [t for t in page_dates(res[u][1]) if t <= day + timedelta(days=1)]
+                if dts and (day - max(dts)).days > 30:
+                    D.bad(f'memes[{i}]', f'its post page shows no date newer than {max(dts).isoformat()}; pick a meme trending now (DATA-SPEC 3.11)')
     for (kind, i, c), u in photo_urls(d, True):
         if res[u][0] == 'gone':
             D.bad(where(kind, i, c), f'photo {u} does not open (not found); pick a photo that is still up')
@@ -2738,7 +2746,13 @@ def check_looks(D):
 MEMES_FROM = '2026-12-20'
 MEMES_N = (3, 6)
 MEME_KINDS = ('pic', 'gif', 'clip')
-MEME_FIELDS = {'key', 't', 'k', 'm', 'w', 'h', 'by', 's', 'why', 'alt'}
+MEME_FIELDS = {'key', 't', 'k', 'm', 'w', 'h', 'by', 's', 'why', 'alt', 'on'}
+# Trending now, not a classic (19 Dec: the first test run picked memes from 2007 and 2013). From MEMES_FRESH_FROM every
+# meme says on which day its post went up or took off (`on`, at most MEME_FRESH_DAYS before the day), links the post
+# itself rather than a catalogue page, and --live refuses a post whose page shows only dates older than a month.
+MEMES_FRESH_FROM = '2026-12-20'
+MEME_FRESH_DAYS = 7
+MEME_CATALOGUE = re.compile(r'^https://(www\.)?knowyourmeme\.com/', re.I)
 MEME_LEN = {'t': (12, 90), 'by': (2, 60), 'why': (40, 200), 'alt': (20, 160)}
 # where a meme's media may be shown from: the original host's own file address (no copies, no repost farms)
 MEME_MEDIA = {
@@ -2811,6 +2825,23 @@ def check_memes(D):
     if not isinstance(M, list) or not MEMES_N[0] <= len(M) <= MEMES_N[1]:
         D.bad('memes', f'memes is a list of {MEMES_N[0]} to {MEMES_N[1]} memes (DATA-SPEC 3.11)')
         return
+    if ds >= MEMES_FRESH_FROM:
+        for i, x in enumerate(M):
+            if not isinstance(x, dict):
+                continue
+            at = f'memes[{i}] {x.get("key", "?")}'
+            on = x.get('on')
+            try:
+                gap = (date.fromisoformat(ds) - date.fromisoformat(str(on))).days
+            except ValueError:
+                gap = None
+            if gap is None:
+                D.bad(at, 'on is the date its post went up or took off (YYYY-MM-DD): a meme is trending now, not a classic (DATA-SPEC 3.11)')
+            elif not 0 <= gap <= MEME_FRESH_DAYS:
+                D.bad(at, f'on is {on}, {gap} days before the day; pick a meme trending this week (at most {MEME_FRESH_DAYS} days old), never a classic (DATA-SPEC 3.11)')
+            src = x.get('s')
+            if isinstance(src, list) and len(src) == 2 and isinstance(src[1], str) and MEME_CATALOGUE.match(src[1]):
+                D.bad(at, 'a catalogue page (Know Your Meme) is not the post; link the post where it is trending now (DATA-SPEC 3.11)')
     # never repeated: no key, post, media or caption that any earlier day used (every day file, not a window)
     seen_k, seen_u, seen_fp = {}, {}, {}
     for f in sorted(glob.glob(os.path.join(DATA, 'day-*.json'))):
@@ -2896,7 +2927,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'MEMES_FRESH_FROM')
 
 
 def apply_rules_as_of(day):

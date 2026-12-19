@@ -382,7 +382,7 @@ and a link to the post), and the Memes chip lists every one on the device, newes
   "k": "gif", "m": "https://media.giphy.com/media/ID/giphy.gif", "w": 480, "h": 360,
   "by": "u/example on r/aww", "s": ["Reddit r/aww", "https://www.reddit.com/r/aww/comments/abc123/slug/"],
   "why": "Shared widely this week as the face people make at their first Monday alarm after a long weekend.",
-  "alt": "A grey cat on a sofa blinks slowly at the camera, unimpressed."}]
+  "alt": "A grey cat on a sofa blinks slowly at the camera, unimpressed.", "on": "2026-12-18"}]
 ```
 
 | Part | Rule |
@@ -393,9 +393,10 @@ and a link to the post), and the Memes chip lists every one on the device, newes
 | `m` | the media's own address on the original host: `i.redd.it`, `i.imgur.com`, `media.giphy.com` / `i.giphy.com` (and `upload.wikimedia.org` for pictures); a clip may also be `v.redd.it/…mp4` or `https://www.youtube.com/embed/ID`. Never a copy in this repository, a repost site, a shortened link or a cache |
 | `w`, `h` | the media's width and height in pixels (whole numbers, 120 to 4000; height over width 0.4 to 2.2), so the card keeps its place while it loads and fits a phone |
 | `by` | 2 to 60 characters: who made or first posted it, as the post shows (an account or a channel) |
-| `s` | ["Site or account", "https://the original post"]: a Reddit post (`reddit.com/r/…/comments/…`), a Giphy, Imgur, YouTube, Know Your Meme or Tenor page, where the maker and date show |
+| `s` | ["Site or account", "https://the original post"]: a Reddit post (`reddit.com/r/…/comments/…`), a Giphy, Imgur, YouTube or Tenor page, where the maker and date show. From 20 Dec never a Know Your Meme page: that is a catalogue of a meme, not the post where it is trending now |
 | `why` | 40 to 200 characters: why it is everywhere today, or the reference it plays on, so a reader who missed it gets the joke |
 | `alt` | 20 to 160 characters: what is in the picture or clip, for a reader who cannot see it |
+| `on` | from 20 Dec: the date (YYYY-MM-DD) its post went up or took off, at most 7 days before the day. Trending now, never a classic: a meme from years ago (This is fine, Keyboard Cat, Dramatic Chipmunk) does not count however popular it still is |
 
 - Never repeated: no key, post, media address or caption that any earlier day used (every day file, checked).
 - At least 2 different sites a day and at least 2 kinds (pictures, GIFs, clips), from 20 Dec.
@@ -404,7 +405,8 @@ and a link to the post), and the Memes chip lists every one on the device, newes
   joke is not at their cost); no party politics or election jokes, no jokes about a disaster, a death or an illness
   in the news. Popular among adults but work-safe. When in doubt, leave it out (QUALITY-RULES 4j).
 - The meme belongs to its maker: the app shows it from `m`, credits `by` and links `s`; nothing is copied into the
-  repository. check_day.py check_memes (MEMES_FROM); --live opens the post and the media.
+  repository. check_day.py check_memes (MEMES_FROM, and MEMES_FRESH_FROM for `on`, the catalogue rule and a post
+  page whose dates are all more than a month old); --live opens the post and the media.
 
 ### 3.12 Simple, Standard and Expert that truly differ: `xp`, and the full story: `full` (from 20 Dec, checked)
 
