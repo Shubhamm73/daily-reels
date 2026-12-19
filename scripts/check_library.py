@@ -7,7 +7,7 @@
 Each card follows the same rules as a day's timeless cards (check_day.timeless_card_problems), reading levels
 included (check_day.level_problems, DATA-SPEC 3.3). A card's `go` is
 optional here; when given, every `to` is another library card, a card on a published day or a built-in lesson.
-The topics stay balanced: each timeless topic has at least LIB_MIN_SHARE of the cards. Standard library only.
+Every card has a chart `v` (19 Dec: no flat cards in the endless tail). The topics stay balanced: each timeless topic has at least LIB_MIN_SHARE of the cards. Standard library only.
 """
 import os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -29,6 +29,9 @@ def problems():
         w = f'cards[{i}] {c.get("key", "?")}'
         for p in C.timeless_card_problems(c):
             out.append(f'{w}: {p}')
+        if not isinstance(c.get('v'), dict) or not c['v'].get('k'):
+            out.append(f'{w}: no chart v: every library card has a picture that shows its idea (steps or quad without numbers), '
+                       'never only see beside an icon (DATA-SPEC 3.2 and 3.10)')
         for f, p in C.level_problems('timeless', c):
             out.append(f'{w}: {f}: {p}')
         k = c.get('key')
