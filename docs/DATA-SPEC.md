@@ -117,9 +117,9 @@ keeps going with timeless cards the reader hasn't read (earlier days' first, the
 | `b` | 160 to 379 characters: the facts, with names and dates, and exactly one `*key phrase*` |
 | `take` | 20 to 150 characters: the lasting lesson in one line |
 | `see` | required, 40 to 110 characters, no digits, no question: what the picture shows. With no `v` the app draws `see` beside the topic's icon, in at most 6 lines |
-| `v` | optional chart, one of `vocab.json` `lineCharts` |
+| `v` | a chart, one of `vocab.json` `lineCharts`: required on a day's timeless cards from 20 Dec (`steps` or `quad` for an idea without numbers; section 3.10), optional in the library |
 | `s` | 1 to 3 sources `[name, https address]`, no cache copies, none twice. Every claim is on these pages |
-| `ask` | optional `{q, a}`: a question (15 to 150 characters, ends with ?) shown on the card, and its answer (15 to 200) behind a "Show me" button. Not word for word in `b`. At least one card a day has `ask` |
+| `ask` | optional `{q, a}`: a question (15 to 150 characters, ends with ?) shown on the card, and its answer (15 to 200) behind a "Show me" button. Not word for word in `b`. At least one card a day has `ask`, at least two from 20 Dec (section 3.10) |
 | `go` | in a day file, 2 or 3 onward ideas as in section 3.1 (library cards may leave it out) |
 | `rl` | required, as in section 3.3: the simple and the expert telling of `b` |
 
@@ -244,7 +244,7 @@ reader decides. One or two news or world cards a day carry it:
   page has a part "Both sides" with the two cases side by side and "I lean yes / Not sure / I lean no". The lean
   stays on the device (dr_lean); there is no right answer and no score. src/js/24ya-sides-series.js.
 
-### 3.6 Series: `arc` (optional, from 19 Dec, checked)
+### 3.6 Series: `arc` (from 19 Dec, checked; at least one part a day from 20 Dec, section 3.10)
 
 A short series of lessons that build on each other over a few days, one part a day. A lessons card may carry:
 
@@ -271,7 +271,7 @@ Play my feed and its open-source voice were taken out on 18 Dec at the owner's a
 took too long to make each day. Nothing in a day file is read aloud by the phone's own voice; the only audio is the
 spoken briefing (section 12). No day field ever depended on it.
 
-### 3.8 Your mix, For you lines `mine` (optional, from 19 Dec, checked) and accounts
+### 3.8 Your mix, For you lines `mine` (from 19 Dec, checked; on at least 2 news, world or markets cards from 20 Dec, section 3.10) and accounts
 
 **Your mix (app only).** You, Your mix lets each reader shape For you on their own device (dr_mix):
 - each topic Off, Less, Auto (the default: the app learns from what they open, finish, like and skip) or More;
@@ -324,6 +324,27 @@ device, newest first. They show on their own day only, like news.
 - A fact never repeats a figure a card of the day already gives (5.2, one fact one place): pick a different fact
   or let the card keep it. check_day.py check_wow (WOW_FROM); --live opens its page too. The app keeps it in
   clean() (src/js/13-ranking…js) and draws it in src/js/24yi-home.js.
+
+### 3.10 Every look, every day (from 20 Dec, checked)
+
+Shubham, 19 Dec: the daily run "always goes to fall back to the flat cards". The app draws For you's varied looks
+(the mockup at mockup-flow/) only from a day's fields, so a day that leaves a field out shows a plain card in its
+place. From 20 Dec every day fills each look the mockup shows, and scripts/check_day.py check_looks (LOOKS_FROM)
+refuses a day that does not:
+
+| Look on For you | What the day must hold | Section |
+|---|---|---|
+| Series line "Series · name · part i of n" | at least one lessons card with `arc` (part 1 of a new series, or the next part of one already running) | 3.6 |
+| "For you · Area" line under a story | `mine` on at least 2 news, world or markets cards (only where the link is plain) | 3.8 |
+| Quote card (Wisdom) | `qt` on the Wisdom card | 4, 5.1 |
+| A picture on every timeless card | `v` on every timeless card (`steps` or `quad` for an idea without numbers), never only `see` beside an icon | 3.2, 6.7 |
+| Question cards with Show me (timeless, and "Tomorrow") | `ask` on at least 2 timeless cards | 3.2, 3.4 |
+| Both sides box | `sides` on 1 or 2 news or world cards (checked since 19 Dec, check_sides) | 3.5 |
+| Wait, what? boxes | `wow`, 1 or 2 facts (checked from 20 Dec, check_wow) | 3.9 |
+| Big number on a news card | the first of `facts` is the story's main figure, short (at most 12 characters); the writer's choice, not checked | 4, 3.4 |
+
+The looks the app makes on its own from fields every card already has (The thread from `links`, Back again from
+likes, Remember this? from `go`, a lesson's question from `q`, a verse's tappable words from `sk`) need nothing more.
 
 ## 4. Fields by kind
 
@@ -390,8 +411,9 @@ or a short note by a great author. Example 11.7.
   `book novel biography autobiography memoir essay article speech letter poem play story note talk diary`. The app
   shows the title and author under the headline, and the kind beside the subject ("Wisdom · Memoir").
 - `amp` 60–200: what the work strengthens in a reader (patience, courage, clear thinking, kindness...).
-- Explain the work in our own words. At most one short quote, in `qt` (25 words and 160 characters at most,
+- Explain the work in our own words. Exactly one short quote, in `qt` (25 words and 160 characters at most,
   `qt.by` written as `wk.a`), read today on a page listed in `s`; never long passages of a work under copyright.
+  Before 20 Dec `qt` was optional; from 20 Dec it is required, because For you shows it as the card's quote (3.10).
 - `dt.d` is the big idea, `dt.e` a scene, story or argument from the work, `dt.m` where the idea can mislead,
   `dt.w` how to bring it into an ordinary day, `try` one small step for today.
 - `s` lists at least one https page about the work, read today.

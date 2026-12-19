@@ -138,7 +138,7 @@ a point outside 40 to 170 characters, a figure or a *star* anywhere in `sides`, 
 as the other, and a run of four words shared by the two sides or with another part of the card. What it cannot
 judge: whether the question is real and each case is fair and strong; the reviewer scores that under depth (12).
 
-## 4f. Series that build over days (optional, from 19 Dec) **[checked]**
+## 4f. Series that build over days (from 19 Dec; one part a day from 20 Dec) **[checked]**
 
 A lesson may be part of a short series (DATA-SPEC 3.6). Each part is a full lesson that stands alone and builds on
 the part before; `next` names a real next step of the same idea. The checker refuses a malformed `arc`, a series of
@@ -148,7 +148,7 @@ the series name or length, a part that already ran, two parts of one series in a
 day, and `arc` on anything but a lessons card. What it cannot judge: whether the parts truly build; the reviewer
 scores that under depth.
 
-## 4g. For you lines (optional, from 19 Dec) **[checked]**
+## 4g. For you lines (from 19 Dec; on at least 2 cards from 20 Dec) **[checked]**
 
 A card may say what it means for one part of a reader's life (DATA-SPEC 3.8): mine {area: line}. Write one only where
 the link is plain and comes from the card's own sources; a forced line ("this matters for travel too") is worse than
@@ -167,6 +167,16 @@ fact under 60 or over 220 characters, a why under 40 or over 240 or equal to the
 ["name", "https://..."], two facts on the same page, a k that names no card of the day, and a figure that a card
 of the day already gives; --live refuses a page that is not found. What it cannot judge: whether it surprises and
 whether the page truly says it; the reviewer and the writer's own read decide that.
+
+## 4i. Every look, every day (from 20 Dec) **[checked]**
+
+Shubham, 19 Dec: days kept falling back to flat, plain cards because the edition left out the fields the mockup's
+looks are drawn from (DATA-SPEC 3.10). From 20 Dec the checker (check_looks) refuses a day with no series part
+(`arc`), with `mine` on fewer than 2 news, world or markets cards, with no `qt` on the Wisdom card, with a timeless
+card that has no chart `v`, or with fewer than 2 timeless cards that have `ask`. Both sides (4e) and Wait, what? (4h)
+are checked on their own. What it cannot judge: whether a series truly builds, whether each For you line is an
+honest link and whether a timeless chart shows the idea rather than decorating it; the writer reads each one as a
+reader would, and the morning review scores it under picture and depth.
 
 ## 5. Charts and numbers
 

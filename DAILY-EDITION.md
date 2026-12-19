@@ -286,7 +286,8 @@ Sections
   memoir, an essay or article, a speech, a letter or a short note by a great author, any that gives real insight
   into life, the world, people or nature. wk credits it: a (author), w (title), k (book novel biography
   autobiography memoir essay article speech letter poem play story note talk diary) and y (year, optional). Explain
-  it in our own words; at most one short quote in qt (25 words at most, by the author), never long passages. amp
+  it in our own words; exactly one short quote in qt (25 words at most, by the author; required from 20 Dec, For
+  you shows it as the card's quote), never long passages. amp
   says what it strengthens in a reader (60 to 200 characters). dt.d is the big idea, dt.e a scene, story or
   argument from the work, dt.m where it can mislead, dt.w how to bring it into an ordinary day, try a small step
   for today. s lists a page about the work read today. Turn between kinds; never the same work twice.
@@ -301,7 +302,8 @@ Sections
   nature (nature) and words (words, where a word comes from). At least 4 of the 6 topics, never two of one topic
   next to each other, at least one with an ask question behind "Show me". Each is a new idea: not a headline that
   ran before, not one in lib/timeless.json (python3 scripts/check_day.py --keys lists the keys taken). A disputed
-  story or word origin is called disputed. They mix into For you, and once the day is read the feed keeps going
+  story or word origin is called disputed. From 20 Dec every timeless card has a chart v that shows its idea
+  (steps or quad when it has no numbers) and at least 2 have ask. They mix into For you, and once the day is read the feed keeps going
   with them.
 - Lines that show on their own (DATA-SPEC 3.4): a card's `take` (and a news card's `why`) can appear alone as "One
   line to carry" at the end of For you, and a connected idea's `sh` is what gets underlined in a story's text. So a
@@ -315,13 +317,19 @@ Sections
   a question the story raises that fair people answer both ways, and the strongest 2 points for each answer, each
   side as its best defenders would put it. No figures and no *stars* in sides, no phrase shared with the card's
   other parts, and the two sides about the same length.
-- Series, optional (DATA-SPEC 3.6, QUALITY-RULES 4f): a lesson can be part i of a short series, arc {k, n, i, of,
-  next}. Start one only when an idea truly needs 2 to 7 days; continue one by writing part i + 1 the day after part i
-  ran (python3 scripts/check_day.py --keys and the last few day files show what ran).
-- For you lines, optional (DATA-SPEC 3.8, QUALITY-RULES 4g): a news, markets, world or finance card that plainly
-  touches part of a reader's life may carry mine {area: one line}, areas money, tech, biz, health, exams, home,
+- Series (DATA-SPEC 3.6, QUALITY-RULES 4f), at least one part every day from 20 Dec: a lesson is part i of a short
+  series, arc {k, n, i, of, next}. Continue a running series by writing part i + 1 the day after part i ran
+  (python3 scripts/check_day.py --keys and the last few day files show what ran); when none is running, start one
+  on an idea that truly needs 2 to 7 days.
+- For you lines (DATA-SPEC 3.8, QUALITY-RULES 4g), on at least 2 news, world or markets cards from 20 Dec: a card
+  that plainly touches part of a reader's life carries mine {area: one line}, areas money, tech, biz, health, exams, home,
   travel, at most 4 a card. Each line (20 to 160 characters) says what the story means for someone in that area,
   from the card's own sources. The app shows it only to readers who picked that area under You, Your mix.
+- Every look, every day, from 20 Dec (DATA-SPEC 3.10, QUALITY-RULES 4i): For you draws its varied looks (series
+  line, For you line, quote card, timeless pictures and questions, Both sides, Wait, what?, big number) only from
+  the day's fields, so a day that leaves one out shows flat cards. Every day holds them all: an arc part, mine on 2
+  or more stories, qt on the Wisdom card, v on every timeless card, ask on 2 or more timeless cards, sides on 1 or
+  2 stories, 1 or 2 wow facts, and each news card's first fact its main figure, short.
 Spoken briefing (DATA-SPEC 12)
 - Required every day: 5 to 6 minutes when read (about 650 to 760 words), Hinglish, chapters in order, every figure
   from the card it reads. The checker rejects shorter or longer.
@@ -375,11 +383,11 @@ Write the whole day to a working file outside the repository first (for example 
 1. Counts: news 8 to 10 (3 to 5 of them hero cards with composed kit pictures), markets 5 to 7 (the first is the day's snapshot), world 0 to 5, lessons 14 to 18 with every lesson topic at least once (micro game psych pers ethics math cs ai ml philo veda macro fin wis; exactly one wis), poems 2 to 3, timeless 7 to 10 (from 19 Dec). Keep close to the recent days' mix.
 2. Every card: a key never used before, a headline with no numbers, sources from pages read today, 1 or 2 key words in b marked with stars, a picture planned from the story's own facts with its see sentence (every lesson with its diagram v; see "A picture that says something"), lettering and motion that fit its tone, links between related cards, and go: 2 or 3 onward ideas, at least one beyond today (see "Wander on"). One fact lives in one place on a card.
 3. Tone is honest. Deaths and disasters are grim, quiet and respectful, and show the response, never the hurt. No cheerful scenes, skies, poses or motions on grim or tense cards.
-4. Lessons: one idea each, never taught before (check python3 scripts/check_day.py --ideas), tied to today's news when there is an honest link. Every lesson has all its parts, full but brisk: hook, b, dt.d (how it works, with 3 or 4 steps), dt.e (a real example), dt.m (watch out), dt.w (in your life), take, try, a quiz with one clearly right answer, idea and an https source. Economics (macro), Finance (fin, with fs, turning sides) and one Wisdom card (wis, with wk, amp and at most one short quote) every day, as in the list above and DATA-SPEC 11.4, 11.7 and 11.8. A chart with four boxes (quad) has a short label, one big word and a short caption in each box.
+4. Lessons: one idea each, never taught before (check python3 scripts/check_day.py --ideas), tied to today's news when there is an honest link. Every lesson has all its parts, full but brisk: hook, b, dt.d (how it works, with 3 or 4 steps), dt.e (a real example), dt.m (watch out), dt.w (in your life), take, try, a quiz with one clearly right answer, idea and an https source. Economics (macro), Finance (fin, with fs, turning sides) and one Wisdom card (wis, with wk, amp and one short quote in qt) every day, as in the list above and DATA-SPEC 11.4, 11.7 and 11.8. A chart with four boxes (quad) has a short label, one big word and a short caption in each box.
 5. Poems in Roman script (Hindi and Urdu in English letters) with word notes; a sad poem ends on reflection, dignity or a small way forward.
-5a. Timeless cards (DATA-SPEC 3.2): key, tp, sh, t, hook, b with one *key phrase*, take, see, 1 to 3 sources, go and rl; ask {q, a} on at least one; v only when a chart truly helps. No other field, no digits in t or see.
+5a. Timeless cards (DATA-SPEC 3.2): key, tp, sh, t, hook, b with one *key phrase*, take, see, 1 to 3 sources, go and rl; ask {q, a} on at least two and v (a chart that shows the idea: steps or quad when it has no numbers) on every card, from 20 Dec. No other field, no digits in t or see.
 5b. Reading levels (DATA-SPEC 3.3): write rl {s, x} for every news, markets, world, lessons and timeless card once its b is final: s simple (100 to 320 characters, at most 40 longer than b, about 12 words a sentence), x expert (220 to 600, at least 40 longer than b). Write them last, after the card's other parts, so they repeat nothing that already sits there.
-5c. Both sides (DATA-SPEC 3.5): on 1 or 2 news or world cards write sides {q, yes: {l, pts: [2]}, no: {l, pts: [2]}}: q 30 to 140 characters ending in ?, labels 3 to 28 characters, points 40 to 170 characters, no figures or stars, sides about equal in length. A lesson in a series carries arc (DATA-SPEC 3.6). Where a card plainly touches money, tech, business, health, exams, home or travel, add mine {area: one line} (DATA-SPEC 3.8); leave it out where the link would be a stretch.
+5c. Both sides (DATA-SPEC 3.5): on 1 or 2 news or world cards write sides {q, yes: {l, pts: [2]}, no: {l, pts: [2]}}: q 30 to 140 characters ending in ?, labels 3 to 28 characters, points 40 to 170 characters, no figures or stars, sides about equal in length. At least one lesson a day is a series part and carries arc (DATA-SPEC 3.6, from 20 Dec). Where a card plainly touches money, tech, business, health, exams, home or travel, add mine {area: one line} (DATA-SPEC 3.8); at least 2 news, world or markets cards a day carry it from 20 Dec, so pick the stories where the link is plain.
 5d. Wait, what? (DATA-SPEC 3.9), from 20 Dec: wow [{t, why, s: ["Source", "https://..."], k}] with 1 or 2 facts: t 60 to 220 characters, why 40 to 240, each from its own page read today, k only when it belongs to a card of the day, and no figure a card already gives.
 6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.

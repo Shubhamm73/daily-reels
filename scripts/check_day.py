@@ -1949,6 +1949,7 @@ def check(path, raw=None):
     check_arcs(D)
     check_mine(D)
     check_wow(D)
+    check_looks(D)
     return D
 
 
@@ -2526,6 +2527,42 @@ def check_wow(D):
                 D.bad(at, f'repeats {", ".join(rep)} from a card of the day; each fact lives in one place')
 
 
+# ---------- the mockup's looks are filled every day (Shubham, 19 Dec: "always goes to fall back to the flat cards") ----------
+# DATA-SPEC 3.10, QUALITY-RULES 4h, DAILY-EDITION "Every look, every day". The app draws For you's varied looks from a
+# day's fields; a day that leaves them out shows plain cards. From LOOKS_FROM every day fills each look the mockup
+# shows: a series part (arc), For you lines (mine) on at least LOOKS_MINE cards, the Wisdom card's quote (qt), a
+# chart on every timeless card (v, so none is a sentence beside an icon) and at least LOOKS_ASK timeless questions
+# (ask). Both sides (sides, check_sides) and Wait, what? (wow, check_wow) are checked on their own.
+LOOKS_FROM = '2026-12-20'
+LOOKS_MINE = 2
+LOOKS_ASK = 2
+
+
+def check_looks(D):
+    d = D.d
+    if str(d.get('date', '')) < LOOKS_FROM:
+        return
+    L = [c for c in d.get('lessons') or [] if isinstance(c, dict)]
+    if not any(isinstance(c.get('arc'), dict) for c in L):
+        D.bad('day', 'no series part: at least one lessons card carries arc, part 1 of a new series or the next part of '
+                     'one already running (DATA-SPEC 3.6 and 3.10)')
+    n = sum(1 for kind, i, c in cards(d) if kind in ('news', 'world', 'markets') and isinstance(c.get('mine'), dict) and c['mine'])
+    if n < LOOKS_MINE:
+        D.bad('day', f'{n} news, world or markets cards carry mine; at least {LOOKS_MINE} say what the story means for a reader '
+                     f'whose life touches an area (DATA-SPEC 3.8 and 3.10)')
+    for c in L:
+        if c.get('tp') == 'wis' and not isinstance(c.get('qt'), dict):
+            D.bad(where('lessons', L.index(c), c), 'the Wisdom card has no qt: one short line from the work, read today on a page '
+                                                  'in s, so For you can show it as a quote (DATA-SPEC 4 and 3.10)')
+    T = [c for c in d.get('timeless') or [] if isinstance(c, dict)]
+    for i, c in enumerate(T):
+        if not isinstance(c.get('v'), dict) or not c['v'].get('k'):
+            D.bad(f'timeless[{i}] {c.get("key", "?")}', 'no chart v: every timeless card has a picture that shows its idea '
+                                                       '(steps or quad when it has no numbers), never only see beside an icon (DATA-SPEC 3.2 and 3.10)')
+    if T and sum(1 for c in T if isinstance(c.get('ask'), dict)) < LOOKS_ASK:
+        D.bad('day', f'fewer than {LOOKS_ASK} timeless cards have ask; at least {LOOKS_ASK} open with a question and Show me (DATA-SPEC 3.10)')
+
+
 def list_keys():
     """every key a card's go may point at: python3 scripts/check_day.py --keys"""
     for e in sorted(history_entries(), key=lambda e: (str(e.get('d')), str(e.get('k')))):
@@ -2548,7 +2585,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM')
 
 
 def apply_rules_as_of(day):
