@@ -22,7 +22,7 @@ function mkAsk(p){const Q=p.ask&&p.ask.q?{q:p.ask.q,a:p.ask.a}:p.q&&p.q.q?{q:p.q
 function mkBody(p){const fig=`<div class="mdh${p.hero?' hero':''}" data-a="1"></div>`;
  if(p._k=='poems')return `<div class="mkpoem">${(p.lines||[]).map(esc).join('<br>')}</div><p class="mkby">${esc(String(p.by||'').split(',')[0])}</p>`;
  if(p.tp=='veda'&&p.vr&&(p.vr.dv||[]).length)return mkVerse(p);
- if(p.tp=='wis'&&typeof p.qt=='string'&&p.qt.trim())return `<blockquote class="mkqt"><p>${esc(p.qt)}</p><cite>${esc(p.wk?[p.wk.a,p.wk.w].filter(Boolean).join(', '):'')}</cite></blockquote>`;
+ if(p.tp=='wis'&&p.qt&&(p.qt.q||typeof p.qt=='string'))return `<blockquote class="mkqt"><p>${esc(p.qt.q||p.qt)}</p><cite>${esc(p.wk?[p.wk.a,p.wk.w].filter(Boolean).join(', '):'')}</cite></blockquote>`;
  if(p._k=='lessons'||p._tl){const a=MK.hk.has(p.id)?'':mkAsk(p);return a||`<p class="pl mkh">${hl(p.hook||sents(bOf(p))[0]||'')}</p>`}
  if(p._k=='markets'&&p.art&&(p.art.tick||[]).length)return `<p class="pl">${mkLead(p)}</p><div class="mktick">${p.art.tick.slice(0,4).map(([n,v])=>`<div><small>${esc(n)}</small><b class="${mkTone(v)}">${esc(v)}</b></div>`).join('')}</div>`;
  if(HM.big.has(p.id)&&(p.facts||[])[0])return `<div class="bign"><b>${esc(p.facts[0][1])}</b><span>${esc(p.big||p.facts[0][0])}</span></div><p class="pl mkh">${hl(p.hook||sents(bOf(p))[0]||'')}</p>`;

@@ -41,7 +41,7 @@ const figLike=v=>{if(typeof v!='string'||v.length>14)return false;v=v.trim();ret
 {const _p=post;post=function(p,i){if(!p||state.f!='all')return _p(p,i);let q=p,big='',qc='',qt='';
   if(HM.big.has(p.id)){q={...p,facts:p.facts.slice(1)};big=`<div class="bign"><b>${esc(p.facts[0][1])}</b><span>${esc(p.facts[0][0])}</span></div>`}
   if(HM.qc.has(p.id)){const o=p.q.o||[];qc=`<div class="ask qcard"><p class="aq">${esc(p.q.q)}</p><button class="showme" type="button">${ic('eye')}<span>Show me</span></button><p class="aa" hidden><b>${esc(o[p.q.a]||'')}</b>${p.q.w?` ${esc(p.q.w)}`:''}</p></div>`}
-  if(p.tp=='wis'&&typeof p.qt=='string'&&p.qt.trim())qt=`<blockquote class="qtc"><p>${esc(p.qt)}</p>${p.wk&&p.wk.a?`<cite>${esc(p.wk.a)}</cite>`:''}</blockquote>`;
+  if(p.tp=='wis'&&p.qt&&(p.qt.q||typeof p.qt=='string'))qt=`<blockquote class="qtc"><p>${esc(p.qt.q||p.qt)}</p>${p.wk&&p.wk.a?`<cite>${esc(p.wk.a)}</cite>`:''}</blockquote>`;
   let h=_p(q,i);
   if(big||qc||qt)h=h.replace('<div class="mdh',big+qc+qt+'<div class="mdh');
   if(big)h=h.replace('<article class="post ','<article class="post bigc ');
