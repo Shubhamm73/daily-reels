@@ -3006,7 +3006,8 @@ PH_U = re.compile(r'^https://((upload|thumb)\.wikimedia\.org/wikipedia/commons/t
 PH_PG = re.compile(r'^https://(commons\.wikimedia\.org/wiki/File:[^?#]+|unsplash\.com/photos/[\w-]+|www\.pexels\.com/photo/[\w-]+/?|'
                    r'images\.nasa\.gov/details/[\w.-]+)$')
 PH_LIC = {'CC0', 'Public domain', 'CC BY 2.0', 'CC BY 2.5', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 2.0', 'CC BY-SA 2.5',
-          'CC BY-SA 3.0', 'CC BY-SA 4.0', 'Unsplash License', 'Pexels License', 'NASA (public domain)'}
+          'CC BY-SA 3.0', 'CC BY-SA 4.0', 'OGL 3', 'Unsplash License', 'Pexels License', 'NASA (public domain)'}
+PH_COMMONS_PX = {330, 500, 960, 1280}  # Wikimedia serves thumbnails only at its standard sizes (others answer 400)
 PH_TP = {'phys', 'chem', 'envs', 'mnat', 'anim', 'grit'}
 
 
@@ -3036,7 +3037,9 @@ def photo_problems(ph):
         out.append('ph.u is the photo file itself on Wikimedia Commons (a /thumb/ size), Unsplash, Pexels or NASA images; never a news site\'s photo')
     else:
         px = next((g for g in (m.group(4), m.group(5), m.group(6)) if g), None)
-        if px and not 320 <= int(px) <= 1280:
+        if m.group(4) and int(m.group(4)) not in PH_COMMONS_PX:
+            out.append(f'ph.u asks Commons for {px} pixels; Commons serves only its standard sizes, so use 960px- (or 500px- or 1280px-)')
+        elif px and not 320 <= int(px) <= 1280:
             out.append(f'ph.u is {px} pixels wide; ask for 320 to 1280 so the page stays fast')
     if not PH_PG.match(pg):
         out.append('ph.pg is the photo\'s own page, where its licence is stated (commons.wikimedia.org/wiki/File:..., unsplash.com/photos/..., www.pexels.com/photo/..., images.nasa.gov/details/...)')

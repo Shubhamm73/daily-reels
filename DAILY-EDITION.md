@@ -405,7 +405,7 @@ Search widely and read the pages themselves, not search snippets, cached or arch
   place, thing or people in it with the API, for example
   https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=Lampedusa%20harbour&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json
   and take a photo (not a map, chart, PDF or document scan) whose LicenseShortName is in DATA-SPEC 3.13: thumburl
-  becomes u (drop anything after ?), descriptionurl pg, thumbwidth and thumbheight w and h, Artist (its plain name)
+  becomes u (drop anything after ?; keep its 960px- size, the only kind Commons serves), descriptionurl pg, thumbwidth and thumbheight w and h, Artist (its plain name)
   by, LicenseShortName lic. Unsplash, Pexels or NASA images are fine too. Skip one any earlier day used (the checker
   says so) and anything graphic.
 - News: the day's most important stories across regions (Americas, Europe, Middle East, Africa, South Asia with India whenever relevant, East Asia and Pacific) and themes (economy, tech and AI, science, climate, health). Pick stories a thoughtful friend would want to know. Merge two stories on the same event into one card.
