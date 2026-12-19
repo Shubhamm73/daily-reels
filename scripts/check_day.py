@@ -2095,6 +2095,11 @@ def timeless_card_problems(c):
             lc = set(VOCAB.get('lineCharts') or [])
             if not isinstance(v, dict) or v.get('k') not in lc:
                 out.append(f'v is a chart the app draws ({", ".join(sorted(lc))}), or leave v out')
+            elif v.get('k') == 'quad':
+                for it in v.get('items') or []:
+                    cap = it.get('s') if isinstance(it, dict) else None
+                    if cap and len(wrap_lines(cap, 8, 59)) > 2:
+                        out.append(f'quad caption {cap!r} needs more than 2 lines in its box, so the app cuts it (about 13 characters a line)')
     for f in ('t', 'hook', 'b', 'take', 'see'):
         for rx, what in ((GENERIC, 'an empty stock phrase'), (TEASER, 'a teaser')):
             m = rx.search(str(c.get(f) or ''))
