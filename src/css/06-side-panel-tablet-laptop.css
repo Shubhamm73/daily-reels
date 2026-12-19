@@ -14,3 +14,6 @@
 .side .hint{margin-top:auto;font-size:11px;color:#5b6066;white-space:nowrap;padding:0 8px;opacity:0;transition:opacity .25s}
 .side.open .hint{opacity:1}
 .edge{position:absolute;left:0;top:0;bottom:0;width:14px;z-index:10}
+
+/* the side menu holds You, as the phone's bottom bar does, so the top bar's person button is the phone's job alone */
+.vtb .hdr .hb.you,.vlp .hdr .hb.you{display:none}

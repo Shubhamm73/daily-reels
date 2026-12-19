@@ -13,9 +13,8 @@ const ic=(k,c)=>`<svg class="i${c?' '+c:''}" viewBox="0 0 24 24" fill="none" str
 const TOP={news:{n:'World news',h:'news',ac:'#7c9cff',bg2:'#1b2340',bg3:'#121933',ic:'globe'},markets:{n:'Markets',h:'markets',ac:'#3ddc97',bg2:'#13302a',bg3:'#0e211d',ic:'up'},
  world:{n:'World now',h:'worldnow',ac:'#4fd1e8',bg2:'#123038',bg3:'#0c2128',ic:'eye'},lessons:{n:'Lessons',h:'lessons',ac:'#ffc857',bg2:'#33280f',bg3:'#221a0a',ic:'bulb'},poems:{n:'Poetry & shayari',h:'poetry',ac:'#ff7aa8',bg2:'#351a2a',bg3:'#22101b',ic:'heart'}};
 const SUBJ={micro:'Economics',game:'Game theory',psych:'Psychology',pers:'Persuasion',ethics:'Ethics',math:'Math',ml:'Machine learning',philo:'Philosophy',veda:'Shastras and Vedas',macro:'The economy',fin:'Finance',wis:'Wisdom',cs:'Computing',ai:'AI',power:'Power',hist:'History',how:'How things work',big:'Big ideas',story:'True stories',nature:'Nature',words:'Words',money:'Money',stat:'Statistics',bio:'Biology',phys:'Physics'};
-/* the phone's bottom menu: For you, Explore (every section and past days), Listen (the spoken briefing) and You */
+/* the menu on every size: For you, Explore (every section and past days), Listen (the spoken briefing) and You. The phone's bottom bar and the tablet and laptop side menu show the same four (his ask, 19 Dec: no section list on the side, topics live in For you's chips) */
 const NAV=[['all','For you','home'],['explore','Explore','compass'],['listen','Listen','headph'],['you','You','user']];
-const MENU=[['all','For you','home'],['news','News','globe'],['markets','Markets','up'],['world','World now','eye'],['lessons','Lessons','bulb'],['poems','Poems','heart']];
 const TITLE={all:'For you',news:'News',markets:'Markets',world:'World now',lessons:'Lessons',poems:'Poetry',saved:'Saved',you:'You',archive:'Archive',explore:'Explore'};
 const vars=t=>`--ac:${tc(t.ac)};--bg2:${tc(t.bg2,'bg')};--bg3:${tc(t.bg3,'bg')};--fg:${tc('#eef2f8')};--mu:${tc('#8b98a5')};--up:${tc('#00ba7c')};--dn:${tc('#f4212e')}`;
 /* headline lettering: each card names its style (p.ty), else the story's kind and mood choose one; body text stays in one readable face.

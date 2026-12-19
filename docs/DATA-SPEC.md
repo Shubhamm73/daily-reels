@@ -221,6 +221,10 @@ Nothing new goes in a day file for these; they reuse fields already described, s
 - App shortcuts: press and hold the installed app's icon for Listen to today, Saved posts or Search
   (manifest.webmanifest `shortcuts`, opening ./?go=listen|saved|search; 24yk-upgrades.js opens the place and tidies the address).
 
+- The menu (his ask, 19 Dec; NAV in src/js/14-shell-icons-topics-colours.js, the side menu in src/js/19-the-app.js): the
+  phone's bottom bar and the tablet and laptop side menu hold the same four, For you, Explore, Listen and You. News,
+  Markets, World now, the Lessons shelves, Poems and Past days are reached from Explore on every size, and For you's
+  chips filter by kind; the side menu adds only Install app, and the top bar's You button shows on the phone alone.
 - For you draws each card as mockup-flow/ does (his ask, 19 Dec; src/js/24ym-mockup.js, src/css/30m-mockup.css). A
   card never leads with its headline `t` (that is in the story). Under the name, when and `sh` line: a news or world card
   shows the first sentence of `b` and its picture; one news card in three whose first `facts` value is a plain figure

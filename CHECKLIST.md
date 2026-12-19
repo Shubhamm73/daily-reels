@@ -273,6 +273,9 @@ His asks on 18 Dec night
 - Live: commute voice and its code removed.
 - Skipped on purpose: a second markets ticker on For you. The markets snapshot card already draws the day's tiles, and his rule is one fact in one place.
 
+## One menu on every size (his ask, 19 Dec: the tablet and laptop side menu repeated the For you topic chips)
+- [x] N1. The side menu on tablet and laptop now holds the phone's four: For you, Explore, Listen, You (and Install app when it can install). News, Markets, World now, Lessons, Poems and Archive left it; they are in Explore, as on the phone, and topics stay in For you's chips. The top bar's second You button is gone on tablet and laptop. feel_check checks the four at every size.
+
 ## Mockup match (his check on his phone, 19 Dec: "every post redesign and surprise elements is still not like the mockup")
 The live For you and mockup-flow/ side by side at phone size (19 Dec edition). Every gap found, and what changed.
 - [x] M1. Cards led with a long headline under a hook line. Now they lead with the interesting part only, as the mockup does: a news card with its first sentence and picture, the full headline in the story.

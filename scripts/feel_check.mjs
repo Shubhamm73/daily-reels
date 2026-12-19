@@ -162,6 +162,10 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
       await page.keyboard.press('Escape'); await wait(700); if (await E(() => document.querySelector('.dp').classList.contains('open'))) { await E(() => history.back()); await wait(800); }
       if (found) break; }
     if (!found) console.log(`NOTE ${name}: none of the first cards had an underlined idea in its story`); }
+  /* the menu: the same four on every size (his ask, 19 Dec): For you, Explore, Listen, You, and no section list or Archive on the side, no second You in the top bar */
+  { const m = await E(() => { const vis = el => !!(el && el.offsetParent); const side = document.querySelector('.side'), bn = document.querySelector('.bnav'); const box = vis(side) ? side : bn; const fs = box ? [...box.querySelectorAll('[data-f]')].filter(b => vis(b) && !b.classList.contains('mark')).map(b => b.dataset.f) : []; return {fs, you2: vis(side) && vis(document.querySelector('.hdr .hb.you'))}; });
+    if (m.fs.join(',') !== 'all,explore,listen,you') problems.push(`${name}: the menu should hold For you, Explore, Listen and You, and holds ${m.fs.join(', ') || 'nothing'}`);
+    if (m.you2) problems.push(`${name}: the top bar shows a second You button beside the side menu's`); }
   /* Explore on the phone; the side menu on tablet and laptop */
   await E(() => { const x = [...document.querySelectorAll('[data-f="explore"]')].find(b => b.offsetParent); x && x.click(); }); await wait(900); await shot('12c-explore');
   /* lessons tabs */

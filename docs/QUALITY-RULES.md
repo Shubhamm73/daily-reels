@@ -314,6 +314,9 @@ reader would, and the morning review scores it under picture and depth.
   a row, and a Wait, what? fact shows its why only on a tap. **[checked by feel_check]**
 - Coming back from Google sign-in, the page stays at phone scale with the phone layout and is never wider than the
   screen, even with a long e-mail address in the signed-in box. **[checked by feel_check]**
+- The menu is the same four on every size (his ask, 19 Dec): For you, Explore, Listen and You (plus Install app
+  when it can install). The tablet and laptop side menu lists no sections, topics or Archive (those are in Explore,
+  topics also in For you's chips), and the top bar shows no second You beside it. **[checked by feel_check]**
 - Nothing in the app scrolls sideways at phone, tablet or laptop size: not the page, not a story's buttons, not You's
   tabs, not For you's filter chips or the briefing's and search's chips, and every tab label and
   chip shows whole. The exceptions are the X-style tab rows of Lessons and Search, which follow the swipe between
