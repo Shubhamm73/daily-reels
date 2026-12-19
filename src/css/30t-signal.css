@@ -77,3 +77,12 @@ html.cm .stpt,html.cm .gsw .gsv{animation:none}
 .lmode{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 16px 2px}
 .lmode button{min-height:32px;padding:0 12px;border:1px solid var(--xl);border-radius:999px;background:none;color:var(--xg);font:600 13px var(--xf);cursor:pointer}
 .lmode button.on{background:var(--xt);border-color:var(--xt);color:#000}
+
+/* Guess first on a Wait, what? fact */
+.wowc .wgs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 10px}
+.wowc .wgs small{flex-basis:100%;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--xg)}
+.wowc .wgs button{min-height:36px;min-width:64px;padding:0 14px;border:1px solid var(--xl);border-radius:999px;background:none;color:var(--xt);font:700 15px 'DR Space Grotesk',var(--xf);cursor:pointer}
+.wowc .wgs button.ok{border-color:#00ba7c;color:#00ba7c}.wowc .wgs button.no{border-color:#f4212e;color:#f4212e;opacity:.8}.wowc .wgs button:disabled{cursor:default}
+.wowc .wtx.gsbl{filter:blur(7px);user-select:none}
+.wowc .wtx.gsv{animation:mkup .3s cubic-bezier(.2,.7,.2,1)}
+html.cm .wowc .wtx.gsv{animation:none}@media (prefers-reduced-motion:reduce){.wowc .wtx.gsv{animation:none}}

@@ -37,3 +37,9 @@ function stepB(p){const v=p.v||{};if(v.k!='steps')return '';const I=(v.items||[]
 dp.addEventListener('click',e=>{const b=e.target.closest('[data-st],[data-stn]');if(!b)return;const w=b.closest('.stp');if(!w)return;e.stopPropagation();
  const P=w.querySelectorAll('.stpt'),n=P.length;let i=+w.dataset.stp;i=b.dataset.st!=null?+b.dataset.st:(i+1)%n;w.dataset.stp=i;buzz(4);
  P.forEach((x,k)=>x.hidden=k!==i);w.querySelectorAll('[data-st]').forEach((x,k)=>{x.classList.toggle('on',k===i);x.classList.toggle('done',k<i)});w.querySelector('.stpgo').textContent=i==n-1?'Start again ›':'Next step ›'},true);
+
+/* Guess first on a Wait, what? fact: the pick shows right or wrong, then the fact */
+dev.addEventListener('click',e=>{const b=e.target.closest('[data-wgi]');if(!b)return;e.stopPropagation();e.preventDefault();const c=b.closest('.wowc'),w=c&&wowAll().find(x=>x.id===c.dataset.wid);if(!w||!w.gs)return;
+ const i=+b.dataset.wgi;GSK.add(w.id);ls.set('dr_gs',[...GSK].slice(-400));buzz(6);
+ c.querySelectorAll('[data-wgi]').forEach(x=>{const k=+x.dataset.wgi;x.disabled=true;x.classList.toggle('ok',k===w.gs.a);x.classList.toggle('no',k===i&&i!==w.gs.a)});
+ const t=c.querySelector('.wtx');if(t){t.classList.remove('gsbl');t.classList.add('gsv')}},true);

@@ -46,8 +46,9 @@ for (const mode of ['dark', 'light']) for (const [W, H, name, touch] of SIZES) {
     for (const [k, sel] of Object.entries(kinds)) { if (!sel) continue;
       const ok = await E(s => { const e = document.querySelector(s); if (!e) return false; const a = e.closest('article,.mkbs,.wowc,.brc,.memc') || e; document.querySelectorAll('[data-as]').forEach(x => x.removeAttribute('data-as')); a.setAttribute('data-as', '1'); return true; }, sel);
       if (ok) await elShot('[data-as="1"]', `card-${k}`); else log.push(`${tag}: no card ${k}`);
+      if (k === 'meme' && ok) { await E(() => { const d = document.querySelector('[data-as="1"] details'); if (d) d.open = true; }); await wait(500); await elShot('[data-as="1"]', 'card-meme-expert'); }
       if (k === 'q' && ok) { await E(() => { const b = document.querySelector('[data-as="1"] .showme'); b && b.click(); }); await wait(700); await elShot('[data-as="1"]', 'card-q-open'); }
-      if (k === 'wow' && ok) { await E(() => { const b = document.querySelector('[data-as="1"]'); b && b.click(); }); await wait(700); await elShot('[data-as="1"]', 'card-wow-open'); }
+      if (k === 'wow' && ok) { await E(() => { const g = document.querySelector('[data-as="1"] [data-wgi="0"]'); g && g.click(); }); await wait(700); await elShot('[data-as="1"]', 'card-wow-guessed'); await E(() => { const b = document.querySelector('[data-as="1"] .wft'); b && b.click(); }); await wait(300); await E(() => { const d = document.querySelector('[data-as="1"] details'); if (d) d.open = true; }); await wait(700); await elShot('[data-as="1"]', 'card-wow-open'); }
     }
     /* the verse story, its words */
     await E(() => scrollTo(0, 0));

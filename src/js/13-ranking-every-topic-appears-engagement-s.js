@@ -9,6 +9,8 @@ function rankLearn(items){const by={};items.forEach(p=>(by[p.tp]=by[p.tp]||[]).p
 const str=(s,n)=>typeof s=='string'?s.slice(0,n):'';
 const sk=s=>slug(typeof s=='string'?s:'');
 const sv=(o,dp=0)=>dp>4?null:typeof o=='number'?(Number.isFinite(o)?o:0):typeof o=='string'?o.replace(/[<>"'`\\]/g,'').slice(0,80):Array.isArray(o)?o.slice(0,24).map(x=>sv(x,dp+1)):o&&typeof o=='object'?Object.fromEntries(Object.entries(o).slice(0,20).map(([k,x])=>[k.replace(/\W/g,''),sv(x,dp+1)])):null;
+/* the expert layer of a meme or a Wait, what? fact (DATA-SPEC 3.12): how, past and sources only */
+const sxp=x=>x&&typeof x=='object'&&!Array.isArray(x)&&typeof x.how=='string'&&x.how.trim()?{how:str(x.how,520),past:str(x.past,470),src:(Array.isArray(x.src)?x.src:[]).filter(t=>Array.isArray(t)&&ok(t[1])).slice(0,2).map(t=>[str(String(t[0]),80),t[1]])}:undefined;
 const san=p=>{p=p&&typeof p=='object'?p:{};const lg=typeof p.key=='string'&&/\s/.test(p.key);return {t:str(p.t,140),when:str(p.when,40),b:str(p.b,460),why:str(p.why,300),key:sk(lg?p.t:p.key),take:str(p.take||(lg?p.key:''),240),see:str(p.see,120),sh:str(p.sh,16),hook:str(p.hook,140),try:str(p.try,220),by:str(p.by,60),
  lv:Math.max(1,Math.min(9,+p.lv|0||1)),ref:sk(p.ref),fx:str(p.fx,40).replace(/[^a-z/]/g,''),rev:Math.max(1,+p.rev|0||1),fu:p.fu&&typeof p.fu=='object'&&/^\d{4}-\d\d-\d\d$/.test(p.fu.d)&&typeof p.fu.k=='string'?{d:p.fu.d,k:sk(p.fu.k)}:undefined,
  idea:str(p.idea,60)||undefined,fs:['world','country','business','personal'].includes(p.fs)?p.fs:undefined,amp:str(p.amp,220)||undefined,
@@ -49,8 +51,8 @@ const clean=d=>{if(!d||typeof d.date!='string'||!/^\d{4}-\d\d-\d\d$/.test(d.date
   lessons:lessonIcons(arr(d.lessons,24).filter(p=>p.q&&p.tp&&LT.includes(p.tp))),
   timeless:lessonIcons(arr(d.timeless,12).filter(p=>p.tp&&TLT.includes(p.tp)&&p.b).map(p=>({...p,q:undefined}))),
   poems:arr(d.poems,6).filter(p=>p.lines&&p.lines.length).map(p=>({...p,tp:'poem',q:undefined})),
-  wow:Array.isArray(d.wow)?d.wow.slice(0,2).filter(w=>w&&typeof w.t=='string'&&w.t.trim()&&Array.isArray(w.s)&&ok(w.s[1])).map(w=>({t:str(w.t,240),why:str(w.why,260),s:[str(String(w.s[0]),60),w.s[1]],k:typeof w.k=='string'?w.k.slice(0,80):undefined})):[],
-  memes:Array.isArray(d.memes)?d.memes.slice(0,8).filter(m=>m&&typeof m.m=='string'&&typeof m.t=='string'&&Array.isArray(m.s)&&ok(m.s[1])).map(m=>({key:str(m.key,60),t:str(m.t,100),k:['pic','gif','clip'].includes(m.k)?m.k:'pic',m:m.m,w:Math.max(1,+m.w|0),h:Math.max(1,+m.h|0),by:str(m.by,60),s:[str(String(m.s[0]),60),m.s[1]],why:str(m.why,220),alt:str(m.alt,170)})):[]}};
+  wow:Array.isArray(d.wow)?d.wow.slice(0,2).filter(w=>w&&typeof w.t=='string'&&w.t.trim()&&Array.isArray(w.s)&&ok(w.s[1])).map(w=>({t:str(w.t,240),why:str(w.why,260),s:[str(String(w.s[0]),60),w.s[1]],k:typeof w.k=='string'?w.k.slice(0,80):undefined,xp:sxp(w.xp),gs:w.gs&&typeof w.gs=='object'&&Array.isArray(w.gs.o)&&w.gs.o.length==3&&[0,1,2].includes(w.gs.a)?{o:w.gs.o.map(x=>str(String(x),18)),a:w.gs.a}:undefined})):[],
+  memes:Array.isArray(d.memes)?d.memes.slice(0,8).filter(m=>m&&typeof m.m=='string'&&typeof m.t=='string'&&Array.isArray(m.s)&&ok(m.s[1])).map(m=>({key:str(m.key,60),t:str(m.t,100),k:['pic','gif','clip'].includes(m.k)?m.k:'pic',m:m.m,w:Math.max(1,+m.w|0),h:Math.max(1,+m.h|0),by:str(m.by,60),s:[str(String(m.s[0]),60),m.s[1]],why:str(m.why,220),alt:str(m.alt,170),xp:sxp(m.xp)})):[]}};
 let db=null,pending=null,profReady=false,inflight=false,dirty=false,syncT;
 function compact(){const tps={};for(const tp of AT){const s=prof.t[tp];tps[tp]=s?{w:+weight(tp).toFixed(2),views:s.v,sec:Math.round(s.dw/1000),saves:s.s,deeper:s.dp,right:s.r,wrong:s.w,skips:s.sk}:{w:1,views:0,sec:0,saves:0,deeper:0,right:0,wrong:0,skips:0}}
  const L=(o,n)=>Object.values(o).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))).slice(0,n).map(x=>({k:x.k||'',t:x.t||'',tp:x.tp||''}));
