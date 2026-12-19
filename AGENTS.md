@@ -25,7 +25,7 @@ While you change it
    what the app can draw, run node scripts/vocab.cjs to update scripts/vocab.json.
 
 Where things live
-- Sections, topics and tabs: src/js/14-shell-icons-topics-colours.js holds the side and bottom menu (MENU), each
+- Sections, topics and tabs: src/js/14-shell-icons-topics-colours.js holds the menu, the same four on every size (NAV), each
   section's name and colours (TOP), each lesson topic's name (SUBJ) and the Lessons tabs with the topics each one
   holds (LTABS); src/js/24l-lessons-tabs.js draws those tabs. A new lesson topic also goes in scripts/check_day.py
   (LESSON_TOPICS, and NEW_TOPICS while old days lack it), in docs/DATA-SPEC.md (the tp row in section 3, and section 4) and
