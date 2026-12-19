@@ -35,7 +35,7 @@ for (const mode of ['dark', 'light']) for (const [W, H, name, touch] of SIZES) {
   const E = (f, a) => page.evaluate(f, a);
   const tag = `${name}${mode === 'light' ? '-light' : ''}`;
   const shot = async k => { await wait(500); await page.screenshot({path: path.join(OUT, `${tag}-${k}.png`)}); };
-  const elShot = async (sel, k) => { const el = await page.$(sel); if (!el) { log.push(`${tag} ${k}: no ${sel}`); return false; } await el.scrollIntoViewIfNeeded(); await wait(600); await el.screenshot({path: path.join(OUT, `${tag}-${k}.png`)}).catch(e => log.push(`${tag} ${k}: ${e.message}`)); return true; };
+  const elShot = async (sel, k) => { const el = await page.$(sel); if (!el) { log.push(`${tag} ${k}: no ${sel}`); return false; } await el.evaluate(e => e.scrollIntoView({block: 'center'})); await wait(600); await el.screenshot({path: path.join(OUT, `${tag}-${k}.png`)}).catch(e => log.push(`${tag} ${k}: ${e.message}`)); return true; };
   const go = async f => { await E(f => { const b = [...document.querySelectorAll(`[data-f="${f}"]`)].find(b => b.offsetParent); if (b) b.click(); else if (typeof setF === 'function') setF(f); }, f); await wait(900); await E(() => scrollTo(0, 0)); };
   const esc = async () => { await page.keyboard.press('Escape'); await wait(600); };
   try {

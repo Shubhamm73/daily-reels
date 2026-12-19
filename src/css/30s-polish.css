@@ -1,0 +1,18 @@
+/* Polish from the 19 Dec audit: the boxes between posts share one structure (a small tracked heading, the same padding,
+   Share and Hide), links in them read as quiet pills, and a few spacing fixes. Motion here is transform and opacity only. */
+.bxa{display:flex;gap:8px;margin-top:12px}
+.bxb{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:1px solid var(--xl);border-radius:999px;background:none;color:var(--xg);font:600 13px var(--xf);cursor:pointer}
+.bxb svg{width:16px;height:16px}
+@media (hover:hover){.bxb:hover{color:var(--xt);background:#ffffff0d}}
+.feedin .memc{padding:22px 18px 18px}
+.feedin .memc .mtg{font-family:'DR Space Grotesk',var(--xf);font-size:12px;letter-spacing:.14em;text-transform:uppercase;gap:8px}
+.feedin .memc .mtg i{letter-spacing:normal;text-transform:none}
+.mft a{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border:1px solid var(--xl);border-radius:999px;color:var(--xt);text-decoration:none;overflow-wrap:anywhere}
+.feedin .wowc .wln a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--xl);border-radius:999px;color:var(--xg);text-decoration:none}
+/* The thread: both ends centred in their boxes */
+.feedin .brc .brn{display:grid;align-content:center}
+/* photos breathe before the Wander chips; card text wraps evenly */
+.phf{margin-bottom:10px}
+.post.mkc .pl{text-wrap:pretty}
+/* one focus ring for the buttons a keyboard reaches on For you */
+.wch:focus-visible,.ffc button:focus-visible,.mkvote button:focus-visible,.showme:focus-visible,.xt:focus-visible,.bxb:focus-visible,.glw:focus-visible,.wowc:focus-visible,.brn:focus-visible,.mmp:focus-visible,.mft a:focus-visible{outline:2px solid var(--xb);outline-offset:2px}
