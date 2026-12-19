@@ -16,8 +16,23 @@ YOU NEED, item 3). Nothing else: no AI provider's account, subscription, app, pr
 publishing and the spoken briefing run on GitHub, and no AI key is used to write, check or publish the day (the
 owner's AI Studio key is used only for the spoken briefing).
 If one AI tool or account stops working, start the same line in another: nothing has to move or be set up again.
-On the owner's Mac, tools/mac-daily/setup.sh starts the git line every morning with the Antigravity CLI (agy), at
-6:30 AM or when the Mac is next opened, and only if today is not live yet.
+On the owner's Mac (from 20 Dec, Antigravity alone makes the day): an Antigravity Scheduled Task runs, every hour
+from 6 AM to 11 AM India time, this line: "Make today's edition of the Sutras app (scheduled run): clone
+https://github.com/Shubhamm73/sutras and follow DAILY-EDITION.md at the repo root exactly, from start to finish."
+SCHEDULED RUN below makes the extra hourly starts harmless and catches up when the Mac was closed at 6 AM.
+tools/mac-daily/setup.sh is a second way, with the Antigravity CLI (agy) and launchd.
+
+SCHEDULED RUN (a run started by a timer, not by a person)
+When the line that started you says "scheduled run", before STEP 1:
+1. If it is before 6 AM in India, stop. Say nothing.
+2. If data/day-TODAY.json is already on main, or inbox/daily-reels-TODAY.json (TODAY is today in India), stop. Say
+   nothing. Check with git ls-remote and a fresh clone, or
+   https://raw.githubusercontent.com/Shubhamm73/sutras/main/data/latest.json (its date).
+3. Another start may still be working: if the folder you were started in (the one you clone into) holds a file
+   .sutras-running-TODAY written less than 4 hours ago, stop. Say nothing. Otherwise write that file now with the
+   time in it, and delete it when you finish, pass or fail.
+4. Then make the day exactly as below. Nobody is watching: never ask a question; where this file says to tell the
+   person, write it to the file sutras-last-run.txt in that same folder, one line, and end.
 
 This file, DAILY-EDITION.md at the root of the repository, is the single source of truth for the daily run.
 Everything the run needs is in this repository: this file says what to do and in what
