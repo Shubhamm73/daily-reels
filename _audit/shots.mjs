@@ -71,12 +71,12 @@ for (const mode of ['dark', 'light']) for (const [W, H, name, touch] of SIZES) {
     await E(() => { const n = document.querySelector('.dp .gtn'); n && n.click(); }); await wait(1400); await shot('34-trail-step-2'); await esc(); await esc(); await esc();
     /* a lesson and a timeless card at Expert */
     for (const [k, f, pick] of [['26-lesson-expert', 'ideas', 'article.post.ar-learn'], ['27-timeless-expert', 'timeless', 'article.post'], ['28-poem-expert', 'verses', 'article.post.ar-poem'], ['29-lesson2-expert', 'science', 'article.post']]) {
-      await go(f);
+      await go('all'); await E(f => { const b = document.querySelector(`[data-ff="${f}"]`); b && b.click(); }, f); await wait(900);
       await E(s => { const a = document.querySelector(s); a && (a.querySelector('.pl,.ph1,.mkpoem') || a).click(); }, pick); await wait(1300);
       await E(() => { const b = document.querySelector('.dp .lvb button[data-lvl="x"]'); b && b.click(); }); await wait(900);
       await E(() => { const x = document.querySelector('.dp .xpl') || document.querySelector('.dp .lvt'); x && x.scrollIntoView({block: 'start'}); }); await shot(k);
       await E(() => { const w = document.querySelector('.dp .wild'); w && w.scrollIntoView({block: 'center'}); }); await wait(300); await shot(k + '-wild'); await E(() => { const b = document.querySelector('.dp .act.rd:not(.on)'); b && b.click(); }); await wait(300); await esc(); }
-    await go('all');
+    await E(() => { const b = document.querySelector('[data-ff="all"]'); b && b.click(); }); await wait(600);
     await go('you'); await shot('40-you');
     await E(() => { const b = document.querySelector('[data-yt="map"]'); b && b.click(); }); await wait(900); await shot('41-you-map');
     await E(() => { const d = document.querySelector('[data-km]'); d && d.dispatchEvent(new MouseEvent('click', {bubbles: true})); }); await wait(900); await shot('42-you-map-tapped');
