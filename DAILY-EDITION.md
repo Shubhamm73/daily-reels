@@ -369,6 +369,33 @@ Sections
   uncertain or argued, 120 to 400), terms (2 to 5) and src (1 to 3 primary sources). rl.s stays the short gist, at
   most 80% of b. Every news, markets and world story carries full: ["Publisher", "https://the exact article"], one of
   its s pages, never a home page; the app shows it as "Read the full story".
+- Expert on every post, from 20 Dec (Shubham, 19 Dec: "it works for each and every post topic"; DATA-SPEC 3.12,
+  QUALITY-RULES 4k): not only news. Every timeless card carries the full xp as a lesson does. Every poem carries rl
+  {s: what it says, plainly; x: a close reading} and xp {how: how the poem works (form, metre or rhyme, its images and
+  turns) 200 to 600, past: the tradition it writes in, or the poet and the time 120 to 450, unk (optional): readings
+  that differ 100 to 400, terms: 2 to 5 devices or words, src (optional): 1 to 3 pages on the form or tradition}.
+  Every meme carries xp {how: why it spread, what it plays on 120 to 450, past: where it comes from, who made it, when
+  and where it took off 120 to 450, src: 1 or 2 pages on its origin}. Every Wait, what? fact carries xp {how: why it
+  is true underneath, the mechanism, measurement or history 150 to 500, src: 1 or 2 primary pages}.
+- Signal over spin (Shubham, 19 Dec, his second list; DATA-SPEC 3.14 to 3.18, QUALITY-RULES 4m). Each is checked
+  whenever a card carries it; tv is needed on at least 2 news or world stories from 21 Dec, the rest only where they
+  truly apply. Never invent a figure, a date or a quote to fill one in: leave the field out instead.
+  - tv, where the facts stand, on news and world stories: {v: what the record confirms 40 to 240, c: what is
+    contested and by whom 40 to 240, q: the one open question that would settle it, 30 to 170, ending "?", s: the
+    record behind v}. It says what xp.unk does not: xp.unk then goes past it, never repeats it.
+  - pq, the document's own words, only where the story rests on a document (a ruling, a central bank statement, a
+    law, a treaty, a paper): {q: ONE sentence copied exactly from the document, 30 to 320 characters, m: what it means
+    in plain words, s: ["Document", "https://the document itself"]}. Copy it; never paraphrase, shorten, join two
+    sentences or quote a news report's version. The checker opens s and refuses the day if q is not on it word for word.
+  - xp.how on policy, economy and geopolitics stories names the trigger, the incentives at play (who gains, who pays)
+    and the second-order ripple, in that order. No new field: it is how how is written.
+  - out, on a follow-up card (one with fu): {since: the earlier story's date, w: what was being watched 30 to 170,
+    r: what actually happened 40 to 280, s: the page that shows it}.
+  - zo, the long view of a number, on a big-number news card or a markets card only where a source gives the
+    history: {l: what is measured, over which years, lo, md (optional), now, hi: ["label", "value"], s: the page with
+    those figures}. lo is below hi and now lies between them.
+  - gs, guess first, on a big-number news card or a Wait, what? fact (optional): {o: three short options, a: the right
+    one's place, 0 to 2}. On a news card the right option is the card's first figure exactly; on a fact it appears in t.
 - Photos (DATA-SPEC 3.13, QUALITY-RULES 4l): every news story from 20 Dec carries ph, a real photo, and world,
   markets, timeless cards and the six topics of 19 Dec carry one where it truly helps (never on poems, verses,
   quotes or other lessons). Only freely licensed: Wikimedia Commons, Unsplash, Pexels or NASA images, credited (by,
@@ -449,6 +476,12 @@ Write the whole day to a working file outside the repository first (for example 
 5f. Expert layer and full story (DATA-SPEC 3.12), from 20 Dec: on every news, markets, world and lessons card write xp {how, data: {cap, rows, s}, past, unk, terms, src} from pages you read today (research the mechanism, a table of context figures, the history and what is uncertain while you research the story, STEP 3), keep rl.s at most 80% of b, and on every news, markets and world story set full to the one page in s that tells the whole story.
 5g. Photos (DATA-SPEC 3.13): on every news card from 20 Dec, and on world, markets, timeless and the six topics of 19 Dec only where a photo truly shows what the card is about, write ph {u, w, h, by, lic, pg, alt}: u the photo file at 320 to 1280 pixels wide on Commons, Unsplash, Pexels or NASA images, pg its own page, by and lic as that page states them, alt 20 to 160 characters on what it shows. Never one an earlier day used.
 5h. The six topics of 19 Dec (DATA-SPEC 4.1): one lesson each of phys, chem, envs, mnat, anim and grit, every part as for any lesson, a source page, headline and real example no earlier day used.
+5i. Expert on every post (DATA-SPEC 3.12), from 20 Dec: xp on every timeless card (the full layer, as for a lesson);
+on every poem rl {s, x} and xp {how, past, terms, unk and src where you have them}; on every meme xp {how, past, src};
+on every Wait, what? fact xp {how, src}. Research these while you pick the card (STEP 3), from pages you read today.
+5j. Signal over spin (DATA-SPEC 3.14 to 3.18): tv on at least 2 news or world stories (needed from 21 Dec; write it
+today too); pq only where a document exists, copied exactly; out on a follow-up whose result is known; zo and gs only
+where a source gives the figures. Never invent one to fill a field.
 5d. Wait, what? (DATA-SPEC 3.9), from 20 Dec: wow [{t, why, s: ["Source", "https://..."], k}] with 1 or 2 facts: t 60 to 220 characters, why 40 to 240, each from its own page read today, k only when it belongs to a card of the day, and no figure a card already gives.
 6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.

@@ -450,6 +450,19 @@ Every news, markets, world and lessons card from 20 Dec carries `xp`:
 | `terms` | 2 to 5 [term up to 40, meaning 30 to 180] |
 | `src` | 1 to 3 primary sources: the agency's, court's, company's or central bank's own release, the law, the paper, the scripture's text, not a news story where the original exists |
 
+From 20 Dec every other kind of post has an expert layer too (Shubham, 19 Dec: "it works for each and every post
+topic"; check_day.py check_xp_all, XP_ALL_FROM):
+- A timeless card carries the full `xp` above, as a lesson does.
+- A poem carries `rl` {s: what it says, plainly; x: a close reading} and `xp` {how 200 to 600: how the poem works,
+  its form, metre or rhyme, images and turns; past 120 to 450: the tradition it writes in, or the poet and the time;
+  unk 100 to 400 (optional): readings that differ; terms: 2 to 5 devices or words; src 1 to 3 (optional); data
+  (optional)}. The story page shows the level switch and, at Expert, How the poem works, The tradition it writes in,
+  Other readings and Words and devices.
+- A meme (3.11) carries `xp` {how 120 to 450: why it spread, what it plays on; past 120 to 450: where it comes from,
+  who made it, when and where it took off; src: 1 or 2 pages on its origin}. A Wait, what? fact (3.9) carries `xp`
+  {how 150 to 500: why it is true underneath; src: 1 or 2 primary pages}. Both show it under "Expert", open at once
+  when the reader's level (You, Settings) is Expert.
+
 Every news, markets and world story from 20 Dec also carries `full`: ["Publisher", "https://the exact article"], one
 of the pages in its `s`, never a home or section page; the story's page shows it as "Read the full story".
 check_day.py check_levels_deep (LEVELS_FROM). src/js/24yq-depth.js with src/css/30q-depth.css; san() keeps both.
@@ -486,6 +499,44 @@ generator=search, prop=imageinfo, iiprop=url|extmetadata, iiurlwidth=960): its `
 be (the drawing stays on the story page); the story page shows it under the headline with "Photo: by · lic" linked to
 `pg`. check_day.py check_photos (PHOTO_FROM), --live opens `u` and `pg`; src/js/24yr-photos.js with
 src/css/30r-photos.css; san() keeps it.
+
+### 3.14 Where the facts stand: `tv` (news and world; checked when present, on at least 2 stories a day from 21 Dec)
+Shubham, 19 Dec: separate signal from spin. `tv` {"v": what the record confirms (40 to 240), "c": what is contested and by
+whom (40 to 240), "q": the one open question that would settle it (30 to 170, ends with "?"), "s": ["Source", "https://the
+record behind v"]}. The story's page shows it at Standard and Expert as three rows: Verified, Contested, Open question.
+`xp.unk` goes past it and shares no four-word phrase with `tv.c` or `tv.q` (each fact in one place). check_signal (SIGNAL_FROM).
+
+### 3.15 The document's own words: `pq` (news, world, markets; optional, checked when present)
+Only where a story rests on a document: a court ruling, a central bank statement, a law, a treaty, a scientific paper.
+`pq` {"q": one sentence copied exactly from it (30 to 320), "m": what it means in plain words (30 to 220), "s":
+["Document", "https://the document itself"]}. Never a news report's page, never a paraphrase or two sentences joined:
+--live opens `s` and refuses the day when `q` is not on it word for word (PDFs are not read and are taken on trust).
+On policy, economy and geopolitics stories `xp.how` names the trigger, the incentives (who gains, who pays) and the
+second-order ripple, in that order; no separate field.
+
+### 3.16 What actually happened: `out` (follow-up cards; optional, checked when present)
+On a card with `fu`: `out` {"since": "YYYY-MM-DD" of the earlier story, "w": what was being watched (30 to 170), "r": what
+actually happened (40 to 280), "s": ["Source", "https://..."]}. The story's page shows "Watched since 14 Dec" with both.
+
+### 3.17 The long view: `zo` (big-number news cards and markets cards; optional, checked when present)
+Only where a source gives the history: `zo` {"l": what is measured, over which years (8 to 60), "lo", "md" (optional),
+"now", "hi": ["label up to 28", "value up to 16"], "s": ["Source", "https://the page with these figures"]}, with lo below
+hi and now between them. The story's page draws them on one line, today marked. Never estimated.
+
+### 3.18 Guess first: `gs` (a big-number news card or a Wait, what? fact; optional)
+`gs` {"o": three different short options, "a": 0, 1 or 2}. On a news card the right option is the card's first figure
+exactly; the card hides that figure until the reader picks (no points, nothing kept but that it was answered). On a
+fact the right option appears in `t`. A steps picture (`v.k` steps) needs nothing new: its story page lets the reader
+walk it one step at a time.
+
+### 3.19 Compounding curiosity (app only, no new field)
+A lesson's or timeless idea's page lists the news, markets and world stories on the device that link to it (Seen in the
+wild), so write `links` and `go` from news to the ideas they truly show. A story that links to an idea read a week or more
+ago offers one tap back to it. Start a rabbit hole and The thread offer four-step trails along the links, with four dots
+for where you are. Your mix shows blind spots (areas read, the one rarely touched, one bridge card). Listen plays
+everything, only what you haven't read, or skips the news. On Saturdays and Sundays For you leans to timeless ideas,
+science and nature, history and series after the first two news stories (24yhn-weekend.js). You, Settings, Export to
+Markdown saves notes, highlights, the kept verse and saved trails as one file. src/js/24ys-signal.js, 24yt-curious.js.
 
 ## 4. Fields by kind
 

@@ -1889,7 +1889,7 @@ def check_live(D, fetch=None):
     for u in wow_urls(d):
         if u not in urls:
             urls.append(u)
-    for u in meme_urls(d) + photo_urls(d):
+    for u in meme_urls(d) + photo_urls(d) + [x[-1] for x in signal_urls(d)]:
         if u not in urls:
             urls.append(u)
     with ThreadPoolExecutor(12) as ex:
@@ -1920,6 +1920,15 @@ def check_live(D, fetch=None):
     for (kind, i, c), u in photo_urls(d, True):
         if res[u][0] == 'gone':
             D.bad(where(kind, i, c), f'photo {u} does not open (not found); pick a photo that is still up')
+    for kind, i, c, f, u in signal_urls(d):
+        st, html = res[u]
+        if st == 'gone':
+            D.bad(where(kind, i, c), f'{f}.s {u} does not open (page not found); give the page that exists, read today')
+        elif f == 'pq' and st == 'ok' and html and not html.lstrip().startswith('%PDF') and not u.lower().endswith('.pdf'):
+            q = _flat(c['pq'].get('q') or '').strip(' ."\'')
+            if q and q not in _flat(html):
+                D.bad(where(kind, i, c), f'pq.q is not on {u} word for word; quote one sentence exactly as the document has it (no paraphrase, '
+                                         'no joined sentences), or leave pq out')
     print(f'--live: {len(urls)} source pages; {n_ok} opened, {n_unknown} could not be read from here (blocked or slow, not '
           f'held against the day)')
 
@@ -1973,6 +1982,8 @@ def check(path, raw=None):
     check_levels_deep(D)
     check_sci(D)
     check_photos(D)
+    check_xp_all(D)
+    check_signal(D)
     return D
 
 
@@ -2052,7 +2063,7 @@ TIMELESS_FROM = '2026-12-19'
 TIMELESS_COUNT = (7, 10)
 TIMELESS_TOPICS = ('hist', 'how', 'big', 'story', 'nature', 'words')
 TL_MIN_TOPICS = 4
-TL_FIELDS = {'key', 'tp', 'sh', 't', 'hook', 'b', 'take', 'see', 's', 'go', 'ask', 'v', 'rl'}
+TL_FIELDS = {'key', 'tp', 'sh', 't', 'hook', 'b', 'take', 'see', 's', 'go', 'ask', 'v', 'rl', 'xp'}  # xp: the expert layer, required from XP_ALL_FROM
 TL_LIMITS = {'sh': (3, 16), 't': (12, 89), 'hook': (40, 109), 'b': (160, 379), 'take': (20, 150), 'ask.q': (15, 150), 'ask.a': (15, 200)}
 LIBRARY = os.path.join(ROOT, 'lib', 'timeless.json')
 KEY_RX = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -2071,6 +2082,8 @@ def timeless_card_problems(c):
     lost = sorted(set(c) - TL_FIELDS)
     if lost:
         out.append(f'fields a timeless card does not have: {", ".join(lost)} (DATA-SPEC 3.2)')
+    if 'xp' in c:
+        out += xp_problems(c)
     k = c.get('key')
     if not isinstance(k, str) or not KEY_RX.match(k) or not 3 <= len(k) <= 60:
         out.append(f'key {k!r}: lower-case words joined by hyphens, 3 to 60 characters')
@@ -2529,7 +2542,7 @@ def check_wow(D):
         if not isinstance(w, dict):
             D.bad(at, 'each wow fact is {"t", "why", "s", "k"?}')
             continue
-        extra = set(w) - {'t', 'why', 's', 'k'}
+        extra = set(w) - {'t', 'why', 's', 'k', 'xp', 'gs'}
         if extra:
             D.bad(at, f'unknown fields: {", ".join(sorted(extra))}')
         t, why, s = w.get('t'), w.get('why'), w.get('s')
@@ -2738,7 +2751,7 @@ def check_looks(D):
 MEMES_FROM = '2026-12-20'
 MEMES_N = (3, 6)
 MEME_KINDS = ('pic', 'gif', 'clip')
-MEME_FIELDS = {'key', 't', 'k', 'm', 'w', 'h', 'by', 's', 'why', 'alt'}
+MEME_FIELDS = {'key', 't', 'k', 'm', 'w', 'h', 'by', 's', 'why', 'alt', 'xp'}
 MEME_LEN = {'t': (12, 90), 'by': (2, 60), 'why': (40, 200), 'alt': (20, 160)}
 # where a meme's media may be shown from: the original host's own file address (no copies, no repost farms)
 MEME_MEDIA = {
@@ -2896,7 +2909,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM')
 
 
 def apply_rules_as_of(day):
@@ -3059,6 +3072,248 @@ def photo_problems(ph):
     if extra:
         out.append(f'ph has fields it does not use: {", ".join(sorted(extra))}')
     return out
+
+
+# ---------- the Expert layer on every kind of post (Shubham, 19 Dec: "apart from the news, for other topics or lessons
+# or anything, it's not really working that effectively ... it works for each and every post topic") ----------
+# DATA-SPEC 3.12, QUALITY-RULES 4k, DAILY-EDITION "Expert on every post". From XP_ALL_FROM every timeless card carries
+# the full expert layer (as lessons do), every poem a simple and an expert telling (rl) and an expert layer of a poem's
+# shape, every meme where it comes from and why it spread, and every Wait, what? fact why it is true underneath.
+XP_ALL_FROM = '2026-12-20'
+XP_SHAPES = {
+    # field: (low, high) characters, or a list rule; '?' marks a part that may be left out
+    'poems': {'how': (200, 600), 'past': (120, 450), 'unk?': (100, 400), 'terms': (2, 5), 'src?': (1, 3), 'data?': None},
+    'memes': {'how': (120, 450), 'past': (120, 450), 'src': (1, 2)},
+    'wow': {'how': (150, 500), 'src': (1, 2)},
+}
+XP_SHAPE_SAYS = {
+    'poems': {'how': 'how the poem works: its form, metre or rhyme, its images and turns', 'past': 'the tradition it writes in, or the poet and the time',
+              'unk': 'readings that differ', 'terms': '', 'src': ''},
+    'memes': {'how': 'why it spread: what it plays on, why people reach for it', 'past': 'where it comes from: who made it, when and where it took off'},
+    'wow': {'how': 'why it is true underneath: the mechanism, the measurement or the history'},
+}
+
+
+def xp_shape_problems(x, kind):
+    """the expert layer of a poem, a meme or a Wait, what? fact (DATA-SPEC 3.12); a list of problems"""
+    shp = XP_SHAPES[kind]
+    names = {f.rstrip('?') for f in shp}
+    if not isinstance(x, dict):
+        return [f'xp is the expert layer: {{{", ".join(sorted(names))}}} (DATA-SPEC 3.12)']
+    out = []
+    extra = sorted(set(x) - names)
+    if extra:
+        out.append(f'xp has fields a {kind[:-1] if kind != "wow" else "Wait, what? fact"} layer does not take: {", ".join(extra)}')
+    for f, rule in shp.items():
+        opt, f = f.endswith('?'), f.rstrip('?')
+        v = x.get(f)
+        if v is None and opt:
+            continue
+        says = XP_SHAPE_SAYS.get(kind, {}).get(f, '')
+        if f in ('how', 'past', 'unk'):
+            lo, hi = rule
+            if not isinstance(v, str) or not lo <= len(v.strip()) <= hi:
+                out.append(f'xp.{f} is {lo} to {hi} characters' + (f' ({says})' if says else ''))
+            elif PLACEHOLDER.search(v):
+                out.append(f'xp.{f} has a placeholder')
+        elif f == 'terms':
+            lo, hi = rule
+            if not isinstance(v, list) or not lo <= len(v) <= hi or not all(
+                    isinstance(e, list) and len(e) == 2 and isinstance(e[0], str) and 2 <= len(e[0]) <= 40
+                    and isinstance(e[1], str) and 30 <= len(e[1]) <= 180 for e in v):
+                out.append(f'xp.terms is {lo} to {hi} [term up to 40 characters, plain meaning 30 to 180]')
+        elif f == 'src':
+            lo, hi = rule
+            if not isinstance(v, list) or not lo <= len(v) <= hi or not all(
+                    isinstance(e, list) and len(e) == 2 and isinstance(e[0], str) and e[0].strip() and isinstance(e[1], str)
+                    and e[1].startswith('https://') and not CACHE_HOST.match(e[1]) for e in v):
+                out.append(f'xp.src is {lo} to {hi} sources ["Name", "https://..."], the original page itself, never a cache or archive')
+        elif f == 'data':
+            full = xp_problems({'xp': {'how': 'x' * 300, 'past': 'x' * 200, 'unk': 'x' * 200, 'terms': [['ab', 'x' * 40]] * 2,
+                                       'src': [['a', 'https://a.b']], 'data': v}})
+            out += [p for p in full if p.startswith('xp.data')]
+    return out
+
+
+def check_xp_all(D):
+    d = D.d
+    if str(d.get('date', '')) < XP_ALL_FROM:
+        return
+    for i, c in enumerate(d.get('timeless') or []):
+        if isinstance(c, dict):
+            for p in xp_problems(c):
+                D.bad(f'timeless[{i}] {c.get("key", "?")}', f'{p} (a timeless card carries the expert layer, as a lesson does)')
+    for i, c in enumerate(d.get('poems') or []):
+        if not isinstance(c, dict):
+            continue
+        w = where('poems', i, c)
+        if c.get('rl') is None:
+            D.bad(w, 'rl is missing: a poem has a simple telling (what it says, plainly) and an expert one (a close reading), {"s", "x"} (DATA-SPEC 3.3)')
+        else:
+            for f, p in level_problems('poems', c):
+                D.bad(w, f'{f}: {p}')
+        for p in xp_shape_problems(c.get('xp'), 'poems'):
+            D.bad(w, p)
+    for kind in ('memes', 'wow'):
+        for i, x in enumerate(d.get(kind) or []):
+            if isinstance(x, dict):
+                at = f'{kind}[{i}]' + (f' {x.get("key")}' if x.get('key') else '')
+                for p in xp_shape_problems(x.get('xp'), kind):
+                    D.bad(at, p)
+
+
+# ---------- signal over spin (Shubham, 19 Dec, his second list): where the facts stand, the document's own words, what
+# happened after, the long view of a number, and guess first. DATA-SPEC 3.14 to 3.18, QUALITY-RULES 4l, DAILY-EDITION
+# "Signal over spin". Each is checked whenever a card carries it; from SIGNAL_FROM a day has at least SIGNAL_TV news or
+# world stories with tv (the others stay optional: they belong only where a document, a history or a follow-up exists).
+SIGNAL_FROM = '2026-12-21'
+SIGNAL_TV = 2
+TV_LEN = {'v': (40, 240), 'c': (40, 240), 'q': (30, 170)}
+PQ_LEN = {'q': (30, 320), 'm': (30, 220)}
+OUT_LEN = {'w': (30, 170), 'r': (40, 280)}
+NEWS_HOSTS = re.compile(r'^https://(?:[^/]*\.)?(reuters|apnews|bbc|cnn|nytimes|theguardian|washingtonpost|bloomberg|ft|wsj|aljazeera|'
+                        r'cnbc|foxnews|nbcnews|cbsnews|abcnews|npr|politico|axios|thehindu|hindustantimes|indianexpress|ndtv|'
+                        r'timesofindia\.indiatimes|livemint|economictimes\.indiatimes|moneycontrol|yahoo|msn|news\.google)\.', re.I)
+
+
+def _num(v):
+    m = re.search(r'[-−]?\d[\d,]*(?:\.\d+)?', str(v or ''))
+    return float(m.group(0).replace(',', '').replace('−', '-')) if m else None
+
+
+def _pair_src(s):
+    return isinstance(s, list) and len(s) == 2 and all(isinstance(v, str) and v.strip() for v in s) and s[1].startswith('https://') \
+        and not CACHE_HOST.match(s[1])
+
+
+def signal_problems(kind, c, d):
+    out = []
+    tv = c.get('tv')
+    if tv is not None:
+        if kind not in ('news', 'world'):
+            out.append('tv (where the facts stand) is for news and world stories')
+        if not isinstance(tv, dict) or set(tv) - {'v', 'c', 'q', 's'}:
+            out.append('tv is {"v": what the record confirms, "c": what is contested and by whom, "q": the open question, "s": ["Source", "https://..."]}')
+        else:
+            for f, (lo, hi) in TV_LEN.items():
+                v = tv.get(f)
+                if not isinstance(v, str) or not lo <= len(v.strip()) <= hi:
+                    out.append(f'tv.{f} is {lo} to {hi} characters')
+            if not _pair_src(tv.get('s')):
+                out.append('tv.s is ["Source", "https://the record that confirms tv.v"]: a document, filing or official page, not a cache')
+            if isinstance(tv.get('q'), str) and not tv['q'].strip().endswith('?'):
+                out.append('tv.q is the open question, ending with "?"')
+            unk = (c.get('xp') or {}).get('unk') if isinstance(c.get('xp'), dict) else None
+            if isinstance(unk, str):
+                for f in ('c', 'q'):
+                    g = sorted(_grams(str(tv.get(f) or '')) & _grams(unk))
+                    if g:
+                        out.append(f'tv.{f} shares "{g[0]}" with xp.unk; the open question lives in one place (tv), the Expert layer goes past it')
+    pq = c.get('pq')
+    if pq is not None:
+        if not isinstance(pq, dict) or set(pq) - {'q', 'm', 's'}:
+            out.append('pq is {"q": one exact sentence from the document, "m": what it means in plain words, "s": ["Document", "https://the document itself"]}')
+        else:
+            for f, (lo, hi) in PQ_LEN.items():
+                v = pq.get(f)
+                if not isinstance(v, str) or not lo <= len(v.strip()) <= hi:
+                    out.append(f'pq.{f} is {lo} to {hi} characters')
+            if not _pair_src(pq.get('s')):
+                out.append('pq.s is ["Document", "https://the ruling, statement, law, treaty or paper itself"]')
+            elif NEWS_HOSTS.match(pq['s'][1]):
+                out.append('pq.s links a news report; quote the document itself (the court, bank, agency, treaty or journal page), or leave pq out')
+            if isinstance(pq.get('q'), str) and isinstance(pq.get('m'), str) and pq['q'].strip().lower() == pq['m'].strip().lower():
+                out.append('pq.m repeats pq.q; say in plain words what the sentence means')
+    o = c.get('out')
+    if o is not None:
+        if not isinstance(o, dict) or set(o) - {'since', 'w', 'r', 's'}:
+            out.append('out is {"since": "YYYY-MM-DD", "w": what was being watched, "r": what actually happened, "s": ["Source", "https://..."]}')
+        else:
+            sn = str(o.get('since') or '')
+            if not re.fullmatch(r'\d{4}-\d\d-\d\d', sn) or sn >= str(d.get('date', '')):
+                out.append('out.since is the date (YYYY-MM-DD) of the earlier story, before this day')
+            if not c.get('fu'):
+                out.append('out goes on a follow-up card (one with fu), which names the story it follows')
+            for f, (lo, hi) in OUT_LEN.items():
+                v = o.get(f)
+                if not isinstance(v, str) or not lo <= len(v.strip()) <= hi:
+                    out.append(f'out.{f} is {lo} to {hi} characters')
+            if not _pair_src(o.get('s')):
+                out.append('out.s is ["Source", "https://the page that shows what happened"]')
+    zo = c.get('zo')
+    if zo is not None:
+        if kind not in ('news', 'markets', 'world'):
+            out.append('zo (the long view) is for news, world and markets cards')
+        if not isinstance(zo, dict) or set(zo) - {'l', 'lo', 'md', 'now', 'hi', 's'}:
+            out.append('zo is {"l": what is measured, "lo", "md", "now", "hi": ["label", "value"], "s": ["Source", "https://..."]}')
+        else:
+            if not isinstance(zo.get('l'), str) or not 8 <= len(zo['l'].strip()) <= 60:
+                out.append('zo.l is 8 to 60 characters: what is measured, over which years')
+            vals = {}
+            for f in ('lo', 'md', 'now', 'hi'):
+                e = zo.get(f)
+                if f == 'md' and e is None:
+                    continue
+                if not (isinstance(e, list) and len(e) == 2 and all(isinstance(v, str) and v.strip() for v in e) and len(e[0]) <= 28 and len(e[1]) <= 16):
+                    out.append(f'zo.{f} is ["label up to 28 characters", "value up to 16"]')
+                elif _num(e[1]) is None:
+                    out.append(f'zo.{f} value {e[1]!r} has no figure')
+                else:
+                    vals[f] = _num(e[1])
+            if all(k in vals for k in ('lo', 'now', 'hi')):
+                if not vals['lo'] <= vals['now'] <= vals['hi'] or vals['lo'] >= vals['hi']:
+                    out.append('zo: low must be below high, with today between them (or equal to one, when today is the record)')
+                if 'md' in vals and not vals['lo'] <= vals['md'] <= vals['hi']:
+                    out.append('zo.md lies between low and high')
+            if not _pair_src(zo.get('s')):
+                out.append('zo.s is ["Source", "https://the page with these historical figures"]; never estimate them')
+    g = c.get('gs')
+    if g is not None:
+        fv = ((c.get('facts') or [[None, None]])[0] or [None, None])[1] if c.get('facts') else None
+        if not isinstance(g, dict) or set(g) - {'o', 'a'} or not isinstance(g.get('o'), list) or len(g['o']) != 3 \
+                or not all(isinstance(v, str) and 1 <= len(v.strip()) <= 16 for v in g['o']) or g.get('a') not in (0, 1, 2) \
+                or len({v.strip() for v in g['o']}) != 3:
+            out.append('gs is {"o": three different short options, "a": 0, 1 or 2, the right one}')
+        elif kind != 'wow' and str(g['o'][g['a']]).strip() != str(fv or '').strip():
+            out.append(f'gs: the right option must be the card\'s first figure exactly ({fv!r}), the number Guess first hides')
+        elif kind == 'wow' and str(g['o'][g['a']]).strip() not in str(c.get('t') or ''):
+            out.append('gs: the right option must appear in the fact t exactly')
+    return out
+
+
+def check_signal(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    for kind, i, c in cards(d):
+        for p in signal_problems(kind, c, d):
+            D.bad(where(kind, i, c), p)
+    for i, w in enumerate(d.get('wow') or []):
+        if isinstance(w, dict) and w.get('gs') is not None:
+            for p in signal_problems('wow', w, d):
+                D.bad(f'wow[{i}]', p)
+    if ds >= SIGNAL_FROM:
+        n = sum(1 for kind, _, c in cards(d) if kind in ('news', 'world') and isinstance(c.get('tv'), dict))
+        if n < SIGNAL_TV:
+            D.bad('day', f'{n} news or world stories carry tv; at least {SIGNAL_TV} show where the facts stand (DATA-SPEC 3.14)')
+
+
+def signal_urls(d):
+    out = []
+    for kind, i, c in cards(d):
+        for f in ('tv', 'pq', 'out', 'zo'):
+            x = c.get(f)
+            s = x.get('s') if isinstance(x, dict) else None
+            if _pair_src(s):
+                out.append((kind, i, c, f, s[1]))
+    return out
+
+
+def _flat(t):
+    t = re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>|<[^>]+>', ' ', t or '')
+    t = t.replace('&nbsp;', ' ').replace('&#8217;', "'").replace('&rsquo;', "'").replace('&#8220;', '"').replace('&#8221;', '"') \
+        .replace('&ldquo;', '"').replace('&rdquo;', '"').replace('&amp;', '&').replace('&quot;', '"').replace('&#39;', "'")
+    t = t.replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"').replace('–', '-').replace('—', '-')
+    return re.sub(r'\s+', ' ', t).strip().lower()
 
 
 def check_photos(D):

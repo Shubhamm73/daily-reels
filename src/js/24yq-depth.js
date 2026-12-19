@@ -9,12 +9,13 @@
 const okU=u=>typeof u=='string'&&/^https:\/\/[^\s"<>]+$/.test(u);
 function xpB(p){const x=p.xp;if(!x)return '';const d=x.data||{},rows=(d.rows||[]).filter(r=>Array.isArray(r)&&r.length==2);
   const sec=(h,b)=>b?`<section class="xps"><h5>${h}</h5>${b}</section>`:'';
+  const P=p._k=='poems'||p.tp=='poem',T=P?['How the poem works','The tradition it writes in','Other readings','Words and devices']:['How it works underneath','What came before','What is uncertain','Key terms'];
   return `<div class="xpl" aria-label="Expert layer"><div class="xpt">${ic('chart')}<span>Expert layer</span></div>`
-   +sec('How it works underneath',x.how?`<p>${hl(x.how)}</p>`:'')
+   +sec(T[0],x.how?`<p>${hl(x.how)}</p>`:'')
    +sec('The numbers',rows.length?`<table class="xpd">${d.cap?`<caption>${esc(d.cap)}</caption>`:''}<tbody>${rows.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>${d.s&&okU(d.s[1])?`<p class="xpsrc">Source: <a href="${esc(d.s[1])}" target="_blank" rel="noopener noreferrer">${esc(d.s[0])}</a></p>`:''}`:'')
-   +sec('What came before',x.past?`<p>${hl(x.past)}</p>`:'')
-   +sec('What is uncertain',x.unk?`<p>${hl(x.unk)}</p>`:'')
-   +sec('Key terms',(x.terms||[]).length?`<dl class="xpk">${x.terms.map(t=>`<dt>${esc(t[0])}</dt><dd>${esc(t[1])}</dd>`).join('')}</dl>`:'')
+   +sec(T[1],x.past?`<p>${hl(x.past)}</p>`:'')
+   +sec(T[2],x.unk?`<p>${hl(x.unk)}</p>`:'')
+   +sec(T[3],(x.terms||[]).length?`<dl class="xpk">${x.terms.map(t=>`<dt>${esc(t[0])}</dt><dd>${esc(t[1])}</dd>`).join('')}</dl>`:'')
    +sec('Primary sources',(x.src||[]).filter(s=>s&&okU(s[1])).length?`<ul class="xpr">${x.src.filter(s=>s&&okU(s[1])).map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a></li>`).join('')}</ul>`:'')
    +`</div>`}
 function lvxB(p){const l=lvOf(p);
