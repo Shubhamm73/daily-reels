@@ -68,6 +68,11 @@ Where things live
   app shortcuts (manifest.webmanifest, ?go=): src/js/24yk-upgrades.js.
 - For you drawn card by card as mockup-flow/ draws it (the hook first, never the headline; question, number, verse,
   quote, board and Both sides cards; the one-row top): src/js/24ym-mockup.js with src/css/30m-mockup.css (DATA-SPEC 3.4).
+- Expert on every post (DATA-SPEC 3.12, from 20 Dec): timeless cards, poems (rl and a poem's xp), memes and Wait, what?
+  facts carry xp; check_day.py check_xp_all (XP_ALL_FROM). Signal over spin (DATA-SPEC 3.14 to 3.18): tv, pq, out, zo and
+  gs, drawn by src/js/24ys-signal.js with src/css/30t-signal.css, checked by check_signal (SIGNAL_FROM) and, for pq's exact
+  words, check_live. Compounding curiosity (3.19, app only): src/js/24yt-curious.js (Seen in the wild, recall, four-step
+  trails, blind spots, Listen's what to play, Export to Markdown) and 24yhn-weekend.js.
 - Polish from the 19 Dec audit (DATA-SPEC 3.4): verse words and their key terms (vGloss in src/js/24yi-home.js), Share
   and Hide on the boxes between posts (dr_hidbx), the big number's count-up (src/js/24yo-polish.js), the map's two-tap
   dots (24yb), Explore's groups (24w), and src/css/30s-polish.css. For you's cards use the class `mkc`; `mk` is the
@@ -106,7 +111,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM, XP_ALL_FROM, SIGNAL_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never

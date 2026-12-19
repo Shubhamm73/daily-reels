@@ -206,6 +206,25 @@ its sources, or one that is a home or section page. What it cannot judge: whethe
 and every figure matches its page; the writer checks each against the page, and the morning review scores it under
 depth.
 
+## 4k2. Expert on every post, not only news (from 20 Dec) **[checked]**
+
+Shubham, 19 Dec: "apart from the news, for other topics or lessons or anything, it's not really working that effectively.
+Make sure going forward ... it works for each and every post topic." From 20 Dec the checker also refuses a day where a
+timeless card has no full `xp`, a poem has no `rl` or no `xp` of a poem's shape (how the poem works, its tradition,
+devices), a meme has no `xp` (why it spread, where it comes from, a page on its origin) or a Wait, what? fact has no `xp`
+(why it is true underneath, a primary page) (DATA-SPEC 3.12). What it cannot judge: whether a poem's reading is apt or a
+meme's origin true; the writer checks each against the page.
+
+## 4m. Signal over spin: where the facts stand, the document's own words, the long view (checked when present) **[checked]**
+
+Shubham, 19 Dec (his second list): separate what is confirmed from what is argued, quote documents not reports, and
+show whether a number is news or noise. The checker refuses `tv` (DATA-SPEC 3.14) outside its shape, an open question
+that is not a question, or one that repeats `xp.unk`; from 21 Dec fewer than 2 news or world stories with `tv`. It
+refuses `pq` (3.15) linked to a news site rather than the document, and with --live a `pq.q` that is not on the
+document's page word for word (a paraphrase is a fabricated quote). It refuses `out` (3.16) off a follow-up or dated
+after the day, `zo` (3.17) whose low, today and high are out of order or without a source, and `gs` (3.18) whose right
+option is not the card's own figure. Never invent a figure, a date or a quote to fill a field: leave it out.
+
 ## 4l. Real photos where they add something (news from 20 Dec) **[checked]**
 
 Shubham, 19 Dec: a proper, high-quality photo every day on news, and on other topics only where it makes sense, never
