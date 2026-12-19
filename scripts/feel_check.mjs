@@ -114,10 +114,14 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   await run('wander', async () => {
     await E(() => { const c = document.querySelector('.feedin .wch'); if (c) { c.scrollIntoView({block: 'center'}); } }); await wait(500);
     const has = await E(() => !!document.querySelector('.feedin .wch')); if (!has) { problems.push(`${name}: no Wander chips under the cards`); return; }
-    await E(() => document.querySelector('.feedin .wch').click()); await wait(1200);
-    if (!(await E(() => document.querySelector('.dp').classList.contains('open')))) { problems.push(`${name}: a Wander chip did not open its idea`); return; }
-    /* Wander on fills in just after the story opens (24w wanSec), out of sight at its end; wait for it, and say how long it took */
-    { const t0 = Date.now(); const ok = await page.waitForSelector('.dp .wlk', {timeout: 6000}).then(() => true, () => false); console.log(`NOTE ${name} wander: Wander on ${ok ? `filled in ${Date.now() - t0} ms after the story was up` : 'did not fill in within 6 s'}`); }
+    /* the first chips' ideas in turn, until one whose story has its own Wander on (an idea can have none to offer) */
+    for (let c = 0; c < 3; c++) {
+      await E(c => { const w = document.querySelectorAll('.feedin .wch')[c]; if (w) { w.scrollIntoView({block: 'center'}); w.click(); } }, c); await wait(1200);
+      if (!(await E(() => document.querySelector('.dp').classList.contains('open')))) { problems.push(`${name}: a Wander chip did not open its idea`); return; }
+      /* Wander on fills in just after the story opens (24w wanSec), out of sight at its end; wait for it, and say how long it took */
+      const t0 = Date.now(); const ok = await page.waitForSelector('.dp .wlk', {timeout: 6000}).then(() => true, () => false); console.log(`NOTE ${name} wander: Wander on ${ok ? `filled in ${Date.now() - t0} ms after the story was up` : 'did not fill in within 6 s'}`);
+      if (ok) break; if (c < 2) { await E(() => history.back()); await wait(900); }
+    }
     await E(() => { const w = document.querySelector('.dp .wlk'); if (w) w.scrollIntoView({block: 'center'}); }); await wait(600); await shot('12a-wander-on');
     const id0 = await E(() => document.querySelector('.dp').dataset.id);
     await E(() => { const w = document.querySelector('.dp .wlk'); w && w.click(); }); await wait(1300); await shot('12b-wander-trail');
