@@ -24,7 +24,16 @@
      "Lloyd's of London (Wikipedia)",
      "https://en.wikipedia.org/wiki/Lloyd%27s_of_London"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Merchants gather for news",
+     "Each signs for a share",
+     "A loss is split many ways",
+     "No one signer is ruined"
+    ]
+   }
   },
   {
    "key": "brahmagupta-rules-for-zero",
@@ -48,7 +57,32 @@
      "0 (Wikipedia)",
      "https://en.wikipedia.org/wiki/0"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "PLUS ZERO",
+      "v": "Same",
+      "s": "number stays unchanged"
+     },
+     {
+      "l": "MINUS SELF",
+      "v": "Zero",
+      "s": "a number less itself"
+     },
+     {
+      "l": "TIMES ZERO",
+      "v": "Zero",
+      "s": "always gives zero"
+     },
+     {
+      "l": "DIVIDE",
+      "v": "Slip",
+      "s": "he said it gives zero"
+     }
+    ]
+   }
   },
   {
    "key": "panini-ashtadhyayi",
@@ -72,7 +106,16 @@
      "Aṣṭādhyāyī (Wikipedia)",
      "https://en.wikipedia.org/wiki/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Start with roots, endings",
+     "One rule points to another",
+     "Markers switch rules on",
+     "A correct word results"
+    ]
+   }
   },
   {
    "key": "gutenberg-movable-type",
@@ -96,7 +139,32 @@
      "Johannes Gutenberg (Wikipedia)",
      "https://en.wikipedia.org/wiki/Johannes_Gutenberg"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "TYPE",
+      "v": "Metal",
+      "s": "reusable letters"
+     },
+     {
+      "l": "INK",
+      "v": "Oil",
+      "s": "sticks to metal"
+     },
+     {
+      "l": "PRESS",
+      "v": "Screw",
+      "s": "presses each page"
+     },
+     {
+      "l": "RESULT",
+      "v": "Copies",
+      "s": "hundreds of each page"
+     }
+    ]
+   }
   },
   {
    "key": "railway-time",
@@ -120,7 +188,32 @@
      "Standard time (Wikipedia)",
      "https://en.wikipedia.org/wiki/Standard_time"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "BEFORE",
+      "v": "Local",
+      "s": "clocks set by the sun"
+     },
+     {
+      "l": "PROBLEM",
+      "v": "Muddle",
+      "s": "timetables a mess"
+     },
+     {
+      "l": "BRITAIN",
+      "v": "Railway",
+      "s": "time set by Greenwich"
+     },
+     {
+      "l": "LATER",
+      "v": "Zones",
+      "s": "standard time in law"
+     }
+    ]
+   }
   },
   {
    "key": "hindu-arabic-numerals",
@@ -144,7 +237,16 @@
      "Liber Abaci (Wikipedia)",
      "https://en.wikipedia.org/wiki/Liber_Abaci"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "India: place value, zero",
+     "Baghdad scholars spread it",
+     "Europe via Fibonacci",
+     "Sums get far quicker"
+    ]
+   }
   },
   {
    "key": "penny-black-stamp",
@@ -168,7 +270,32 @@
      "Rowland Hill (Wikipedia)",
      "https://en.wikipedia.org/wiki/Rowland_Hill"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "OLD PAYER",
+      "v": "Receiver",
+      "s": "paid when it arrived"
+     },
+     {
+      "l": "OLD PRICE",
+      "v": "Varied",
+      "s": "rose with distance"
+     },
+     {
+      "l": "NEW PAYER",
+      "v": "Sender",
+      "s": "pays in advance"
+     },
+     {
+      "l": "NEW PRICE",
+      "v": "Penny",
+      "s": "same to anywhere"
+     }
+    ]
+   }
   },
   {
    "key": "qwerty-layout",
@@ -188,7 +315,16 @@
      "QWERTY (Wikipedia)",
      "https://en.wikipedia.org/wiki/QWERTY"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Layout set on a typewriter",
+     "Reason for order disputed",
+     "Typists learn it",
+     "Switching costs grow"
+    ]
+   }
   },
   {
    "key": "gregorian-calendar-switch",
@@ -212,6 +348,15 @@
    "ask": {
     "q": "Is the year 1900 a leap year?",
     "a": "No. A century year must divide by 400, so 2000 was a leap year and 1900 was not."
+   },
+   "v": {
+    "k": "steps",
+    "items": [
+     "Year runs minutes too long",
+     "Easter drifts over centuries",
+     "Ten days dropped at once",
+     "New leap year rule"
+    ]
    }
   },
   {
@@ -236,7 +381,16 @@
      "Mohenjo-daro (Wikipedia)",
      "https://en.wikipedia.org/wiki/Mohenjo-daro"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Bathing area in a house",
+     "Linked to a street drain",
+     "Covered with fired brick",
+     "Openings to clear blocks"
+    ]
+   }
   },
   {
    "key": "library-of-alexandria-decline",
@@ -256,7 +410,32 @@
      "Library of Alexandria (Wikipedia)",
      "https://en.wikipedia.org/wiki/Library_of_Alexandria"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "MYTH",
+      "v": "Fire",
+      "s": "one great night"
+     },
+     {
+      "l": "CAESAR",
+      "v": "Damage?",
+      "s": "may have hit part of it"
+     },
+     {
+      "l": "FUNDING",
+      "v": "Lost",
+      "s": "support dried up"
+     },
+     {
+      "l": "SCHOLARS",
+      "v": "Purged",
+      "s": "forced out over years"
+     }
+    ]
+   }
   },
   {
    "key": "edicts-of-ashoka",
@@ -280,7 +459,16 @@
      "Ashoka (Wikipedia)",
      "https://en.wikipedia.org/wiki/Ashoka"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "War at Kalinga",
+     "Ashoka turns to Buddhism",
+     "Edicts cut on rocks, pillars",
+     "Anyone passing can read"
+    ]
+   }
   },
   {
    "key": "double-entry-bookkeeping",
@@ -304,7 +492,32 @@
      "Luca Pacioli (Wikipedia)",
      "https://en.wikipedia.org/wiki/Luca_Pacioli"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "ENTRY",
+      "v": "Debit",
+      "s": "in one account"
+     },
+     {
+      "l": "MIRROR",
+      "v": "Credit",
+      "s": "in another account"
+     },
+     {
+      "l": "BALANCED",
+      "v": "Match",
+      "s": "books agree"
+     },
+     {
+      "l": "UNBALANCED",
+      "v": "Error",
+      "s": "a mistake to find"
+     }
+    ]
+   }
   },
   {
    "key": "great-stink-sewers",
@@ -328,7 +541,16 @@
      "Joseph Bazalgette (Wikipedia)",
      "https://en.wikipedia.org/wiki/Joseph_Bazalgette"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Waste flows into the Thames",
+     "The smell reaches Parliament",
+     "Sewers approved in weeks",
+     "Helps end cholera"
+    ]
+   }
   },
   {
    "key": "hundi-paper-promises",
@@ -348,7 +570,16 @@
      "Hundi (Wikipedia)",
      "https://en.wikipedia.org/wiki/Hundi"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Merchant pays in one city",
+     "Hundi note sent to a partner",
+     "Partner far away pays out",
+     "Trust keeps it honest"
+    ]
+   }
   },
   {
    "key": "magna-carta-limits",
@@ -368,7 +599,32 @@
      "Magna Carta (Wikipedia)",
      "https://en.wikipedia.org/wiki/Magna_Carta"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "BARONS",
+      "v": "Rebel",
+      "s": "forced the king to agree"
+     },
+     {
+      "l": "PROMISE",
+      "v": "Peers",
+      "s": "judged by peers or law"
+     },
+     {
+      "l": "POPE",
+      "v": "Annulled",
+      "s": "within months"
+     },
+     {
+      "l": "LATER",
+      "v": "Symbol",
+      "s": "of limits on power"
+     }
+    ]
+   }
   },
   {
    "key": "rosetta-stone-key",
@@ -392,7 +648,16 @@
      "Jean-François Champollion (Wikipedia)",
      "https://en.wikipedia.org/wiki/Jean-Fran%C3%A7ois_Champollion"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "One decree, three scripts",
+     "Greek can still be read",
+     "Compare the matching texts",
+     "Signs for sounds and ideas"
+    ]
+   }
   },
   {
    "key": "nalanda-university",
@@ -416,7 +681,32 @@
      "Xuanzang (Wikipedia)",
      "https://en.wikipedia.org/wiki/Xuanzang"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "PLACE",
+      "v": "Bihar",
+      "s": "near today’s Rajgir"
+     },
+     {
+      "l": "DREW",
+      "v": "Scholars",
+      "s": "from China, Korea, Tibet"
+     },
+     {
+      "l": "VISITOR",
+      "v": "Xuanzang",
+      "s": "Chinese monk, studied"
+     },
+     {
+      "l": "TODAY",
+      "v": "Ruins",
+      "s": "a World Heritage Site"
+     }
+    ]
+   }
   },
   {
    "key": "jiaozi-paper-money",
@@ -436,7 +726,16 @@
      "Jiaozi (currency) (Wikipedia)",
      "https://en.wikipedia.org/wiki/Jiaozi_(currency)"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Iron coins are heavy",
+     "Merchants issue paper notes",
+     "State takes over printing",
+     "Too many notes, inflation"
+    ]
+   }
   },
   {
    "key": "bretton-woods-system",
@@ -456,7 +755,32 @@
      "Bretton Woods system (Wikipedia)",
      "https://en.wikipedia.org/wiki/Bretton_Woods_system"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "CURRENCIES",
+      "v": "Pegged",
+      "s": "fixed to the US dollar"
+     },
+     {
+      "l": "DOLLAR",
+      "v": "Gold",
+      "s": "swappable for gold"
+     },
+     {
+      "l": "NEW BODIES",
+      "v": "IMF",
+      "s": "and the World Bank"
+     },
+     {
+      "l": "LINK ENDS",
+      "v": "Broken",
+      "s": "US stops gold swaps"
+     }
+    ]
+   }
   },
   {
    "key": "green-revolution-india",
@@ -480,7 +804,32 @@
      "M. S. Swaminathan (Wikipedia)",
      "https://en.wikipedia.org/wiki/M._S._Swaminathan"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "SEEDS",
+      "v": "Wheat",
+      "s": "high-yield varieties"
+     },
+     {
+      "l": "INPUTS",
+      "v": "Water",
+      "s": "plus fertiliser"
+     },
+     {
+      "l": "GAIN",
+      "v": "Harvests",
+      "s": "famine fears end"
+     },
+     {
+      "l": "LATER COST",
+      "v": "Soil",
+      "s": "tired soil, less water"
+     }
+    ]
+   }
   },
   {
    "key": "war-risk-insurance",
@@ -504,7 +853,16 @@
      "War risk insurance (Wikipedia)",
      "https://en.wikipedia.org/wiki/War_risk_insurance"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Normal cover excludes war",
+     "Extra cover bought per trip",
+     "More attacks, higher rate",
+     "Some owners reroute"
+    ]
+   }
   },
   {
    "key": "why-sky-is-blue",
@@ -532,6 +890,31 @@
    "ask": {
     "q": "If blue light scatters most, why isn’t the sky violet?",
     "a": "Sunlight has less violet, some is absorbed high up, and our eyes are less sensitive to it."
+   },
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "SUNLIGHT",
+      "v": "White",
+      "s": "holds every colour"
+     },
+     {
+      "l": "BLUE",
+      "v": "Scatters",
+      "s": "bounced all around"
+     },
+     {
+      "l": "NOON",
+      "v": "Blue",
+      "s": "blue from all directions"
+     },
+     {
+      "l": "SUNSET",
+      "v": "Red",
+      "s": "long path strips blue"
+     }
+    ]
    }
   },
   {
@@ -556,7 +939,16 @@
      "Error analysis for the Global Positioning System (Wikipedia)",
      "https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Each satellite sends time",
+     "Phone times each arrival",
+     "Delay gives a distance",
+     "Four distances fix a spot"
+    ]
+   }
   },
   {
    "key": "how-vaccines-train",
@@ -580,7 +972,16 @@
      "Immunological memory (Wikipedia)",
      "https://en.wikipedia.org/wiki/Immunological_memory"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Harmless piece of a germ",
+     "Body makes antibodies",
+     "Memory cells are kept",
+     "Real germ meets fast reply"
+    ]
+   }
   },
   {
    "key": "noise-cancelling",
@@ -604,7 +1005,32 @@
      "Wave interference (Wikipedia)",
      "https://en.wikipedia.org/wiki/Wave_interference"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "NOISE",
+      "v": "Hum",
+      "s": "steady engine sound"
+     },
+     {
+      "l": "MIC",
+      "v": "Listens",
+      "s": "picks up the noise"
+     },
+     {
+      "l": "ANTI-WAVE",
+      "v": "Flipped",
+      "s": "same wave, upside down"
+     },
+     {
+      "l": "RESULT",
+      "v": "Quiet",
+      "s": "peaks meet troughs"
+     }
+    ]
+   }
   },
   {
    "key": "how-fridges-cool",
@@ -628,7 +1054,16 @@
      "Vapor-compression refrigeration (Wikipedia)",
      "https://en.wikipedia.org/wiki/Vapor-compression_refrigeration"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Liquid evaporates, takes heat",
+     "Compressor makes gas hot",
+     "Back coils release heat"
+    ],
+    "cycle": true
+   }
   },
   {
    "key": "capacitive-touchscreen",
@@ -656,6 +1091,31 @@
    "ask": {
     "q": "Why does a phone screen ignore a thick woollen glove?",
     "a": "Wool doesn’t conduct, so the finger’s charge never reaches the screen’s grid."
+   },
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "GRID",
+      "v": "Field",
+      "s": "see-through conductors"
+     },
+     {
+      "l": "FINGER",
+      "v": "Conducts",
+      "s": "changes nearby charge"
+     },
+     {
+      "l": "GLOVE",
+      "v": "Ignored",
+      "s": "wool doesn’t conduct"
+     },
+     {
+      "l": "PHONE",
+      "v": "Locates",
+      "s": "measures changes often"
+     }
+    ]
    }
   },
   {
@@ -680,7 +1140,16 @@
      "National Payments Corporation of India (Wikipedia)",
      "https://en.wikipedia.org/wiki/National_Payments_Corporation_of_India"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "App sends a request",
+     "NPCI routes to both banks",
+     "You enter your PIN",
+     "Debit and credit at once"
+    ]
+   }
   },
   {
    "key": "index-funds",
@@ -704,7 +1173,32 @@
      "John C. Bogle (Wikipedia)",
      "https://en.wikipedia.org/wiki/John_C._Bogle"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "HOLDS",
+      "v": "All",
+      "s": "every firm in the index"
+     },
+     {
+      "l": "PICKING",
+      "v": "None",
+      "s": "no stock choosing"
+     },
+     {
+      "l": "FEES",
+      "v": "Low",
+      "s": "kept very low"
+     },
+     {
+      "l": "LONG RUN",
+      "v": "Ahead",
+      "s": "most pickers trail it"
+     }
+    ]
+   }
   },
   {
    "key": "how-lifts-balance",
@@ -728,7 +1222,16 @@
      "Counterweight (Wikipedia)",
      "https://en.wikipedia.org/wiki/Counterweight"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Car hangs from cables",
+     "Cables run over a pulley",
+     "Counterweight on far side",
+     "Motor lifts only the gap"
+    ]
+   }
   },
   {
    "key": "rule-of-72",
@@ -756,6 +1259,15 @@
    "ask": {
     "q": "Roughly how long does money take to double at 12 percent a year?",
     "a": "About six years, because 72 divided by 12 is 6."
+   },
+   "v": {
+    "k": "steps",
+    "items": [
+     "Note the yearly rate",
+     "Divide seventy-two by it",
+     "Answer: years to double",
+     "Small rate gap, big time gap"
+    ]
    }
   },
   {
@@ -776,7 +1288,17 @@
      "Domain Name System (Wikipedia)",
      "https://en.wikipedia.org/wiki/Domain_Name_System"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Device asks resolver",
+     "Resolver asks root",
+     "Top-level server next",
+     "Site server answers",
+     "Answer cached a while"
+    ]
+   }
   },
   {
    "key": "salt-on-ice",
@@ -804,6 +1326,15 @@
    "ask": {
     "q": "Why does salted ice in an ice cream maker get colder than plain ice?",
     "a": "Melting takes heat, and salt makes the ice melt below zero, pulling heat from the cream."
+   },
+   "v": {
+    "k": "steps",
+    "items": [
+     "Thin water film on ice",
+     "Salt dissolves in it",
+     "Freezing point drops",
+     "Ice melts below zero"
+    ]
    }
   },
   {
@@ -828,7 +1359,16 @@
      "Dielectric heating (Wikipedia)",
      "https://en.wikipedia.org/wiki/Dielectric_heating"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Magnetron fills the box",
+     "Field flips direction fast",
+     "Water molecules turn",
+     "Jostling becomes heat"
+    ]
+   }
   },
   {
    "key": "how-cpi-works",
@@ -852,7 +1392,16 @@
      "Inflation (Wikipedia)",
      "https://en.wikipedia.org/wiki/Inflation"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Choose a weighted basket",
+     "Reprice it monthly",
+     "Compare its total cost",
+     "Change is the inflation rate"
+    ]
+   }
   },
   {
    "key": "expansion-joints",
@@ -876,7 +1425,32 @@
      "Thermal expansion (Wikipedia)",
      "https://en.wikipedia.org/wiki/Thermal_expansion"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "HOT",
+      "v": "Longer",
+      "s": "Steel and concrete grow"
+     },
+     {
+      "l": "COLD",
+      "v": "Shorter",
+      "s": "Materials shrink back"
+     },
+     {
+      "l": "WITH GAPS",
+      "v": "Moves",
+      "s": "Joint gives it room"
+     },
+     {
+      "l": "NO GAPS",
+      "v": "Buckles",
+      "s": "Jams and cracks"
+     }
+    ]
+   }
   },
   {
    "key": "qr-codes",
@@ -900,7 +1474,32 @@
      "Reed–Solomon error correction (Wikipedia)",
      "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "SQUARES",
+      "v": "Data",
+      "s": "Message in the squares"
+     },
+     {
+      "l": "EXTRA DATA",
+      "v": "Repair",
+      "s": "Error correction"
+     },
+     {
+      "l": "CORNERS",
+      "v": "Compass",
+      "s": "Show which way is up"
+     },
+     {
+      "l": "DAMAGE",
+      "v": "Survives",
+      "s": "Torn part rebuilt"
+     }
+    ]
+   }
   },
   {
    "key": "carbon-dating",
@@ -928,6 +1527,15 @@
    "ask": {
     "q": "Why can’t carbon dating date a dinosaur bone?",
     "a": "After about fifty thousand years too little carbon-14 remains to measure."
+   },
+   "v": {
+    "k": "steps",
+    "items": [
+     "Life adds radioactive carbon",
+     "Death stops the intake",
+     "It decays at a steady pace",
+     "What's left shows the age"
+    ]
    }
   },
   {
@@ -948,7 +1556,16 @@
      "Lithium-ion battery (Wikipedia)",
      "https://en.wikipedia.org/wiki/Lithium-ion_battery"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Charge: ions to graphite",
+     "Use: ions flow back",
+     "Side reactions trap a few",
+     "Capacity slowly fades"
+    ]
+   }
   },
   {
    "key": "phantom-traffic-jams",
@@ -972,7 +1589,16 @@
      "Traffic congestion (Wikipedia)",
      "https://en.wikipedia.org/wiki/Traffic_congestion"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "One driver brakes lightly",
+     "Next brakes a bit harder",
+     "Slowdown grows backwards",
+     "Jam with no crash"
+    ]
+   }
   },
   {
    "key": "paradox-of-value",
@@ -1000,6 +1626,31 @@
    "ask": {
     "q": "Why would a lost traveller in a desert trade a diamond for a bottle of water?",
     "a": "There, water is scarce, so one more bottle is worth far more than a diamond."
+   },
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "WATER",
+      "v": "Cheap",
+      "s": "Plentiful and vital"
+     },
+     {
+      "l": "DIAMONDS",
+      "v": "Dear",
+      "s": "Scarce, barely useful"
+     },
+     {
+      "l": "PRICE TRACKS",
+      "v": "Margin",
+      "s": "Value of one more unit"
+     },
+     {
+      "l": "IN A DESERT",
+      "v": "Flips",
+      "s": "Water beats diamonds"
+     }
+    ]
    }
   },
   {
@@ -1024,7 +1675,32 @@
      "Tragedy of the commons (Wikipedia)",
      "https://en.wikipedia.org/wiki/Tragedy_of_the_commons"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "HARDIN",
+      "v": "Overuse",
+      "s": "Shared means used up"
+     },
+     {
+      "l": "OSTROM",
+      "v": "Lasting",
+      "s": "Studied real commons"
+     },
+     {
+      "l": "KEY",
+      "v": "Rules",
+      "s": "Set by locals"
+     },
+     {
+      "l": "EXAMPLES",
+      "v": "Fishery",
+      "s": "Forests, water"
+     }
+    ]
+   }
   },
   {
    "key": "goodharts-law",
@@ -1044,7 +1720,16 @@
      "Goodhart's law (Wikipedia)",
      "https://en.wikipedia.org/wiki/Goodhart%27s_law"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Number tracks a goal",
+     "Number becomes the target",
+     "People game the number",
+     "Number loses its meaning"
+    ]
+   }
   },
   {
    "key": "chestertons-fence",
@@ -1068,7 +1753,16 @@
      "Chesterton’s fence (Wiktionary)",
      "https://en.wiktionary.org/wiki/Chesterton%27s_fence"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Fence looks pointless",
+     "Ask why it was built",
+     "Learn the reason",
+     "Remove it if reason is gone"
+    ]
+   }
   },
   {
    "key": "pareto-principle",
@@ -1092,7 +1786,32 @@
      "Vilfredo Pareto (Wikipedia)",
      "https://en.wikipedia.org/wiki/Vilfredo_Pareto"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "LAND",
+      "v": "Few",
+      "s": "Own most of it"
+     },
+     {
+      "l": "SALES",
+      "v": "Few",
+      "s": "Customers bring most"
+     },
+     {
+      "l": "CRASHES",
+      "v": "Few",
+      "s": "Bugs cause most"
+     },
+     {
+      "l": "EFFORT",
+      "v": "Focus",
+      "s": "Find the vital few"
+     }
+    ]
+   }
   },
   {
    "key": "black-swan-events",
@@ -1116,7 +1835,32 @@
      "Black swan emblem (Wikipedia)",
      "https://en.wikipedia.org/wiki/Black_swan_emblem"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "RARE",
+      "v": "Unseen",
+      "s": "Almost no one expects it"
+     },
+     {
+      "l": "IMPACT",
+      "v": "Huge",
+      "s": "Changes what follows"
+     },
+     {
+      "l": "AFTERWARDS",
+      "v": "Obvious",
+      "s": "Seems clear in hindsight"
+     },
+     {
+      "l": "RESPONSE",
+      "v": "Sturdy",
+      "s": "Build to take the hit"
+     }
+    ]
+   }
   },
   {
    "key": "lindy-effect",
@@ -1136,7 +1880,32 @@
      "Lindy effect (Wikipedia)",
      "https://en.wikipedia.org/wiki/Lindy_effect"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "OLD BOOK",
+      "v": "Proven",
+      "s": "Survival shows use"
+     },
+     {
+      "l": "NEW HIT",
+      "v": "Untested",
+      "s": "Yet to pass time's test"
+     },
+     {
+      "l": "IDEAS",
+      "v": "Endure",
+      "s": "Do not wear out"
+     },
+     {
+      "l": "PEOPLE",
+      "v": "Age",
+      "s": "Rule does not apply"
+     }
+    ]
+   }
   },
   {
    "key": "map-not-territory",
@@ -1160,7 +1929,32 @@
      "Alfred Korzybski (Wikipedia)",
      "https://en.wikipedia.org/wiki/Alfred_Korzybski"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "TERRITORY",
+      "v": "Land",
+      "s": "Everything that is there"
+     },
+     {
+      "l": "MAP",
+      "v": "Model",
+      "s": "Leaves things out"
+     },
+     {
+      "l": "USEFUL",
+      "v": "Guide",
+      "s": "Helps find the way"
+     },
+     {
+      "l": "RISKY",
+      "v": "Gaps",
+      "s": "Misleads if forgotten"
+     }
+    ]
+   }
   },
   {
    "key": "jevons-paradox",
@@ -1188,6 +1982,15 @@
    "ask": {
     "q": "If cars use half the fuel per kilometre, does a country always burn less fuel?",
     "a": "Not always: cheaper driving can bring more trips and more cars, eating the saving."
+   },
+   "v": {
+    "k": "steps",
+    "items": [
+     "Engines get efficient",
+     "Coal cheaper per use",
+     "Coal used in new places",
+     "Total burned rises"
+    ]
    }
   },
   {
@@ -1212,7 +2015,32 @@
      "Karl Popper (Wikipedia)",
      "https://en.wikipedia.org/wiki/Karl_Popper"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "BOLD THEORY",
+      "v": "Testable",
+      "s": "Names what would refute"
+     },
+     {
+      "l": "EXAMPLE",
+      "v": "Risked",
+      "s": "Einstein's bending light"
+     },
+     {
+      "l": "FITS ALL",
+      "v": "Empty",
+      "s": "Explains any result"
+     },
+     {
+      "l": "VERDICT",
+      "v": "Wary",
+      "s": "Doubt the untestable"
+     }
+    ]
+   }
   },
   {
    "key": "network-effects",
@@ -1236,7 +2064,32 @@
      "Metcalfe's law (Wikipedia)",
      "https://en.wikipedia.org/wiki/Metcalfe%27s_law"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "ONE PHONE",
+      "v": "Useless",
+      "s": "No one to call"
+     },
+     {
+      "l": "MORE USERS",
+      "v": "Value",
+      "s": "Each adds for all"
+     },
+     {
+      "l": "LEADER",
+      "v": "Pulls",
+      "s": "Gets further ahead"
+     },
+     {
+      "l": "SWITCHING",
+      "v": "Hard",
+      "s": "Contacts stay behind"
+     }
+    ]
+   }
   },
   {
    "key": "hedonic-treadmill",
@@ -1256,7 +2109,16 @@
      "Fading thrills (Wikipedia)",
      "https://en.wikipedia.org/wiki/Fading_thrills"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Good change arrives",
+     "Mood jumps up",
+     "You adapt to it",
+     "Mood drifts back to usual"
+    ]
+   }
   },
   {
    "key": "moores-law",
@@ -1280,7 +2142,16 @@
      "Gordon Moore (Wikipedia)",
      "https://en.wikipedia.org/wiki/Gordon_Moore"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "1965: Moore spots doubling",
+     "1975: every two years",
+     "Industry works to keep up",
+     "Slows near atom size"
+    ]
+   }
   },
   {
    "key": "satisficing",
@@ -1304,7 +2175,32 @@
      "Herbert A. Simon (Wikipedia)",
      "https://en.wikipedia.org/wiki/Herbert_A._Simon"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "MAXIMISER",
+      "v": "Best",
+      "s": "Checks every option"
+     },
+     {
+      "l": "SATISFICER",
+      "v": "Enough",
+      "s": "Takes first that fits"
+     },
+     {
+      "l": "SEARCH",
+      "v": "Shorter",
+      "s": "Stops at good enough"
+     },
+     {
+      "l": "OUTCOME",
+      "v": "Happier",
+      "s": "Often, it seems"
+     }
+    ]
+   }
   },
   {
    "key": "broken-window-fallacy",
@@ -1332,6 +2228,31 @@
    "ask": {
     "q": "A storm destroys houses and builders get busy. Is the town richer?",
     "a": "No: money spent rebuilding would otherwise have bought new things the town now goes without."
+   },
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "SEEN",
+      "v": "Glazier",
+      "s": "Paid to fix the glass"
+     },
+     {
+      "l": "UNSEEN",
+      "v": "Shoes",
+      "s": "Purchase that never was"
+     },
+     {
+      "l": "SHOPKEEPER",
+      "v": "Swap",
+      "s": "Window, but no shoes"
+     },
+     {
+      "l": "TOWN",
+      "v": "No gain",
+      "s": "Count both sides"
+     }
+    ]
    }
   },
   {
@@ -1356,7 +2277,32 @@
      "Emergence (Wikipedia)",
      "https://en.wikipedia.org/wiki/Emergence"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "RULE ONE",
+      "v": "Close",
+      "s": "Stay near neighbours"
+     },
+     {
+      "l": "RULE TWO",
+      "v": "Match",
+      "s": "Copy their direction"
+     },
+     {
+      "l": "RULE THREE",
+      "v": "Space",
+      "s": "Avoid crowding"
+     },
+     {
+      "l": "RESULT",
+      "v": "Flock",
+      "s": "Order with no leader"
+     }
+    ]
+   }
   },
   {
    "key": "factor-of-safety",
@@ -1376,7 +2322,16 @@
      "Factor of safety (Wikipedia)",
      "https://en.wikipedia.org/wiki/Factor_of_safety"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Estimate expected load",
+     "Multiply by a safety factor",
+     "Covers weak steel, storms",
+     "Higher when failure is worse"
+    ]
+   }
   },
   {
    "key": "parkinsons-law",
@@ -1400,7 +2355,32 @@
      "C. Northcote Parkinson (Wikipedia)",
      "https://en.wikipedia.org/wiki/C._Northcote_Parkinson"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "GIVEN A WEEK",
+      "v": "Week",
+      "s": "Task fills it all"
+     },
+     {
+      "l": "GIVEN A DAY",
+      "v": "Day",
+      "s": "Often done in time"
+     },
+     {
+      "l": "OFFICES",
+      "v": "Grow",
+      "s": "Staff rise regardless"
+     },
+     {
+      "l": "CURE",
+      "v": "Deadline",
+      "s": "Short and firm"
+     }
+    ]
+   }
   },
   {
    "key": "dunbars-number",
@@ -1424,7 +2404,16 @@
      "Robin Dunbar (Wikipedia)",
      "https://en.wikipedia.org/wiki/Robin_Dunbar"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Primate brain size compared",
+     "Matched to group size",
+     "Human limit estimated",
+     "Exact figure still debated"
+    ]
+   }
   },
   {
    "key": "streisand-effect",
@@ -1448,6 +2437,15 @@
    "ask": {
     "q": "Why can a takedown demand make a post more popular?",
     "a": "The demand is news itself, and people want to see what someone tried to hide."
+   },
+   "v": {
+    "k": "steps",
+    "items": [
+     "Photo barely seen",
+     "Owner sues to remove it",
+     "Lawsuit becomes news",
+     "Crowds look out of curiosity"
+    ]
    }
   },
   {
@@ -1476,6 +2474,31 @@
    "ask": {
     "q": "Why might a list of successful dropouts be a bad reason to drop out?",
     "a": "You only see the ones who succeeded; the many who struggled aren’t on the list."
+   },
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "RETURNED",
+      "v": "Holes",
+      "s": "hits a plane survived"
+     },
+     {
+      "l": "LOST",
+      "v": "Engines",
+      "s": "hits that downed it"
+     },
+     {
+      "l": "FIRST IDEA",
+      "v": "Armour",
+      "s": "where the holes are"
+     },
+     {
+      "l": "WALD'S FIX",
+      "v": "Armour",
+      "s": "where no holes show"
+     }
+    ]
    }
   },
   {
@@ -1500,7 +2523,16 @@
      "John Snow (Wikipedia)",
      "https://en.wikipedia.org/wiki/John_Snow"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Blamed on bad air",
+     "Each death marked on a map",
+     "Deaths cluster at one pump",
+     "Pump handle removed"
+    ]
+   }
   },
   {
    "key": "cobra-effect",
@@ -1524,7 +2556,32 @@
      "Great Hanoi Rat Massacre (Wikipedia)",
      "https://en.wikipedia.org/wiki/Great_Hanoi_Rat_Massacre"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "DELHI TALE",
+      "v": "Breeding",
+      "s": "cobras raised for bounty"
+     },
+     {
+      "l": "WHEN ENDED",
+      "v": "Released",
+      "s": "farmed snakes let go"
+     },
+     {
+      "l": "HANOI",
+      "v": "Tails",
+      "s": "tails cut, rats freed"
+     },
+     {
+      "l": "BETTER PAY",
+      "v": "Outcomes",
+      "s": "results, not counts"
+     }
+    ]
+   }
   },
   {
    "key": "fleming-penicillin",
@@ -1548,7 +2605,16 @@
      "Alexander Fleming (Wikipedia)",
      "https://en.wikipedia.org/wiki/Alexander_Fleming"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Mould grows on bacteria dish",
+     "Bacteria die in a ring",
+     "Fleming names penicillin",
+     "Team purifies it into a drug"
+    ]
+   }
   },
   {
    "key": "vasa-warship",
@@ -1568,7 +2634,17 @@
      "Vasa (ship) (Wikipedia)",
      "https://en.wikipedia.org/wiki/Vasa_(ship)"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Extra gun deck ordered",
+     "Too tall, too light",
+     "Stability test fails",
+     "Launch goes ahead",
+     "Heels over and sinks"
+    ]
+   }
   },
   {
    "key": "mars-climate-orbiter",
@@ -1588,7 +2664,32 @@
      "Mars Climate Orbiter (Wikipedia)",
      "https://en.wikipedia.org/wiki/Mars_Climate_Orbiter"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "ONE TEAM",
+      "v": "Pounds",
+      "s": "pound-force seconds"
+     },
+     {
+      "l": "NAVIGATION",
+      "v": "Newtons",
+      "s": "expected metric units"
+     },
+     {
+      "l": "FLIGHT",
+      "v": "Months",
+      "s": "error builds quietly"
+     },
+     {
+      "l": "CHECKS",
+      "v": "Missed",
+      "s": "nobody caught it"
+     }
+    ]
+   }
   },
   {
    "key": "mumbai-dabbawalas",
@@ -1608,7 +2709,18 @@
      "Dabbawala (Wikipedia)",
      "https://en.wikipedia.org/wiki/Dabbawala"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Picked up from homes",
+     "Sorted at the station",
+     "Carried by train",
+     "Re-sorted, delivered",
+     "Empties return home"
+    ],
+    "cycle": true
+   }
   },
   {
    "key": "stanislav-petrov",
@@ -1632,7 +2744,32 @@
      "Stanislav Petrov (Wikipedia)",
      "https://en.wikipedia.org/wiki/Stanislav_Petrov"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "ALARM",
+      "v": "Launch",
+      "s": "satellite says launches"
+     },
+     {
+      "l": "RADAR",
+      "v": "Nothing",
+      "s": "no confirmation"
+     },
+     {
+      "l": "COUNT",
+      "v": "Few",
+      "s": "a real strike uses many"
+     },
+     {
+      "l": "CAUSE",
+      "v": "Sunlight",
+      "s": "glare off high clouds"
+     }
+    ]
+   }
   },
   {
    "key": "malcolm-mclean-containers",
@@ -1656,7 +2793,32 @@
      "Intermodal container (Wikipedia)",
      "https://en.wikipedia.org/wiki/Intermodal_container"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "BEFORE",
+      "v": "Sacks",
+      "s": "carried one by one"
+     },
+     {
+      "l": "AFTER",
+      "v": "Box",
+      "s": "sealed once, moved whole"
+     },
+     {
+      "l": "STANDARD",
+      "v": "Sizes",
+      "s": "any crane, any ship"
+     },
+     {
+      "l": "RESULT",
+      "v": "Cheaper",
+      "s": "loading costs fall"
+     }
+    ]
+   }
   },
   {
    "key": "otis-safety-brake",
@@ -1680,7 +2842,16 @@
      "Elevator (Wikipedia)",
      "https://en.wikipedia.org/wiki/Elevator"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Taut rope keeps spring bent",
+     "Rope snaps and goes slack",
+     "Catches bite rail teeth",
+     "Short drop, then a stop"
+    ]
+   }
   },
   {
    "key": "semmelweis-handwashing",
@@ -1700,7 +2871,32 @@
      "Ignaz Semmelweis (Wikipedia)",
      "https://en.wikipedia.org/wiki/Ignaz_Semmelweis"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "DOCTORS WARD",
+      "v": "Autopsy",
+      "s": "straight from the dead"
+     },
+     {
+      "l": "MIDWIFE WARD",
+      "v": "Safer",
+      "s": "far fewer fever deaths"
+     },
+     {
+      "l": "THE FIX",
+      "v": "Lime",
+      "s": "staff wash hands in it"
+     },
+     {
+      "l": "RESPONSE",
+      "v": "Rejected",
+      "s": "no germ theory yet"
+     }
+    ]
+   }
   },
   {
    "key": "kodak-digital-camera",
@@ -1724,7 +2920,16 @@
      "Kodak (Wikipedia)",
      "https://en.wikipedia.org/wiki/Kodak"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Sasson builds a tape camera",
+     "Managers guard film profits",
+     "Phones and rivals race ahead",
+     "Kodak files for bankruptcy"
+    ]
+   }
   },
   {
    "key": "eratosthenes-earth-size",
@@ -1752,6 +2957,31 @@
    "ask": {
     "q": "What would Eratosthenes have found if the Earth were flat?",
     "a": "The shadows would match in both cities, because the Sun’s rays would hit both at the same angle."
+   },
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "SYENE",
+      "v": "Straight",
+      "s": "sun down a well at noon"
+     },
+     {
+      "l": "ALEXANDRIA",
+      "v": "Slant",
+      "s": "a fiftieth of a circle"
+     },
+     {
+      "l": "DISTANCE",
+      "v": "Measure",
+      "s": "between the two cities"
+     },
+     {
+      "l": "RESULT",
+      "v": "Earth",
+      "s": "distance times fifty"
+     }
+    ]
    }
   },
   {
@@ -1776,7 +3006,16 @@
      "G. H. Hardy (Wikipedia)",
      "https://en.wikipedia.org/wiki/G._H._Hardy"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Self-taught clerk in Madras",
+     "Sends formulas to Hardy",
+     "Invited to Cambridge",
+     "Deep work in number theory"
+    ]
+   }
   },
   {
    "key": "toyota-andon-cord",
@@ -1800,7 +3039,17 @@
      "Toyota Production System (Wikipedia)",
      "https://en.wikipedia.org/wiki/Toyota_Production_System"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Worker spots a fault",
+     "Andon cord pulled",
+     "Leader arrives at once",
+     "Fix, or stop the line",
+     "Root cause traced"
+    ]
+   }
   },
   {
    "key": "boston-molasses-flood",
@@ -1820,7 +3069,17 @@
      "Great Molasses Flood (Wikipedia)",
      "https://en.wikipedia.org/wiki/Great_Molasses_Flood"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Tank leaks from start",
+     "Leaks painted brown",
+     "Tank bursts",
+     "Deadly wave in streets",
+     "Stricter checks follow"
+    ]
+   }
   },
   {
    "key": "wright-wind-tunnel",
@@ -1844,7 +3103,16 @@
      "Wind tunnel (Wikipedia)",
      "https://en.wikipedia.org/wiki/Wind_tunnel"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Lift falls short of tables",
+     "Wind tunnel built in shop",
+     "Many wing shapes tested",
+     "New data shapes the Flyer"
+    ]
+   }
   },
   {
    "key": "apollo-13-filter",
@@ -1864,7 +3132,17 @@
      "Apollo 13 (Wikipedia)",
      "https://en.wikipedia.org/wiki/Apollo_13"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Oxygen tank bursts",
+     "Crew moves to lander",
+     "Carbon dioxide rises",
+     "Ground designs adapter",
+     "Crew builds it"
+    ]
+   }
   },
   {
    "key": "aravind-eye-care",
@@ -1888,7 +3166,32 @@
      "Govindappa Venkataswamy (Wikipedia)",
      "https://en.wikipedia.org/wiki/Govindappa_Venkataswamy"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "SURGEON",
+      "v": "Surgery",
+      "s": "only the operation"
+     },
+     {
+      "l": "TWO TABLES",
+      "v": "Overlap",
+      "s": "prep one, operate one"
+     },
+     {
+      "l": "PAYING",
+      "v": "Fund",
+      "s": "help cover free care"
+     },
+     {
+      "l": "AUROLAB",
+      "v": "Lenses",
+      "s": "low-cost lenses made"
+     }
+    ]
+   }
   },
   {
    "key": "post-it-glue",
@@ -1912,7 +3215,16 @@
      "Spencer Silver (Wikipedia)",
      "https://en.wikipedia.org/wiki/Spencer_Silver"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Weak glue made, no use found",
+     "Shelved for years",
+     "Fry needs a hymn bookmark",
+     "Post-it notes go on sale"
+    ]
+   }
   },
   {
    "key": "chipko-movement",
@@ -1936,7 +3248,16 @@
      "Gaura Devi (Wikipedia)",
      "https://en.wikipedia.org/wiki/Gaura_Devi"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Loggers come for the forest",
+     "Villagers hug the trunks",
+     "Women of Reni block loggers",
+     "Ban on felling follows"
+    ]
+   }
   },
   {
    "key": "octopus-arms-think",
@@ -1960,7 +3281,32 @@
      "Cephalopod intelligence (Wikipedia)",
      "https://en.wikipedia.org/wiki/Cephalopod_intelligence"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "BRAIN",
+      "v": "Goal",
+      "s": "decides what to do"
+     },
+     {
+      "l": "EACH ARM",
+      "v": "Details",
+      "s": "makes small choices"
+     },
+     {
+      "l": "SUCKERS",
+      "v": "Taste",
+      "s": "sense and taste locally"
+     },
+     {
+      "l": "NEURONS",
+      "v": "Spread",
+      "s": "two thirds sit in arms"
+     }
+    ]
+   }
   },
   {
    "key": "why-two-tides",
@@ -1984,7 +3330,16 @@
      "Tidal force (Wikipedia)",
      "https://en.wikipedia.org/wiki/Tidal_force"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Near side pulled hardest",
+     "Earth's centre pulled less",
+     "Far side pulled least",
+     "Difference stretches the sea"
+    ]
+   }
   },
   {
    "key": "bee-waggle-dance",
@@ -2008,7 +3363,32 @@
      "Karl von Frisch (Wikipedia)",
      "https://en.wikipedia.org/wiki/Karl_von_Frisch"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "RUN ANGLE",
+      "v": "Heading",
+      "s": "angle from straight up"
+     },
+     {
+      "l": "UP ON COMB",
+      "v": "Sun",
+      "s": "up stands for the Sun"
+     },
+     {
+      "l": "WAGGLE",
+      "v": "Distance",
+      "s": "length of the waggle"
+     },
+     {
+      "l": "LOOP",
+      "v": "Repeat",
+      "s": "circle back, run again"
+     }
+    ]
+   }
   },
   {
    "key": "tardigrade-survival",
@@ -2032,7 +3412,16 @@
      "Cryptobiosis (Wikipedia)",
      "https://en.wikipedia.org/wiki/Cryptobiosis"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Loses almost all water",
+     "Curls into a tun",
+     "Survives cold and radiation",
+     "Add water, revives in hours"
+    ]
+   }
   },
   {
    "key": "animal-magnetic-sense",
@@ -2052,7 +3441,32 @@
      "Magnetoreception (Wikipedia)",
      "https://en.wikipedia.org/wiki/Magnetoreception"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "EARTH",
+      "v": "Magnet",
+      "s": "acts like a giant magnet"
+     },
+     {
+      "l": "TURTLES",
+      "v": "Field",
+      "s": "navigate ocean basins"
+     },
+     {
+      "l": "BIRDS",
+      "v": "Eyes",
+      "s": "light-sensitive proteins"
+     },
+     {
+      "l": "HOW",
+      "v": "Unknown",
+      "s": "still being worked out"
+     }
+    ]
+   }
   },
   {
    "key": "great-oxidation-event",
@@ -2076,7 +3490,17 @@
      "Cyanobacteria (Wikipedia)",
      "https://en.wikipedia.org/wiki/Cyanobacteria"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Bacteria make oxygen",
+     "Sea iron absorbs it",
+     "Iron runs out",
+     "Oxygen fills the air",
+     "Many microbes die out"
+    ]
+   }
   },
   {
    "key": "leafcutter-ant-farmers",
@@ -2100,7 +3524,32 @@
      "Ant–fungus mutualism (Wikipedia)",
      "https://en.wikipedia.org/wiki/Ant%E2%80%93fungus_mutualism"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "ANTS",
+      "v": "Gardener",
+      "s": "chew leaves, weed garden"
+     },
+     {
+      "l": "FUNGUS",
+      "v": "Crop",
+      "s": "grows nowhere else"
+     },
+     {
+      "l": "BACTERIA",
+      "v": "Guard",
+      "s": "fight a pest mould"
+     },
+     {
+      "l": "LEAVES",
+      "v": "Paste",
+      "s": "food for the fungus"
+     }
+    ]
+   }
   },
   {
    "key": "indian-monsoon",
@@ -2124,7 +3573,32 @@
      "Monsoon (Wikipedia)",
      "https://en.wikipedia.org/wiki/Monsoon"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "SUMMER LAND",
+      "v": "Rises",
+      "s": "hot air goes up"
+     },
+     {
+      "l": "SEA AIR",
+      "v": "Moist",
+      "s": "rushes in to replace it"
+     },
+     {
+      "l": "GHATS",
+      "v": "Rain",
+      "s": "lifted air cools"
+     },
+     {
+      "l": "WINTER",
+      "v": "Reverse",
+      "s": "winds turn around"
+     }
+    ]
+   }
   },
   {
    "key": "salmon-smell-home",
@@ -2148,7 +3622,16 @@
      "Salmon (Wikipedia)",
      "https://en.wikipedia.org/wiki/Salmon"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Young fish learn its scent",
+     "Years spent out at sea",
+     "Scent leads them upriver",
+     "Many die and feed the stream"
+    ]
+   }
   },
   {
    "key": "mautam-bamboo",
@@ -2172,7 +3655,17 @@
      "Melocanna baccifera (Wikipedia)",
      "https://en.wikipedia.org/wiki/Melocanna_baccifera"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Bamboo flowers at once",
+     "Seed crop feeds rats",
+     "Rat numbers explode",
+     "Rats eat farm crops",
+     "Famine follows"
+    ]
+   }
   },
   {
    "key": "how-lightning-forms",
@@ -2200,6 +3693,15 @@
    "ask": {
     "q": "Why do you see lightning before you hear thunder?",
     "a": "Light travels almost instantly, but sound takes about three seconds to go one kilometre."
+   },
+   "v": {
+    "k": "steps",
+    "items": [
+     "Ice and soft hail collide",
+     "Light ice rises, heavy sinks",
+     "Air breaks down: a flash",
+     "Heated air bangs: thunder"
+    ]
    }
   },
   {
@@ -2228,6 +3730,31 @@
    "ask": {
     "q": "If seasons came from distance, what would be different about Australia’s summer?",
     "a": "It would fall at the same time as Europe’s; in fact the two hemispheres have opposite seasons."
+   },
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "LEANS IN",
+      "v": "Summer",
+      "s": "Steep light, long days"
+     },
+     {
+      "l": "LEANS AWAY",
+      "v": "Winter",
+      "s": "Low light, short days"
+     },
+     {
+      "l": "DISTANCE",
+      "v": "Minor",
+      "s": "Changes only slightly"
+     },
+     {
+      "l": "TILT",
+      "v": "Decisive",
+      "s": "Sets the light's angle"
+     }
+    ]
    }
   },
   {
@@ -2252,7 +3779,16 @@
      "Van der Waals force (Wikipedia)",
      "https://en.wikipedia.org/wiki/Van_der_Waals_force"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Toes carry millions of hairs",
+     "Each splits into finer tips",
+     "Tips hug the surface closely",
+     "Weak pulls add up to a grip"
+    ]
+   }
   },
   {
    "key": "coral-bleaching",
@@ -2272,7 +3808,32 @@
      "Coral bleaching (Wikipedia)",
      "https://en.wikipedia.org/wiki/Coral_bleaching"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "PARTNERS",
+      "v": "Algae",
+      "s": "Give food and colour"
+     },
+     {
+      "l": "TOO WARM",
+      "v": "White",
+      "s": "Algae are expelled"
+     },
+     {
+      "l": "COOLS SOON",
+      "v": "Recover",
+      "s": "Coral can bounce back"
+     },
+     {
+      "l": "STAYS HOT",
+      "v": "Starve",
+      "s": "Many corals die"
+     }
+    ]
+   }
   },
   {
    "key": "banyan-aerial-roots",
@@ -2296,7 +3857,17 @@
      "The Great Banyan (Wikipedia)",
      "https://en.wikipedia.org/wiki/The_Great_Banyan"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Aerial roots hang down",
+     "They reach the soil",
+     "They thicken into trunks",
+     "Trunks prop wider branches"
+    ],
+    "cycle": true
+   }
   },
   {
    "key": "india-vultures-diclofenac",
@@ -2320,7 +3891,17 @@
      "Diclofenac (Wikipedia)",
      "https://en.wikipedia.org/wiki/Diclofenac"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Cattle get diclofenac",
+     "Vultures eat carcasses",
+     "Vultures' kidneys fail",
+     "Stray dogs increase",
+     "Rabies risk rises"
+    ]
+   }
   },
   {
    "key": "how-rainbows-form",
@@ -2344,7 +3925,17 @@
      "Dispersion (optics) (Wikipedia)",
      "https://en.wikipedia.org/wiki/Dispersion_(optics)"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Sun behind the viewer",
+     "Light enters a drop",
+     "Reflects off the back",
+     "Colours bend unequally",
+     "Own drops per viewer"
+    ]
+   }
   },
   {
    "key": "cuckoo-brood-parasite",
@@ -2368,7 +3959,32 @@
      "Brood parasite (Wikipedia)",
      "https://en.wikipedia.org/wiki/Brood_parasite"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "MOTHER",
+      "v": "Lays",
+      "s": "Egg in a smaller nest"
+     },
+     {
+      "l": "CHICK",
+      "v": "Ejects",
+      "s": "Pushes host eggs out"
+     },
+     {
+      "l": "HOST",
+      "v": "Rejects",
+      "s": "Learns to spot fakes"
+     },
+     {
+      "l": "NEXT ROUND",
+      "v": "Mimics",
+      "s": "Fakes grow better"
+     }
+    ]
+   }
   },
   {
    "key": "autumn-leaf-colours",
@@ -2392,7 +4008,32 @@
      "Carotenoid (Wikipedia)",
      "https://en.wikipedia.org/wiki/Carotenoid"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "SUMMER",
+      "v": "Green",
+      "s": "Chlorophyll swamps all"
+     },
+     {
+      "l": "SHORT DAYS",
+      "v": "Fading",
+      "s": "Chlorophyll broken down"
+     },
+     {
+      "l": "YELLOWS",
+      "v": "Revealed",
+      "s": "Carotenoids show"
+     },
+     {
+      "l": "REDS",
+      "v": "New",
+      "s": "Made fresh in autumn"
+     }
+    ]
+   }
   },
   {
    "key": "darwin-earthworms",
@@ -2416,7 +4057,16 @@
      "Earthworm (Wikipedia)",
      "https://en.wikipedia.org/wiki/Earthworm"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Worms drag leaves down",
+     "Soil passes through the gut",
+     "Casts are left on top",
+     "Stones sink, soil stays rich"
+    ]
+   }
   },
   {
    "key": "tidal-locking-moon",
@@ -2444,6 +4094,15 @@
    "ask": {
     "q": "Does the far side of the Moon ever get sunlight?",
     "a": "Yes. It is far from us, not dark; it is fully lit at new Moon."
+   },
+   "v": {
+    "k": "steps",
+    "items": [
+     "Young Moon spins fast",
+     "Earth's pull stretches it",
+     "Drag on bulge slows spin",
+     "Spin matches the orbit"
+    ]
    }
   },
   {
@@ -2468,7 +4127,32 @@
      "Salarium (Wikipedia)",
      "https://en.wikipedia.org/wiki/Salarium"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "ROOT",
+      "v": "Sal",
+      "s": "Latin for salt"
+     },
+     {
+      "l": "LATIN",
+      "v": "Salarium",
+      "s": "Related to sal"
+     },
+     {
+      "l": "LEGEND",
+      "v": "Salt pay",
+      "s": "Little proof for it"
+     },
+     {
+      "l": "LINK",
+      "v": "Unclear",
+      "s": "Still not settled"
+     }
+    ]
+   }
   },
   {
    "key": "word-jungle",
@@ -2492,7 +4176,15 @@
      "Jungle (Wikipedia)",
      "https://en.wikipedia.org/wiki/Jungle"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Sanskrit: arid, sparse woods",
+     "Hindi: wild, uncultivated ground",
+     "English: dense tropical forest"
+    ]
+   }
   },
   {
    "key": "word-shampoo",
@@ -2516,7 +4208,15 @@
      "Sake Dean Mahomed (Wikipedia)",
      "https://en.wikipedia.org/wiki/Sake_Dean_Mahomed"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Hindi: to press or knead",
+     "Brighton bath: oil massage",
+     "Later: washing the hair"
+    ]
+   }
   },
   {
    "key": "word-avatar",
@@ -2540,7 +4240,32 @@
      "Avatar (Wikipedia)",
      "https://en.wikipedia.org/wiki/Avatar"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "SANSKRIT",
+      "v": "Avatara",
+      "s": "Means descent"
+     },
+     {
+      "l": "GOD",
+      "v": "Vishnu",
+      "s": "As Rama and Krishna"
+     },
+     {
+      "l": "GAMES",
+      "v": "Player",
+      "s": "A figure in games"
+     },
+     {
+      "l": "NOVEL",
+      "v": "Spread",
+      "s": "Made the idea widespread"
+     }
+    ]
+   }
   },
   {
    "key": "word-thug",
@@ -2564,7 +4289,16 @@
      "Thuggee (Wikipedia)",
      "https://en.wikipedia.org/wiki/Thuggee"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Hindi: a cheat, a swindler",
+     "Claimed: killer road gangs",
+     "Later view: overblown",
+     "English: a violent tough"
+    ]
+   }
   },
   {
    "key": "word-robot",
@@ -2588,7 +4322,32 @@
      "R.U.R. (Wikipedia)",
      "https://en.wikipedia.org/wiki/R.U.R."
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "CZECH",
+      "v": "Robota",
+      "s": "Forced labour of serfs"
+     },
+     {
+      "l": "COINED BY",
+      "v": "Josef",
+      "s": "Brother suggested it"
+     },
+     {
+      "l": "PLAY",
+      "v": "R.U.R.",
+      "s": "Made workers rebel"
+     },
+     {
+      "l": "TODAY",
+      "v": "Robot",
+      "s": "A word used worldwide"
+     }
+    ]
+   }
   },
   {
    "key": "word-quarantine",
@@ -2612,7 +4371,16 @@
      "Quarantine (Wikipedia)",
      "https://en.wikipedia.org/wiki/Quarantine"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Ships come from plague areas",
+     "They wait at anchor",
+     "Often forty days: quaranta",
+     "Word stays, days change"
+    ]
+   }
   },
   {
    "key": "word-bungalow",
@@ -2636,7 +4404,32 @@
      "Bungalow (Wikipedia)",
      "https://en.wikipedia.org/wiki/Bungalow"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "WORD",
+      "v": "Banglā",
+      "s": "Hindi for Bengali"
+     },
+     {
+      "l": "HOUSE",
+      "v": "Low",
+      "s": "With wide verandas"
+     },
+     {
+      "l": "INDIA",
+      "v": "Rest",
+      "s": "Officials' rest houses"
+     },
+     {
+      "l": "WORLD",
+      "v": "Spread",
+      "s": "To Britain and beyond"
+     }
+    ]
+   }
   },
   {
    "key": "word-muscle",
@@ -2660,7 +4453,32 @@
      "“musculus” (Wiktionary)",
      "https://en.wiktionary.org/wiki/musculus"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "LATIN",
+      "v": "Mus",
+      "s": "Mouse"
+     },
+     {
+      "l": "SMALL FORM",
+      "v": "Musculus",
+      "s": "Little mouse"
+     },
+     {
+      "l": "BODY",
+      "v": "Muscle",
+      "s": "A ripple when tensed"
+     },
+     {
+      "l": "SEA",
+      "v": "Mussel",
+      "s": "Same root, a shellfish"
+     }
+    ]
+   }
   },
   {
    "key": "word-sincere",
@@ -2688,6 +4506,31 @@
    "ask": {
     "q": "Why do neat word stories like “without wax” spread so easily?",
     "a": "They are memorable and seem to explain the meaning, so people repeat them without checking."
+   },
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "MYTH",
+      "v": "Wax",
+      "s": "Sine cera: without wax"
+     },
+     {
+      "l": "REAL ROOT",
+      "v": "Sincerus",
+      "s": "Clean or pure"
+     },
+     {
+      "l": "MYTH TYPE",
+      "v": "Folk",
+      "s": "Made up later to fit"
+     },
+     {
+      "l": "DEEPER",
+      "v": "Unclear",
+      "s": "Origin still unknown"
+     }
+    ]
    }
   },
   {
@@ -2708,7 +4551,16 @@
      "“loot” (Wiktionary)",
      "https://en.wiktionary.org/wiki/loot"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Sanskrit: to rob",
+     "Hindi: plunder",
+     "Soldiers bring it home",
+     "English: any stolen goods"
+    ]
+   }
   },
   {
    "key": "word-disaster",
@@ -2728,7 +4580,32 @@
      "“disaster” (Wiktionary)",
      "https://en.wiktionary.org/wiki/disaster"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "DIS",
+      "v": "Bad",
+      "s": "First half of disastro"
+     },
+     {
+      "l": "ASTRO",
+      "v": "Star",
+      "s": "Second half"
+     },
+     {
+      "l": "OLD BELIEF",
+      "v": "Sky",
+      "s": "Stars shaped events"
+     },
+     {
+      "l": "MEANING",
+      "v": "Bad luck",
+      "s": "Blamed on a bad star"
+     }
+    ]
+   }
   },
   {
    "key": "word-pyjamas",
@@ -2752,7 +4629,16 @@
      "Pajamas (Wikipedia)",
      "https://en.wikipedia.org/wiki/Pajamas"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Persian: leg garment",
+     "Loose trousers tied at waist",
+     "Britons wear them in heat",
+     "Back home: nightwear"
+    ]
+   }
   },
   {
    "key": "word-clue",
@@ -2776,7 +4662,16 @@
      "“clew” (Wiktionary)",
      "https://en.wiktionary.org/wiki/clew"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Clew: a ball of yarn",
+     "Ariadne's thread in maze",
+     "Any guide through a puzzle",
+     "Spelling shifts to clue"
+    ]
+   }
   },
   {
    "key": "word-companion",
@@ -2800,7 +4695,32 @@
      "“companio” (Wiktionary)",
      "https://en.wiktionary.org/wiki/companio"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "COM",
+      "v": "With",
+      "s": "Being together"
+     },
+     {
+      "l": "PANIS",
+      "v": "Bread",
+      "s": "The shared meal"
+     },
+     {
+      "l": "TOGETHER",
+      "v": "Companio",
+      "s": "One you eat with"
+     },
+     {
+      "l": "SAME ROOT",
+      "v": "Company",
+      "s": "And companionship"
+     }
+    ]
+   }
   },
   {
    "key": "word-guru",
@@ -2824,7 +4744,32 @@
      "Guru (Wikipedia)",
      "https://en.wikipedia.org/wiki/Guru"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "GURU",
+      "v": "Heavy",
+      "s": "Sanskrit for weighty"
+     },
+     {
+      "l": "LAGHU",
+      "v": "Light",
+      "s": "The opposite"
+     },
+     {
+      "l": "TEACHER",
+      "v": "Weighty",
+      "s": "Knowledge and respect"
+     },
+     {
+      "l": "ENGLISH",
+      "v": "Expert",
+      "s": "Teacher, then any expert"
+     }
+    ]
+   }
   },
   {
    "key": "word-nightmare",
@@ -2852,6 +4797,31 @@
    "ask": {
     "q": "What real experience might the old “mare” on the chest describe?",
     "a": "Sleep paralysis, when people wake unable to move and often feel a weight pressing on them."
+   },
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "MÆRE",
+      "v": "Spirit",
+      "s": "Old English goblin"
+     },
+     {
+      "l": "NOT",
+      "v": "Horse",
+      "s": "No link to a mare"
+     },
+     {
+      "l": "BELIEF",
+      "v": "Choking",
+      "s": "It sat on sleepers"
+     },
+     {
+      "l": "MAYBE",
+      "v": "Sleep",
+      "s": "Paralysis, a felt weight"
+     }
+    ]
    }
   },
   {
@@ -2876,7 +4846,16 @@
      "“calculus” (Wiktionary)",
      "https://en.wiktionary.org/wiki/calculus"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Latin calx: limestone",
+     "Calculus: a small pebble",
+     "Pebbles slid on a board",
+     "Calculate: work out sums"
+    ]
+   }
   },
   {
    "key": "word-candidate",
@@ -2900,7 +4879,32 @@
      "“candidatus” (Wiktionary)",
      "https://en.wiktionary.org/wiki/candidatus"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "CANDIDATUS",
+      "v": "White",
+      "s": "dressed to seek office"
+     },
+     {
+      "l": "TOGA",
+      "v": "Chalk",
+      "s": "rubbed on to stand out"
+     },
+     {
+      "l": "CANDID",
+      "v": "Frank",
+      "s": "honest, open speech"
+     },
+     {
+      "l": "CANDLE",
+      "v": "Shine",
+      "s": "something that glows"
+     }
+    ]
+   }
   },
   {
    "key": "word-bankrupt",
@@ -2924,7 +4928,16 @@
      "Bankruptcy (Wikipedia)",
      "https://en.wikipedia.org/wiki/Bankruptcy"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Italian banca: a bench",
+     "Bankers trade at benches",
+     "Banca rotta: broken bench",
+     "English: bankrupt, ruined"
+    ]
+   }
   },
   {
    "key": "word-mantra",
@@ -2948,7 +4961,32 @@
      "Mantra (Wikipedia)",
      "https://en.wikipedia.org/wiki/Mantra"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "ROOT",
+      "v": "Man",
+      "s": "to think"
+     },
+     {
+      "l": "SUFFIX",
+      "v": "-tra",
+      "s": "marks a tool"
+     },
+     {
+      "l": "VEDAS",
+      "v": "Formula",
+      "s": "exact sacred sound"
+     },
+     {
+      "l": "ENGLISH",
+      "v": "Slogan",
+      "s": "any phrase said often"
+     }
+    ]
+   }
   },
   {
    "key": "word-alphabet",
@@ -2972,7 +5010,16 @@
      "Alphabet (Wikipedia)",
      "https://en.wikipedia.org/wiki/Alphabet"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Aleph ox, beth house",
+     "Sign keeps its first sound",
+     "Greek alpha and beta",
+     "Alphabet: the whole set"
+    ]
+   }
   },
   {
    "key": "word-cheetah",
@@ -2996,7 +5043,16 @@
      "Asiatic cheetah (Wikipedia)",
      "https://en.wikipedia.org/wiki/Asiatic_cheetah"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Sanskrit citraka: speckled",
+     "Hindi cītā names the cat",
+     "Cheetahs die out in India",
+     "Return begins at Kuno"
+    ]
+   }
   },
   {
    "key": "word-serendipity",
@@ -3020,7 +5076,16 @@
      "The Three Princes of Serendip (Wikipedia)",
      "https://en.wikipedia.org/wiki/The_Three_Princes_of_Serendip"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Serendip: old Sri Lanka",
+     "Princes find the unsought",
+     "Walpole coins a new word",
+     "Luck plus a noticing mind"
+    ]
+   }
   },
   {
    "key": "word-juggernaut",
@@ -3044,7 +5109,16 @@
      "Ratha Yatra (Wikipedia)",
      "https://en.wikipedia.org/wiki/Ratha_Yatra"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Jagannath: lord of the world",
+     "Huge chariots at Rath Yatra",
+     "Outsiders exaggerate tales",
+     "Juggernaut: crushing force"
+    ]
+   }
   },
   {
    "key": "rani-ki-vav-stepwell",
@@ -3068,7 +5142,16 @@
      "Rani ki vav (Wikipedia)",
      "https://en.wikipedia.org/wiki/Rani_ki_vav"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Monsoon rain fills the well",
+     "Dry months: the water sinks",
+     "People walk further down"
+    ],
+    "cycle": true
+   }
   },
   {
    "key": "grand-trunk-road",
@@ -3092,7 +5175,32 @@
      "Sher Shah Suri (Wikipedia)",
      "https://en.wikipedia.org/wiki/Sher_Shah_Suri"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "MAURYAN",
+      "v": "Route",
+      "s": "the old Uttarapatha"
+     },
+     {
+      "l": "SHER SHAH",
+      "v": "Sarais",
+      "s": "rest stops, wells, trees"
+     },
+     {
+      "l": "BRITISH",
+      "v": "Name",
+      "s": "called it Grand Trunk"
+     },
+     {
+      "l": "TODAY",
+      "v": "Highway",
+      "s": "follows its old line"
+     }
+    ]
+   }
   },
   {
    "key": "antikythera-mechanism",
@@ -3116,7 +5224,32 @@
      "Antikythera wreck (Wikipedia)",
      "https://en.wikipedia.org/wiki/Antikythera_wreck"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "INPUT",
+      "v": "Handle",
+      "s": "drives every gear"
+     },
+     {
+      "l": "SUN & MOON",
+      "v": "Motion",
+      "s": "both modelled in bronze"
+     },
+     {
+      "l": "ECLIPSES",
+      "v": "Foretold",
+      "s": "predicted ahead"
+     },
+     {
+      "l": "THE GAMES",
+      "v": "Dates",
+      "s": "their dates tracked"
+     }
+    ]
+   }
   },
   {
    "key": "chappe-optical-telegraph",
@@ -3140,7 +5273,16 @@
      "Claude Chappe (Wikipedia)",
      "https://en.wikipedia.org/wiki/Claude_Chappe"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Operator sets the arms",
+     "Telescope reads the shape",
+     "Next tower repeats it",
+     "Minutes, Paris to Lille"
+    ]
+   }
   },
   {
    "key": "pin-tumbler-lock",
@@ -3164,6 +5306,15 @@
    "ask": {
     "q": "Why does a key fail when nearly all its cuts are right?",
     "a": "One pin pair out of place still crosses the edge and stops the cylinder from turning."
+   },
+   "v": {
+    "k": "steps",
+    "items": [
+     "Springs push pins down",
+     "Key cuts lift each pair",
+     "Every gap meets shear line",
+     "Cylinder is free to turn"
+    ]
    }
   },
   {
@@ -3184,7 +5335,32 @@
      "Contrail (Wikipedia)",
      "https://en.wikipedia.org/wiki/Contrail"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "ENGINE",
+      "v": "Exhaust",
+      "s": "hot and wet"
+     },
+     {
+      "l": "COLD AIR",
+      "v": "Ice",
+      "s": "water freezes on soot"
+     },
+     {
+      "l": "DRY AIR",
+      "v": "Seconds",
+      "s": "trail fades fast"
+     },
+     {
+      "l": "HUMID AIR",
+      "v": "Hours",
+      "s": "spreads into thin cloud"
+     }
+    ]
+   }
   },
   {
    "key": "pressure-cooker-boiling",
@@ -3208,7 +5384,17 @@
      "Boiling point (Wikipedia)",
      "https://en.wikipedia.org/wiki/Boiling_point"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Seal traps the steam",
+     "Pressure inside rises",
+     "Water boils hotter",
+     "Food cooks faster",
+     "Valve lets out excess"
+    ]
+   }
   },
   {
    "key": "internet-packets",
@@ -3232,7 +5418,16 @@
      "Transmission Control Protocol (Wikipedia)",
      "https://en.wikipedia.org/wiki/Transmission_Control_Protocol"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Message cut into packets",
+     "Each gets address, number",
+     "Routers pick free paths",
+     "Receiver reorders them"
+    ]
+   }
   },
   {
    "key": "harry-beck-tube-map",
@@ -3256,7 +5451,32 @@
      "Harry Beck (Wikipedia)",
      "https://en.wikipedia.org/wiki/Harry_Beck"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "LINES",
+      "v": "Straight",
+      "s": "few set angles only"
+     },
+     {
+      "l": "STATIONS",
+      "v": "Even",
+      "s": "spaced alike"
+     },
+     {
+      "l": "GEOGRAPHY",
+      "v": "Dropped",
+      "s": "true distance left out"
+     },
+     {
+      "l": "RIDERS",
+      "v": "Order",
+      "s": "see links, not land"
+     }
+    ]
+   }
   },
   {
    "key": "harrison-longitude-clock",
@@ -3280,7 +5500,16 @@
      "Longitude rewards (Wikipedia)",
      "https://en.wikipedia.org/wiki/Longitude_rewards"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Note local noon at sea",
+     "Clock shows home time",
+     "Find the hour gap",
+     "Each hour: fifteen degrees"
+    ]
+   }
   },
   {
    "key": "operation-flood-amul",
@@ -3304,7 +5533,32 @@
      "Verghese Kurien (Wikipedia)",
      "https://en.wikipedia.org/wiki/Verghese_Kurien"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "VILLAGE",
+      "v": "Collect",
+      "s": "milk twice a day"
+     },
+     {
+      "l": "TEST",
+      "v": "Fat",
+      "s": "pay set by fat content"
+     },
+     {
+      "l": "LINK",
+      "v": "Grid",
+      "s": "milk moves to cities"
+     },
+     {
+      "l": "SCALE",
+      "v": "Pooled",
+      "s": "many small farms as one"
+     }
+    ]
+   }
   },
   {
    "key": "velcro-burrs",
@@ -3328,7 +5582,32 @@
      "George de Mestral (Wikipedia)",
      "https://en.wikipedia.org/wiki/George_de_Mestral"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "NATURE",
+      "v": "Burrs",
+      "s": "cling to dog and cloth"
+     },
+     {
+      "l": "CLOSE UP",
+      "v": "Hooks",
+      "s": "seen by microscope"
+     },
+     {
+      "l": "COPY",
+      "v": "Nylon",
+      "s": "took years to get right"
+     },
+     {
+      "l": "RESULT",
+      "v": "Velcro",
+      "s": "hook-and-loop fastener"
+     }
+    ]
+   }
   },
   {
    "key": "firefly-cold-light",
@@ -3352,7 +5631,32 @@
      "Bioluminescence (Wikipedia)",
      "https://en.wikipedia.org/wiki/Bioluminescence"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "CHEMISTRY",
+      "v": "Cool",
+      "s": "light, not heat"
+     },
+     {
+      "l": "PATTERN",
+      "v": "Species",
+      "s": "each kind its own code"
+     },
+     {
+      "l": "COURTSHIP",
+      "v": "Reply",
+      "s": "mates answer flashes"
+     },
+     {
+      "l": "TRICKERY",
+      "v": "Mimic",
+      "s": "fake signal, then eat"
+     }
+    ]
+   }
   },
   {
    "key": "young-sunflowers-track-sun",
@@ -3372,7 +5676,32 @@
      "Heliotropism (Wikipedia)",
      "https://en.wikipedia.org/wiki/Heliotropism"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "DAYTIME",
+      "v": "West",
+      "s": "young stem bends"
+     },
+     {
+      "l": "NIGHT",
+      "v": "East",
+      "s": "swings back to start"
+     },
+     {
+      "l": "CLOCK",
+      "v": "Growth",
+      "s": "each side grows in turn"
+     },
+     {
+      "l": "MATURE",
+      "v": "East",
+      "s": "stiff, warm, more bees"
+     }
+    ]
+   }
   },
   {
    "key": "arctic-tern-migration",
@@ -3392,7 +5721,17 @@
      "Arctic tern (Wikipedia)",
      "https://en.wikipedia.org/wiki/Arctic_tern"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Breed in the far north",
+     "Zigzag south on winds",
+     "Antarctic edge in summer",
+     "Fly back north to breed"
+    ],
+    "cycle": true
+   }
   },
   {
    "key": "venus-flytrap-counts",
@@ -3416,6 +5755,15 @@
    "ask": {
     "q": "Why might a flytrap wait for a second touch before closing?",
     "a": "Closing costs energy, and one touch is often rain or dust rather than an insect."
+   },
+   "v": {
+    "k": "steps",
+    "items": [
+     "First touch: signal only",
+     "Second touch soon: snap",
+     "More touches: juices flow",
+     "Insect is digested"
+    ]
    }
   },
   {
@@ -3436,7 +5784,17 @@
      "Orange (word) (Wikipedia)",
      "https://en.wikipedia.org/wiki/Orange_(word)"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Sanskrit nāraṅga",
+     "Persian nārang",
+     "Arabic nāranj",
+     "English: a norange",
+     "Heard as an orange"
+    ]
+   }
   },
   {
    "key": "word-ketchup",
@@ -3456,7 +5814,16 @@
      "Ketchup (Wikipedia)",
      "https://en.wikipedia.org/wiki/Ketchup"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Hokkien fish sauce",
+     "British mushroom versions",
+     "American tomato sauce",
+     "Heinz bottles it"
+    ]
+   }
   },
   {
    "key": "matthew-effect",
@@ -3476,7 +5843,17 @@
      "Matthew effect (Wikipedia)",
      "https://en.wikipedia.org/wiki/Matthew_effect"
     ]
-   ]
+   ],
+   "v": {
+    "k": "steps",
+    "items": [
+     "Known name gets more credit",
+     "Credit brings funding",
+     "Funding brings attention",
+     "Attention earns more credit"
+    ],
+    "cycle": true
+   }
   },
   {
    "key": "we-forget-to-subtract",
@@ -3500,6 +5877,31 @@
    "ask": {
     "q": "Why might people miss the option of removing something?",
     "a": "Adding looks like effort and progress, so taking away often never comes to mind at all."
+   },
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "THE TASK",
+      "v": "Improve",
+      "s": "Lego, essays, trips"
+     },
+     {
+      "l": "HABIT",
+      "v": "Add",
+      "s": "most people add parts"
+     },
+     {
+      "l": "MISSED",
+      "v": "Remove",
+      "s": "often easier, better"
+     },
+     {
+      "l": "REMINDER",
+      "v": "Subtract",
+      "s": "taking away allowed"
+     }
+    ]
    }
   },
   {
@@ -3524,6 +5926,31 @@
    "ask": {
     "q": "Why did Berkeley’s overall numbers look biased against women?",
     "a": "Women mostly applied to the most competitive departments, which turned down most applicants of both sexes."
+   },
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "OVERALL",
+      "v": "Men",
+      "s": "total seemed to favour"
+     },
+     {
+      "l": "DEPARTMENTS",
+      "v": "Women",
+      "s": "most slightly favoured"
+     },
+     {
+      "l": "HIDDEN",
+      "v": "Choice",
+      "s": "applied to tougher ones"
+     },
+     {
+      "l": "LESSON",
+      "v": "Split",
+      "s": "check groups in totals"
+     }
+    ]
    }
   },
   {
@@ -3548,7 +5975,32 @@
      "Charlie Munger (Wikipedia)",
      "https://en.wikipedia.org/wiki/Charlie_Munger"
     ]
-   ]
+   ],
+   "v": {
+    "k": "quad",
+    "items": [
+     {
+      "l": "USUAL",
+      "v": "Success",
+      "s": "how do I win?"
+     },
+     {
+      "l": "INVERTED",
+      "v": "Failure",
+      "s": "what would ruin it?"
+     },
+     {
+      "l": "REVEALS",
+      "v": "Dangers",
+      "s": "risks success hides"
+     },
+     {
+      "l": "THEN",
+      "v": "Avoid",
+      "s": "steer clear of them"
+     }
+    ]
+   }
   }
  ]
 }
