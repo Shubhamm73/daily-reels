@@ -159,7 +159,7 @@ LCH.snapshot=(v,R)=>{const T=(v.tiles||[]).slice(0,4);if(!T.length)return '';con
   if(i)s+=lP(`M${R.x} ${l1(R.y+i*rh)}H${R.x+R.w}`,{op:.12,w:.7,d:.05*i});
   s+=lF(lT(R.x,y,t.l,{fs:9.5,fw:600,op:.75,a:'start',mw:R.w*.42})+lT(R.x+R.w,y,cs,{fs:10,fw:700,f:cc,a:'end'}),.1+i*.1);
   /* the day's move as a bar from a centre line, to the scale of the biggest move on the board (no made-up trend line) */
-  const cx=R.x+R.w*.58,hw=R.w*.11,L=Math.max(1.5,hw*Math.abs(c)/mxc);s+=lP(`M${l1(cx)} ${l1(y-9)}V${l1(y+3)}`,{op:.3,w:.8,d:.05})+(Math.abs(c)<.005?'':lP(`M${l1(cx)} ${l1(y-3)}H${l1(cx+(c<0?-L:L))}`,{c:cc,w:5,cap:'butt',d:.3+i*.1}))});return s};
+  const cx=R.x+R.w*.57,hw=R.w*.13,L=Math.max(1.5,hw*Math.abs(c)/mxc);s+=lP(`M${l1(cx)} ${l1(y-9)}V${l1(y+3)}`,{op:.3,w:.8,d:.05})+(Math.abs(c)<.005?'':lP(`M${l1(cx)} ${l1(y-3)}H${l1(cx+(c<0?-L:L))}`,{c:cc,w:5,cap:'butt',d:.3+i*.1}))});return s};
 const lTime=x=>typeof x=='number'?x:/^\d{4}$/.test(String(x))?+x:Date.parse(x)/864e5;
 const lTimeLab=(x,raw)=>/^\d{4}-\d\d-\d\d/.test(String(raw))?new Date(raw+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):String(raw);
 LCH.spans=(v,R)=>{const I=(v.items||[]).slice(0,4);if(!I.length)return '';const ts=I.flatMap(i=>[lTime(i.a),lTime(i.b)]).filter(x=>!isNaN(x));let t0=v.from!=null?lTime(v.from):Math.min(...ts),t1=Math.max(...ts);if(t1<=t0)t1=t0+1;
