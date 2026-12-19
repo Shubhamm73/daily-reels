@@ -365,7 +365,7 @@ refuses a day that does not:
 | Question cards with Show me (timeless, and "Tomorrow") | `ask` on at least 2 timeless cards | 3.2, 3.4 |
 | Both sides box | `sides` on 1 or 2 news or world cards (checked since 19 Dec, check_sides) | 3.5 |
 | Wait, what? boxes | `wow`, 1 or 2 facts (checked from 20 Dec, check_wow) | 3.9 |
-| Big number on a news card | the first of `facts` is the story's main figure, short (at most 12 characters); the writer's choice, not checked | 4, 3.4 |
+| Big number on a news card | the first of `facts` is the story's main figure, short (at most 12 characters), and `big` says in one plain sentence what it counts (checked, check_big, BIG_FROM) | 4, 3.4 |
 
 The looks the app makes on its own from fields every card already has (The thread from `links`, Back again from
 likes, Remember this? from `go`, a lesson's question from `q`, a verse's tappable words from `sk`) need nothing more.
@@ -408,7 +408,7 @@ and a link to the post), and the Memes chip lists every one on the device, newes
 
 ## 4. Fields by kind
 
-**News and markets**: `when`, `hook` <110, `b` <380, `why` <260, `facts` (≤3 pairs, label ≤14, value ≤12),
+**News and markets**: `big` (news, from 20 Dec, required on every news card with `facts`: 40 to 120 characters, no digits, one plain sentence on what the first fact's figure counts, such as "The Senate's vote to override the veto, with only one senator on the president's side"; For you shows it under the figure when it draws the card's number big; never a 4-word run from `t` or `hook`), `when`, `hook` <110, `b` <380, `why` <260, `facts` (≤3 pairs, label ≤14, value ≤12),
 `v` (chart, section 8), `dt` (story page):
 - `dt.d` — `p` up to 460 characters and/or `pts` up to 4 items. Only what no other part says (section 5.2);
   leave `dt.d` out rather than repeat.

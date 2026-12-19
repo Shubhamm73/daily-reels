@@ -1957,6 +1957,7 @@ def check(path, raw=None):
     check_mine(D)
     check_wow(D)
     check_looks(D)
+    check_big(D)
     check_memes(D)
     return D
 
@@ -2550,6 +2551,41 @@ LOOKS_FROM = '2026-12-20'
 LOOKS_MINE = 2
 LOOKS_ASK = 2
 
+# The big number (Shubham's review, 19 Dec: "9%, Peak share" told a reader nothing): For you shows one news card in
+# three with its first figure, big, and under it `big`, one plain sentence on what that figure counts. From BIG_FROM
+# every news card with facts carries it. It has no digits (the figure is right above it) and shares no 4-word run
+# with the headline or hook it sits beside.
+BIG_FROM = '2026-12-20'
+BIG_LEN = (40, 120)
+
+
+def check_big(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    for i, c in enumerate(d.get('news') or []):
+        if not isinstance(c, dict):
+            continue
+        w, b = where('news', i, c), c.get('big')
+        if b is None:
+            if ds >= BIG_FROM and c.get('facts'):
+                D.bad(w, 'no big: one plain sentence saying what the first fact\'s figure counts, shown under the figure when For you '
+                         'draws it big (DATA-SPEC 4 and 3.10)')
+            continue
+        if not isinstance(b, str) or not BIG_LEN[0] <= len(b.strip()) <= BIG_LEN[1]:
+            D.bad(w, f'big is one sentence of {BIG_LEN[0]} to {BIG_LEN[1]} characters on what the first figure counts')
+            continue
+        if re.search(r'\d', b):
+            D.bad(w, 'big has a digit; the figure is drawn big right above it, so big says what it counts in words')
+        if '\n' in b or '*' in b:
+            D.bad(w, 'big is one plain line, no stars')
+        bw = re.findall(r"[a-z']+", b.lower())
+        for f in ('t', 'hook'):
+            ow = re.findall(r"[a-z']+", str(c.get(f, '')).lower())
+            grams = {tuple(ow[k:k + 4]) for k in range(len(ow) - 3)}
+            if any(tuple(bw[k:k + 4]) in grams for k in range(len(bw) - 3)):
+                D.bad(w, f'big repeats a 4-word run from {f}; say what the figure counts in new words')
+                break
+
 
 def check_looks(D):
     d = D.d
@@ -2742,7 +2778,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'MEMES_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'MEMES_FROM')
 
 
 def apply_rules_as_of(day):
