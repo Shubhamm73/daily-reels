@@ -23,4 +23,10 @@ jobs:
           L=$(cat _audit/label 2>/dev/null || echo run)
           git config user.name "audit-shots" && git config user.email "actions@users.noreply.github.com"
           rm -rf "_audit/shots-$L" && mkdir -p "_audit/shots-$L" && cp /tmp/shots/* "_audit/shots-$L/" 2>/dev/null || true
-          git add _audit && git commit -q -m "Audit shots $L [part: none]" && for i in 1 2 3; do git pull -q --rebase origin ${GITHUB_REF#refs/heads/} && git push -q origin HEAD:${GITHUB_REF#refs/heads/} && break; sleep 4; done || true
+          ls /tmp/shots | head -3; git add _audit && git commit -q -m "Audit shots $L [part: none]" && for i in 1 2 3; do git pull --rebase origin ${GITHUB_REF#refs/heads/} && git push origin HEAD:${GITHUB_REF#refs/heads/} && break; sleep 4; done || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-shots
+          path: /tmp/shots
+          retention-days: 3
