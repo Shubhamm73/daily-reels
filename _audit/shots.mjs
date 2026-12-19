@@ -60,6 +60,12 @@ for (const mode of ['dark', 'light']) for (const [W, H, name, touch] of SIZES) {
     await E(() => { const i = document.querySelector('.dp figure.phf img, .dp figure.phf, .dp figure.md'); i && i.click(); }); await wait(900); await shot('23-photo-tapped');
     await esc(); await esc();
     await go('explore'); await shot('30-explore'); await E(() => scrollTo(0, innerHeight * .9)); await shot('31-explore-down');
+    /* a drawn chart on a story page, and read a few stories so the map has dots */
+    await go('all');
+    for (const [k, pick] of [['24-chart-markets', 'article.post.ar-mkt'], ['25-chart-news', 'article.post.news'], [null, 'article.post.lessons'], [null, 'article.post.timeless']]) {
+      await E(s => { const a = document.querySelector(s); a && (a.querySelector('.pl,.ph1') || a).click(); }, pick); await wait(1300);
+      if (k) { await E(() => { const f = document.querySelector('.dp figure.md'); f && f.scrollIntoView({block: 'center'}); }); await wait(1600); await shot(k); }
+      await E(() => { const b = document.querySelector('.dp .act.rd:not(.on)'); b && b.click(); }); await wait(400); await esc(); }
     await go('you'); await shot('40-you');
     await E(() => { const b = document.querySelector('[data-yt="map"]'); b && b.click(); }); await wait(900); await shot('41-you-map');
     await E(() => { const d = document.querySelector('[data-km]'); d && d.dispatchEvent(new MouseEvent('click', {bubbles: true})); }); await wait(900); await shot('42-you-map-tapped');
