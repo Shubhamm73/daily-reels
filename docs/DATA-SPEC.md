@@ -240,6 +240,16 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   to read both cases in full. Wait, what? shows the fact and its source, and its `why` on a tap. The Thread and Back
   again are cards of their own. The top of For you is one row: play the briefing, the edition's date, how many new
   cards today; no cover list, no verse box and no reading ring on For you. Never two question cards in a row.
+- Polish from the 19 Dec audit (app only, no new field; src/js/24yo-polish.js, src/css/30s-polish.css and the files
+  named): a verse's word takes an `sk` term when it holds the term once the marks sandhi changes are set aside
+  (virama, visarga, anusvara, dandas; a voiced last letter, t to d; or the term's stem), and any `sk` term no word
+  takes is shown as a word to tap under the meaning, so write each `sk` term in its dictionary form (उद्धरेत्, आत्मन्).
+  A big-number card shows `big` in plain sentence case under the figure, which counts up once when the card settles.
+  Wait, what?, The thread and Memes each have Share and Hide (hidden ones stay off For you on that device, dr_hidbx).
+  You, Map: the first tap on a dot shows what it is, lights its links and offers Open; a second tap opens it. A real
+  photo (`ph`) opens full screen when tapped, like a drawn picture. Explore groups its shelves as Today, Shelves and
+  Look back, each shelf with its own sign. Share as a picture sets lessons, poems and timeless titles in Fraunces,
+  a verse's `vr.dv` in Devanagari, and ends with the address and the सू mark.
 ### 3.5 Both sides: `sides` (from 19 Dec, checked)
 
 Shubham, 18 Dec (mockup "Both sides"): one hard question a story raises, the strongest case each way, and the

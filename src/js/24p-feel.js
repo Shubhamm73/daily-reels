@@ -39,8 +39,9 @@ addEventListener('scroll',cancelPress,{passive:true,capture:true});
 /* the story page gets a Story mode button in its top bar (wrapped first, so it is in place inside a view transition too) */
 {const _o=open;open=function(p,how){_o(p,how);const h=dp.querySelector('.dhd');if(h&&!h.querySelector('.cgo')){const b=document.createElement('button');b.className='cgo';b.setAttribute('aria-label','Story mode');b.innerHTML=`${aic('play')}<span>Story mode</span>`;const tn=h.querySelector('.tone');h.insertBefore(b,tn)}}}
 let vtFrom=null;
-const vtFig=el=>el&&el.querySelector(':scope figure.md:not([data-r])');
-const heroOf=()=>dp.querySelector('.dtop figure.md');
+/* a real photo grows into the story's photo the same way as a drawn picture (audit, 19 Dec) */
+const vtFig=el=>el&&el.querySelector(':scope figure.phf,:scope figure.md:not([data-r])');
+const heroOf=()=>dp.querySelector('.dtop figure.phf,.dtop figure.md');
 const onScreen=el=>{if(!el||!el.isConnected)return false;const r=el.getBoundingClientRect();return r.bottom>40&&r.top<innerHeight-40&&r.width>0};
 /* ---- the post's picture grows into the story, and shrinks back into the post on close ----
    An earlier version used a View Transition: the browser photographed the whole page first, which froze phones for

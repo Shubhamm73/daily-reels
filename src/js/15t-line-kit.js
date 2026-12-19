@@ -4,7 +4,9 @@
    screen and the scroll has stopped, then everything stays still (see 16-line-kit.css). */
 const LFF="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const l1=n=>(+n).toFixed(1).replace(/\.0$/,'');
-const lT=(x,y,t,o)=>aT(l1(x),l1(y),t,{ff:LFF,...(o||{})});
+/* labels: never smaller than 9.5 in the 360-wide picture (a phone shows it near 1:1) and never fainter than .72, so small
+   chart words stay readable (audit, 19 Dec); a label with a width (mw) still shrinks to fit it */
+const lT=(x,y,t,o)=>{o={ff:LFF,...(o||{})};if(o.fs&&o.fs<10)o.fs=+(o.fs+1.5).toFixed(1);if(o.op!=null&&o.op>=.5&&o.op<.72)o.op=.72;return aT(l1(x),l1(y),t,o)};
 const lD=d=>` style="--d:${(+d).toFixed(2)}s"`;
 const UPC='#00ba7c',DNC='#f4212e';
 /* a drawn line: draws itself in once (class lnd) */
@@ -71,7 +73,7 @@ const lIcon=(k,x,y,s,o)=>{o=o||{};const g=LIC[k]||LIC.globe,sw=(o.w||1.5)/s;
  return `<g transform="translate(${l1(x)} ${l1(y)}) scale(${(+s).toFixed(3)})" fill="none" stroke="${o.c||'var(--ac)'}" stroke-width="${sw.toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">${g.replace(/<path /g,`<path class="lnd" pathLength="1"${lD(o.d||0)} `)}</g>`};
 /* which icon fits a story: its own picture name first, then its chart, then its words */
 const LKEY=[[/earthquake|quake|tremor/,'quake'],[/famine|hunger|food/,'bowl'],[/airline|aircraft|plane|flight|airport/,'plane'],[/planet|orbit|space|rocket|moon landing|nasa|asteroid/,'planet'],
- [/chip|semiconductor|nvidia|broadcom|intel|amd|tsmc/,'chip'],[/crude|oil|brent|opec|barrel/,'barrel'],[/gold/,'gold'],[/fed\b|rate hike|rate cut|yield|interest rate|inflation/,'pct'],
+ [/chip|semiconductor|nvidia|broadcom|intel|amd|tsmc/,'chip'],[/crude|oil|brent|opec|barrel/,'barrel'],[/gold/,'gold'],[/fed\b|rate hike|rate cut|rate rise|rates\b|yield|interest rate|inflation/,'pct'],
  [/vix|fear gauge|volatility/,'gauge'],[/cloud|oracle|data cent|server|\bai\b/,'server'],[/video|summit|g20|g7/,'screen'],[/truce|ceasefire|peace/,'cal'],
  [/tariff|trade deal|trade talks|export|import|shipping|port\b/,'crate'],[/strait|hormuz|tanker|navy|sea\b/,'ship'],[/veto|security council|\bun\b|united nations/,'seats'],
  [/parliament|knesset|vote|election|house votes|senate|congress|shutdown|prime minister/,'ballot'],[/pharaoh|pyramid|archaeolog|tomb|ancient/,'pyramid'],
@@ -80,7 +82,11 @@ const LKEY=[[/earthquake|quake|tremor/,'quake'],[/famine|hunger|food/,'bowl'],[/
 const LSC={chip:'chip',oil:'barrel',capitol:'dome',vote:'ballot',dig:'pyramid',blast:'burst',space:'planet',climate:'leaf',deal:'link',peace:'leaf',market:'bars',dial:'gauge',
  council:'seats',bubbles:'globe',levers:'scale',bond:'pct',flows:'ship',strait:'ship',piles:'gold',bank:'bank',map:'globe'};
 const LSUBJ={micro:'coin',money:'coin',game:'target',psych:'spiral',pers:'chat',ethics:'scale',math:'sigma',stat:'bars',cs:'code',ai:'chip',ml:'tree',philo:'book',veda:'book',macro:'globe',fin:'coin',wis:'book',hist:'hourglass',how:'gauge',big:'atom',story:'book',nature:'leaf',words:'chat',power:'bolt',bio:'leaf',phys:'atom',chem:'atom',envs:'globe',mnat:'leaf',anim:'tree',grit:'target'};
-function lIconFor(o){const T=(o.words||'').toLowerCase();for(const [re,k] of LKEY)if(re.test(T))return k;return LSC[o.base]||LSC[(o.v||{}).k]||{news:'globe',mkt:'bars',world:'globe'}[o.k]||'globe'}
+/* the story's short name speaks first, then the picture it was given, then the rest of its words: a close that mentions
+   gold in passing keeps the market's bars (audit, 19 Dec) */
+const LGEN=new Set(['map','bubbles']);
+const lKey=(t,still)=>{t=String(t||'').toLowerCase();if(t)for(const [re,k] of LKEY)if((!still||k!='up'&&k!='down')&&re.test(t))return k;return ''};
+function lIconFor(o){return lKey(o.kick,1)||(!LGEN.has(o.base)&&LSC[o.base])||lKey(o.words)||LSC[o.base]||LSC[(o.v||{}).k]||{news:'globe',mkt:'bars',world:'globe'}[o.k]||'globe'}
 
 /* ---- the quiet backgrounds: each story gets one, chosen by its section and its own id ---- */
 const LBG={
@@ -148,11 +154,12 @@ LCH.stat=(v,R)=>{const n=lNumOf(v.v),vs=lFmt(n,v),cx=R.x+R.w/2,cy=R.y+R.h*.42,r=
  else{s+=[1,.78,.56].map((k,i)=>lP(lArc(cx,cy,r*k,Math.PI*.8,Math.PI*2.2),{c:i?'var(--fg)':'var(--ac)',op:i?.2:.9,w:i?1:2,d:.15+i*.15})).join('')}
  s+=lF(lT(cx,cy+7,vs,{fs:aFs(vs,22,r*1.6,LFF,11),fw:800}),.45);
  lWrap(v.l||'',9,R.w,2).forEach((t,i)=>{s+=lF(lT(cx,cy+r+16+i*12,t,{fs:9,fw:600,op:.6,mw:R.w}),.6)});return s};
-LCH.snapshot=(v,R)=>{const T=(v.tiles||[]).slice(0,4);if(!T.length)return '';const rh=R.h/T.length;let s='';
+LCH.snapshot=(v,R)=>{const T=(v.tiles||[]).slice(0,4);if(!T.length)return '';const rh=R.h/T.length,mxc=Math.max(.01,...T.map(t=>Math.abs(lNumOf(t.c)||0)));let s='';
  T.forEach((t,i)=>{const y=R.y+i*rh+rh/2+3,c=lNumOf(t.c)||0,cc=Math.abs(c)<.005?'var(--fg)':c<0?DNC:UPC,cs=(c>0?'+':c<0?'−':'')+Math.abs(c).toFixed(2)+'%';
   if(i)s+=lP(`M${R.x} ${l1(R.y+i*rh)}H${R.x+R.w}`,{op:.12,w:.7,d:.05*i});
   s+=lF(lT(R.x,y,t.l,{fs:9.5,fw:600,op:.75,a:'start',mw:R.w*.42})+lT(R.x+R.w,y,cs,{fs:10,fw:700,f:cc,a:'end'}),.1+i*.1);
-  const x0=R.x+R.w*.46,x1=R.x+R.w*.66;s+=lP(`M${l1(x0)} ${l1(y-3)}L${l1((x0+x1)/2)} ${l1(y-3-c*3)}L${l1(x1)} ${l1(y-3-c*5.5)}`,{c:cc,w:1.4,d:.3+i*.1})});return s};
+  /* the day's move as a bar from a centre line, to the scale of the biggest move on the board (no made-up trend line) */
+  const cx=R.x+R.w*.58,hw=R.w*.11,L=Math.max(1.5,hw*Math.abs(c)/mxc);s+=lP(`M${l1(cx)} ${l1(y-9)}V${l1(y+3)}`,{op:.3,w:.8,d:.05})+(Math.abs(c)<.005?'':lP(`M${l1(cx)} ${l1(y-3)}H${l1(cx+(c<0?-L:L))}`,{c:cc,w:5,cap:'butt',d:.3+i*.1}))});return s};
 const lTime=x=>typeof x=='number'?x:/^\d{4}$/.test(String(x))?+x:Date.parse(x)/864e5;
 const lTimeLab=(x,raw)=>/^\d{4}-\d\d-\d\d/.test(String(raw))?new Date(raw+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):String(raw);
 LCH.spans=(v,R)=>{const I=(v.items||[]).slice(0,4);if(!I.length)return '';const ts=I.flatMap(i=>[lTime(i.a),lTime(i.b)]).filter(x=>!isNaN(x));let t0=v.from!=null?lTime(v.from):Math.min(...ts),t1=Math.max(...ts);if(t1<=t0)t1=t0+1;

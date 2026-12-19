@@ -295,3 +295,25 @@ The live For you and mockup-flow/ side by side at phone size (19 Dec edition). E
 - [ ] M12. Still different on purpose: the filter chips wrap onto two lines instead of sliding (his no-sideways rule), and "How long have you got?" lists No limit first. The mockup's notes box and Sunday card come from the mockup's demo, not the edition.
 - [x] M13. Checked live at phone size after release (19 Dec, 9:45 AM): top row, big number, Thread, question cards, markets board, Wait, what? with its why, verse panel, Both sides with lean buttons and series line all match. Fixed on the way: a double dot on the Both sides card. Pictures side by side in the project folder, sutras-mockup-match.
 - [ ] M14. Edition quality, not the app: a big-number card takes its caption from the story's first fact, so a thin caption ("9%, Peak share") reads poorly. For the daily-edition rules: the first fact's label must make sense alone under its number.
+
+## Antigravity's audit (his ask, 19 Dec: "analyze it deeply ... implement each and everything" that is a real gap)
+Audit of main 0141b0a (sutras-audit in the project folder). Each finding checked in the code first; real gaps built, the rest marked.
+- [x] A1. For you's cards carried the right column's old class `mk`, so every word in a span on a card (Show me, Wander chips, underlined verse words) turned grey and the card lost its side padding. Cards now use `mkc`.
+- [x] A2. A verse's key words matched almost none of its words (sandhi). Matching now sets aside the marks sandhi changes and tries the stem; terms still unmatched show as words to tap under the meaning; "tap an underlined word" only when one is.
+- [x] A3. "Outside your usual" was dropped when For you drew the mockup's card; it is in the card's name line again.
+- [x] A4. Both sides stacks its two cases on a phone (green and red edges) and ends in one quiet row.
+- [x] A5. The big number's caption was a full sentence in tracked capitals; now plain sentence case, and the figure counts up once.
+- [x] A6. Markets key words were neon pills and good-news numbers solid yellow blocks; now an underline and a tinted outline.
+- [x] A7. Two Devanagari styles named a font the app does not carry; they now use the bundled one.
+- [x] A8. The laptop column said "Take the quiz"; now Show me. Wait, what? reports open or shut to screen readers and opens with Enter; one focus ring on For you's buttons.
+- [x] A9. Wait, what?, The thread and Memes have Share and Hide; the meme link is a quiet pill; The thread's two ends are centred and the idea starts with a capital.
+- [x] A10. Line pictures: labels at least 9.5 and never fainter than .72; the topic sign comes from the story's short name and its picture before passing words (a close that mentions gold keeps its bars); the markets board's made-up trend lines are now bars to scale; the draw-in takes under a second instead of about two.
+- [x] A11. Real photos open full screen when tapped, grow into the story on tablet and laptop, and the full-screen picture follows the finger when dragged to close.
+- [x] A12. Show me's answer has Go deeper; the markets board's tiles come in one after another, once.
+- [x] A13. You, Map: the first tap shows what a dot is and lights its links; the second opens it. Cluster names have a dark halo.
+- [x] A14. Explore in three groups (Today, Shelves, Look back), each shelf with its own sign.
+- [x] A15. Light mode: the verse panel on warm parchment, the question card on a cool tint, Wait, what? and Memes on soft washes.
+- [x] A16. Share as a picture: Fraunces for lessons and poems, the verse in Devanagari, the address in a pill and the सू mark.
+- [x] A17. The Listen transcript fades at the top as well as the bottom. Two unused old style rules removed.
+- [ ] A18. Waiting for his yes (each undoes a choice he made): Settings out of You's tabs; a fade on the story's part tabs; shorter chip names; folding "How long have you got?"; Expert's later parts folded away; the story's buttons cut to four and a ⋯; serif story headlines in place of the X look.
+- [ ] A19. Not built, on purpose: a moving equalizer while the briefing plays (his rule: nothing loops); height animation for Show me (it already fades in, and animating height breaks the smoothness rule); a new phone story-open motion (the X-style slide stays); rewriting the post() chain and merging the 48 style files (no visible change, real risk the night before Antigravity's first run). The audit's "360 dead lines" in 08: only 2 rules were unused.

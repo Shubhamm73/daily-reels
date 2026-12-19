@@ -58,7 +58,7 @@
 .lchs::-webkit-scrollbar{display:none}
 .lchs button{flex:none;height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--xl);background:none;color:var(--xg);font:600 14px var(--xf);cursor:pointer}
 .lchs button.on{background:var(--xt);color:#000;border-color:var(--xt)}
-.ltx{flex:1;overflow-y:auto;padding:8px 20px 40px;-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent);overscroll-behavior:contain}
+.ltx{flex:1;overflow-y:auto;padding:22px 20px 40px;-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 88%,transparent);overscroll-behavior:contain}
 .ltx h5{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--xg);margin:18px 0 6px}
 .lp{font-size:17px;line-height:1.55;color:#5b6064;margin:0 0 10px;cursor:pointer;transition:color .2s ease}
 .lp.on{color:var(--xt)}

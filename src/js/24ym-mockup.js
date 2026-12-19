@@ -18,7 +18,7 @@ function mkVerse(p){const v=p.vr,sk=p.sk||[],G=vGloss((v.dv||[]).map(esc),sk);
  return `<div class="mkvr" lang="sa"><div class="dv">${G.lines.join('<br>')}</div>${v.en?`<p class="mken" lang="en">${esc(v.en)}</p>`:''}${vChips(G.left)}<p class="mksrc" lang="en">${esc(v.src||'')}${hint}</p></div>`}
 function mkAsk(p){const Q=p.ask&&p.ask.q?{q:p.ask.q,a:p.ask.a}:p.q&&p.q.q?{q:p.q.q,a:[(p.q.o||[])[p.q.a],p.q.w].filter(Boolean).join('. ')}:null;if(!Q)return '';
  const nm=p.idea?p.idea[0].toUpperCase()+p.idea.slice(1):(p.sh||'');
- return `<div class="qcard mkq"><p class="aq">${esc(Q.q)}</p><button class="showme" type="button">${ic('eye')}<span>Show me</span></button><div class="aa" hidden>${nm?`<b class="nm">${esc(nm)}</b>`:''}<p>${esc(String(Q.a||'').replace(/\.\.$/,'.'))}</p></div></div>`}
+ return `<div class="qcard mkq"><p class="aq">${esc(Q.q)}</p><button class="showme" type="button">${ic('eye')}<span>Show me</span></button><div class="aa" hidden>${nm?`<b class="nm">${esc(nm)}</b>`:''}<p>${esc(String(Q.a||'').replace(/\.\.$/,'.'))}</p><button type="button" class="mkgo" data-hopen="${esc(p.id)}">Go deeper ›</button></div></div>`}
 /* a Wisdom card's real quote: san() keeps qt as {q, by} */
 const mkQt=p=>p.tp=='wis'&&p.qt&&typeof p.qt.q=='string'&&!!p.qt.q.trim();
 function mkBody(p){const fig=`<div class="mdh${p.hero?' hero':''}" data-a="1"></div>`;

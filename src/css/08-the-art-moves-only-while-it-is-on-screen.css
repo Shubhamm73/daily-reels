@@ -68,7 +68,6 @@
 .side .it:hover{background:#181818;color:#e7e9ea}
 .side .it.on{font-weight:800}
 .side .it.on svg{color:#e7e9ea;stroke-width:2.5}
-.side .sep{background:#2f3336}
 /* laptop: right column */
 .srch{display:flex;align-items:center;gap:12px;padding:11px 16px;border-radius:999px;background:#202327;color:#71767b;font-size:15px;flex:none}
 .srch svg{width:18px;height:18px}
@@ -225,7 +224,6 @@ body{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-
 .sres{border:1px solid #2f3336;border-radius:16px;padding:4px 12px 12px;background:#000}
 .sres .nores{color:#71767b;font-size:14px;padding:10px 2px 0}
 .mk span{white-space:normal;overflow:visible}
-.mk.blk{display:block;padding:0}
 .mk.rd{justify-content:flex-start;gap:10px}
 .mk.rd b{color:var(--ac);flex:none}
 .mk.rd b svg{width:18px;height:18px}

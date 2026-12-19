@@ -12,3 +12,18 @@ html.lt ::selection{background:#1d9bf033}
 html.lt body .tg2{background:#cfd9de}
 html.lt body .tg2.on{background:#1d9bf0}
 html.lt body .tg2>i{background:#fff;box-shadow:0 1px 3px #0f14193d}
+/* the special cards in light mode, tuned by hand (audit, 19 Dec): the verse on warm parchment, the question card on a cool
+   tint, Wait, what? on a soft amber wash with a darker gold that reads on white, memes on a soft slate wash */
+html.lt body .post.mkc .mkvr{background:linear-gradient(180deg,#fff8ee,#fdf1df 75%);border-color:#e8d0ad}
+html.lt body .post.mkc .mkvr .dv{color:#4a2500}
+html.lt body .post.mkc .mkvr .mken{color:#7a4c18}
+html.lt body .post.mkc .mkvr .mksrc{color:#8a5a22}
+html.lt body .post.mkc .mkvr .glw{border-bottom-color:#c46a00}
+html.lt body .post.mkc .mkvr .glb{background:#fff3e0;border-color:#e8d0ad;color:#4a2500}
+html.lt body .post.mkc .mkvr .vkt .glc{border-color:#e8d0ad;color:#4a2500}
+html.lt body .post.mkc .qcard.mkq{background:#f7f9fc;border-color:color-mix(in srgb,var(--ac) 28%,#dfe4ea)}
+html.lt body .feedin .wowc{background:linear-gradient(180deg,#fffbeb,#fff 75%)}
+html.lt body .feedin .wowc .wtg{color:#b45309}
+html.lt body .feedin .wowc .wln button{color:#b45309;border-color:#b4530966}
+html.lt body .feedin .memc{background:linear-gradient(180deg,#f3f7ff,#fff 70%)}
+html.lt body .feedin .memc .mtg{color:#1d6fd6}

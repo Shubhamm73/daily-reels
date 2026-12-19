@@ -68,6 +68,10 @@ Where things live
   app shortcuts (manifest.webmanifest, ?go=): src/js/24yk-upgrades.js.
 - For you drawn card by card as mockup-flow/ draws it (the hook first, never the headline; question, number, verse,
   quote, board and Both sides cards; the one-row top): src/js/24ym-mockup.js with src/css/30m-mockup.css (DATA-SPEC 3.4).
+- Polish from the 19 Dec audit (DATA-SPEC 3.4): verse words and their key terms (vGloss in src/js/24yi-home.js), Share
+  and Hide on the boxes between posts (dr_hidbx), the big number's count-up (src/js/24yo-polish.js), the map's two-tap
+  dots (24yb), Explore's groups (24w), and src/css/30s-polish.css. For you's cards use the class `mkc`; `mk` is the
+  laptop column's market rows only.
 - Simple, Standard and Expert on a story's page (the expert layer `xp`) and Read the full story (`full`), DATA-SPEC
   3.12: src/js/24yq-depth.js with src/css/30q-depth.css; check_day.py check_levels_deep (LEVELS_FROM).
 - Both sides (`sides`, DATA-SPEC 3.5) and series (`arc`, 3.6): src/js/24ya-sides-series.js with

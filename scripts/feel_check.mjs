@@ -254,8 +254,13 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   const km = await page.evaluate(() => ({svg: !!document.querySelector('.kmap'), dots: document.querySelectorAll('.kmap [data-km]').length}));
   if (!km.svg) problems.push('map: You, Map shows no map'); else if (km.dots < 2) problems.push(`map: ${km.dots} dots after reading 2 cards`);
   else { await page.evaluate(() => document.querySelector('.kmap').scrollIntoView({block: 'center'})); await wait(400); await page.screenshot({path: path.join(OUT, 'phone-25-map.jpg'), type: 'jpeg', quality: 62, scale: 'css'});
-    await page.evaluate(() => document.querySelector('.kmap [data-km]').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await wait(1000);
-    if (!(await page.evaluate(() => document.querySelector('.dp').classList.contains('open')))) problems.push('map: tapping a dot did not open its story'); }
+    /* the first tap shows the dot's card and lights its links; the second tap opens its story */
+    await page.evaluate(() => document.querySelector('.kmap [data-km]').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await wait(500);
+    const pv = await page.evaluate(() => { const v = document.querySelector('.kmpv'); return {shown: !!v && !v.hidden && !!v.querySelector('.kmgo'), on: !!document.querySelector('.kmap .kmd.on'), open: document.querySelector('.dp').classList.contains('open')}; });
+    if (pv.open) problems.push('map: the first tap on a dot opened its story instead of showing what it is');
+    if (!pv.shown || !pv.on) problems.push('map: the first tap on a dot showed no card for it');
+    await page.evaluate(() => document.querySelector('.kmap .kmd.on').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await wait(1000);
+    if (!(await page.evaluate(() => document.querySelector('.dp').classList.contains('open')))) problems.push('map: tapping a dot a second time did not open its story'); }
   for (const e of errs) problems.push('both sides: ' + e);
   await ctx.close(); }
 /* item 108: Back closes the ⋯ sheet before anything under it and never leaves the app; a sheet closed by a tap leaves
