@@ -11,6 +11,7 @@
   "facts",
   "fs",
   "fu",
+  "full",
   "fx",
   "gl",
   "go",
@@ -50,7 +51,8 @@
   "vr",
   "when",
   "why",
-  "wk"
+  "wk",
+  "xp"
  ],
  "scenes": [
   "bank",

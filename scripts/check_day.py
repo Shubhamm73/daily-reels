@@ -1959,6 +1959,7 @@ def check(path, raw=None):
     check_looks(D)
     check_big(D)
     check_memes(D)
+    check_levels_deep(D)
     return D
 
 
@@ -2587,6 +2588,110 @@ def check_big(D):
                 break
 
 
+# ---------- Simple, Standard and Expert that truly differ (Shubham, 19 Dec), and the full story's link ----------
+# "From simple to standard to expert, the content and the data representation should expand ... The expert mode should
+# actually feel like expert mode." DATA-SPEC 3.12, QUALITY-RULES 4k. From LEVELS_FROM every news, markets, world and
+# lessons card carries xp, the expert layer the app shows only at Expert: how it works underneath, the numbers as a
+# table, what came before, what is uncertain or argued, key terms and primary sources. Simple (rl.s) is clearly shorter
+# than Standard (b). And every news, markets and world story carries full: the exact article (one of its s pages, never
+# a home or section page) that "Read the full story" opens.
+LEVELS_FROM = '2026-12-20'
+XP_KINDS = ('news', 'markets', 'world', 'lessons')
+XP_FIELDS = {'how', 'data', 'past', 'unk', 'terms', 'src'}
+XP_LEN = {'how': (250, 700), 'past': (150, 450), 'unk': (120, 400)}
+XP_ROWS = (3, 8)
+XP_TERMS = (2, 5)
+SIMPLE_SHARE = 0.8   # rl.s at most this share of b's length
+FULL_KINDS = ('news', 'markets', 'world')
+
+
+def xp_problems(c):
+    x = c.get('xp')
+    if not isinstance(x, dict):
+        return ['xp is the expert layer: {"how", "data", "past", "unk", "terms", "src"} (DATA-SPEC 3.12)']
+    out = []
+    extra = sorted(set(x) - XP_FIELDS)
+    if extra:
+        out.append(f'xp has fields it does not take: {", ".join(extra)}')
+    for f, (lo, hi) in XP_LEN.items():
+        v = x.get(f)
+        if not isinstance(v, str) or not lo <= len(v.strip()) <= hi:
+            out.append(f'xp.{f} is {lo} to {hi} characters ({ {"how": "the mechanism and causes underneath", "past": "what came before: history and precedent", "unk": "what is uncertain, disputed or argued the other way"}[f] })')
+    dta = x.get('data')
+    if not isinstance(dta, dict):
+        out.append('xp.data is the numbers as a table: {"cap": caption, "rows": [[label, value], ...], "s": ["Source", "https://..."]}')
+    else:
+        cap, rows, src = dta.get('cap'), dta.get('rows'), dta.get('s')
+        if not isinstance(cap, str) or not 10 <= len(cap.strip()) <= 70:
+            out.append('xp.data.cap is 10 to 70 characters: what the table shows')
+        if not isinstance(rows, list) or not XP_ROWS[0] <= len(rows) <= XP_ROWS[1]:
+            out.append(f'xp.data.rows has {XP_ROWS[0]} to {XP_ROWS[1]} rows')
+        else:
+            for r in rows:
+                if not (isinstance(r, list) and len(r) == 2 and all(isinstance(v, str) and v.strip() for v in r)
+                        and len(r[0]) <= 44 and len(r[1]) <= 28):
+                    out.append(f'xp.data row {r!r}: [label up to 44 characters, value up to 28]')
+                    break
+            if sum(1 for r in rows if isinstance(r, list) and len(r) == 2 and re.search(r'\d', str(r[1]))) < 2:
+                out.append('xp.data shows numbers: at least 2 rows have a figure')
+            facts = {tuple(f) for f in (c.get('facts') or []) if isinstance(f, list)}
+            if any(isinstance(r, list) and tuple(r) in facts for r in rows):
+                out.append('xp.data repeats a pair from facts; the table goes past the card (each fact in one place)')
+        if not (isinstance(src, list) and len(src) == 2 and isinstance(src[1], str) and src[1].startswith('https://')):
+            out.append('xp.data.s is ["Source", "https://the page with these figures"]')
+        elif CACHE_HOST.match(src[1]):
+            out.append('xp.data.s is a cache or archive copy; use the page itself')
+    t = x.get('terms')
+    if not isinstance(t, list) or not XP_TERMS[0] <= len(t) <= XP_TERMS[1] or not all(
+            isinstance(e, list) and len(e) == 2 and isinstance(e[0], str) and 2 <= len(e[0]) <= 40
+            and isinstance(e[1], str) and 30 <= len(e[1]) <= 180 for e in t):
+        out.append(f'xp.terms is {XP_TERMS[0]} to {XP_TERMS[1]} [term up to 40 characters, plain meaning 30 to 180]')
+    s_ = x.get('src')
+    if not isinstance(s_, list) or not 1 <= len(s_) <= 3 or not all(
+            isinstance(e, list) and len(e) == 2 and isinstance(e[1], str) and e[1].startswith('https://') and not CACHE_HOST.match(e[1]) for e in s_):
+        out.append('xp.src is 1 to 3 primary sources ["Name", "https://..."]: the agency, court, company, paper or text itself')
+    for f in ('how', 'past', 'unk'):
+        v = str(x.get(f) or '')
+        if PLACEHOLDER.search(v):
+            out.append(f'xp.{f} has a placeholder')
+    return out
+
+
+HOME_PATH = re.compile(r'^https://[^/]+/?(?:(?:[a-z-]{1,20}/){0,2})?(?:index\.html?)?$', re.I)
+
+
+def full_problems(c):
+    f = c.get('full')
+    if not (isinstance(f, list) and len(f) == 2 and all(isinstance(v, str) and v.strip() for v in f) and f[1].startswith('https://')):
+        return ['full is ["Publisher", "https://the exact article"]: what "Read the full story" opens (DATA-SPEC 3.12)']
+    out = []
+    srcs = {x[1] for x in (c.get('s') or []) + ((c.get('dt') or {}).get('s') or []) if isinstance(x, list) and len(x) > 1}
+    if f[1] not in srcs:
+        out.append('full is one of the pages in s that you read, so "Read the full story" opens the article the card rests on')
+    if HOME_PATH.match(f[1]) or len(f[1].split('?')[0].rstrip('/').split('/', 3)[-1]) < 12:
+        out.append(f'full {f[1]!r} looks like a home or section page; give the article itself')
+    if CACHE_HOST.match(f[1]):
+        out.append('full is a cache or archive copy; give the article itself')
+    return out
+
+
+def check_levels_deep(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    for kind, i, c in cards(d):
+        w = where(kind, i, c)
+        if kind in XP_KINDS and (c.get('xp') is not None or ds >= LEVELS_FROM):
+            for p in xp_problems(c):
+                D.bad(w, p)
+        if kind in FULL_KINDS and (c.get('full') is not None or ds >= LEVELS_FROM):
+            for p in full_problems(c):
+                D.bad(w, p)
+        if ds >= LEVELS_FROM and kind in XP_KINDS:
+            rl, b = c.get('rl'), c.get('b')
+            if isinstance(rl, dict) and isinstance(rl.get('s'), str) and isinstance(b, str) and len(rl['s']) > SIMPLE_SHARE * len(b):
+                D.bad(w, f'rl.s is {len(rl["s"])} characters against b\'s {len(b)}; Simple is the gist, at most {int(SIMPLE_SHARE * 100)}% of Standard')
+
+
 def check_looks(D):
     d = D.d
     if str(d.get('date', '')) < LOOKS_FROM:
@@ -2778,7 +2883,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'MEMES_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM')
 
 
 def apply_rules_as_of(day):
