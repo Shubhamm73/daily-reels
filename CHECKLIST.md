@@ -276,6 +276,7 @@ His asks on 18 Dec night
 ## One menu on every size (his ask, 19 Dec: the tablet and laptop side menu repeated the For you topic chips)
 - [x] N1. The side menu on tablet and laptop now holds the phone's four: For you, Explore, Listen, You (and Install app when it can install). News, Markets, World now, Lessons, Poems and Archive left it; they are in Explore, as on the phone, and topics stay in For you's chips. The top bar's second You button is gone on tablet and laptop. feel_check checks the four at every size.
 - [x] N2. Found by the check on the way: reading or hiding a card on For you takes it out in place, so two question cards could end up side by side. The lower one now switches to its hook, as the first draw does.
+- [x] N3. Found on the way too: the Wisdom quote card never showed, because the app keeps a quote as words plus who said it and the card looked for words alone. Today's Frankl quote now shows as the mockup's quote card; feel_check checks it.
 
 ## Mockup match (his check on his phone, 19 Dec: "every post redesign and surprise elements is still not like the mockup")
 The live For you and mockup-flow/ side by side at phone size (19 Dec edition). Every gap found, and what changed.

@@ -426,6 +426,7 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
    verse's tappable words, at phone, tablet landscape and laptop; nothing may scroll sideways */
 { const prev = [...(index.days || []).map(d => d.date || d)].sort().filter(d => d < NEWEST).pop();
   let likedId = null, likedT = '';
+  let wisQt = false; try { const nd = JSON.parse(fs.readFileSync(path.join(ROOT, `data/day-${NEWEST}.json`), 'utf8')); wisQt = (nd.lessons || []).some(l => l.tp === 'wis' && l.qt && typeof l.qt.q === 'string' && l.qt.q.trim()); } catch (e) {}
   try { const pd = JSON.parse(fs.readFileSync(path.join(ROOT, `data/day-${prev}.json`), 'utf8')); const L = (pd.lessons || []).find(l => l.key); if (L) { likedId = 'x:' + L.key; likedT = L.t; } } catch (e) {}
   for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'tablet-landscape', true], [1280, 800, 'laptop', false]]) {
     const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
@@ -444,7 +445,7 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
        each, the top a single row with the briefing and the date, no cover list or verse box, questions with Show me */
     const mk = await E(() => { const A = [...document.querySelectorAll('.feedin > article.post')];
       return {n: A.length, h3: A.filter(a => a.querySelector('h3')).length, read: A.filter(a => a.querySelector('.acts .act.dd')).length, more: A.filter(a => a.querySelector('.acts .pmo')).length,
-        top: !!document.querySelector('.feedin .lcard.mkt'), cover: !!document.querySelector('.feedin .brief, .feedin .vkeep'), q: document.querySelectorAll('.feedin .mkq').length,
+        top: !!document.querySelector('.feedin .lcard.mkt'), cover: !!document.querySelector('.feedin .brief, .feedin .vkeep'), q: document.querySelectorAll('.feedin .mkq').length, qt: document.querySelectorAll('.feedin .mkqt').length,
         twin: A.some((a, i) => i && a.querySelector('.mkq') && A[i - 1].querySelector('.mkq') && a.previousElementSibling === A[i - 1]), ring: (() => { const r = document.querySelector('.hdr .rit'); return r ? getComputedStyle(r).display : 'none'; })()}; });
     if (mk.h3) problems.push(`home ${name}: ${mk.h3} cards on For you lead with a headline; the mockup leads with the interesting part`);
     if (mk.read < mk.n || mk.more < mk.n) problems.push(`home ${name}: not every card on For you has Read and More (${mk.read} and ${mk.more} of ${mk.n})`);
@@ -452,6 +453,7 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     if (mk.cover) problems.push(`home ${name}: For you still shows the cover list or the verse box the mockup dropped`);
     if (!mk.q) problems.push(`home ${name}: no question card with Show me on For you`);
     if (mk.twin) problems.push(`home ${name}: two question cards sit next to each other`);
+    if (!mk.qt && wisQt) problems.push(`home ${name}: the day's Wisdom quote does not show as a quote card`);
     if (mk.ring !== 'none') problems.push(`home ${name}: the reading ring shows on For you`);
     { const ww = await E(() => { const w = document.querySelector('.feedin > .wowc'); if (!w) return null; const y = w.querySelector('.wwy'); const before = y ? getComputedStyle(y).display : ''; w.click(); const after = y ? getComputedStyle(y).display : ''; w.click(); return {before, after}; });
       if (ww && ww.before !== 'none') problems.push(`home ${name}: a Wait, what? fact shows its why before the tap`);
