@@ -1,0 +1,4 @@
+phone: no card stretch
+tablet: no card stretch
+laptop: no card stretch
+phone-light: no card stretch
