@@ -178,6 +178,20 @@ are checked on their own. What it cannot judge: whether a series truly builds, w
 honest link and whether a timeless chart shows the idea rather than decorating it; the writer reads each one as a
 reader would, and the morning review scores it under picture and depth.
 
+## 4j. Memes (from 20 Dec) **[checked]**
+
+Shubham, 19 Dec: the best, trending and viral memes from around the world, as pictures, GIFs or clips, never
+repeated (DATA-SPEC 3.11). Pick what is genuinely funny and everywhere today, from different places (Reddit, Giphy,
+Imgur, YouTube, Know Your Meme, Tenor), not the first page of one feed. Each one is shown from its original post and
+credited to its maker; the caption is ours, short and plain, and `why` lets a reader who missed it get the joke.
+Safe for everyone: nothing hateful or demeaning, sexual, gory or cruel, no joke at a real private person's cost, no
+party politics or election jokes, no jokes about a disaster, a death or an illness in the news. The checker refuses
+a day from 20 Dec without 3 to 6, a meme whose media is not on its original host (i.redd.it, i.imgur.com, Giphy's
+media, v.redd.it or a YouTube embed) or whose post is not an original post page, a missing size, maker, why or alt, a
+part outside its length, a key, post, media address or caption that any earlier day used, one site for every meme,
+and one kind for every meme; --live refuses a post or media that is gone. What it cannot judge: whether it is funny,
+safe and truly trending; the writer looks at each one in full before choosing, and the morning review checks them.
+
 ## 5. Charts and numbers
 
 - Readable at a glance on a phone: one idea per chart, 2 to 6 bars, labels that fit. **[checked]**
