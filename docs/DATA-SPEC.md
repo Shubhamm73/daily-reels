@@ -117,7 +117,7 @@ keeps going with timeless cards the reader hasn't read (earlier days' first, the
 | `b` | 160 to 379 characters: the facts, with names and dates, and exactly one `*key phrase*` |
 | `take` | 20 to 150 characters: the lasting lesson in one line |
 | `see` | required, 40 to 110 characters, no digits, no question: what the picture shows. With no `v` the app draws `see` beside the topic's icon, in at most 6 lines |
-| `v` | a chart, one of `vocab.json` `lineCharts`: required on a day's timeless cards from 20 Dec (`steps` or `quad` for an idea without numbers; section 3.10), optional in the library |
+| `v` | a chart, one of `vocab.json` `lineCharts`: required on a day's timeless cards from 20 Dec and on every library card (`steps` or `quad` for an idea without numbers; section 3.10) |
 | `s` | 1 to 3 sources `[name, https address]`, no cache copies, none twice. Every claim is on these pages |
 | `ask` | optional `{q, a}`: a question (15 to 150 characters, ends with ?) shown on the card, and its answer (15 to 200) behind a "Show me" button. Not word for word in `b`. At least one card a day has `ask`, at least two from 20 Dec (section 3.10) |
 | `go` | in a day file, 2 or 3 onward ideas as in section 3.1 (library cards may leave it out) |
@@ -128,7 +128,8 @@ each other. History, word origins and famous stories carry myths: a claim that i
 Timeless cards live in `history-*.json` like other cards (kind `timeless`), so a later day never repeats one.
 
 The starter library `lib/timeless.json` (`{"v": 1, "cards": [...]}`) holds at least 120 cards under the same rules,
-with at least 10 percent of them in each topic and at least 10 percent with `ask`. `python3 scripts/check_library.py`
+with at least 10 percent of them in each topic, at least 10 percent with `ask`, and a chart `v` on every card (so the
+endless tail of For you never shows a sentence beside an icon in place of a picture). `python3 scripts/check_library.py`
 checks it and `--live` opens every source; both run on GitHub (Checks, and "Library sources" when lib/ changes).
 Adding to the library is an upgrade (AGENTS.md); a library card is never removed once published.
 

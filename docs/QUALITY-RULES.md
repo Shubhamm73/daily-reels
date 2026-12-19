@@ -109,7 +109,7 @@ with a field outside the list, a part outside its length, a digit in `t` or `see
 `ask` that is not a question or whose answer is copied from `b`, no `see` or one that won't fit the picture, a
 stock phrase or teaser, no source or a cache copy, or a key or headline already used on an earlier day or in the
 library. `scripts/check_library.py` holds the library to the same rules, at least 120 cards, every topic at least
-10 percent, at least 10 percent with `ask`; with `--live` it opens every source. What it cannot judge: whether each
+10 percent, at least 10 percent with `ask`, a chart `v` on every card; with `--live` it opens every source. What it cannot judge: whether each
 claim matches its sources and whether a legend or disputed origin is called disputed. The reviewer scores that
 under story (section 12), and the writer checks it by hand.
 
