@@ -233,7 +233,9 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
     if (!(await page.evaluate(() => !!document.querySelector('.dp.open .srl')))) problems.push('series: the story page has no part "The series"');
     else { await page.evaluate(() => document.querySelector('.dp .srl').closest('.dsec').scrollIntoView({block: 'center'})); await wait(600); await page.screenshot({path: path.join(OUT, 'phone-23-series.jpg'), type: 'jpeg', quality: 62, scale: 'css'}); } }
   /* share as a picture from the ⋯ sheet, then the map of what was read (two cards marked read first) */
-  await page.evaluate(() => { document.querySelectorAll('article.post .act.rd').forEach((b, i) => { if (i < 2) b.click(); }); }); await wait(600);
+  /* two cards marked read from their stories (For you's cards carry Read, not Mark read, as the mockup has them) */
+  for (let i = 0; i < 2; i++) { await page.evaluate(i => { const b = document.querySelectorAll('.feedin > article.post .act.dd')[i]; if (b) b.click(); }, i); await wait(1000);
+    await page.evaluate(() => { const b = document.querySelector('.dp.open .act.rd'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); }); await wait(300); await page.keyboard.press('Escape'); await wait(800); }
   await page.evaluate(() => { const b = document.querySelector('article.post .pmo'); b.scrollIntoView({block: 'center'}); b.click(); }); await wait(500);
   if (!(await page.evaluate(() => !!document.querySelector('.msh [data-mo="pic"]')))) problems.push('share as a picture: no row in the ⋯ sheet');
   else { const dl = page.waitForEvent('download', {timeout: 6000}).catch(() => null); const t0 = Date.now(); await page.evaluate(() => document.querySelector('.msh [data-mo="pic"]').click()); const d = await dl;

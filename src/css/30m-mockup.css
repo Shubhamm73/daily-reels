@@ -98,3 +98,4 @@
 .lcard.mkt .lmeta b{font-size:15px;color:#e7e9ea}
 /* no reading ring on For you: questions are just questions, no score on the home page */
 html.fy .hdr .rit{display:none}
+.post.mk .ph1.mkm b::after{content:none}
