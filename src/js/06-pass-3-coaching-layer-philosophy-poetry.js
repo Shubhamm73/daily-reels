@@ -6,6 +6,13 @@ T.veda={n:'Shastras and Vedas',bg:'#2e1805',bg2:'#6e3510',bg3:'#1c0e03',fg:'#fff
 T.macro={n:'The economy',bg:'#0b2f3a',bg2:'#176075',bg3:'#061c24',fg:'#eefaff',ac:'#4fd1c5',mu:'#7fb3bf'};
 T.fin={n:'Finance',bg:'#0d2a17',bg2:'#1d5a33',bg3:'#07190d',fg:'#effbf2',ac:'#5fd38d',mu:'#7fb08f'};
 T.wis={n:'Wisdom',bg:'#2b0f2e',bg2:'#5e2463',bg3:'#1a081c',fg:'#fff2fb',ac:'#ffc46b',mu:'#c08bbd'};
+/* Shubham's six topics of 19 Dec (DATA-SPEC 4.1) */
+T.phys={n:'Physics',bg:'#0c1f45',bg2:'#1b3f86',bg3:'#06122a',fg:'#eef4ff',ac:'#7cc4ff',mu:'#7f98c8'};
+T.chem={n:'Everyday chemistry',bg:'#2a1240',bg2:'#53287a',bg3:'#180a26',fg:'#f7f0ff',ac:'#7ff0c8',mu:'#a28bc2'};
+T.envs={n:'Environmental science',bg:'#0e2e22',bg2:'#1f6047',bg3:'#071b14',fg:'#effaf4',ac:'#b6e86b',mu:'#7fb39d'};
+T.mnat={n:'Mother nature',bg:'#1d2a0c',bg2:'#3f5a19',bg3:'#111a06',fg:'#f6faec',ac:'#ffd27a',mu:'#a3b27f'};
+T.anim={n:'Animal kingdom',bg:'#3a2208',bg2:'#764514',bg3:'#221404',fg:'#fff5e8',ac:'#ffb15c',mu:'#c49a6d'};
+T.grit={n:'Manhood and mental toughness',bg:'#1f2226',bg2:'#3e454e',bg3:'#121417',fg:'#f2f4f7',ac:'#ff8a4c',mu:'#98a1ad'};
 /* timeless topics (DATA-SPEC 3.2): the short cards that keep For you going after today's posts */
 T.hist={n:'History',bg:'#2f2111',bg2:'#6b4a23',bg3:'#1c1309',fg:'#fbf3e6',ac:'#d4a373',mu:'#b39470'};
 T.how={n:'How things work',bg:'#06302c',bg2:'#0f6159',bg3:'#031c19',fg:'#eafbf8',ac:'#2ec4b6',mu:'#6fb3aa'};

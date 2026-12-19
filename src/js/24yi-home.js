@@ -4,10 +4,12 @@
    ago, once a day; and cards that look like what they are: one news card in three leads with its first figure, big;
    one lesson in three asks its question first with Show me in place; a Wisdom card with a real pull quote shows it as a
    quote; a verse's key words can be tapped for their meaning. Nothing here is a new post: the blocks sit between posts. */
-const FFS=[['all','All'],['news','News'],['markets','Markets'],['ideas','Ideas'],['verses','Verses & poems'],['timeless','Timeless'],['wow','Wait, what?']];
+/* the five science and nature topics share one chip, so the row stays short (DATA-SPEC 4.1) */
+const SCIT=['phys','chem','envs','mnat','anim'];
+const FFS=[['all','All'],['news','News'],['markets','Markets'],['ideas','Ideas'],['science','Science & nature'],['verses','Verses & poems'],['timeless','Timeless'],['wow','Wait, what?']];
 let FF=(()=>{try{const v=sessionStorage.getItem('dr_ff');return FFS.some(f=>f[0]==v)?v:'all'}catch(e){return 'all'}})();
 const HM={wowAt:{},back:null,backAt:null,bridge:null,big:new Set(),qc:new Set()};
-const ffOf=p=>p._tl?'timeless':p._k=='news'||p._k=='world'?'news':p._k=='markets'?'markets':p._k=='poems'||p.tp=='veda'?'verses':p._k=='lessons'?'ideas':'';
+const ffOf=p=>p._tl?'timeless':p._k=='news'||p._k=='world'?'news':p._k=='markets'?'markets':p._k=='poems'||p.tp=='veda'?'verses':p._k=='lessons'?(SCIT.includes(p.tp)?'science':'ideas'):'';
 const wowAll=()=>{const out=[],td=state.data&&state.data.date;const add=(d,ws)=>(ws||[]).forEach((w,i)=>out.push({...w,d,id:'wow:'+d+':'+i}));
   if(state.data)add(td,state.data.wow);for(const d of Object.keys(state.days).sort().reverse())if(d!==td&&state.days[d])add(d,state.days[d].wow);return out};
 const chipsB=()=>`<div class="ffc" role="tablist" aria-label="Show only">${FFS.filter(([k])=>k!='wow'||wowAll().length).map(([k,l])=>`<button type="button" role="tab" data-ff="${k}" aria-selected="${FF==k}" class="${FF==k?'on':''}">${l}</button>`).join('')}</div>`;

@@ -45,7 +45,7 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 | Field | Rule |
 |---|---|
 | `key` | lower-case slug, unique in this day and never used in the last 60 days, world cards included (section 9) |
-| `tp` | `news`, `markets`, `world`, `poem`, or a lesson topic: `micro game psych pers ethics math cs ai ml philo veda macro fin wis` (`veda` is Shastras and Vedas, section 5.4; `macro`, `fin` and `wis` from 17 Dec, section 4; the timeless topics `hist how big story nature words` are only for the `timeless` list, section 3.2) |
+| `tp` | `news`, `markets`, `world`, `poem`, or a lesson topic: `micro game psych pers ethics math cs ai ml philo veda macro fin wis phys chem envs mnat anim grit` (`veda` is Shastras and Vedas, section 5.4; `macro`, `fin` and `wis` from 17 Dec, section 4; `phys chem envs mnat anim grit` from 20 Dec, section 4.1; the timeless topics `hist how big story nature words` are only for the `timeless` list, section 3.2) |
 | `t` | headline, < 90, with no numbers in it (section 5.2) |
 | `sh` | 2–3 word short name |
 | `tone` | `grim tense steady hopeful upbeat` — how the story feels; drives palette, lettering and motion strength |
@@ -442,6 +442,39 @@ Every news, markets and world story from 20 Dec also carries `full`: ["Publisher
 of the pages in its `s`, never a home or section page; the story's page shows it as "Read the full story".
 check_day.py check_levels_deep (LEVELS_FROM). src/js/24yq-depth.js with src/css/30q-depth.css; san() keeps both.
 
+### 3.13 Photos: `ph` (news from 20 Dec, checked; optional elsewhere)
+
+Shubham, 19 Dec: "wherever the related image can be possible, on daily basis have that image also placed, means a proper
+high quality image ... for news, of course, it would be unique every single day ... Don't add it for no reason." People
+may be shown (his answer the same day); the no-figures rule is for the app's own drawn art, not for photos.
+
+```json
+"ph": {"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Ferry_Laurana_in_Lampedusa.jpg/960px-Ferry_Laurana_in_Lampedusa.jpg",
+       "w": 640, "h": 480, "by": "Wjkxy", "lic": "CC BY-SA 4.0",
+       "pg": "https://commons.wikimedia.org/wiki/File:Ferry_Laurana_in_Lampedusa.jpg",
+       "alt": "A white ferry leaving the harbour of Lampedusa"}
+```
+
+| Part | Rule |
+|---|---|
+| `u` | the photo file itself, 320 to 1280 pixels wide: a Wikimedia Commons `/thumb/` size (upload. or thumb.wikimedia.org), images.unsplash.com with `w=`, images.pexels.com with `w=`, or images-assets.nasa.gov `~medium`/`~small`. Never a news site's or any other copyrighted page's photo |
+| `pg` | the photo's own page, where its licence is stated: commons.wikimedia.org/wiki/File:..., unsplash.com/photos/..., www.pexels.com/photo/..., images.nasa.gov/details/...; the same photo as `u` |
+| `w`, `h` | its width and height in pixels (0.5 to 2.4 wide per high) |
+| `by` | who took or owns it, as `pg` names them (2 to 80, plain text) |
+| `lic` | the licence `pg` states: CC0, Public domain, CC BY 2.0/2.5/3.0/4.0, CC BY-SA 2.0/2.5/3.0/4.0, Unsplash License, Pexels License, NASA (public domain). Never NC or ND |
+| `alt` | what the photo shows, 20 to 160 |
+
+Where: every news story from 20 Dec; world, markets, timeless cards and the lessons in `phys chem envs mnat anim grit`
+when a real photo helps; nowhere else (a poem, a verse, a quote, a psychology or maths idea gains nothing from one).
+Never repeated: no photo (the same file in any size) that any earlier day used, and none twice in a day. Pick one that
+shows the story's place, thing or people and adds to the words; never graphic, gory or distressing, never a photo of
+a private person in a hard moment. Find it on Commons with the API (DAILY-EDITION STEP 3: action=query,
+generator=search, prop=imageinfo, iiprop=url|extmetadata, iiurlwidth=960): its `thumburl`, `descriptionurl`,
+`Artist` and `LicenseShortName` fill `u`, `pg`, `by` and `lic`. The card shows the photo where the drawn picture would
+be (the drawing stays on the story page); the story page shows it under the headline with "Photo: by · lic" linked to
+`pg`. check_day.py check_photos (PHOTO_FROM), --live opens `u` and `pg`; src/js/24yr-photos.js with
+src/css/30r-photos.css; san() keeps it.
+
 ## 4. Fields by kind
 
 **News and markets**: `big` (news, from 20 Dec, required on every news card with `facts`: 40 to 120 characters, no digits, one plain sentence on what the first fact's figure counts, such as "The Senate's vote to override the veto, with only one senator on the president's side"; For you shows it under the figure when it draws the card's number big; never a 4-word run from `t` or `hook`), `when`, `hook` <110, `b` <380, `why` <260, `facts` (≤3 pairs, label ≤14, value ≤12),
@@ -519,6 +552,33 @@ or a short note by a great author. Example 11.7.
 **Poems**: `lines` 2–6, `by` (poet, or `Original for Sutras`), `b` <300. Roman script. Original or truly
 public domain, always attributed. Never glorifies despair, self-harm or giving up; ends on reflection,
 dignity or a small way forward.
+
+### 4.1 The six topics of 19 Dec: `phys chem envs mnat anim grit` (one of each every day from 20 Dec, checked)
+
+Shubham, 19 Dec, asked for Physics, general chemistry ("chemistry about the mother nature, the day-to-day life"),
+environmental science, mother nature, the animal kingdom, and manhood and mental toughness, in today's edition and
+every one after, never repeated. Each is a lesson like any other (every part above, `xp` from 20 Dec, an https
+source, a picture with an insight), and each day from 20 Dec has one of each.
+- **Physics (`phys`)**: how the physical world works: forces, energy, light, heat, sound, electricity, matter,
+  space; one law or effect explained through something the reader sees.
+- **Everyday chemistry (`chem`)**: the chemistry of daily life and nature: cooking, cleaning, rust, soap, batteries,
+  colours, smells, the air and water around us.
+- **Environmental science (`envs`)**: how the living world and its systems work and change: climate, water, soil,
+  pollution, ecosystems, energy, with measured evidence; no doom, no slogans.
+- **Mother nature (`mnat`)**: the planet's wonders and processes: weather, oceans, mountains, rivers, forests,
+  seasons, plants and fungi.
+- **Animal kingdom (`anim`)**: one animal or animal behaviour, explained from field studies and natural-history
+  sources.
+- **Manhood and mental toughness (`grit`)**: discipline, responsibility, courage, keeping your word, handling
+  pressure, failure and fear, from sports and resilience psychology, Stoic and Indian philosophy, and real lives and
+  memoirs, with evidence. Positive and respectful to everyone: no "manosphere" talk (alpha, sigma, red pill, high-value
+  man...), nothing that speaks down to women or anyone else, no pseudo-science (the checker refuses those words).
+
+Never repeated (check_sci, on every earlier day file, not a window): beyond the idea check every lesson has (section
+9.2), a lesson in these six never reuses a source page, a headline that says the same thing, or the same real
+example (`dt.e`). The Lessons screen shows them in two tabs, "Science and nature" (`phys chem envs mnat anim`) and
+"Mindset" (`grit`); For you has one "Science & nature" chip, and `grit` falls under Ideas. A real photo (`ph`, 3.13)
+is welcome on these when it shows the thing taught.
 
 ## 5. Lettering: `ty`
 

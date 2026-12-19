@@ -206,6 +206,26 @@ its sources, or one that is a home or section page. What it cannot judge: whethe
 and every figure matches its page; the writer checks each against the page, and the morning review scores it under
 depth.
 
+## 4l. Real photos where they add something (news from 20 Dec) **[checked]**
+
+Shubham, 19 Dec: a proper, high-quality photo every day on news, and on other topics only where it makes sense, never
+the same photo twice. Only freely licensed photos (Wikimedia Commons, Unsplash, Pexels, NASA), each credited with its
+author and licence and linked to its own page; never a news site's photo. People may be shown; nothing graphic or
+distressing. The checker refuses a day from 20 Dec where a news story has no `ph`, and any day where a photo is not
+from those hosts, has no credit or an NC/ND licence, is wider than 1280 pixels, was used on an earlier day or twice
+today, or sits on a card where it adds nothing (poems, verses, quotes, most lessons) (DATA-SPEC 3.13). What it cannot
+judge: whether the photo truly shows the story and helps; the writer picks one that does, and the morning review
+checks it.
+
+## 4m. Six new topics, never repeated (one of each every day from 20 Dec) **[checked]**
+
+Physics, Everyday chemistry, Environmental science, Mother nature, Animal kingdom, and Manhood and mental toughness
+(DATA-SPEC 4.1), each a full lesson at the usual bar: a real source read today, a picture with an insight, and three
+reading levels that truly differ. The checker refuses a day from 20 Dec that lacks one of them, and any day where one
+reuses an earlier day's source page, headline idea or real example, or where a Manhood card uses manosphere talk or
+speaks down to women or anyone else. What it cannot judge: whether the science is right and the mindset card is wise
+and kind; the writer checks every claim against its page.
+
 ## 5. Charts and numbers
 
 - Readable at a glance on a phone: one idea per chart, 2 to 6 bars, labels that fit. **[checked]**

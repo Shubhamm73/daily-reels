@@ -26,7 +26,7 @@ What the app can draw is read from scripts/vocab.json, which scripts/vocab.cjs w
 so the checker never accepts a name the app cannot draw.
 Standard library only.
 """
-import json, os, re, sys, glob, unicodedata
+import json, os, re, sys, glob, unicodedata, urllib.parse
 from datetime import date, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,8 +40,12 @@ COUNTS = {'news': (8, 10), 'markets': (5, 7), 'world': (0, 5), 'lessons': (13, 1
 # macro (the whole economy), fin (finance: world, country, business or personal) and wis (Wisdom: one great work a day).
 DEEP = '2026-12-17'
 COUNTS_DEEP = {'lessons': (14, 18)}
-LESSON_TOPICS = 'micro game psych pers ethics math cs ai ml philo veda macro fin wis'.split()
+LESSON_TOPICS = 'micro game psych pers ethics math cs ai ml philo veda macro fin wis phys chem envs mnat anim grit'.split()
 NEW_TOPICS = {'macro', 'fin', 'wis'}
+# Shubham's six topics of 19 Dec (DATA-SPEC 4.1): Physics, Everyday chemistry, Environmental science, Mother nature,
+# Animal kingdom, and Manhood and mental toughness. Every day from SCI_FROM has one lesson of each.
+SCI_TOPICS = {'phys', 'chem', 'envs', 'mnat', 'anim', 'grit'}
+SCI_FROM = '2026-12-20'
 FIN_SIDES = {'world', 'country', 'business', 'personal'}
 WORK_KINDS = {'book', 'novel', 'biography', 'autobiography', 'memoir', 'essay', 'article', 'speech', 'letter',
               'poem', 'play', 'story', 'note', 'talk', 'diary'}
@@ -205,6 +209,10 @@ def check_day_fields(D):
     for kind, (lo, hi) in COUNTS.items():
         if ds >= DEEP and kind in COUNTS_DEEP:
             lo, hi = COUNTS_DEEP[kind]
+        if kind == 'lessons':
+            # the six topics of 19 Dec (DATA-SPEC 4.1) come on top of the other lessons, never in their place
+            sci = len({c.get('tp') for c in d.get('lessons') or [] if isinstance(c, dict) and c.get('tp') in SCI_TOPICS})
+            lo, hi = (lo + 6, hi + 6) if ds >= SCI_FROM else (lo + sci, hi + sci)
         n = len(d.get(kind) or [])
         if not lo <= n <= hi:
             D.bad('day', f'{kind} has {n} cards; allowed {lo}-{hi}')
@@ -533,7 +541,7 @@ def check_cards(D):
         D.bad('day', f'{counts["barsish"]} bars + hbars charts (at most 10)')
     if heroes > 5:
         D.bad('day', f'{heroes} hero cards (at most 5)')
-    missing = set(LESSON_TOPICS) - topics_seen - (set() if str(d.get('date')) >= DEEP else NEW_TOPICS)
+    missing = set(LESSON_TOPICS) - topics_seen - (set() if str(d.get('date')) >= DEEP else NEW_TOPICS) - (set() if str(d.get('date')) >= SCI_FROM else SCI_TOPICS)
     if missing and str(d.get('date')) >= FIRST_DAILY:
         D.bad('day', f'lesson topics with no card today: {", ".join(sorted(missing))}')
     if len(entr) < 7:
@@ -1881,7 +1889,7 @@ def check_live(D, fetch=None):
     for u in wow_urls(d):
         if u not in urls:
             urls.append(u)
-    for u in meme_urls(d):
+    for u in meme_urls(d) + photo_urls(d):
         if u not in urls:
             urls.append(u)
     with ThreadPoolExecutor(12) as ex:
@@ -1909,6 +1917,9 @@ def check_live(D, fetch=None):
     for i, u in meme_urls(d, True):
         if res[u][0] == 'gone':
             D.bad(f'memes[{i}]', f'{u} does not open (not found); pick a meme whose post and media are still up')
+    for (kind, i, c), u in photo_urls(d, True):
+        if res[u][0] == 'gone':
+            D.bad(where(kind, i, c), f'photo {u} does not open (not found); pick a photo that is still up')
     print(f'--live: {len(urls)} source pages; {n_ok} opened, {n_unknown} could not be read from here (blocked or slow, not '
           f'held against the day)')
 
@@ -1960,6 +1971,8 @@ def check(path, raw=None):
     check_big(D)
     check_memes(D)
     check_levels_deep(D)
+    check_sci(D)
+    check_photos(D)
     return D
 
 
@@ -2883,7 +2896,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM')
 
 
 def apply_rules_as_of(day):
@@ -2893,6 +2906,200 @@ def apply_rules_as_of(day):
     for n in on:
         g[n] = '0000-00-00'
     return on
+
+
+
+# ---------- the six topics of 19 Dec (DATA-SPEC 4.1): never repeated, and Manhood kept respectful ----------
+# A lesson in phys, chem, envs, mnat, anim or grit is checked on any day that has one; from SCI_FROM every day has one
+# of each (the missing-topic check above). Beyond the idea check every lesson has, these never repeat across all
+# earlier day files: the source page, the headline idea (t) and the real example (dt.e). A grit card teaches
+# discipline, responsibility, courage and handling pressure from evidence and real lives; it never uses manosphere
+# talk or speaks down to women or anyone else.
+GRIT_BANNED = re.compile(r"\b(alpha|beta|sigma)[ -]?(male|males|men|mindset)\b|\bhigh[ -]value (man|men|male)\b|\bred[ -]?pill|"
+                         r"\bmanosphere\b|\bhypergam|\bfemales\b|\breal men\b|\bwomen (are|always|never)\b|\bsimp\b|\bsoy\b|"
+                         r"\bmasculine energy\b|\bdominate (her|women|others)\b", re.I)
+
+
+def _norm_url(u):
+    return re.sub(r'^https?://(www\.)?', '', str(u or '').split('#')[0].split('?')[0]).rstrip('/').lower()
+
+
+def sci_problems(c, seen_u, seen_t, seen_e):
+    """problems of one lesson in the six topics against what ran before (sources, headline, example)"""
+    out = []
+    dt = c.get('dt') if isinstance(c.get('dt'), dict) else {}
+    for x in (c.get('s') or []) + (dt.get('s') or []):
+        if isinstance(x, list) and len(x) > 1 and str(x[1]).startswith('https://'):
+            n = _norm_url(x[1])
+            if n in seen_u:
+                out.append(f'source {x[1]} was already used by {seen_u[n]}; find a new page for a new idea (DATA-SPEC 4.1)')
+    ts = idea_stems(re.sub(r'\*', '', str(c.get('t', ''))))
+    for o, w in seen_t.items():
+        if len(ts) >= 3 and len(ts & o) >= max(3, int(.7 * min(len(ts), len(o)))):
+            out.append(f'headline says the same as {w}; never repeat a story or concept (DATA-SPEC 4.1)')
+            break
+    ex = (dt.get('e') or {}).get('p') if isinstance(dt.get('e'), dict) else None
+    if isinstance(ex, str):
+        fp = idea_stems(ex)
+        for o, w in seen_e.items():
+            if fp and o and len(fp & o) / len(fp | o) >= .45:
+                out.append(f'dt.e retells the example of {w}; pick a new real case (DATA-SPEC 4.1)')
+                break
+    if c.get('tp') == 'grit':
+        txt = json.dumps({k: c.get(k) for k in ('t', 'hook', 'b', 'dt', 'take', 'try', 'rl', 'xp', 'see', 'q')}, ensure_ascii=False)
+        m = GRIT_BANNED.search(txt)
+        if m:
+            out.append(f'"{m.group(0)}" is not how Sutras talks about manhood: teach discipline, responsibility, courage and calm under pressure from evidence and real lives, respectful to everyone (DATA-SPEC 4.1)')
+    return out
+
+
+def check_sci(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    mine = [(i, c) for k, i, c in cards(d) if k == 'lessons' and c.get('tp') in SCI_TOPICS]
+    if not mine:
+        return
+    seen_u, seen_t, seen_e = {}, {}, {}
+    for f in sorted(glob.glob(os.path.join(DATA, 'day-*.json'))):
+        pd = os.path.basename(f)[4:14]
+        if pd >= ds:
+            continue
+        try:
+            for c in json.load(open(f, encoding='utf-8')).get('lessons') or []:
+                if not isinstance(c, dict) or c.get('tp') not in SCI_TOPICS:
+                    continue
+                w = f'{c.get("key")} on {pd}'
+                dt = c.get('dt') if isinstance(c.get('dt'), dict) else {}
+                for x in (c.get('s') or []) + (dt.get('s') or []):
+                    if isinstance(x, list) and len(x) > 1:
+                        seen_u.setdefault(_norm_url(x[1]), w)
+                seen_t.setdefault(idea_stems(re.sub(r'\*', '', str(c.get('t', '')))), w)
+                ex = (dt.get('e') or {}).get('p') if isinstance(dt.get('e'), dict) else None
+                if isinstance(ex, str):
+                    seen_e.setdefault(idea_stems(ex), w)
+        except Exception:
+            pass
+    for i, c in mine:
+        w = where('lessons', i, c)
+        for p in sci_problems(c, seen_u, seen_t, seen_e):
+            D.bad(w, p)
+        dt = c.get('dt') if isinstance(c.get('dt'), dict) else {}
+        k = f'{c.get("key")} today'
+        for x in (c.get('s') or []) + (dt.get('s') or []):
+            if isinstance(x, list) and len(x) > 1:
+                seen_u.setdefault(_norm_url(x[1]), k)
+        seen_t.setdefault(idea_stems(re.sub(r'\*', '', str(c.get('t', '')))), k)
+        ex = (dt.get('e') or {}).get('p') if isinstance(dt.get('e'), dict) else None
+        if isinstance(ex, str):
+            seen_e.setdefault(idea_stems(ex), k)
+
+
+
+# ---------- Photos (`ph`, DATA-SPEC 3.13): a real, freely licensed photo where it adds something, never repeated ----------
+# His ask of 19 Dec: a proper photo on news every day, and on other topics only where a real picture helps (science and
+# nature, animals, mindset, timeless cards, world and markets). Only free licences, credited; never a news site's photo,
+# never one used on an earlier day. People may be shown; nothing graphic or distressing.
+PHOTO_FROM = '2026-12-20'
+PH_U = re.compile(r'^https://((upload|thumb)\.wikimedia\.org/wikipedia/commons/thumb/[0-9a-f]/[0-9a-f]{2}/[^/?#]+/(lossy-page1-)?(\d+)px-[^/?#]+|'
+                  r'images\.unsplash\.com/photo-[\w-]+\?[^#]*\bw=(\d+)[^#]*|images\.pexels\.com/photos/\d+/[^?#]+\?[^#]*\bw=(\d+)[^#]*|'
+                  r'images-assets\.nasa\.gov/image/[\w.-]+/[\w.-]+~(medium|small)\.jpg)$')
+PH_PG = re.compile(r'^https://(commons\.wikimedia\.org/wiki/File:[^?#]+|unsplash\.com/photos/[\w-]+|www\.pexels\.com/photo/[\w-]+/?|'
+                   r'images\.nasa\.gov/details/[\w.-]+)$')
+PH_LIC = {'CC0', 'Public domain', 'CC BY 2.0', 'CC BY 2.5', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 2.0', 'CC BY-SA 2.5',
+          'CC BY-SA 3.0', 'CC BY-SA 4.0', 'Unsplash License', 'Pexels License', 'NASA (public domain)'}
+PH_TP = {'phys', 'chem', 'envs', 'mnat', 'anim', 'grit'}
+
+
+def _ph_id(u):
+    """one id per photo, whatever size or query a later day asks for"""
+    u = str(u or '')
+    m = re.search(r'/commons/thumb/[0-9a-f]/[0-9a-f]{2}/([^/?#]+)/', u) or re.search(r'commons\.wikimedia\.org/wiki/File:([^?#]+)', u)
+    if m:
+        return 'commons:' + urllib.parse.unquote(m.group(1)).replace(' ', '_').lower()
+    m = re.search(r'images\.unsplash\.com/(photo-[\w-]+)', u) or re.search(r'unsplash\.com/photos/(?:[\w-]*-)?([\w]+)$', u)
+    if m:
+        return 'unsplash:' + m.group(1).lower()
+    m = re.search(r'pexels\.com/photos?/(?:[\w-]*-)?(\d+)', u)
+    if m:
+        return 'pexels:' + m.group(1)
+    m = re.search(r'nasa\.gov/(?:image|details)/([\w.-]+)', u)
+    return 'nasa:' + m.group(1).lower() if m else u.split('?')[0].lower()
+
+
+def photo_problems(ph):
+    if not isinstance(ph, dict):
+        return ['ph is {u, w, h, by, lic, pg, alt} (DATA-SPEC 3.13)']
+    out = []
+    u, pg = str(ph.get('u', '')), str(ph.get('pg', ''))
+    m = PH_U.match(u)
+    if not m:
+        out.append('ph.u is the photo file itself on Wikimedia Commons (a /thumb/ size), Unsplash, Pexels or NASA images; never a news site\'s photo')
+    else:
+        px = next((g for g in (m.group(4), m.group(5), m.group(6)) if g), None)
+        if px and not 320 <= int(px) <= 1280:
+            out.append(f'ph.u is {px} pixels wide; ask for 320 to 1280 so the page stays fast')
+    if not PH_PG.match(pg):
+        out.append('ph.pg is the photo\'s own page, where its licence is stated (commons.wikimedia.org/wiki/File:..., unsplash.com/photos/..., www.pexels.com/photo/..., images.nasa.gov/details/...)')
+    elif m and _ph_id(u) != _ph_id(pg):
+        out.append('ph.u and ph.pg are not the same photo')
+    if not (isinstance(ph.get('w'), int) and isinstance(ph.get('h'), int) and ph['w'] > 0 and ph['h'] > 0 and .5 <= ph['w'] / ph['h'] <= 2.4):
+        out.append('ph.w and ph.h are the photo\'s width and height in pixels (landscape or square, 0.5 to 2.4 wide per high)')
+    by = ph.get('by')
+    if not (isinstance(by, str) and 2 <= len(by) <= 80 and '<' not in by):
+        out.append('ph.by credits who took or owns it, as the photo page names them (2 to 80 characters, plain text)')
+    if ph.get('lic') not in PH_LIC:
+        out.append(f'ph.lic is the licence the photo page states, one of: {", ".join(sorted(PH_LIC))} (no NC or ND licence)')
+    alt = ph.get('alt')
+    if not (isinstance(alt, str) and 20 <= len(alt) <= 160):
+        out.append('ph.alt says what the photo shows, 20 to 160 characters')
+    extra = set(ph) - {'u', 'w', 'h', 'by', 'lic', 'pg', 'alt'}
+    if extra:
+        out.append(f'ph has fields it does not use: {", ".join(sorted(extra))}')
+    return out
+
+
+def check_photos(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    seen = {}
+    for f in sorted(glob.glob(os.path.join(DATA, 'day-*.json'))):
+        pd = os.path.basename(f)[4:14]
+        if pd >= ds:
+            continue
+        try:
+            for _, _, c in all_cards(json.load(open(f, encoding='utf-8'))):
+                if isinstance(c.get('ph'), dict):
+                    seen.setdefault(_ph_id(c['ph'].get('pg') or c['ph'].get('u')), f'{c.get("key")} on {pd}')
+        except Exception:
+            pass
+    for kind, i, c in all_cards(d):
+        w = where(kind, i, c)
+        ph = c.get('ph')
+        if ph is None:
+            if kind == 'news' and ds >= PHOTO_FROM:
+                D.bad(w, 'every news story carries a real photo in ph from 20 Dec: a freely licensed one of the place, thing or people in the story (DATA-SPEC 3.13)')
+            continue
+        if not (kind in ('news', 'world', 'markets', 'timeless') or (kind == 'lessons' and c.get('tp') in PH_TP)):
+            D.bad(w, 'a photo adds nothing here: ph is for news, world, markets, timeless cards and the science, nature, animal and mindset lessons (DATA-SPEC 3.13)')
+            continue
+        for p in photo_problems(ph):
+            D.bad(w, p)
+        if isinstance(ph, dict):
+            pid = _ph_id(ph.get('pg') or ph.get('u'))
+            if pid in seen:
+                D.bad(w, f'this photo was already used by {seen[pid]}; a photo never repeats (DATA-SPEC 3.13)')
+            seen.setdefault(pid, f'{c.get("key")} today')
+
+
+def photo_urls(d, numbered=False):
+    out = []
+    for kind, i, c in all_cards(d):
+        ph = c.get('ph')
+        if isinstance(ph, dict):
+            for u in (ph.get('u'), ph.get('pg')):
+                if isinstance(u, str) and u.startswith('https://'):
+                    out.append(((kind, i, c), u) if numbered else u)
+    return out
 
 
 def main(argv):
