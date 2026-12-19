@@ -17,13 +17,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm i --no-save --no-audit --no-fund playwright-core
+      - run: node scripts/expert_check.mjs --out /tmp/shots/expert || true
       - run: node _audit/back.mjs --out /tmp/shots || true
       - run: node _audit/shots.mjs --out /tmp/shots || true
       - name: Commit the shots to this branch
         run: |
           L=$(cat _audit/label 2>/dev/null || echo run)
           git config user.name "audit-shots" && git config user.email "actions@users.noreply.github.com"
-          rm -rf "_audit/shots-$L" && mkdir -p "_audit/shots-$L" && cp /tmp/shots/* "_audit/shots-$L/" 2>/dev/null || true
+          rm -rf "_audit/shots-$L" && mkdir -p "_audit/shots-$L" && cp -r /tmp/shots/* "_audit/shots-$L/" 2>/dev/null || true
           ls /tmp/shots | head -3; git add _audit && git commit -q -m "Audit shots $L [part: none]" && for i in 1 2 3; do git pull --rebase origin ${GITHUB_REF#refs/heads/} && git push origin HEAD:${GITHUB_REF#refs/heads/} && break; sleep 4; done || true
       - uses: actions/upload-artifact@v4
         if: always()
