@@ -7,6 +7,8 @@ or follow it yourself:
 - A tool that can only read web pages: "Make today's edition of the Sutras app: read https://raw.githubusercontent.com/Shubhamm73/sutras/main/DAILY-EDITION.md and follow it exactly, from start to finish."
 - A tool that can save to the owner's Google Drive but cannot write to GitHub, such as the Gemini app's daily
   scheduled task: "Make today's edition of the Sutras app: read https://raw.githubusercontent.com/Shubhamm73/sutras/main/DAILY-EDITION.md and follow it exactly, from start to finish, publishing by way 3e (my Google Drive folder Daily reels inbox)."
+- A rehearsal, to prove a new AI tool or account can make the day (it publishes nothing; DATE and NAME filled in):
+  "Rehearse the Sutras daily edition for DATE as NAME: clone https://github.com/Shubhamm73/sutras and follow REHEARSAL in DAILY-EDITION.md at the repo root exactly, from start to finish, and keep the branch for review."
 The tool needs: (1) web search and reading web pages; (2) Python 3 to run the checker (else check by hand, STEP 5);
 (3) one way to add one file to the repository: git push, a GitHub token that can write to it, a pull request from
 a fork, saving it to the owner's Drive folder Daily reels inbox, or handing the file to the person to upload (WHAT
@@ -95,7 +97,8 @@ STEP 1. START FROM THE REPOSITORY AS IT IS NOW
    The one exception is a planned redo: the person who started you asked, in their own words for this run, to redo
    today's edition. Then follow REDO OF TODAY below. A redo is never for a past day, and never your own idea.
 4. If the person who started you asked for a test, a trial or a rehearsal, follow REHEARSAL below: it publishes
-   nothing, so do it whether or not today is already out.
+   nothing, so do it whether or not today is already out, and skip step 3. Read REHEARSAL now, before STEP 2:
+   it changes STEP 2.4 and STEP 5.
 
 STEP 2. READ THE APP'S RULES, IN FULL, EVERY RUN
 Read these files completely before you write anything. They are part of this file: what a day file contains and how it looks is set there; what you may change and how you publish is set here.
@@ -468,19 +471,37 @@ was given only the one-line prompt at the top of this file.
    (or "Rules: nothing to clarify"). It never delays or changes the published day.
 
 REHEARSAL (A TEST RUN THAT NEVER PUBLISHES)
-Use this when the person who started you asks for a test, a trial or a rehearsal. Do STEP 1 to STEP 5 as usual,
-then, instead of STEP 6:
-1. Never write anything under inbox/ for a rehearsal, under any name. Only the exact name
+Use this when the person who started you asks for a test, a trial or a rehearsal. It is how a new AI tool or
+account proves it can make the edition: it does every step of a real day and publishes nothing, so it works on a
+day that is already live. Do STEP 1 to STEP 5 as usual, with these changes, then the steps below instead of STEP 6,
+STEP 7 and STEP 8 (a rehearsal never changes main; put anything unclear in your one line instead):
+1. The date and the name. TODAY is the date the person named for the rehearsal (never later than today in India),
+   else today in India. AGENT is the name the person gave the tool (for example antigravity), lower case, letters,
+   digits and hyphens only; with no name given, leave it out.
+2. Write the day yourself, from today's pages, exactly as a real run would. If data/day-TODAY.json is already live,
+   never open it, copy it or read its cards (nor inbox/daily-reels-TODAY.json): the rehearsal shows what you make on
+   your own. For STEP 2.4 read the three day files before TODAY instead of data/latest.json. The same stories as
+   the live day are fine when they are the day's real news. Markets use the sessions the morning edition would
+   use: the last that had closed or settled by 6:40 AM IST on TODAY.
+3. Check it as hard as a real day, and harder: in STEP 5 run both
+   python3 scripts/check_day.py --incoming /tmp/day.json --live and
+   python3 scripts/check_day.py --all-rules --incoming /tmp/day.json, and fix the day until both print PASS
+   (every rule, including the ones that start on a later date, such as "Every look, every day"). Then do STEP 5.4
+   to 5.6 by hand as usual, self included.
+4. Never write anything under inbox/ for a rehearsal, under any name. Only the exact name
    inbox/daily-reels-YYYY-MM-DD.json publishes, but any other file there still leaves clutter or a failed run.
-2. Without push access: the checker passing in STEP 5 is the rehearsal. Give the person the file, named
-   daily-reels-TODAY.json, and say it was a rehearsal and nothing was published.
-3. With push access, for the full check in Chrome too: make a branch named rehearse/TODAY from origin/main, add the
-   file as rehearsal/daily-reels-TODAY.json (that folder only), commit it alone with the message "Rehearsal for
-   TODAY" and push that branch (never main). The workflow "Rehearse a day" runs the checker and opens every card at
-   phone, tablet landscape and laptop size, then the quality gate, in its own copy, and publishes nothing. Read its result as in STEP 7
-   (head_sha of your commit, run name "Rehearse a day"). Then delete the branch: git push origin --delete
-   rehearse/TODAY.
-4. Tell one line: "Sutras rehearsal (DATE): passed, nothing was published." or, if it failed, what failed.
+5. With push access: make a branch from origin/main named rehearse/AGENT-TODAY (rehearse/TODAY with no name), add
+   the file as rehearsal/daily-reels-TODAY.json (that folder only), commit it alone with the message
+   "Rehearsal for TODAY by AGENT" and push that branch (never main). The workflow "Rehearse a day" runs the
+   checker (with every dated rule), opens every card at phone, tablet landscape and laptop size, then the quality
+   gate, in its own copy, and publishes nothing. Read its result as in STEP 7 (head_sha of your commit, run name
+   "Rehearse a day"); if it fails, fix the file and push again to the same branch, up to 3 times. Leave the branch
+   in place when the person asked to keep it for review (the one-line rehearsal prompt does); otherwise delete
+   it once the run has passed: git push origin --delete rehearse/AGENT-TODAY.
+6. Without push access: the checks in 3 passing is the rehearsal. Save the file as rehearsal/daily-reels-TODAY.json
+   in your copy of the repository and give the person its full path on your machine.
+7. Tell one line: "Sutras rehearsal (DATE, AGENT): passed, nothing was published. Branch rehearse/AGENT-TODAY."
+   (or the file's path), or, if it failed, what failed.
 
 REDO OF TODAY (A PLANNED REPLACEMENT)
 Only when the person who started you asked, in their own words for this run, to redo today's edition, and only for

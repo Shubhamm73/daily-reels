@@ -1,7 +1,7 @@
 # Rehearse a day: the same checks as "Import today's feed" (the checker, then every card of the day in Chrome at
 # phone, tablet landscape and laptop size, then the quality gate), and it publishes nothing: it never commits, never pushes and never
 # touches data/ or the live site. Push rehearsal/daily-reels-YYYY-MM-DD.json to a branch named rehearse/<anything>
-# (never main), read this run's result, then delete the branch. See DAILY-EDITION.md, "Rehearsal".
+# (never main), for example rehearse/antigravity-2026-12-19, and read this run's result. See DAILY-EDITION.md, "Rehearsal".
 name: Rehearse a day
 
 on:
@@ -38,6 +38,9 @@ jobs:
           # rehearse against main as it is now, so the no-repeat checks see every published day
           # detached: a local branch named "rehearse" cannot exist beside the pushed branch rehearse/DATE
           git fetch -q --depth=1 origin main && git checkout -q --detach FETCH_HEAD
+
+      - name: The checker with every dated rule (a rehearsal meets tomorrow's rules too)
+        run: python3 scripts/check_day.py --all-rules --incoming /tmp/incoming.json
 
       - name: The checker, and the day added in this run's own copy only
         env:
