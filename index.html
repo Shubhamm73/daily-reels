@@ -5719,7 +5719,9 @@ function wLoadHist(){if(WX.hp)return WX.hp;
 /* a card or an archive entry, by its key: what a chip needs (title, topic, day) even before its day is on the device */
 function wNode(k){if(!k)return null;const q=byKey[k];if(q)return {k,t:q.t||(q.lines||[])[0]||'',tp:q.tp,_k:q._k,d:q.d||(q._tl?'library':q.d),id:q.id,sh:q.sh,idea:q.idea};
  const b=BASE.find(x=>x.key===k);if(b)return {k,t:b.t,tp:b.tp,d:'starter',id:b.id,sh:b.sh};
- const e=WX.h&&WX.h.get(k);if(e)return {k,t:e.t,tp:e.tp,d:e.d,c:e.c};return null}
+ const e=WX.h&&WX.h.get(k);if(e)return {k,t:e.t,tp:e.tp,d:e.d,c:e.c};
+ /* a starter-library timeless card: it joins the known cards quietly when the library arrives, before the next redraw rebuilds byKey */
+ const l=TL.c.find(x=>x.key===k);if(l)return {k,t:l.t,tp:l.tp,d:'library',id:l.id,sh:l.sh,idea:l.idea};return null}
 /* shared words with every other card on hand or in the archive; one shared word counts only within the same topic */
 /* words are worked out once per text and kept: the list of cards is rebuilt often, the words of a card never change */
 const WWC=new Map(),wW=t=>{t=t||'';let w=WWC.get(t);if(!w){w=lwords(t);WWC.set(t,w)}return w};
@@ -5759,7 +5761,7 @@ function wTrail(){if(!WT.length)return '';const L=WT.map((id,i)=>{const q=byId(i
 function wRefresh(){const H=innerHeight;fin.querySelectorAll('.post').forEach(el=>{if(el.getBoundingClientRect().top<H)return;const p=byId(el.dataset.id);if(!p||el.querySelector('.wan'))return;const h=wanRow(p);if(!h)return;const at=el.querySelector('.acts');if(at)at.insertAdjacentHTML('beforebegin',h)})}
 /* find the card for a key, loading its day first when it is not on the device yet */
 async function wFind(k){let n=wNode(k);if(!n&&!WX.h){await wLoadHist();n=wNode(k)}if(!n)return null;
- if(n.id){const q=byId(n.id)||KN.get(n.id)||BASE.find(x=>x.id===n.id);if(q)return prep(q)}
+ if(n.id){const q=byId(n.id)||KN.get(n.id)||BASE.find(x=>x.id===n.id)||TL.c.find(x=>x.id===n.id);if(q)return prep(q)}
  if(/^\d{4}-\d\d-\d\d$/.test(n.d||'')){if(!state.days[n.d]&&n.d!==state.data.date)await loadDay(n.d);KN=known();const d=n.d===state.data.date?state.data:state.days[n.d];
   const x=d&&dayPosts(d).find(y=>y.key===k);if(x)return prep(KN.get(x.id)||x)}
  return null}
