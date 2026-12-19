@@ -66,7 +66,7 @@ for (let i = 1; i <= SCREENS; i++) {
 await scrollTo(0); await page.waitForTimeout(400);
 /* every post and box in For you, in order */
 const blocks = await page.evaluate(() => {
-  const sel = 'article.post, .wowc, .memc, .brc, .bkc, .sides, .rcl, .tlt, .stop';
+  const sel = 'article.post, .wowc, .memc, .brc, .bkc, .sides, .mkbs, .rcl, .tlt, .stop';
   const out = []; let n = 0;
   for (const el of document.querySelectorAll(sel)) { if (el.closest('article.post') && el.tagName !== 'ARTICLE') continue; const r = el.getBoundingClientRect(); if (!r.height) continue;
     el.setAttribute('data-fsb', String(++n));
