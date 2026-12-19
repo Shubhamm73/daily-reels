@@ -193,6 +193,19 @@ part outside its length, a key, post, media address or caption that any earlier 
 and one kind for every meme; --live refuses a post or media that is gone. What it cannot judge: whether it is funny,
 safe and truly trending; the writer looks at each one in full before choosing, and the morning review checks them.
 
+## 4k. Simple, Standard and Expert truly differ; the full story is one tap away (from 20 Dec) **[checked]**
+
+Shubham, 19 Dec: the three levels barely differed, and a reader who wants more should reach the full story. Simple
+is the gist: short, everyday words, one picture, one line to carry. Standard is the story with its parts. Expert
+feels like expert mode: the mechanism underneath, the numbers as a table that goes past the card, the history, what
+is uncertain or argued, the key terms and the primary sources (DATA-SPEC 3.12). The checker refuses a day from 20
+Dec where a news, markets, world or lessons card has no `xp` or one outside its shape and lengths (a table of 3 to 8
+rows, 2 with figures, none copied from `facts`, with its source page; 2 to 5 terms; 1 to 3 primary sources), where
+Simple is longer than 80% of Standard, or where a news, markets or world story has no `full`, one that is not among
+its sources, or one that is a home or section page. What it cannot judge: whether the expert layer is truly expert
+and every figure matches its page; the writer checks each against the page, and the morning review scores it under
+depth.
+
 ## 5. Charts and numbers
 
 - Readable at a glance on a phone: one idea per chart, 2 to 6 bars, labels that fit. **[checked]**

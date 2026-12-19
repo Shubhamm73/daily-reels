@@ -406,6 +406,42 @@ and a link to the post), and the Memes chip lists every one on the device, newes
 - The meme belongs to its maker: the app shows it from `m`, credits `by` and links `s`; nothing is copied into the
   repository. check_day.py check_memes (MEMES_FROM); --live opens the post and the media.
 
+### 3.12 Simple, Standard and Expert that truly differ: `xp`, and the full story: `full` (from 20 Dec, checked)
+
+Shubham, 19 Dec: "From simple to standard to expert, the content and the data representation should expand in much better
+and recognized way. It should not be limited to just 1 or 2 more lines ... The expert mode should actually feel like
+expert mode. And ... there should be an external link ... to the exact place where they can read the full story."
+
+On a story's page the reading level now changes what is there, not only the paragraph:
+- **Simple:** `rl.s`, the gist in everyday words (at most 80% of `b`'s length, checked), and "In one line" (`take`,
+  else `why`). The picture stays.
+- **Standard:** `b` and the story's parts, as before.
+- **Expert:** `rl.x` and the expert layer `xp`, drawn as its own panel: How it works underneath, The numbers (a
+  table), What came before, What is uncertain, Key terms and Primary sources.
+
+Every news, markets, world and lessons card from 20 Dec carries `xp`:
+
+```json
+"xp": {"how": "250 to 700 characters: the mechanism and causes underneath, for an expert reader",
+       "data": {"cap": "What the table shows (10 to 70)", "rows": [["Label", "Value"], ["...", "..."], ["...", "..."]],
+                "s": ["Source", "https://the page with these figures"]},
+       "past": "150 to 450 characters: history and precedent, how this compares",
+       "unk": "120 to 400 characters: what is uncertain, disputed or argued the other way, fairly",
+       "terms": [["Term", "Its plain meaning, 30 to 180 characters"], ["...", "..."]],
+       "src": [["Name", "https://the primary source itself"]]}
+```
+
+| Part | Rule |
+|---|---|
+| `how`, `past`, `unk` | the lengths above; real causes, real history, real uncertainty, from pages read today |
+| `data` | `cap`, 3 to 8 `rows` of [label up to 44, value up to 28], at least 2 with a figure, none a pair already in `facts`, and `s` the page they come from. The table goes past the card: context, history, breakdowns |
+| `terms` | 2 to 5 [term up to 40, meaning 30 to 180] |
+| `src` | 1 to 3 primary sources: the agency's, court's, company's or central bank's own release, the law, the paper, the scripture's text, not a news story where the original exists |
+
+Every news, markets and world story from 20 Dec also carries `full`: ["Publisher", "https://the exact article"], one
+of the pages in its `s`, never a home or section page; the story's page shows it as "Read the full story".
+check_day.py check_levels_deep (LEVELS_FROM). src/js/24yq-depth.js with src/css/30q-depth.css; san() keeps both.
+
 ## 4. Fields by kind
 
 **News and markets**: `big` (news, from 20 Dec, required on every news card with `facts`: 40 to 120 characters, no digits, one plain sentence on what the first fact's figure counts, such as "The Senate's vote to override the veto, with only one senator on the president's side"; For you shows it under the figure when it draws the card's number big; never a 4-word run from `t` or `hook`), `when`, `hook` <110, `b` <380, `why` <260, `facts` (≤3 pairs, label ≤14, value ≤12),

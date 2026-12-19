@@ -65,6 +65,8 @@ Where things live
   app shortcuts (manifest.webmanifest, ?go=): src/js/24yk-upgrades.js.
 - For you drawn card by card as mockup-flow/ draws it (the hook first, never the headline; question, number, verse,
   quote, board and Both sides cards; the one-row top): src/js/24ym-mockup.js with src/css/30m-mockup.css (DATA-SPEC 3.4).
+- Simple, Standard and Expert on a story's page (the expert layer `xp`) and Read the full story (`full`), DATA-SPEC
+  3.12: src/js/24yq-depth.js with src/css/30q-depth.css; check_day.py check_levels_deep (LEVELS_FROM).
 - Both sides (`sides`, DATA-SPEC 3.5) and series (`arc`, 3.6): src/js/24ya-sides-series.js with
   src/css/30a-sides-series.css; check_day.py check_sides and check_arcs (SIDES_FROM, ARC_FROM).
 - Every look, every day (DATA-SPEC 3.10, from 20 Dec): check_day.py check_looks (LOOKS_FROM) refuses a day that leaves
@@ -97,7 +99,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, MEMES_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never
