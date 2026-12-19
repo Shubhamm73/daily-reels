@@ -41,5 +41,3 @@ html.cm *{scroll-behavior:auto!important}
 /* Why this card? in the ⋯ sheet */
 .mwhy{margin:2px 18px 8px;font-size:13.5px;line-height:1.4;color:var(--xg)}
 .mwhy b{color:inherit;font-weight:700}
-/* the card the laptop keys are on */
-.post.kcur{box-shadow:inset 3px 0 0 var(--xb)}

@@ -1958,8 +1958,6 @@ html.cm *{scroll-behavior:auto!important}
 /* Why this card? in the ⋯ sheet */
 .mwhy{margin:2px 18px 8px;font-size:13.5px;line-height:1.4;color:var(--xg)}
 .mwhy b{color:inherit;font-weight:700}
-/* the card the laptop keys are on */
-.post.kcur{box-shadow:inset 3px 0 0 var(--xb)}
 /* light mode, by hand: what the automatic light twins can't reach (colours written inside drawn pictures and overlays) */
 html.lt svg:not(:is(.md,.cine,.ill) *) :is([fill="#fff"],[fill="#ffffff"],[fill="#e7e9ea"]){fill:#0f1419}
 html.lt svg:not(:is(.md,.cine,.ill) *) :is([stroke="#fff"],[stroke="#ffffff"]){stroke:#0f1419}
@@ -6297,7 +6295,7 @@ dev.addEventListener('click',e=>{const T=e.target;
       far you got, and a tap opens it at the same spot (dr_half, on the device; up to 3 days, newest two shown).
    2. Why this card?: the ⋯ sheet says in one line why a card is on For you (today's news, carried from an earlier day,
       outside your usual, more of a topic you asked for, a topic you finish often, timeless).
-   3. Keys on a laptop: j and k move card by card, o or Enter opens, l likes, s saves, / searches, ? lists the keys. */
+   (Keys on a laptop were tried and dropped at his ask, 19 Dec.) */
 
 /* 1. pick up where you left off */
 let half=ls.get('dr_half',{});if(!half||typeof half!='object'||Array.isArray(half))half={};
@@ -6330,24 +6328,6 @@ function whyLine(p){if(!p||state.f!=='all')return '';const tp=p.tp,n=tp?tpName(t
  return n?`Today’s ${n} card, from today’s edition.`:'From today’s edition.'}
 {const _o=mshOpen;mshOpen=function(p,from){_o(p,from);const w=whyLine(p);const h=msh.querySelector('.mhd');if(w&&h)h.insertAdjacentHTML('afterend',`<p class="mwhy"><b>Why this card?</b> ${esc(w)}</p>`)}}
 
-/* 3. keys on a laptop */
-const KEYS=[['j','Next card'],['k','Previous card'],['o','Open the card (or Enter)'],['l','Like'],['s','Save'],['/','Search'],['Esc','Close'],['?','These keys']];
-let kCur=null;
-function kCards(){return [...fin.querySelectorAll(':scope > article.post')]}
-function kAt(){const top=(hdr.getBoundingClientRect().bottom||0)+2,C=kCards();if(kCur&&kCur.isConnected){const r=kCur.getBoundingClientRect();if(r.bottom>top&&r.top<innerHeight)return kCur}return C.find(el=>el.getBoundingClientRect().bottom>top+40)||null}
-function kGo(d){const C=kCards();if(!C.length)return;const at=kAt();let i=at?C.indexOf(at)+d:0;i=Math.max(0,Math.min(C.length-1,i));const el=C[i];
- if(kCur&&kCur!==el)kCur.classList.remove('kcur');kCur=el;el.classList.add('kcur');const top=(hdr.getBoundingClientRect().bottom||0)+8;
- scrollTo({top:PG.scrollTop+el.getBoundingClientRect().top-top,behavior:beh()})}
-addEventListener('keydown',e=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target,tag=t&&t.tagName;
- if(tag=='INPUT'||tag=='TEXTAREA'||tag=='SELECT'||(t&&t.isContentEditable))return;if(!msh.hidden)return;
- const k=e.key;
- if(k=='?'){e.preventDefault();toast(KEYS.map(([a,b])=>a+' '+b).join(' · '));return}
- if(k=='/'){e.preventDefault();openSearch('');return}
- if(state.det){if(k=='l'||k=='s'){const b=dp.querySelector(k=='l'?'.dacts .act.lv':'.dacts .act.sv');if(b){e.preventDefault();b.click()}}return}
- if(k=='j'||k=='k'){e.preventDefault();kGo(k=='j'?1:-1);return}
- const el=kAt();if(!el)return;
- if(k=='o'||(k=='Enter'&&t===document.body)){const p=byId(el.dataset.id);if(p){e.preventDefault();open(p)}return}
- if(k=='l'||k=='s'){const b=el.querySelector(k=='l'?'.act.lv':'.act.sv');if(b){e.preventDefault();b.click()}}});
 /* app shortcuts: press and hold the Sutras icon (Android, Windows, Mac) for Listen, Saved or Search; the manifest's
    shortcuts open ./?go=listen|saved|search, and this opens that place once the day is on screen, then tidies the address */
 {const _f=first;first=function(){const r=_f.apply(this,arguments);try{const g=new URLSearchParams(location.search).get('go');
