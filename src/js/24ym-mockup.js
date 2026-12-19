@@ -61,3 +61,8 @@ const mkKind=p=>p._k=='poems'?'poem':p.tp=='veda'&&p.vr?'verse':p.tp=='wis'&&p.q
  r.head=/<section class="lcard/.test(r.head)?r.head.replace(/<section class="lcard[\s\S]*?<\/section>/,mkToday(n)):r.head.replace(/(<div class="ffc"[\s\S]*?<\/div>)/,'$1'+mkToday(n));
  return r}}
 {const _r=render;render=function(){const x=_r.apply(this,arguments);document.documentElement.classList.toggle('fy',state.f=='all');return x}}
+/* a card read or hidden on For you leaves in place, so two question cards can meet; the lower one then leads with its hook, as compose does */
+function mkTwins(){for(const a of fin.querySelectorAll(':scope > article.post.mk')){const q=a.querySelector('.qcard.mkq'),b=a.previousElementSibling;
+ if(!q||!b||!b.matches('article.post.mk')||!b.querySelector('.qcard.mkq'))continue;const p=byId(a.dataset.id);if(!p)continue;
+ MK.hk.add(p.id);q.outerHTML=`<p class="pl mkh">${hl(p.hook||sents(bOf(p))[0]||'')}</p>`}}
+{const _d=dropCard;dropCard=function(p){_d.apply(this,arguments);if(state.f=='all')setTimeout(mkTwins,RM.matches?0:520)}}

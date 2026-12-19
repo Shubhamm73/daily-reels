@@ -230,7 +230,8 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   shows the first sentence of `b` and its picture; one news card in three whose first `facts` value is a plain figure
   shows that figure big with its label and `hook`; a markets card with `art.tick` shows its first sentence and the day's
   moves as a board; a lesson with `q`, or a timeless card with `ask`, shows the question with Show me and the answer
-  (`idea`, the right option and `q.w`) under it, except right after another question, when it shows its `hook`; a
+  (`idea`, the right option and `q.w`) under it, except right after another question, when it shows its `hook` (also when a card read or hidden leaves two
+  questions side by side); a
   timeless story shows its `hook`; a `veda` card shows `vr.dv` in its own panel with `vr.en`, `vr.src` and the `sk` words
   to tap; a Wisdom card with `qt` shows the quote and `wk`; a poem shows its lines and `by`. Then the series line (`arc`),
   the For you line (`mine`), up to three Wander chips, and Read, Like, Save, Share and More. A news card's `sides` is
