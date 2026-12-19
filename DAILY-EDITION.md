@@ -333,6 +333,11 @@ Sections
   the day's fields, so a day that leaves one out shows flat cards. Every day holds them all: an arc part, mine on 2
   or more stories, qt on the Wisdom card, v on every timeless card, ask on 2 or more timeless cards, sides on 1 or
   2 stories, 1 or 2 wow facts, and each news card's first fact its main figure, short.
+- Memes, from 20 Dec (DATA-SPEC 3.11, QUALITY-RULES 4j): 3 to 6 of the day's best trending and viral memes in
+  `memes`, as pictures, GIFs or short clips, from at least 2 sites and of at least 2 kinds, each shown from its
+  original post (m on the original host, by the maker, s the post), never one any earlier day used, and always safe
+  for everyone (no hate, sex, gore or cruelty, no joke at a private person's cost, no party politics, no jokes about
+  a disaster or a death in the news).
 Spoken briefing (DATA-SPEC 12)
 - Required every day: 5 to 6 minutes when read (about 650 to 760 words), Hinglish, chapters in order, every figure
   from the card it reads. The checker rejects shorter or longer.
@@ -369,6 +374,12 @@ Search widely and read the pages themselves, not search snippets, cached or arch
   Standard, Economic Times, Moneycontrol, and the government's PIB press releases; for science and health Nature
   News, Science, WHO and the agency's own press release. A government, court, company or agency's own statement
   is the best source of all for what it says. Two publishers that both report the same fact is better than one.
+- Memes: look at what is most shared today on Reddit (r/memes, r/me_irl, r/wholesomememes, r/funny, r/aww: top of
+  the day), Giphy's trending page, Imgur's most viral and Know Your Meme's trending. Open each post you pick and look
+  at the whole meme, then note the post's address (s), the media's own address on its host (m: i.redd.it,
+  i.imgur.com, media.giphy.com or i.giphy.com, v.redd.it …mp4, or a YouTube embed) and its width and height
+  (Reddit's post page and Giphy's page show them). Skip anything that is not safe for everyone (DATA-SPEC 3.11) and
+  anything python3 scripts/check_day.py --memes lists as already shown.
 - News: the day's most important stories across regions (Americas, Europe, Middle East, Africa, South Asia with India whenever relevant, East Asia and Pacific) and themes (economy, tech and AI, science, climate, health). Pick stories a thoughtful friend would want to know. Merge two stories on the same event into one card.
 - Follow-ups: for every story in the last 14 days of day files, check whether it has real news. If it does, write a follow-up card with fu pointing to its latest card, telling only what changed (DATA-SPEC 9.1).
 - Markets: the latest closes for the same eight snapshot tiles the newest day uses (today they are S&P 500, Dow, Nasdaq, Sensex, Nifty 50, Brent, Gold, VIX), each checked against two sources and picked by "Market figures, which number wins" in the rule list, then the session's real story: the US session, India's session, oil or commodities, big movers, rates or volatility. On a weekend or holiday use the last session, say which day in when, and say so in the note.
@@ -391,6 +402,7 @@ Write the whole day to a working file outside the repository first (for example 
 5a. Timeless cards (DATA-SPEC 3.2): key, tp, sh, t, hook, b with one *key phrase*, take, see, 1 to 3 sources, go and rl; ask {q, a} on at least two and v (a chart that shows the idea: steps or quad when it has no numbers) on every card, from 20 Dec. No other field, no digits in t or see.
 5b. Reading levels (DATA-SPEC 3.3): write rl {s, x} for every news, markets, world, lessons and timeless card once its b is final: s simple (100 to 320 characters, at most 40 longer than b, about 12 words a sentence), x expert (220 to 600, at least 40 longer than b). Write them last, after the card's other parts, so they repeat nothing that already sits there.
 5c. Both sides (DATA-SPEC 3.5): on 1 or 2 news or world cards write sides {q, yes: {l, pts: [2]}, no: {l, pts: [2]}}: q 30 to 140 characters ending in ?, labels 3 to 28 characters, points 40 to 170 characters, no figures or stars, sides about equal in length. At least one lesson a day is a series part and carries arc (DATA-SPEC 3.6, from 20 Dec). Where a card plainly touches money, tech, business, health, exams, home or travel, add mine {area: one line} (DATA-SPEC 3.8); at least 2 news, world or markets cards a day carry it from 20 Dec, so pick the stories where the link is plain.
+5e. Memes (DATA-SPEC 3.11), from 20 Dec: memes [{key, t, k, m, w, h, by, s: ["Site", "https://the post"], why, alt}] with 3 to 6 of them: t 12 to 90 characters in our words, k pic, gif or clip, m on the original host, w and h in pixels, by the maker, why 40 to 200, alt 20 to 160, from at least 2 sites and 2 kinds, none shown before.
 5d. Wait, what? (DATA-SPEC 3.9), from 20 Dec: wow [{t, why, s: ["Source", "https://..."], k}] with 1 or 2 facts: t 60 to 220 characters, why 40 to 240, each from its own page read today, k only when it belongs to a card of the day, and no figure a card already gives.
 6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.
