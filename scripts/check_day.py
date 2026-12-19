@@ -3174,7 +3174,7 @@ def picture_problems(kind, c):
             out.append('v: a quad box shows another box\'s label as its big word; that says nothing new')
     text = ' '.join(str(i.get(f, '')) for i in items for f in ('l', 'v', 's'))
     if kind in ('lessons', 'timeless') and len(re.findall(r'\b\d[\d,.]*\b', str(c.get('b') or ''))) >= 3 and not re.search(r'\d', text):
-        out.append('v: the idea is told with figures but its quad shows none; draw the figures (bars, hbars, line, split or stat), so the picture teaches what the text says')
+        out.append('v: the idea is told with figures but its quad shows only words; draw real figures from a source that show the idea at work (bars, hbars, line, split or stat), never b\'s own numbers again (each fact in one place)')
     return out
 
 

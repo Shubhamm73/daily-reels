@@ -11,7 +11,7 @@
    For every meme and Wait, what? fact it checks the expert box on the card shows its layer.
    It saves a phone-size picture of every story at Expert under the output folder.
 
-   Usage:  node scripts/expert_check.mjs [--day YYYY-MM-DD ...] [--out DIR] [--size WxH]
+   Usage:  node scripts/expert_check.mjs [--day YYYY-MM-DD ... | --all] [--out DIR] [--size WxH]   (default: the newest day)
    Exit:   0 all clean, 1 problems found, 2 could not run */
 import http from 'node:http';
 import fs from 'node:fs';
@@ -25,7 +25,7 @@ const OUT = path.resolve(opt('--out')[0] || path.join(ROOT, 'expert-check'));
 const [W, H] = (opt('--size')[0] || '390x844').split('x').map(Number);
 const allDays = fs.readdirSync(path.join(ROOT, 'data')).map(f => (f.match(/^day-(\d{4}-\d{2}-\d{2})\.json$/) || [])[1]).filter(Boolean).sort();
 const NEWEST = allDays[allDays.length - 1];
-const DAYS = opt('--day').length ? opt('--day') : [NEWEST];
+const DAYS = args.includes('--all') ? allDays : opt('--day').length ? opt('--day') : [NEWEST];
 const EXTRA_MIN = 300;      /* Expert adds at least this many characters a reader did not see at Standard */
 const REPEAT_MIN = 90;      /* a passage this long shown twice at Expert is a repeat */
 
@@ -103,7 +103,8 @@ for (const day of DAYS) {
     for (const [kind, p, id] of storiesOf(d)) {
       if (!p.rl && !p.xp) continue;
       await page.goto(BASE + '#p=' + encodeURIComponent(id), {waitUntil: 'domcontentloaded'});
-      try { await page.waitForSelector('.dp.open', {timeout: 8000}); } catch (e) { problems.push(`${day} ${kind} ${p.key}: the story page did not open from its link`); continue; }
+      try { await page.waitForSelector('.dp.open', {timeout: 8000}); } catch (e) { problems.push(`${day} ${kind} ${p.key}: the story page did not open from its link`); console.log(`  ${day} ${lvl} ${kind} ${p.key}: did not open`); continue; }
+      if (process.env.EXPERT_LOG) console.log(`  ${day} ${lvl} ${kind} ${p.key}`);
       await wait(900);
       const t = await page.evaluate(() => { const dp = document.querySelector('.dp.open'); return dp ? dp.innerText : ''; });
       views[id] = views[id] || {kind, p}; views[id][lvl] = t;

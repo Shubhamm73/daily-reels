@@ -529,6 +529,22 @@ exactly; the card hides that figure until the reader picks (no points, nothing k
 fact the right option appears in `t`. A steps picture (`v.k` steps) needs nothing new: its story page lets the reader
 walk it one step at a time.
 
+### 3.20 No garbage (from 20 Dec, checked: QUALITY_FROM)
+Shubham, 19 Dec: "I don't want garbage in my Sutras app ... make sure it never happens again."
+- `xp.data` may compare two or three things side by side: `"cols": ["Median", "Mean"]` (2 or 3 names, up to 16
+  characters) and each row `[label, value for each col]` (values up to 16). Use it whenever the same measures are
+  given for two things; the checker refuses rows that repeat for two things, the same row label twice, and three or
+  more rows that open with the same words (say those words once in `cap`).
+- b, rl.x, xp.how, xp.past and xp.unk never share a run of 6 words: each part says what only it says.
+- A `quad` shows four different big words, none of them another box's label; a lesson or timeless idea whose `b`
+  carries 3 or more figures draws sourced figures instead (bars, hbars, line, split or stat), never b's own numbers.
+- Quiz answers (`q.a`): with 5 or more quizzes in a day, no one position holds more than 60%. The app also moves each
+  right answer to a place set by the card's key, so the position never gives it away.
+- `links`: a story links to an idea only when it is a real example of it, and `r` says how (judged by the edition's
+  own review; the checker cannot judge meaning).
+- scripts/expert_check.mjs opens every story at Standard and at Expert and fails when a part of `xp` is not on screen,
+  when Expert adds under 300 characters over Standard, or when Expert shows the same passage twice.
+
 ### 3.19 Compounding curiosity (app only, no new field)
 A lesson's or timeless idea's page lists the news, markets and world stories on the device that link to it (Seen in the
 wild), so write `links` and `go` from news to the ideas they truly show. A story that links to an idea read a week or more
