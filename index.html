@@ -6578,6 +6578,17 @@ dev.addEventListener('click',e=>{const T=e.target;
   const b=T.closest('.memc .mmv');if(b&&!T.closest('a')){const v=b.querySelector('video');if(!v)return;e.stopPropagation();e.preventDefault();if(v.paused){v.preload='auto';v.play().catch(()=>{})}else v.pause();b.classList.toggle('on',!v.paused);return}},true);
 document.addEventListener('play',e=>{const b=e.target.closest&&e.target.closest('.mmv');if(b)b.classList.add('on')},true);
 document.addEventListener('pause',e=>{const b=e.target.closest&&e.target.closest('.mmv');if(b)b.classList.remove('on')},true);
+/* ---- Never two question cards in a row on For you, whatever put them there (the mockup's rule; DATA-SPEC 3.4) ----
+   24ym-mockup.js keeps two questions apart in the list it is given, but cards can meet in the page another way (the
+   cards carried from earlier days, a chunk drawn later). So after any change to For you, a question card that sits
+   right after another question card leads with its hook instead; its question stays in the story. */
+let qpRaf=0;
+function qpFix(){qpRaf=0;if(state.f!='all')return;let prev=null;
+  for(const a of fin.querySelectorAll(':scope > article.post')){const q=a.querySelector('.mkq');
+    if(q&&prev&&prev.querySelector('.mkq')&&a.previousElementSibling===prev){const p=byId(a.dataset.id)||(typeof KN!='undefined'&&KN.get&&KN.get(a.dataset.id));
+      const t=p&&(p.hook||sents(bOf(p))[0]);if(t){q.outerHTML=`<p class="pl mkh">${hl(t)}</p>`;}}
+    prev=a}}
+if(typeof MutationObserver!='undefined')new MutationObserver(()=>{if(!qpRaf)qpRaf=requestAnimationFrame(qpFix)}).observe(fin,{childList:true});
 /* What the app can draw, read by scripts/vocab.cjs so the day checker always matches the app. */
 globalThis.DR_VOCAB=()=>({cardFields:Object.keys(san({})),scenes:Object.keys(SC).filter(k=>k!='line'),poemScenes:Object.keys(SP),kitSets:Object.keys(KSET),kitSkies:Object.keys(KSKY),kitParts:Object.keys(KP),charts:Object.keys(V),chartForms:Object.keys(CF),ty:Object.keys(TY),headlineFx:HDS.slice(),props:PROPS.slice(),icons:Object.keys(IIC),tones:Object.keys(TPAL),poemMotifs:Object.keys(LPOEM),lineCharts:Object.keys(LCH).filter(k=>!['icon','trolley','crowd'].includes(k))});
 /* one card's timeline picture as SVG, for scripts/picture_sheet.cjs (no browser needed) */
