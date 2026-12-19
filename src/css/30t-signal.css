@@ -58,7 +58,7 @@ html.cm .stpt,html.cm .gsw .gsv{animation:none}
 .rcl2 svg{width:18px;height:18px;flex:none;color:#ffd400;margin-top:1px}
 .rcl2 b{color:#ffd400}
 /* guided trails */
-.gtb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0 8px;font-size:13px;color:var(--xg)}
+.gtb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;padding:10px 16px;border-bottom:1px solid var(--xl);font-size:13px;color:var(--xg)}
 .gtd{display:inline-flex;gap:5px}.gtd i{width:8px;height:8px;border-radius:50%;background:var(--xl)}.gtd i.done{background:color-mix(in srgb,var(--ac) 55%,transparent)}.gtd i.on{background:var(--ac)}
 .gtn{margin-left:auto;min-height:30px;padding:0 12px;border:1px solid var(--xl);border-radius:999px;background:none;color:var(--xt);font:600 13px var(--xf);cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
 .gts{display:flex;align-items:center;gap:8px;width:100%;margin:-2px 0 10px;padding:8px 12px;border:1px dashed var(--xl);border-radius:14px;background:none;color:var(--xt);font:inherit;text-align:left;cursor:pointer}

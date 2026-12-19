@@ -23,8 +23,9 @@ function recallB(p){if(!p||!NEWSK.has(p._k))return '';const now=Date.now();
 
 /* guided trails: four ideas joined by their links */
 let GT=null;
-function gtFrom(p){if(!p||!p.key)return null;const ks=[p.key],ids=[p.id];let cur=p;
- for(let s=0;s<3;s++){const I=wItems(cur).filter(n=>n.id&&!ks.includes(n.k));const n=I.find(n=>byId(n.id)||KN.get(n.id));if(!n)return null;ks.push(n.k);ids.push(n.id);cur=byId(n.id)||KN.get(n.id)}
+function gtFrom(p){if(!p||!p.key)return null;const ks=[p.key],ids=[p.id],seen=new Set([wLabel(p).toLowerCase()]);let cur=p;
+ /* four different ideas: never the same card twice, and never two cards that share a name (a lesson and its library twin) */
+ for(let s=0;s<3;s++){const I=wItems(cur).filter(n=>n.id&&!ks.includes(n.k));const n=I.find(n=>{const q=byId(n.id)||KN.get(n.id);return q&&!seen.has(wLabel(q).toLowerCase())});if(!n)return null;const q=byId(n.id)||KN.get(n.id);seen.add(wLabel(q).toLowerCase());ks.push(n.k);ids.push(n.id);cur=q}
  return {k:ks,ids}}
 function gtStart(t){GT={k:t.k,ids:t.ids};try{sessionStorage.setItem('dr_gt',JSON.stringify(GT))}catch(e){}}
 try{const g=JSON.parse(sessionStorage.getItem('dr_gt')||'null');if(g&&Array.isArray(g.k))GT=g}catch(e){}
