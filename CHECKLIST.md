@@ -327,3 +327,7 @@ Audit of main 0141b0a (sutras-audit in the project folder). Each finding checked
 - [x] B6. What happened after (out) on follow-up cards; the long view of a number (zo) only with a sourced history; Guess first (gs) on some big-number and Wait, what? cards; a three-step stepper for how-it-works pictures.
 - [x] B7. Seen in the wild (later stories that use a lesson), a recall question after 7 days, four-step trails from rabbit holes and The thread, blind spots in Your mix with one bridge card, Listen to only unread or skip news, a weekend tilt, Export to Markdown in Settings.
 - [ ] B8. Not tested on a real device: the stepper and trail taps by finger, the share of Markdown on Android, Listen skipping on a locked phone.
+
+## Back like a phone app (19 Dec: "swiping is making the whole app come out ... rather than going to the back screen")
+- [x] C1. Back (Android's gesture, the browser's Back, an iOS edge swipe when installed) closes the top layer: a story, a picture, search, the ⋯ menu, the idea peek, the briefing player, story mode, the install guide. A tab or a shelf takes a step, so Back from a shelf returns to Explore and Back from any tab returns to For you. Only For you with nothing open leaves the app. Tested in Android and iPhone emulation and on a laptop browser.
+- [ ] C2. Not tested on his S23 or a real iPhone: the real back gesture and the installed iOS edge swipe.
