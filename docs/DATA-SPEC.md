@@ -82,8 +82,10 @@ Shubham, 18 Dec: rabbit holes. Every card names where a curious reader goes next
 - `links` (same day, with `r`) stays as it is; the app shows `go` first, then `links`, then the earlier lesson
   (`ref`) and the story followed (`fu`), without repeats. Cards before 19 Dec have no `go`: the app joins them to
   cards that share their words (src/js/24w-wander.js).
-- On screen: two chips under the card in a list ("Wander"), and "Wander on" at the end of its story with all of
-  them and their `w`. Opening one from a story keeps a trail at the top of the story; back steps along it.
+- On screen: chips under the card in a list ("Wander"; up to three on For you, as the mockup has them), and "Wander on"
+  at the end of its story with all of them and their `w`. When those ideas sit on an earlier day not yet on the device,
+  Wander on waits for the history file before it decides there is nothing to offer. Opening one from a story keeps a
+  trail at the top of the story; back steps along it.
 
 ### 3.2 Timeless cards: `timeless` (from 19 Dec, checked)
 
