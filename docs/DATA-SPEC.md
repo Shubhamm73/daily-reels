@@ -457,11 +457,11 @@ may be shown (his answer the same day); the no-figures rule is for the app's own
 
 | Part | Rule |
 |---|---|
-| `u` | the photo file itself, 320 to 1280 pixels wide: a Wikimedia Commons `/thumb/` size (upload. or thumb.wikimedia.org), images.unsplash.com with `w=`, images.pexels.com with `w=`, or images-assets.nasa.gov `~medium`/`~small`. Never a news site's or any other copyrighted page's photo |
+| `u` | the photo file itself, 320 to 1280 pixels wide: a Wikimedia Commons `/thumb/` at one of its standard sizes, `960px-` (or 500 or 1280; Commons refuses other sizes), on upload. or thumb.wikimedia.org, images.unsplash.com with `w=`, images.pexels.com with `w=`, or images-assets.nasa.gov `~medium`/`~small`. Never a news site's or any other copyrighted page's photo |
 | `pg` | the photo's own page, where its licence is stated: commons.wikimedia.org/wiki/File:..., unsplash.com/photos/..., www.pexels.com/photo/..., images.nasa.gov/details/...; the same photo as `u` |
 | `w`, `h` | its width and height in pixels (0.5 to 2.4 wide per high) |
 | `by` | who took or owns it, as `pg` names them (2 to 80, plain text) |
-| `lic` | the licence `pg` states: CC0, Public domain, CC BY 2.0/2.5/3.0/4.0, CC BY-SA 2.0/2.5/3.0/4.0, Unsplash License, Pexels License, NASA (public domain). Never NC or ND |
+| `lic` | the licence `pg` states: CC0, Public domain, CC BY 2.0/2.5/3.0/4.0, CC BY-SA 2.0/2.5/3.0/4.0, OGL 3 (UK government), Unsplash License, Pexels License, NASA (public domain). Never NC or ND |
 | `alt` | what the photo shows, 20 to 160 |
 
 Where: every news story from 20 Dec; world, markets, timeless cards and the lessons in `phys chem envs mnat anim grit`
