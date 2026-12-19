@@ -126,6 +126,13 @@ jobs:
           npm i --no-save --no-audit --no-fund --no-package-lock jsdom playwright-core pngjs >/dev/null
           node scripts/render_check.mjs --day "$D" --size 390x844 --size 1024x768 --size 1440x900 --out /tmp/render-check
 
+      - name: Expert shows its whole layer on every story
+        # 19 Dec, Shubham: "check for all the experts now for all the posts". Opens each story at Standard and Expert.
+        if: github.event_name == 'push' && (steps.go.outputs.go == 'yes' || contains(github.event.head_commit.message, '[inbox dry run]'))
+        env:
+          D: ${{ steps.day.outputs.date }}
+        run: node scripts/expert_check.mjs --day "$D" --out /tmp/render-check/expert
+
       - name: "Quality gate: every source page opens"
         # QUALITY-RULES 12: a page that is gone refuses the day; a blocked or slow page is never held against it
         if: steps.go.outputs.go == 'yes'

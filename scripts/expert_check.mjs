@@ -117,7 +117,9 @@ for (const day of DAYS) {
           views[id].where = at; } }
       views[id] = views[id] || {kind, p}; views[id][lvl] = t;
       if (lvl === 'x') { await page.evaluate(() => { const x = document.querySelector('.dp.open .lvx') || document.querySelector('.dp.open .lvt'); x && x.scrollIntoView({block: 'start'}); }); await wait(300);
-        await page.screenshot({path: path.join(OUT, `${day}-${kind}-${slug(p.key || p.t)}-expert.png`)}); }
+        await page.screenshot({path: path.join(OUT, `${day}-${kind}-${slug(p.key || p.t)}-expert.png`)});
+        if (args.includes('--full')) { await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({path: path.join(OUT, `${day}-${kind}-${slug(p.key || p.t)}-expert-full.jpg`), fullPage: true, type: 'jpeg', quality: 70}); } }
+      else if (args.includes('--full')) await page.screenshot({path: path.join(OUT, `${day}-${kind}-${slug(p.key || p.t)}-standard-full.jpg`), fullPage: true, type: 'jpeg', quality: 70});
     }
     /* memes and Wait, what? facts: the expert box on the card */
     if (lvl === 'x') {

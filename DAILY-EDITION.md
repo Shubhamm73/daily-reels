@@ -536,7 +536,9 @@ STEP 5. CHECK IT UNTIL IT PASSES
    for itself; an inflated self-score only hides what the next run should fix.
 7. Seeing the pictures: you do not need Chrome or any browser. The publishing workflow (STEP 6.3) opens every card
    of the day in Chrome at phone, tablet landscape and laptop size and refuses the day if any text is cut off or a
-   label falls outside its picture, so the publishing run is the preview: read its result in STEP 7. If you have
+   label falls outside its picture, and it opens every story at Standard and at Expert (scripts/expert_check.mjs) and
+   refuses the day if a part of xp is not on screen, Expert adds too little or the page repeats itself, so the
+   publishing run is the preview: read its result in STEP 7. If you have
    Chrome and Node, you may look first: npm i --no-save playwright-core pngjs, then
    node scripts/render_check.mjs --day TODAY --size 390x844 --size 1024x768 --size 1440x900 --out /tmp/shots (it reads
    the day from data/: for a new day, make a throwaway copy of the repository, run
