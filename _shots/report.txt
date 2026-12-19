@@ -1,44 +1,40 @@
-{"size":"phone","cpu":4,"what":"feed scroll","frames":232,"p50":16.699999999999818,"p95":16.800000000000182,"max":33.40000000000009,"slow":0.004310344827586207,"longest":0}
-{"size":"phone","cpu":4,"what":"like","frames":81,"p50":16.69999999999891,"p95":16.799999999999272,"max":16.80000000000109,"slow":0,"longest":0}
-{"size":"phone","cpu":4,"what":"pull to refresh","frames":110,"p50":16.69999999999891,"p95":16.799999999999272,"max":133.3000000000011,"slow":0.00909090909090909,"longest":113}
-{"size":"phone","cpu":4,"what":"open story","frames":93,"p50":16.69999999999891,"p95":16.80000000000109,"max":50,"slow":0.010752688172043012,"longest":65}
-{"size":"phone","cpu":4,"what":"story mode","frames":183,"p50":16.69999999999709,"p95":16.700000000000728,"max":16.799999999999272,"slow":0,"longest":0}
-{"size":"phone","cpu":4,"what":"close story","frames":84,"p50":16.69999999999709,"p95":16.799999999999272,"max":16.80000000000291,"slow":0,"longest":0}
-{"size":"phone","cpu":4,"what":"open search","frames":138,"p50":16.700000000000728,"p95":16.799999999999272,"max":233.20000000000073,"slow":0.014492753623188406,"longest":246}
-{"size":"phone","cpu":4,"what":"type in search","frames":134,"p50":16.700000000000728,"p95":16.799999999999272,"max":133.29999999999927,"slow":0.022388059701492536,"longest":139}
-{"size":"phone","cpu":4,"what":"search tabs","frames":91,"p50":16.700000000000728,"p95":16.80000000000291,"max":116.70000000000073,"slow":0.03296703296703297,"longest":110}
-{"size":"phone","cpu":4,"what":"wander","frames":687,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.80000000000291,"slow":0,"longest":0}
-{"size":"phone","cpu":4,"what":"open ⋯ sheet","frames":59,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.80000000000291,"slow":0,"longest":0}
-{"size":"phone","cpu":4,"what":"close ⋯ sheet","frames":51,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.80000000000291,"slow":0,"longest":0}
-{"size":"phone","cpu":4,"what":"not for me","frames":74,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.80000000000291,"slow":0,"longest":0}
-{"size":"phone","cpu":4,"what":"lessons tab swipe","frames":99,"p50":16.69999999999709,"p95":16.80000000000291,"max":49.89999999999418,"slow":0.030303030303030304,"longest":51}
-{"size":"tablet-landscape","cpu":3,"what":"feed scroll","frames":231,"p50":16.699999999999818,"p95":16.799999999999727,"max":16.800000000000182,"slow":0,"longest":0}
-{"size":"tablet-landscape","cpu":3,"what":"like","frames":79,"p50":16.69999999999891,"p95":16.700000000000728,"max":16.80000000000109,"slow":0,"longest":0}
-{"size":"tablet-landscape","cpu":3,"what":"pull to refresh","frames":114,"p50":16.69999999999891,"p95":16.700000000000728,"max":83.39999999999964,"slow":0.008771929824561403,"longest":87}
-{"size":"tablet-landscape","cpu":3,"what":"open story","frames":93,"p50":16.69999999999891,"p95":16.700000000000728,"max":16.80000000000109,"slow":0,"longest":0}
+{"size":"phone","cpu":4,"what":"feed scroll","frames":231,"p50":16.699999999999818,"p95":16.800000000000182,"max":100,"slow":0.021645021645021644,"longest":84}
+{"size":"phone","cpu":4,"what":"like","frames":85,"p50":16.69999999999891,"p95":16.700000000000728,"max":16.80000000000109,"slow":0,"longest":0}
+{"size":"phone","cpu":4,"what":"pull to refresh","frames":109,"p50":16.69999999999891,"p95":16.80000000000109,"max":149.89999999999964,"slow":0.009174311926605505,"longest":134}
+{"size":"phone","cpu":4,"what":"open story","frames":92,"p50":16.69999999999891,"p95":16.799999999999272,"max":50,"slow":0.010869565217391304,"longest":56}
+{"size":"phone","cpu":4,"what":"story mode","frames":183,"p50":16.700000000000728,"p95":16.700000000000728,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"phone","cpu":4,"what":"close story","frames":105,"p50":16.700000000000728,"p95":16.799999999999272,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"phone","cpu":4,"what":"open search","frames":136,"p50":16.700000000000728,"p95":16.700000000000728,"max":283.2999999999993,"slow":0.014705882352941176,"longest":292}
+{"size":"phone","cpu":4,"what":"type in search","frames":129,"p50":16.700000000000728,"p95":16.799999999999272,"max":133.40000000000146,"slow":0.046511627906976744,"longest":126}
+{"size":"phone","cpu":4,"what":"search tabs","frames":90,"p50":16.69999999999709,"p95":16.700000000000728,"max":133.29999999999927,"slow":0.022222222222222223,"longest":119}
+{"size":"phone","cpu":4,"what":"wander","frames":385,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"phone","cpu":4,"what":"open ⋯ sheet","frames":60,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"phone","cpu":4,"what":"close ⋯ sheet","frames":51,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.799999999995634,"slow":0,"longest":0}
+{"size":"phone","cpu":4,"what":"not for me","frames":74,"p50":16.69999999999709,"p95":16.80000000000291,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"phone","cpu":4,"what":"lessons tab swipe","frames":102,"p50":16.69999999999709,"p95":16.79999999998836,"max":33.39999999999418,"slow":0.0196078431372549,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"feed scroll","frames":231,"p50":16.699999999999818,"p95":16.800000000000182,"max":66.59999999999945,"slow":0.021645021645021644,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"like","frames":80,"p50":16.69999999999891,"p95":16.700000000000728,"max":16.80000000000109,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"pull to refresh","frames":112,"p50":16.69999999999891,"p95":16.700000000000728,"max":100,"slow":0.008928571428571428,"longest":98}
+{"size":"tablet-landscape","cpu":3,"what":"open story","frames":91,"p50":16.69999999999891,"p95":16.700000000000728,"max":33.30000000000109,"slow":0.01098901098901099,"longest":0}
 {"size":"tablet-landscape","cpu":3,"what":"story mode","frames":183,"p50":16.69999999999709,"p95":16.700000000000728,"max":16.80000000000291,"slow":0,"longest":0}
 {"size":"tablet-landscape","cpu":3,"what":"close story","frames":84,"p50":16.700000000000728,"p95":16.700000000000728,"max":16.799999999999272,"slow":0,"longest":0}
-{"size":"tablet-landscape","cpu":3,"what":"open search","frames":136,"p50":16.69999999999709,"p95":16.799999999999272,"max":166.60000000000218,"slow":0.029411764705882353,"longest":192}
-{"size":"tablet-landscape","cpu":3,"what":"type in search","frames":134,"p50":16.700000000000728,"p95":16.700000000000728,"max":66.70000000000073,"slow":0.014925373134328358,"longest":73}
-{"size":"tablet-landscape","cpu":3,"what":"search tabs","frames":91,"p50":16.69999999999709,"p95":16.799999999999272,"max":66.70000000000073,"slow":0.03296703296703297,"longest":67}
-{"size":"tablet-landscape","cpu":3,"what":"wander","frames":688,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.80000000000291,"slow":0,"longest":0}
-{"size":"tablet-landscape","cpu":3,"what":"open ⋯ sheet","frames":58,"p50":16.69999999999709,"p95":16.799999999995634,"max":16.799999999995634,"slow":0,"longest":0}
-{"size":"tablet-landscape","cpu":3,"what":"close ⋯ sheet","frames":51,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.80000000000291,"slow":0,"longest":0}
-{"size":"tablet-landscape","cpu":3,"what":"not for me","frames":73,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.80000000000291,"slow":0,"longest":0}
-{"size":"tablet-landscape","cpu":3,"what":"lessons tab swipe","frames":90,"p50":16.69999999999709,"p95":16.79999999998836,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"open search","frames":136,"p50":16.69999999999709,"p95":16.799999999999272,"max":200,"slow":0.014705882352941176,"longest":210}
+{"size":"tablet-landscape","cpu":3,"what":"type in search","frames":134,"p50":16.700000000000728,"p95":16.700000000000728,"max":116.70000000000073,"slow":0.007462686567164179,"longest":95}
+{"size":"tablet-landscape","cpu":3,"what":"search tabs","frames":92,"p50":16.69999999999709,"p95":16.80000000000291,"max":66.59999999999854,"slow":0.03260869565217391,"longest":73}
+{"size":"tablet-landscape","cpu":3,"what":"wander","frames":385,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"open ⋯ sheet","frames":57,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"close ⋯ sheet","frames":51,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.799999999995634,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"not for me","frames":72,"p50":16.69999999999709,"p95":16.799999999995634,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"lessons tab swipe","frames":118,"p50":16.69999999999709,"p95":16.79999999998836,"max":33.30000000000291,"slow":0.00847457627118644,"longest":0}
 {"size":"laptop","cpu":2,"what":"feed scroll","frames":210,"p50":16.699999999999818,"p95":16.700000000000728,"max":16.800000000000182,"slow":0,"longest":0}
-{"size":"laptop","cpu":2,"what":"open story","frames":87,"p50":16.69999999999891,"p95":16.700000000000728,"max":16.800000000000182,"slow":0,"longest":0}
-{"size":"laptop","cpu":2,"what":"story mode","frames":177,"p50":16.69999999999891,"p95":16.799999999999272,"max":16.80000000000109,"slow":0,"longest":0}
-{"size":"laptop","cpu":2,"what":"close story","frames":53,"p50":16.69999999999891,"p95":16.700000000000728,"max":16.700000000000728,"slow":0,"longest":0}
-{"size":"laptop","cpu":2,"what":"open search","frames":92,"p50":16.69999999999891,"p95":16.80000000000109,"max":100,"slow":0.021739130434782608,"longest":120}
-{"size":"laptop","cpu":2,"what":"type in search","frames":135,"p50":16.69999999999709,"p95":16.799999999999272,"max":33.39999999999782,"slow":0.007407407407407408,"longest":51}
-{"size":"laptop","cpu":2,"what":"search tabs","frames":92,"p50":16.700000000000728,"p95":16.700000000000728,"max":50,"slow":0.010869565217391304,"longest":51}
-{"size":"laptop","cpu":2,"what":"wander","frames":382,"p50":16.69999999999709,"p95":16.700000000000728,"max":16.799999999999272,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"open story","frames":87,"p50":16.69999999999891,"p95":16.700000000000728,"max":16.80000000000109,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"story mode","frames":176,"p50":16.69999999999891,"p95":16.700000000000728,"max":16.80000000000109,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"close story","frames":53,"p50":16.69999999999891,"p95":16.80000000000109,"max":16.80000000000109,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"open search","frames":92,"p50":16.69999999999891,"p95":16.700000000000728,"max":116.69999999999891,"slow":0.021739130434782608,"longest":130}
+{"size":"laptop","cpu":2,"what":"type in search","frames":134,"p50":16.700000000000728,"p95":16.700000000000728,"max":49.900000000001455,"slow":0.007462686567164179,"longest":57}
+{"size":"laptop","cpu":2,"what":"search tabs","frames":94,"p50":16.69999999999709,"p95":16.720000000001164,"max":33.30000000000291,"slow":0.010638297872340425,"longest":0}
+{"size":"laptop","cpu":2,"what":"wander","frames":383,"p50":16.700000000000728,"p95":16.799999999999272,"max":16.80000000000291,"slow":0,"longest":0}
 {"size":"laptop","cpu":2,"what":"open ⋯ sheet","frames":54,"p50":16.700000000000728,"p95":16.700000000000728,"max":16.80000000000291,"slow":0,"longest":0}
-{"size":"laptop","cpu":2,"what":"close ⋯ sheet","frames":26,"p50":16.700000000000728,"p95":16.700000000000728,"max":16.799999999999272,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"close ⋯ sheet","frames":25,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.700000000004366,"slow":0,"longest":0}
 {"size":"laptop","cpu":2,"what":"not for me","frames":69,"p50":16.69999999999709,"p95":16.799999999995634,"max":16.80000000000291,"slow":0,"longest":0}
-{"size":"laptop","cpu":2,"what":"lessons tab swipe","frames":43,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.799999999995634,"slow":0,"longest":0}
-phone: Wander on did not move along with a trail (moved false, trail false)
-phone: back did not step back along the trail
-tablet-landscape: Wander on did not move along with a trail (moved false, trail false)
-tablet-landscape: back did not step back along the trail
+{"size":"laptop","cpu":2,"what":"lessons tab swipe","frames":42,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.799999999995634,"slow":0,"longest":0}
