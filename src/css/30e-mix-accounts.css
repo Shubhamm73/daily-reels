@@ -38,3 +38,8 @@
 .acr button{min-height:32px;padding:0 14px;border:1px solid var(--xl);border-radius:999px;background:transparent;color:var(--xt);font:600 13px/1 var(--xf);cursor:pointer}
 .acr .acdel{color:#f4212e;border-color:transparent;padding:0 4px}
 @media (prefers-reduced-motion:reduce){.mxbar i,.tsc button,.mxg button{transition:none}}
+/* a long name or e-mail address wraps inside the box and never widens the page (19 Dec) */
+.acb,.acx{min-width:0}.acx b,.acx span,.acx em{overflow-wrap:anywhere}
+/* nothing may make the page wider than the screen: a stray wide element is clipped rather than letting the phone's
+   browser zoom the whole page out (clip, not hidden, so sticky bars keep working) */
+html,body{overflow-x:clip}

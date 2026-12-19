@@ -17,7 +17,11 @@ const feed=$('.feed'),fin=$('.feedin'),dp=$('.dp'),colEl=$('.col'),bgl=$('.bgl')
 const PG=document.scrollingElement||document.documentElement;try{history.scrollRestoration='manual'}catch(e){}
 const touch=matchMedia('(hover:none)').matches;
 /* phone, tablet or laptop, from the screen's width */
-function lay(){const w=innerWidth,k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;document.documentElement.dataset.v=k;if(k!='ph'){colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
+/* the layout is chosen by the page's own width (the layout viewport, documentElement.clientWidth), never by a zoomed-out
+   window: coming back from Google sign-in, the installed app's window could report a stale desktop-sized width for a
+   moment, the laptop layout was chosen, the page grew wider than the phone and Chrome zoomed out (his report, 19 Dec) */
+const vwOf=()=>Math.min(innerWidth||1e4,document.documentElement.clientWidth||1e4);
+function lay(){const w=vwOf(),k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;document.documentElement.dataset.v=k;if(k!='ph'){colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
  const hh=hdr.offsetHeight;if(hh)dev.style.setProperty('--hh',hh+'px');colBox()}
 /* the full story and the pills sit over the middle column, which no longer fills the window */
 /* Android tablets can report the window's new width before the page has laid itself out again (on load,
@@ -27,6 +31,11 @@ let cbL=-1,cbW=-1;
 function colBox(){const r=colEl.getBoundingClientRect();if(r.width<1)return;const l=Math.round(r.left),w=Math.round(r.width);if(l===cbL&&w===cbW)return;cbL=l;cbW=w;dev.style.setProperty('--cl',l+'px');dev.style.setProperty('--cw',w+'px')}
 let layQ=0;const layLater=()=>{if(layQ)return;layQ=requestAnimationFrame(()=>{layQ=0;lay()})};
 addEventListener('resize',()=>{lay();layLater()},{passive:true});
+/* and it is checked again whenever the window may have changed under the page: back from another page or app, shown
+   again, refocused, or the visible area resized, and twice more just after start */
+addEventListener('pageshow',layLater);addEventListener('focus',layLater);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)layLater()});
+if(window.visualViewport)visualViewport.addEventListener('resize',layLater,{passive:true});
 addEventListener('orientationchange',()=>{layLater();setTimeout(lay,300)},{passive:true});
 addEventListener('pageshow',layLater);
 if(window.ResizeObserver){const ro=new ResizeObserver(layLater);ro.observe(document.documentElement);ro.observe(colEl);side&&ro.observe(side)}

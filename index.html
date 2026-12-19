@@ -1849,6 +1849,11 @@ html.tsx .post>.pb,html.tsx .dbody>.dtop,html.tsx .dbody>.dsec,html.tsx .dbody>.
 .acr button{min-height:32px;padding:0 14px;border:1px solid var(--xl);border-radius:999px;background:transparent;color:var(--xt);font:600 13px/1 var(--xf);cursor:pointer}
 .acr .acdel{color:#f4212e;border-color:transparent;padding:0 4px}
 @media (prefers-reduced-motion:reduce){.mxbar i,.tsc button,.mxg button{transition:none}}
+/* a long name or e-mail address wraps inside the box and never widens the page (19 Dec) */
+.acb,.acx{min-width:0}.acx b,.acx span,.acx em{overflow-wrap:anywhere}
+/* nothing may make the page wider than the screen: a stray wide element is clipped rather than letting the phone's
+   browser zoom the whole page out (clip, not hidden, so sticky bars keep working) */
+html,body{overflow-x:clip}
 /* ---------- nothing scrolls sideways; the story's buttons share the width (24yg-fit.js) ---------- */
 html,body{overflow-x:clip}
 .dbody{overflow-x:hidden}
@@ -1992,6 +1997,11 @@ let AUTHX=null;
 try{const h=location.hash,q=location.search;
  if(/^#(access_token|error|error_code)=/.test(h)){AUTHX=Object.fromEntries(new URLSearchParams(h.slice(1)));history.replaceState(history.state,'',location.pathname+q)}
  else if(/[?&]error_description=/.test(q)){const u=new URLSearchParams(q);AUTHX={error:u.get('error')||'error',error_description:u.get('error_description')||''};history.replaceState(history.state,'',location.pathname)}}catch(e){}
+/* back from sign-in, the installed app's window can keep the zoom of the pages it passed through; setting the viewport
+   again (with a moment of maximum-scale=1, then without, so pinch-zoom stays allowed) puts the page back at phone scale */
+if(AUTHX){const vm=()=>{const m=document.querySelector('meta[name=viewport]');if(!m)return;const c='width=device-width,initial-scale=1,viewport-fit=cover';
+ m.setAttribute('content',c+',maximum-scale=1');setTimeout(()=>m.setAttribute('content',c),300)};
+ addEventListener('load',vm,{once:true});addEventListener('pageshow',vm,{once:true})}
 // item 5: motion follows the phone's reduce-motion setting, and the looping parts play only on the card in focus
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const beh=()=>RM.matches?'auto':'smooth';
@@ -4686,7 +4696,11 @@ const feed=$('.feed'),fin=$('.feedin'),dp=$('.dp'),colEl=$('.col'),bgl=$('.bgl')
 const PG=document.scrollingElement||document.documentElement;try{history.scrollRestoration='manual'}catch(e){}
 const touch=matchMedia('(hover:none)').matches;
 /* phone, tablet or laptop, from the screen's width */
-function lay(){const w=innerWidth,k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;document.documentElement.dataset.v=k;if(k!='ph'){colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
+/* the layout is chosen by the page's own width (the layout viewport, documentElement.clientWidth), never by a zoomed-out
+   window: coming back from Google sign-in, the installed app's window could report a stale desktop-sized width for a
+   moment, the laptop layout was chosen, the page grew wider than the phone and Chrome zoomed out (his report, 19 Dec) */
+const vwOf=()=>Math.min(innerWidth||1e4,document.documentElement.clientWidth||1e4);
+function lay(){const w=vwOf(),k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;document.documentElement.dataset.v=k;if(k!='ph'){colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
  const hh=hdr.offsetHeight;if(hh)dev.style.setProperty('--hh',hh+'px');colBox()}
 /* the full story and the pills sit over the middle column, which no longer fills the window */
 /* Android tablets can report the window's new width before the page has laid itself out again (on load,
@@ -4696,6 +4710,11 @@ let cbL=-1,cbW=-1;
 function colBox(){const r=colEl.getBoundingClientRect();if(r.width<1)return;const l=Math.round(r.left),w=Math.round(r.width);if(l===cbL&&w===cbW)return;cbL=l;cbW=w;dev.style.setProperty('--cl',l+'px');dev.style.setProperty('--cw',w+'px')}
 let layQ=0;const layLater=()=>{if(layQ)return;layQ=requestAnimationFrame(()=>{layQ=0;lay()})};
 addEventListener('resize',()=>{lay();layLater()},{passive:true});
+/* and it is checked again whenever the window may have changed under the page: back from another page or app, shown
+   again, refocused, or the visible area resized, and twice more just after start */
+addEventListener('pageshow',layLater);addEventListener('focus',layLater);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)layLater()});
+if(window.visualViewport)visualViewport.addEventListener('resize',layLater,{passive:true});
 addEventListener('orientationchange',()=>{layLater();setTimeout(lay,300)},{passive:true});
 addEventListener('pageshow',layLater);
 if(window.ResizeObserver){const ro=new ResizeObserver(layLater);ro.observe(document.documentElement);ro.observe(colEl);side&&ro.observe(side)}
@@ -6344,7 +6363,7 @@ globalThis.DR_PACE=()=>(LIST||[]).map(p=>[p.id,paceHard(p),paceHeavy(p),CY.has(p
 function newer(d){return d&&(d.updated||d.date)>(state.data.updated||state.data.date)}
 function adopt(d){if(state.data.date!==d.date)state.days[state.data.date]=state.data;state.data=d}
 function takePending(){if(!pending)return;adopt(pending);pending=null;newp.hidden=true;newp.classList.remove('top');setF('all');render();rail()}
-function first(){lay();render();rail();lay();const m=location.hash.match(/^#p=(.+)$/);if(m){const p=byId(decodeURIComponent(m[1]));if(p){history.replaceState(null,'',location.pathname+location.search);open(p)}}else if(!ctxRestore())restorePlace();
+function first(){lay();render();rail();lay();setTimeout(layLater,400);setTimeout(layLater,1500);const m=location.hash.match(/^#p=(.+)$/);if(m){const p=byId(decodeURIComponent(m[1]));if(p){history.replaceState(null,'',location.pathname+location.search);open(p)}}else if(!ctxRestore())restorePlace();
  if(document.fullscreenEnabled)$('.fs').hidden=false;document.fonts&&document.fonts.ready.then(lay)}
 /* back on the app after a while: if the day changed or a newer file is out, catch up */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;hdrStats();
