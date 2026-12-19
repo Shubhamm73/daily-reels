@@ -98,7 +98,7 @@
 .lcard.mkt .lmeta b{font-size:15px;color:#e7e9ea}
 /* no reading ring on For you: questions are just questions, no score on the home page */
 html.fy .hdr .rit{display:none}
-.post.mk .ph1.mkm b::after{content:none}
+.post.mk .ph1.mkm b::after,.mkbs .ph1.mkm b::after{content:none}
 
 /* smooth scrolling: blocks off screen are skipped like the posts, with sizes close to what they draw */
 .post.mk{contain-intrinsic-size:auto 330px}
