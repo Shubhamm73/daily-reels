@@ -118,8 +118,9 @@ for (const day of DAYS) {
       views[id] = views[id] || {kind, p}; views[id][lvl] = t;
       if (lvl === 'x') { await page.evaluate(() => { const x = document.querySelector('.dp.open .lvx') || document.querySelector('.dp.open .lvt'); x && x.scrollIntoView({block: 'start'}); }); await wait(300);
         await page.screenshot({path: path.join(OUT, `${day}-${kind}-${slug(p.key || p.t)}-expert.png`)});
-        if (args.includes('--full')) { await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({path: path.join(OUT, `${day}-${kind}-${slug(p.key || p.t)}-expert-full.jpg`), fullPage: true, type: 'jpeg', quality: 70}); } }
-      else if (args.includes('--full')) await page.screenshot({path: path.join(OUT, `${day}-${kind}-${slug(p.key || p.t)}-standard-full.jpg`), fullPage: true, type: 'jpeg', quality: 70});
+        if (args.includes('--full')) { await page.evaluate(() => { const d = document.querySelector('.dp.open'); if (d) d.scrollTop = 0; scrollTo(0, 0); }); await wait(300); await page.screenshot({path: path.join(OUT, `${day}-${kind}-${slug(p.key || p.t)}-expert-top.png`)}); } }
+      else if (args.includes('--full')) { await page.evaluate(() => { const d = document.querySelector('.dp.open'); if (d) d.scrollTop = 0; scrollTo(0, 0); }); await wait(300); await page.screenshot({path: path.join(OUT, `${day}-${kind}-${slug(p.key || p.t)}-standard-top.png`)});
+        await page.evaluate(() => { const x = document.querySelector('.dp.open .lvt'); x && x.scrollIntoView({block: 'start'}); }); await wait(300); await page.screenshot({path: path.join(OUT, `${day}-${kind}-${slug(p.key || p.t)}-standard.png`)}); }
     }
     /* memes and Wait, what? facts: the expert box on the card */
     if (lvl === 'x') {
