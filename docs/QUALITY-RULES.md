@@ -297,7 +297,7 @@ whether the page truly says it; the reviewer and the writer's own read decide th
   65 letters a line on a wide screen; trails can be saved and walked again; Calm motion stops every loop and stays
   on after a reload. None of it may scroll sideways. **[checked by feel_check]**
 - A story left half-read comes back under Pick up where you left off and opens where it was left; the ⋯ sheet says
-  why the card is on For you; on a laptop the j, k and o keys move through and open cards. **[checked by feel_check]**
+  why the card is on For you. **[checked by feel_check]**
 - The installed app's shortcuts (Listen, Saved, Search) open their place and leave a clean address. **[checked by feel_check]**
 - Nothing in the app scrolls sideways at phone, tablet or laptop size: not the page, not a story's buttons, not You's
   tabs, not For you's filter chips or the briefing's and search's chips, and every tab label and

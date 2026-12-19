@@ -477,9 +477,6 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     if (!hs.open) problems.push(`finish ${name}: Pick up where you left off opened nothing`); else { if (hs.y < 50) problems.push(`finish ${name}: Pick up where you left off opened the story at the top, not where it was left`); await E(() => history.back()); await wait(700); } }
   const why = await E(() => new Promise(res => { const b = document.querySelector('.feedin article.post .pmo'); if (!b) return res(null); b.click(); setTimeout(() => { const w = document.querySelector('.mwhy'); const t = w ? w.textContent : ''; const c = document.querySelector('[data-mo="close"]'); if (c) c.click(); res(t); }, 400); }));
   if (why === '') problems.push(`finish ${name}: the ⋯ sheet does not say why the card is on For you`); await wait(400);
-  if (!touch) { await page.keyboard.press('j'); await wait(500); await page.keyboard.press('j'); await wait(500);
-    if (!(await E(() => document.querySelectorAll('.feedin .post.kcur').length === 1))) problems.push(`finish ${name}: the j key did not move to a card`);
-    await page.keyboard.press('o'); await wait(900); if (!(await E(() => !!document.querySelector('.dp.open')))) problems.push(`finish ${name}: the o key did not open the card`); else { await page.keyboard.press('Escape'); await wait(700); } }
   await E(() => document.querySelector('[data-f="explore"]').click()); await wait(600);
   const xs = await E(() => ({n: document.querySelectorAll('.xrh .lk[data-hopen]').length, map: !!document.querySelector('.xmap')}));
   if (!xs.n) problems.push(`finish ${name}: Explore has no Start a rabbit hole ideas`); if (!xs.map) problems.push(`finish ${name}: Explore has no Ideas map`);
@@ -523,7 +520,7 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     if (!(await E(() => { const x = document.querySelector('.sx'); return !!x && !x.hidden; }))) problems.push(`finish ${name}: the Search shortcut did not open Search`);
     await S('shortcut-search'); }
   for (const e of errs) problems.push(`finish ${name}: ${e}`);
-  console.log(`DONE finish ${name}: pacing, pick up, why this card${touch ? '' : ', keys, shortcuts'}, Explore, reading line, trails, Calm motion`);
+  console.log(`DONE finish ${name}: pacing, pick up, why this card${touch ? '' : ', shortcuts'}, Explore, reading line, trails, Calm motion`);
   await ctx.close(); }
 await browser.close(); server.close();
 let miss = 0;

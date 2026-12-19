@@ -61,7 +61,7 @@ Where things live
 - Pacing on For you (no three hard-news cards in a row, lighter after Sombre): src/js/24yhp-pace.js, with the
   DR_PACE hook in 24z-vocab.js. Calm motion, the reading line, Start a rabbit hole and Ideas map on Explore, saved
   trails (dr_trails) and the laptop line length: src/js/24yj-finish.js with src/css/30j-finish.css (DATA-SPEC 3.4).
-  Pick up where you left off (dr_half), Why this card? in the ⋯ sheet and the laptop keys, and the
+  Pick up where you left off (dr_half), Why this card? in the ⋯ sheet, and the
   app shortcuts (manifest.webmanifest, ?go=): src/js/24yk-upgrades.js.
 - Both sides (`sides`, DATA-SPEC 3.5) and series (`arc`, 3.6): src/js/24ya-sides-series.js with
   src/css/30a-sides-series.css; check_day.py check_sides and check_arcs (SIDES_FROM, ARC_FROM).
