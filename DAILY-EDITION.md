@@ -495,7 +495,9 @@ STEP 7 and STEP 8 (a rehearsal never changes main; put anything unclear in your 
    "Rehearsal for TODAY by AGENT" and push that branch (never main). The workflow "Rehearse a day" runs the
    checker (with every dated rule), opens every card at phone, tablet landscape and laptop size, then the quality
    gate, in its own copy, and publishes nothing. Read its result as in STEP 7 (head_sha of your commit, run name
-   "Rehearse a day"); if it fails, fix the file and push again to the same branch, up to 3 times. Leave the branch
+   "Rehearse a day"); if it fails, fix the file and push again to the same branch, up to 3 times. The run adds
+   pictures of For you with your day (_rehearsal/TODAY/, from scripts/feed_shots.mjs) to the branch, so run
+   git pull --rebase before you push again. Leave the branch
    in place when the person asked to keep it for review (the one-line rehearsal prompt does); otherwise delete
    it once the run has passed: git push origin --delete rehearse/AGENT-TODAY.
 6. Without push access: the checks in 3 passing is the rehearsal. Save the file as rehearsal/daily-reels-TODAY.json

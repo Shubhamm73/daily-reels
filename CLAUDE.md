@@ -80,7 +80,8 @@ Where things live
   key, public by design); the table and its row rules are supabase/schema.sql, setup in docs/ACCOUNTS.md. A new
   saved-data key that should follow a person across devices goes in ACK there.
 - Publishing: .github/workflows/import-day.yml runs scripts/import_day.py; a day file sent as a pull request is
-  checked by check-day-pr.yml; a rehearsal by rehearse-day.yml; the spoken briefing:
+  checked by check-day-pr.yml; a rehearsal by rehearse-day.yml (which also puts pictures of For you, from
+  scripts/feed_shots.mjs, on the rehearse/ branch for a person to compare by eye); the spoken briefing:
   .github/workflows/briefing.yml runs scripts/make_briefing.py; checks on every push to main: checks.yml.
 - The quality gate (QUALITY-RULES 12, from 19 Dec): the hard checks in check_day.py (GATE_FROM), its --live-only
   source check run in import-day.yml (push and Drive inbox), rehearse-day.yml and check-day-pr.yml. No workflow uses
