@@ -109,6 +109,12 @@ for (const day of DAYS) {
       if (process.env.EXPERT_LOG) console.log(`  ${day} ${lvl} ${kind} ${p.key}`);
       await wait(900);
       const t = await page.evaluate(() => { const dp = document.querySelector('.dp.open'); return dp ? dp.innerText : ''; });
+      if (lvl === 'x') { const r = repeats(t)[0];
+        if (r) { const probe = r.split(' ').slice(0, 6).join(' ');
+          const at = await page.evaluate(pr => { const n = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/ +/g, ' ');
+            return [...document.querySelectorAll('.dp.open *')].filter(e => n(e.innerText || '').includes(pr) && ![...e.children].some(c => n(c.innerText || '').includes(pr)))
+              .map(e => { const P = []; for (let x = e; x && !x.classList.contains('dp') && P.length < 5; x = x.parentElement) P.push(x.tagName.toLowerCase() + (x.className && typeof x.className == 'string' ? '.' + x.className.trim().split(/\s+/).join('.') : '')); return P.join(' < '); }); }, probe);
+          views[id].where = at; } }
       views[id] = views[id] || {kind, p}; views[id][lvl] = t;
       if (lvl === 'x') { await page.evaluate(() => { const x = document.querySelector('.dp.open .lvx') || document.querySelector('.dp.open .lvt'); x && x.scrollIntoView({block: 'start'}); }); await wait(300);
         await page.screenshot({path: path.join(OUT, `${day}-${kind}-${slug(p.key || p.t)}-expert.png`)}); }
@@ -118,7 +124,7 @@ for (const day of DAYS) {
       await page.goto(BASE, {waitUntil: 'domcontentloaded'}); await page.waitForSelector('article.post', {timeout: 15000}).catch(() => {}); await wait(1200);
       for (const [kind, sel, ff, attr] of [['memes', '.memc', 'memes', 'mid'], ['wow', '.wowc', 'wow', 'wid']]) {
         await page.evaluate(f => { const b = document.querySelector(`[data-ff="${f}"]`); b && b.click(); }, ff); await wait(900);
-        const seen = await page.evaluate(([s, a]) => [...document.querySelectorAll(s)].map(e => ({id: e.dataset[a], t: e.innerText, open: !!e.querySelector('details.bxp[open]')})), [sel, attr]);
+        const seen = await page.evaluate(([s, a]) => [...document.querySelectorAll(s)].map(e => ({id: e.dataset[a], t: e.textContent, open: !!e.querySelector('details.bxp[open]')})), [sel, attr]);
         (d[kind] || []).forEach((m, i) => { if (!m.xp) return; const id = (kind === 'memes' ? 'meme:' : 'wow:') + day + ':' + i, c = seen.find(s => s.id === id);
           if (!c) { problems.push(`${day} ${kind}[${i}]: the card is not on the page`); return; }
           if (!c.open) problems.push(`${day} ${kind}[${i}]: at Expert its expert box is closed`);
@@ -136,7 +142,8 @@ for (const day of DAYS) {
     if (p.rl && p.rl.x && !X.includes(head(p.rl.x))) problems.push(`${where}: the expert telling rl.x is not on the screen at Expert`);
     const mw = new Set(M.split(' ')), extra = X.split(' ').filter(w => !mw.has(w)).join(' ').length;
     if (p.xp && extra < EXTRA_MIN) problems.push(`${where}: Expert adds only ${extra} characters of new text over Standard; it must add at least ${EXTRA_MIN}`);
-    for (const r of repeats(v.x)) problems.push(`${where}: at Expert the page says the same thing twice: "${r}…"`);
+    const rp = repeats(v.x);
+    if (rp.length) problems.push(`${where}: at Expert the page says the same thing twice: "${rp[0]}…"` + (v.where ? ` (in: ${v.where.join(' | ')})` : ''));
   }
 }
 await browser.close(); server.close();
