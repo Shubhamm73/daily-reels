@@ -19,7 +19,7 @@ function outB(p){const o=p.out;if(!o||!o.r)return '';let d=o.since;try{d=new Dat
  return `<section class="outb" aria-label="What actually happened"><h5>Watched since ${esc(d)}</h5>${o.w?`<p class="outw">${hl(o.w)}</p>`:''}<p class="outr"><b>What actually happened</b> ${hl(o.r)}</p>${o.s?`<p class="sigs">${sigSrc(o.s)}</p>`:''}</section>`}
 {const _l=lvxB;lvxB=function(p){const l=lvOf(p),h=_l(p);if(l=='s')return h;return outB(p)+tvB(p)+pqB(p)+zoB(p)+h}}
 /* a story without rl still shows them, under its text */
-{const _pg=page;page=function(p){const h=_pg(p);if(!p||p.rl||!(p.tv||p.pq||p.zo||p.out))return h;return h.replace(/(<p class="lvt">[\s\S]*?<\/p>)/,`$1${outB(p)+tvB(p)+pqB(p)+zoB(p)}`)}}
+{const _pg=page;page=function(p){const h=_pg(p);if(!p||p.rl||!(p.tv||p.pq||p.zo||p.out))return h;return h.replace(/(<p class="lvt">[\s\S]*?<\/p>)/,m=>m+outB(p)+tvB(p)+pqB(p)+zoB(p))}}
 
 /* Guess first on a big-number card: three options, then the number */
 const GSK=new Set(ls.get('dr_gs',[]));

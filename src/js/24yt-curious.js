@@ -38,7 +38,7 @@ try{const g=JSON.parse(sessionStorage.getItem('dr_gt')||'null');if(g&&Array.isAr
   const names=t.ids.map(x=>{const q=byId(x)||KN.get(x);return q?wLabel(q):''}).filter(Boolean);return m+`<button type="button" class="gts" data-gts="${esc(t.ids.join('|'))}" data-gtk="${esc(t.k.join('|'))}">${ic('wander')}<span><small>A four-step trail</small><b>${esc(names.join(' → '))}</b></span></button>`})}}
 dev.addEventListener('click',e=>{const b=e.target.closest('[data-gts]');if(!b)return;e.stopPropagation();e.preventDefault();const ids=b.dataset.gts.split('|'),k=b.dataset.gtk.split('|');gtStart({k,ids});WT=[];const p=byId(ids[0])||KN.get(ids[0]);if(p){buzz(6);open(prep(p))}},true);
 /* The thread: follow it four steps */
-{const _b=bridgeB;bridgeB=function(p){const h=_b(p);if(!h)return h;const t=gtFrom(p);if(!t)return h;return h.replace('<div class="bxa">',`<button type="button" class="gts gtsb" data-gts="${esc(t.ids.join('|'))}" data-gtk="${esc(t.k.join('|'))}">${ic('wander')}<span><b>Follow it four steps ›</b></span></button><div class="bxa">`)}}
+{const _b=bridgeB;bridgeB=function(p){const h=_b(p);if(!h)return h;const t=gtFrom(p);if(!t)return h;return h.replace('<div class="bxa">',()=>`<button type="button" class="gts gtsb" data-gts="${esc(t.ids.join('|'))}" data-gtk="${esc(t.k.join('|'))}">${ic('wander')}<span><b>Follow it four steps ›</b></span></button><div class="bxa">`)}}
 
 /* blind spots in Your mix: what you read by area, the area you rarely touch, and one card that bridges to it */
 const AREAS=[['News and world',c=>c._k=='news'||c._k=='world'],['Markets and money',c=>c._k=='markets'||['micro','macro','money','fin'].includes(c.tp)],

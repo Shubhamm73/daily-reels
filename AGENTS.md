@@ -77,6 +77,9 @@ Where things live
   xp.data.cols), sections that repeat each other, empty quads and stuck quiz answers; the app moves quiz answers (qMix
   in src/js/13-ranking...js). scripts/expert_check.mjs (in Checks) opens every story at Standard and Expert and fails when
   an xp part is not on screen or Expert adds too little.
+- Never pass card text as the second argument of String.replace: "$1", "$&" or "$`" inside a figure such as "$192,900"
+  is read as a pattern and pastes other text in (19 Dec: the median card's table showed its expert paragraph inside the
+  cells). Use a function: h.replace(x, m => m + html). The expert check catches the result on screen.
 - Polish from the 19 Dec audit (DATA-SPEC 3.4): verse words and their key terms (vGloss in src/js/24yi-home.js), Share
   and Hide on the boxes between posts (dr_hidbx), the big number's count-up (src/js/24yo-polish.js), the map's two-tap
   dots (24yb), Explore's groups (24w), and src/css/30s-polish.css. For you's cards use the class `mkc`; `mk` is the

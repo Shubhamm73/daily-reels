@@ -32,7 +32,7 @@ function xStarts(Lx){const out=[],tps=new Set();
 function xMap(){const n=Object.keys(rd).length;
  return `<button class="xt xmap" data-xmap style="${vars(TOP.lessons)}"><span class="xi">${ic('nodes')}</span><b>Ideas map</b><small>${n?`${n} ${n==1?'idea':'ideas'} you’ve read, and how they link`:'Read a few stories and it starts to draw itself'}</small></button>`}
 {const _e=exploreHead;exploreHead=function(Lx){const h=_e(Lx);if(!h.includes('<!--xrh-->')){const i=h.indexOf('</section>');return i<0?h:h.slice(0,i)+xStarts(Lx)+xMap()+h.slice(i)}
- return h.replace('<!--xrh-->',xStarts(Lx)).replace('<div class="xg xgb">','<div class="xg xgb">'+xMap())}}
+ return h.replace('<!--xrh-->',()=>xStarts(Lx)).replace('<div class="xg xgb">',()=>'<div class="xg xgb">'+xMap())}}
 dev.addEventListener('click',e=>{if(!e.target.closest('[data-xmap]'))return;e.stopPropagation();e.preventDefault();state.yt='map';buzz(6);setF('you')},true);
 
 /* saved trails: Save trail on the trail bar keeps the ideas you came through and the one you're on (dr_trails,

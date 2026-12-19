@@ -116,7 +116,7 @@ function carryB(list){const t0=dayStart(),line=p=>p&&(p.take||p.why);let r=null,
  for(const [id,ts] of Object.entries(rd))if(ts>=t0&&ts>at){const p=byId(id);if(line(p)){r=p;at=ts}}
  if(!r)r=[...list,...LIST].find(p=>p._k=='news'&&line(p));if(!r)return '';
  return `<div class="cry"><small>One line to carry</small><p>${hl(r.take||r.why)}</p></div>`}
-{const _cu=caughtUp;caughtUp=function(list,sub){const h=_cu(list,sub).replace('<b>You’re all caught up</b>','<b>A good place to stop</b>').replace(`<span>${esc(sub)}</span></div>`,`<span class="cun">That’s everything new today. What follows is optional.</span>${carryB(list)}<div class="tzh">${teaseB()}</div><span>${esc(sub)}</span></div>`);return h}}
+{const _cu=caughtUp;caughtUp=function(list,sub){const h=_cu(list,sub).replace('<b>You’re all caught up</b>','<b>A good place to stop</b>').replace(`<span>${esc(sub)}</span></div>`,()=>`<span class="cun">That’s everything new today. What follows is optional.</span>${carryB(list)}<div class="tzh">${teaseB()}</div><span>${esc(sub)}</span></div>`);return h}}
 /* the library arrives a moment after the list: tomorrow's question fills in then */
 let RCX=0;
 {const _t=tlTail;tlTail=function(){_t();const h=fin.querySelector('.cup .tzh');if(h&&!h.firstChild){const b=teaseB();if(b)h.innerHTML=b}

@@ -24,7 +24,7 @@ function lvxB(p){const l=lvOf(p);
   return ''}
 const fullB=p=>p.full&&okU(p.full[1])?`<a class="fullb" href="${esc(p.full[1])}" target="_blank" rel="noopener noreferrer">${ic('link')}<span>Read the full story</span><small>${esc(p.full[0])}</small></a>`:'';
 {const _pg=page;page=function(p){const h=_pg(p);if(!p||!p.rl&&!p.full)return h;
-  return h.replace(/(<p class="lvt">[\s\S]*?<\/p>)/,`$1<div class="lvx">${p.rl?lvxB(p):''}</div>${fullB(p)}`)}}
+  return h.replace(/(<p class="lvt">[\s\S]*?<\/p>)/,m=>m+`<div class="lvx">${p.rl?lvxB(p):''}</div>${fullB(p)}`)}}
 /* switching the level on a story's page redraws the extra layer too (24v-levels.js redraws the text) */
 dp.addEventListener('click',e=>{const b=e.target.closest('.lvb button[data-lvl]');if(!b)return;const p=state.det;if(!p||!p.rl)return;
   requestAnimationFrame(()=>{const x=dp.querySelector('.lvx');if(x){x.innerHTML=lvxB(p);dp.classList.toggle("lvexp",lvOf(p)=="x")}})},true);
