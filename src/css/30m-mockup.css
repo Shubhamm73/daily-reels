@@ -6,7 +6,7 @@
 .post.mk .pl.mkh{color:#d6d9dc}
 .post.mk .mdh{margin-top:2px}
 /* a question: Show me in place, the answer under it */
-.post.mk .qcard.mkq{border:1px solid #2f3336;border-radius:18px;padding:16px 16px 14px;margin:6px 0 10px;background:radial-gradient(120% 90% at 0 0,color-mix(in srgb,var(--ac) 18%,transparent),transparent 60%),#0a0b0d}
+.post.mk .qcard.mkq{border:1px solid #2f3336;border-radius:18px;padding:16px 16px 14px;margin:6px 0 10px;background:linear-gradient(160deg,#16181d,#0a0b0d 55%);border-color:color-mix(in srgb,var(--ac) 30%,#2f3336)}
 .post.mk .mkq .aq{margin:0;font-family:'DR Fraunces',Georgia,serif;font-size:23px;line-height:28px;font-weight:600;letter-spacing:-.01em;color:#e7e9ea}
 .post.mk .mkq .showme{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:34px;padding:0 14px;border:1px solid var(--ac);border-radius:99px;background:none;color:var(--ac);font:700 14px var(--xf);cursor:pointer}
 .post.mk .mkq .showme svg{width:16px;height:16px}
@@ -20,7 +20,7 @@
 .post.mk .bign span{margin-top:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#71767b;font-weight:700}
 .post.mk .bign+.pl{font-size:17px;line-height:23px;font-weight:600;color:#e7e9ea}
 /* a verse in its own panel */
-.post.mk .mkvr{border-radius:18px;padding:18px 16px;margin:6px 0 10px;background:radial-gradient(120% 100% at 50% 0,#3a1d00,#120900 70%);border:1px solid #4d2a00}
+.post.mk .mkvr{border-radius:18px;padding:18px 16px;margin:6px 0 10px;background:linear-gradient(180deg,#2e1700,#120900 75%);border:1px solid #4d2a00}
 .post.mk .mkvr .dv{font-family:'DR Devanagari',serif;font-size:21px;line-height:36px;color:#ffd9a3;text-align:center}
 .post.mk .mkvr .glw{border-bottom:1px dotted #ff9f3a;cursor:pointer}
 .post.mk .mkvr .glb{text-align:center;background:#1f1000;border-color:#4d2a00;color:#fff1dc}
@@ -99,3 +99,8 @@
 /* no reading ring on For you: questions are just questions, no score on the home page */
 html.fy .hdr .rit{display:none}
 .post.mk .ph1.mkm b::after{content:none}
+
+/* smooth scrolling: blocks off screen are skipped like the posts, with sizes close to what they draw */
+.post.mk{contain-intrinsic-size:auto 330px}
+.feedin .wowc,.feedin .brc,.feedin .bkc,.mkbs{content-visibility:auto;contain-intrinsic-size:auto 220px}
+.mkbs{contain-intrinsic-size:auto 520px}
