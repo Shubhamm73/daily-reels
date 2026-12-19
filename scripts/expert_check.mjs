@@ -96,11 +96,13 @@ for (const day of DAYS) {
   for (const lvl of ['m', 'x']) {
     const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, hasTouch: true, isMobile: W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata', locale: 'en-GB', reducedMotion: 'reduce'});
     await ctx.addInitScript(init(lvl, day));
+    /* only the app's own files: outside pictures and fonts would make every load wait */
+    await ctx.route(u => !String(u).startsWith(BASE), r => r.abort());
     const page = await ctx.newPage();
     const errs = []; page.on('pageerror', e => errs.push(e.message));
     for (const [kind, p, id] of storiesOf(d)) {
       if (!p.rl && !p.xp) continue;
-      await page.goto(BASE + '#p=' + encodeURIComponent(id), {waitUntil: 'networkidle'});
+      await page.goto(BASE + '#p=' + encodeURIComponent(id), {waitUntil: 'domcontentloaded'});
       try { await page.waitForSelector('.dp.open', {timeout: 8000}); } catch (e) { problems.push(`${day} ${kind} ${p.key}: the story page did not open from its link`); continue; }
       await wait(900);
       const t = await page.evaluate(() => { const dp = document.querySelector('.dp.open'); return dp ? dp.innerText : ''; });
@@ -110,7 +112,7 @@ for (const day of DAYS) {
     }
     /* memes and Wait, what? facts: the expert box on the card */
     if (lvl === 'x') {
-      await page.goto(BASE, {waitUntil: 'networkidle'}); await wait(1200);
+      await page.goto(BASE, {waitUntil: 'domcontentloaded'}); await page.waitForSelector('article.post', {timeout: 15000}).catch(() => {}); await wait(1200);
       for (const [kind, sel, ff, attr] of [['memes', '.memc', 'memes', 'mid'], ['wow', '.wowc', 'wow', 'wid']]) {
         await page.evaluate(f => { const b = document.querySelector(`[data-ff="${f}"]`); b && b.click(); }, ff); await wait(900);
         const seen = await page.evaluate(([s, a]) => [...document.querySelectorAll(s)].map(e => ({id: e.dataset[a], t: e.innerText, open: !!e.querySelector('details.bxp[open]')})), [sel, attr]);

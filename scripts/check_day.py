@@ -26,7 +26,7 @@ What the app can draw is read from scripts/vocab.json, which scripts/vocab.cjs w
 so the checker never accepts a name the app cannot draw.
 Standard library only.
 """
-import json, os, re, sys, glob, unicodedata, urllib.parse
+import collections, json, os, re, sys, glob, unicodedata, urllib.parse
 from datetime import date, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1984,6 +1984,7 @@ def check(path, raw=None):
     check_photos(D)
     check_xp_all(D)
     check_signal(D)
+    check_quality(D)
     return D
 
 
@@ -2639,6 +2640,8 @@ def xp_problems(c):
     extra = sorted(set(x) - XP_FIELDS)
     if extra:
         out.append(f'xp has fields it does not take: {", ".join(extra)}')
+    if isinstance(x.get('data'), dict) and set(x['data']) - {'cap', 'rows', 's', 'cols'}:
+        out.append(f'xp.data has fields it does not take: {", ".join(sorted(set(x["data"]) - {"cap", "rows", "s", "cols"}))}')
     for f, (lo, hi) in XP_LEN.items():
         v = x.get(f)
         if not isinstance(v, str) or not lo <= len(v.strip()) <= hi:
@@ -2653,15 +2656,23 @@ def xp_problems(c):
         if not isinstance(rows, list) or not XP_ROWS[0] <= len(rows) <= XP_ROWS[1]:
             out.append(f'xp.data.rows has {XP_ROWS[0]} to {XP_ROWS[1]} rows')
         else:
+            cols = dta.get('cols')
+            nc = 1
+            if cols is not None:
+                if not (isinstance(cols, list) and 2 <= len(cols) <= 3 and all(isinstance(v, str) and 1 <= len(v.strip()) <= 16 for v in cols)):
+                    out.append('xp.data.cols is 2 or 3 column names up to 16 characters, such as ["Median", "Mean"]')
+                    cols = None
+                else:
+                    nc = len(cols)
             for r in rows:
-                if not (isinstance(r, list) and len(r) == 2 and all(isinstance(v, str) and v.strip() for v in r)
-                        and len(r[0]) <= 44 and len(r[1]) <= 28):
-                    out.append(f'xp.data row {r!r}: [label up to 44 characters, value up to 28]')
+                if not (isinstance(r, list) and len(r) == 1 + nc and all(isinstance(v, str) and v.strip() for v in r)
+                        and len(r[0]) <= 44 and all(len(v) <= (28 if nc == 1 else 16) for v in r[1:])):
+                    out.append(f'xp.data row {r!r}: [label up to 44 characters, then ' + ('a value up to 28]' if nc == 1 else f'{nc} values up to 16, one for each of cols]'))
                     break
-            if sum(1 for r in rows if isinstance(r, list) and len(r) == 2 and re.search(r'\d', str(r[1]))) < 2:
+            if sum(1 for r in rows if isinstance(r, list) and any(re.search(r'\d', str(v)) for v in r[1:])) < 2:
                 out.append('xp.data shows numbers: at least 2 rows have a figure')
             facts = {tuple(f) for f in (c.get('facts') or []) if isinstance(f, list)}
-            if any(isinstance(r, list) and tuple(r) in facts for r in rows):
+            if any(isinstance(r, list) and len(r) == 2 and tuple(r) in facts for r in rows):
                 out.append('xp.data repeats a pair from facts; the table goes past the card (each fact in one place)')
         if not (isinstance(src, list) and len(src) == 2 and isinstance(src[1], str) and src[1].startswith('https://')):
             out.append('xp.data.s is ["Source", "https://the page with these figures"]')
@@ -2909,7 +2920,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM')
 
 
 def apply_rules_as_of(day):
@@ -3072,6 +3083,123 @@ def photo_problems(ph):
     if extra:
         out.append(f'ph has fields it does not use: {", ".join(sorted(extra))}')
     return out
+
+
+# ---------- no garbage (Shubham, 19 Dec: "I don't want garbage in my Sutras app ... make sure it never happens again").
+# From QUALITY_FROM: tables say each thing once and compare in columns, sections never repeat each other, a picture of an
+# idea with figures shows the figures, a quiz's right answer moves around, and a story links only to ideas it shows.
+# DATA-SPEC 3.20, QUALITY-RULES 4n, DAILY-EDITION "No garbage".
+QUALITY_FROM = '2026-12-20'
+QUIZ_SPREAD = (5, 0.6)       # with at least 5 quizzes in a day, no one answer position holds more than 60%
+REPEAT_N = 6                 # a run of this many words shared by two sections is a repeat
+STOPW = set('the a an of to and or in on for with by is are was were be it its this that as at from into than then their there '
+            'they them what why how when where which who more most less not no one two all any can may will would should about after '
+            'before over under out up down so if but also just very much many some such only own same other our your his her we you'.split())
+
+
+def _qwords(t):
+    return re.sub(r'[^a-z0-9 ]', ' ', re.sub(r'\*', '', str(t or '').lower())).split()
+
+
+def _runs(t, n=REPEAT_N):
+    w = _qwords(t)
+    return {' '.join(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+
+def table_problems(dta):
+    """a table says each thing once: no row twice, no pairs that belong in columns, no long shared start; a list of problems"""
+    out = []
+    rows = [r for r in (dta.get('rows') or []) if isinstance(r, list) and r and isinstance(r[0], str)]
+    labs = [' '.join(_qwords(r[0])) for r in rows]
+    if len(set(labs)) < len(labs):
+        dup = sorted({l for l in labs if labs.count(l) > 1})
+        out.append(f'xp.data has the same row label twice ({dup[0]!r}); each row says what differs from the others')
+    if dta.get('cols') is None:
+        # the same rows told twice for two things (median ... / mean ...): one word swaps for another in two or more rows
+        swaps, seen = collections.Counter(), {}
+        for l in labs:
+            w = l.split()
+            if len(w) < 2:
+                continue
+            for i in range(len(w)):
+                if re.match(r'^\d', w[i]):
+                    continue
+                k = ' '.join(w[:i] + ['_'] + w[i + 1:])
+                if k in seen and seen[k] != w[i]:
+                    swaps[tuple(sorted((seen[k], w[i])))] += 1
+                seen.setdefault(k, w[i])
+        sw = [p for p, n in swaps.items() if n >= 2]
+        if sw:
+            a, b = sw[0]
+            out.append(f'xp.data tells the same rows twice, once for "{a}" and once for "{b}"; put them side by side: "cols": ["{a.capitalize()}", "{b.capitalize()}"] and one row for each measure')
+    starts = collections.Counter(' '.join(l.split()[:2]) for l in labs if len(l.split()) >= 3)
+    for st, n in starts.items():
+        if n >= 3 and not all(w in STOPW for w in st.split()):
+            out.append(f'xp.data starts {n} rows with the same words ("{st} ..."); say them once in the caption or a column name, and let each row say only what differs')
+            break
+    return out
+
+
+def repeat_problems(c):
+    """the telling and the expert layer never say the same thing twice; a list of problems"""
+    x = c.get('xp') if isinstance(c.get('xp'), dict) else {}
+    secs = [('b', c.get('b')), ('rl.x', (c.get('rl') or {}).get('x') if isinstance(c.get('rl'), dict) else None)]
+    secs += [(f'xp.{f}', x.get(f)) for f in ('how', 'past', 'unk')]
+    secs = [(n, t) for n, t in secs if isinstance(t, str) and t.strip()]
+    out = []
+    for i in range(len(secs)):
+        for j in range(i + 1, len(secs)):
+            (a, ta), (b, tb) = secs[i], secs[j]
+            if {a, b} == {'b', 'rl.x'}:
+                continue   # level_problems keeps the expert telling apart from b
+            g = sorted(_runs(ta) & _runs(tb))
+            if g:
+                out.append(f'{a} and {b} say the same thing ("{g[0]} ..."); say it once, in the part it belongs to')
+    return out
+
+
+def picture_problems(kind, c):
+    """an idea's picture carries what it teaches; a list of problems"""
+    v = c.get('v')
+    if not isinstance(v, dict) or v.get('k') != 'quad':
+        return []
+    out = []
+    items = [i for i in (v.get('items') or []) if isinstance(i, dict)]
+    if v.get('k') == 'quad':
+        big = [str(i.get('v', '')).strip().lower() for i in items]
+        labels = {str(i.get('l', '')).strip().lower() for i in items}
+        if len(set(big)) < len(big):
+            out.append('v: two quad boxes show the same big word; each box says something of its own')
+        if any(b in labels for b in big):
+            out.append('v: a quad box shows another box\'s label as its big word; that says nothing new')
+    text = ' '.join(str(i.get(f, '')) for i in items for f in ('l', 'v', 's'))
+    if kind in ('lessons', 'timeless') and len(re.findall(r'\b\d[\d,.]*\b', str(c.get('b') or ''))) >= 3 and not re.search(r'\d', text):
+        out.append('v: the idea is told with figures but its quad shows none; draw the figures (bars, hbars, line, split or stat), so the picture teaches what the text says')
+    return out
+
+
+def check_quality(D):
+    d = D.d
+    if str(d.get('date', '')) < QUALITY_FROM:
+        return
+    pos = collections.Counter()
+    for kind, i, c in all_cards(d):
+        w = where(kind, i, c)
+        q = c.get('q')
+        if isinstance(q, dict) and isinstance(q.get('a'), int):
+            pos[q['a']] += 1
+        x = c.get('xp')
+        if isinstance(x, dict) and isinstance(x.get('data'), dict):
+            for p in table_problems(x['data']):
+                D.bad(w, p)
+        for p in repeat_problems(c):
+            D.bad(w, p)
+        for p in picture_problems(kind, c):
+            D.bad(w, p)
+    n = sum(pos.values())
+    if n >= QUIZ_SPREAD[0] and max(pos.values()) / n > QUIZ_SPREAD[1]:
+        a, k = pos.most_common(1)[0]
+        D.bad('day', f'{k} of {n} quizzes have the right answer in place {a + 1}; vary where the right answer sits (no one place more than {int(QUIZ_SPREAD[1] * 100)}%)')
 
 
 # ---------- the Expert layer on every kind of post (Shubham, 19 Dec: "apart from the news, for other topics or lessons
