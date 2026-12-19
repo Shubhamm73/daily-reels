@@ -219,6 +219,19 @@ Nothing new goes in a day file for these; they reuse fields already described, s
 - App shortcuts: press and hold the installed app's icon for Listen to today, Saved posts or Search
   (manifest.webmanifest `shortcuts`, opening ./?go=listen|saved|search; 24yk-upgrades.js opens the place and tidies the address).
 
+- For you draws each card as mockup-flow/ does (his ask, 19 Dec; src/js/24ym-mockup.js, src/css/30m-mockup.css). A
+  card never leads with its headline `t` (that is in the story). Under the name, when and `sh` line: a news or world card
+  shows the first sentence of `b` and its picture; one news card in three whose first `facts` value is a plain figure
+  shows that figure big with its label and `hook`; a markets card with `art.tick` shows its first sentence and the day's
+  moves as a board; a lesson with `q`, or a timeless card with `ask`, shows the question with Show me and the answer
+  (`idea`, the right option and `q.w`) under it, except right after another question, when it shows its `hook`; a
+  timeless story shows its `hook`; a `veda` card shows `vr.dv` in its own panel with `vr.en`, `vr.src` and the `sk` words
+  to tap; a Wisdom card with `qt` shows the quote and `wk`; a poem shows its lines and `by`. Then the series line (`arc`),
+  the For you line (`mine`), up to three Wander chips, and Read, Like, Save, Share and More. A news card's `sides` is
+  its own Both sides card right after it, both cases with I lean yes, Not sure and I lean no (dr_lean) and a button
+  to read both cases in full. Wait, what? shows the fact and its source, and its `why` on a tap. The Thread and Back
+  again are cards of their own. The top of For you is one row: play the briefing, the edition's date, how many new
+  cards today; no cover list, no verse box and no reading ring on For you. Never two question cards in a row.
 ### 3.5 Both sides: `sides` (from 19 Dec, checked)
 
 Shubham, 18 Dec (mockup "Both sides"): one hard question a story raises, the strongest case each way, and the
