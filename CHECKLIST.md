@@ -317,3 +317,13 @@ Audit of main 0141b0a (sutras-audit in the project folder). Each finding checked
 - [x] A17. The Listen transcript fades at the top as well as the bottom. Two unused old style rules removed.
 - [ ] A18. Waiting for his yes (each undoes a choice he made): Settings out of You's tabs; a fade on the story's part tabs; shorter chip names; folding "How long have you got?"; Expert's later parts folded away; the story's buttons cut to four and a ⋯; serif story headlines in place of the X look.
 - [ ] A19. Not built, on purpose: a moving equalizer while the briefing plays (his rule: nothing loops); height animation for Show me (it already fades in, and animating height breaks the smoothness rule); a new phone story-open motion (the X-style slide stays); rewriting the post() chain and merging the 48 style files (no visible change, real risk the night before Antigravity's first run). The audit's "360 dead lines" in 08: only 2 rules were unused.
+
+## Expert on every post, and his second list (19 Dec: "it works for each and every post topic"; the pasted list)
+- [x] B1. Expert works on every kind of post: timeless cards carry the full expert layer, poems a simple and expert telling plus a close reading, memes where they come from and why they spread, Wait, what? facts why they are true. check_day requires it from 20 Dec (XP_ALL_FROM); DAILY-EDITION 5i says how. 19 Dec's 13 posts filled in by correction.
+- [x] B2. Rehearsal of the rule on 19 Dec's data caught a clash (timeless cards could not carry xp at all); fixed in the checker before the first run.
+- [x] B3. Where the facts stand (tv: Verified, Contested, Open question) on news and world, inside Expert; at least 2 a day from 21 Dec (SIGNAL_FROM).
+- [x] B4. The document's own words (pq): one exact sentence plus a plain-English line, only with a link to the document; the live check matches the sentence on the page.
+- [x] B5. Trigger, incentive and ripple: written inside xp.how (DAILY-EDITION 5j), no new block.
+- [x] B6. What happened after (out) on follow-up cards; the long view of a number (zo) only with a sourced history; Guess first (gs) on some big-number and Wait, what? cards; a three-step stepper for how-it-works pictures.
+- [x] B7. Seen in the wild (later stories that use a lesson), a recall question after 7 days, four-step trails from rabbit holes and The thread, blind spots in Your mix with one bridge card, Listen to only unread or skip news, a weekend tilt, Export to Markdown in Settings.
+- [ ] B8. Not tested on a real device: the stepper and trail taps by finger, the share of Markdown on Android, Listen skipping on a locked phone.
