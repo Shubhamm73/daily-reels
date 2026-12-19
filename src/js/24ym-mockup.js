@@ -46,7 +46,7 @@ dev.addEventListener('click',e=>{const b=e.target.closest('[data-flean]');if(!b)
  const k=b.dataset.flean;if(lean[p.id]==k)delete lean[p.id];else lean[p.id]=k;ls.set('dr_lean',lean);buzz(6);const l=lean[p.id];
  b.parentNode.querySelectorAll('[data-flean]').forEach(x=>{const on=x.dataset.flean==l;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)})},true);
 /* Wait, what?: tap for why */
-dev.addEventListener('click',e=>{const w=e.target.closest('.wowc');if(!w||e.target.closest('a,button'))return;e.stopPropagation();e.preventDefault();w.setAttribute('aria-expanded',w.classList.toggle('open'));buzz(6)},true);
+dev.addEventListener('click',e=>{const w=e.target.closest('.wowc');if(!w||e.target.closest('a,button,summary,details'))return;e.stopPropagation();e.preventDefault();w.setAttribute('aria-expanded',w.classList.toggle('open'));buzz(6)},true);
 /* the cards on For you (every chip): the card above is swapped for the mockup's, the blocks around it stay */
 {const _p=post;post=function(p,i){const h=_p(p,i);if(!p||state.f!='all')return h;const a=h.indexOf('<article class="post'),b=h.lastIndexOf('</article>');if(a<0||b<a)return h;
  return h.slice(0,a)+mkCard(p)+(FF=='all'?mkSides(p):'')+h.slice(b+10)}}

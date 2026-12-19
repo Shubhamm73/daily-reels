@@ -66,11 +66,23 @@ for (const mode of ['dark', 'light']) for (const [W, H, name, touch] of SIZES) {
       await E(s => { const a = document.querySelector(s); a && (a.querySelector('.pl,.ph1') || a).click(); }, pick); await wait(1300);
       if (k) { await E(() => { const f = document.querySelector('.dp figure.md'); f && f.scrollIntoView({block: 'center'}); }); await wait(1600); await shot(k); }
       await E(() => { const b = document.querySelector('.dp .act.rd:not(.on)'); b && b.click(); }); await wait(400); await esc(); }
+    await go('explore'); await E(() => { const g = document.querySelector('.gts'); g && g.scrollIntoView({block: 'center'}); }); await shot('32-explore-trails');
+    await E(() => { const g = document.querySelector('.gts'); g && g.click(); }); await wait(1400); await shot('33-trail-step-1');
+    await E(() => { const n = document.querySelector('.dp .gtn'); n && n.click(); }); await wait(1400); await shot('34-trail-step-2'); await esc(); await esc(); await esc();
+    /* a lesson and a timeless card at Expert */
+    await go('all');
+    for (const [k, pick] of [['26-lesson-expert', 'article.post.lessons'], ['27-timeless-expert', 'article.post.timeless'], ['28-poem-expert', 'article.post.poems']]) {
+      await E(s => { const a = document.querySelector(s); a && (a.querySelector('.pl,.ph1,.mkpoem') || a).click(); }, pick); await wait(1300);
+      await E(() => { const b = document.querySelector('.dp .lvb button[data-lvl="x"]'); b && b.click(); }); await wait(900);
+      await E(() => { const x = document.querySelector('.dp .xpl') || document.querySelector('.dp .lvt'); x && x.scrollIntoView({block: 'start'}); }); await shot(k);
+      await E(() => { const w = document.querySelector('.dp .wild'); w && w.scrollIntoView({block: 'center'}); }); await wait(300); await shot(k + '-wild'); await esc(); }
     await go('you'); await shot('40-you');
     await E(() => { const b = document.querySelector('[data-yt="map"]'); b && b.click(); }); await wait(900); await shot('41-you-map');
     await E(() => { const d = document.querySelector('[data-km]'); d && d.dispatchEvent(new MouseEvent('click', {bubbles: true})); }); await wait(900); await shot('42-you-map-tapped');
     await esc();
     if (name === 'laptop') { await go('all'); await elShot('.rbox', '50-right-column'); }
+    await E(() => { const b = document.querySelector('[data-yt="mix"]'); b && b.click(); }); await wait(900); await E(() => { const b = document.querySelector('.blind'); b && b.scrollIntoView({block: 'center'}); }); await shot('43-you-mix-blind-spots');
+    await E(() => { const b = document.querySelector('[data-yt="set"]'); b && b.click(); }); await wait(900); await E(() => { const b = document.querySelector('[data-exp]'); b && b.scrollIntoView({block: 'center'}); }); await shot('44-you-settings-export');
     await go('listen'); await shot('60-listen');
   } catch (e) { log.push(`${tag}: ${e.message}`); }
   for (const e of errs) log.push(`${tag}: ${e}`);
