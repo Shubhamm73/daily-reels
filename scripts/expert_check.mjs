@@ -52,6 +52,7 @@ try { browser = await chromium.launch(exe ? {executablePath: exe} : {channel: 'c
 catch (e) { console.error('ERROR could not start Chrome: ' + String(e.message || e).split('\n')[0]); server.close(); process.exit(2); }
 
 const problems = [];
+let LOADS = 0;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const norm = s => String(s || '').replace(/\*/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 const head = s => norm(s).slice(0, 48);
@@ -102,7 +103,8 @@ for (const day of DAYS) {
     const errs = []; page.on('pageerror', e => errs.push(e.message));
     for (const [kind, p, id] of storiesOf(d)) {
       if (!p.rl && !p.xp) continue;
-      await page.goto(BASE + '#p=' + encodeURIComponent(id), {waitUntil: 'domcontentloaded'});
+      /* a new query each time: a change of the #p= part alone would not reload the app */
+      await page.goto(BASE + '?ec=' + (++LOADS) + '#p=' + encodeURIComponent(id), {waitUntil: 'domcontentloaded'});
       try { await page.waitForSelector('.dp.open', {timeout: 8000}); } catch (e) { problems.push(`${day} ${kind} ${p.key}: the story page did not open from its link`); console.log(`  ${day} ${lvl} ${kind} ${p.key}: did not open`); continue; }
       if (process.env.EXPERT_LOG) console.log(`  ${day} ${lvl} ${kind} ${p.key}`);
       await wait(900);
