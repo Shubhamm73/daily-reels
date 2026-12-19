@@ -215,6 +215,14 @@ devices), a meme has no `xp` (why it spread, where it comes from, a page on its 
 (why it is true underneath, a primary page) (DATA-SPEC 3.12). What it cannot judge: whether a poem's reading is apt or a
 meme's origin true; the writer checks each against the page.
 
+## 4n. No garbage: tables, repeats, pictures, quizzes, links (from 20 Dec) **[checked]**
+- A table says each thing once and compares side by side (`cols`), never the same rows for two things back to back.
+- b, the expert telling and every part of the expert layer say different things.
+- A picture teaches: no quad of vague single words when the idea has figures; draw sourced figures instead.
+- The right quiz answer is not always in the same place.
+- A link from a story to an idea is a real example of that idea.
+- The Expert view adds what a curious reader wants, and the app's Expert check proves every part is on screen.
+
 ## 4m. Signal over spin: where the facts stand, the document's own words, the long view (checked when present) **[checked]**
 
 Shubham, 19 Dec (his second list): separate what is confirmed from what is argued, quote documents not reports, and

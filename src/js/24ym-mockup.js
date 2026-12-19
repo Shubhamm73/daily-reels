@@ -60,7 +60,7 @@ const mkKind=p=>p._k=='poems'?'poem':p.tp=='veda'&&p.vr?'verse':mkQt(p)?'quote':
  if(FF!='all'||typeof r.head!='string')return r;
  const n=(r.list||[]).filter(p=>p.d===state.data.date&&!p._tl).length;
  r.head=r.head.replace(/<section class="brief"[\s\S]*?<\/section>/,'').replace(/<section class="vkeep[\s\S]*?<\/section>/,'');
- r.head=/<section class="lcard/.test(r.head)?r.head.replace(/<section class="lcard[\s\S]*?<\/section>/,mkToday(n)):r.head.replace(/(<div class="ffc"[\s\S]*?<\/div>)/,'$1'+mkToday(n));
+ r.head=/<section class="lcard/.test(r.head)?r.head.replace(/<section class="lcard[\s\S]*?<\/section>/,()=>mkToday(n)):r.head.replace(/(<div class="ffc"[\s\S]*?<\/div>)/,m=>m+mkToday(n));
  return r}}
 {const _r=render;render=function(){const x=_r.apply(this,arguments);document.documentElement.classList.toggle('fy',state.f=='all');return x}}
 /* a card read or hidden on For you leaves in place, so two question cards can meet; the lower one then leads with its hook, as compose does */

@@ -61,7 +61,7 @@ dev.addEventListener('click',e=>{const b=e.target.closest('[data-tlim]');if(!b)r
 const mineOf=p=>{if(!p.mine||!mix.life.length)return null;for(const k of mix.life)if(p.mine[k])return [k,p.mine[k]];return null};
 {const _p=post;post=function(p,i){let h=_p(p,i);
  if(state.f==='all'&&XSET.has(p.id))h=h.replace('<button class="pmo"',`<span>·</span><span class="xs">Outside your usual</span><button class="pmo"`);
- const m=mineOf(p);if(m)h=h.replace('<div class="acts">',`<p class="mine"><b>For you · ${esc(LIFEN[m[0]])}</b> ${hl(m[1])}</p><div class="acts">`);return h}}
+ const m=mineOf(p);if(m)h=h.replace('<div class="acts">',()=>`<p class="mine"><b>For you · ${esc(LIFEN[m[0]])}</b> ${hl(m[1])}</p><div class="acts">`);return h}}
 
 /* the ⋯ sheet: More like this, Less like this, and Off for the card's topic */
 {const _o=mshOpen;mshOpen=function(p,from){_o(p,from);if(!p||!p.tp||!msh.querySelector('[data-mo="hide"]'))return;const n=tpName(p.tp),s=mixOf(p.tp);

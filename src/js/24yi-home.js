@@ -71,7 +71,7 @@ const figLike=v=>{if(typeof v!='string'||v.length>14)return false;v=v.trim();ret
   if(HM.qc.has(p.id)){const o=p.q.o||[];qc=`<div class="ask qcard"><p class="aq">${esc(p.q.q)}</p><button class="showme" type="button">${ic('eye')}<span>Show me</span></button><p class="aa" hidden><b>${esc(o[p.q.a]||'')}</b>${p.q.w?` ${esc(p.q.w)}`:''}</p></div>`}
   if(p.tp=='wis'&&typeof p.qt=='string'&&p.qt.trim())qt=`<blockquote class="qtc"><p>${esc(p.qt)}</p>${p.wk&&p.wk.a?`<cite>${esc(p.wk.a)}</cite>`:''}</blockquote>`;
   let h=_p(q,i);
-  if(big||qc||qt)h=h.replace('<div class="mdh',big+qc+qt+'<div class="mdh');
+  if(big||qc||qt)h=h.replace('<div class="mdh',()=>big+qc+qt+'<div class="mdh');
   if(big)h=h.replace('<article class="post ','<article class="post bigc ');
   if(qc)h=h.replace(/<button class="act qz"[\s\S]*?<\/button>/,'');/* one Show me on the card: the one in place */
   if(p.tp=='veda'&&(p.sk||[]).length)h=h.replace(/<div class="dv">([\s\S]*?)<\/div>/,(m,dv)=>{const parts=dv.split(/(<br>)/),G=vGloss(parts.filter(x=>x!='<br>'),p.sk);let i=0;

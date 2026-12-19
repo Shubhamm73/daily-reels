@@ -377,6 +377,24 @@ Sections
   Every meme carries xp {how: why it spread, what it plays on 120 to 450, past: where it comes from, who made it, when
   and where it took off 120 to 450, src: 1 or 2 pages on its origin}. Every Wait, what? fact carries xp {how: why it
   is true underneath, the mechanism, measurement or history 150 to 500, src: 1 or 2 primary pages}.
+- No garbage (Shubham, 19 Dec: "I don't want garbage in my Sutras app"; DATA-SPEC 3.20, QUALITY-RULES 4n). Checked from
+  20 Dec, and the app's Expert check opens every story at Standard and at Expert to see what a reader sees.
+  - A table says each thing once. Never the same row label twice; never two runs of the same rows for two things
+    ("Median income ... / Mean income ..."): compare them side by side with "cols": ["Median", "Mean"] and one row per
+    measure; never three or more rows that open with the same words: say those once in the caption. The caption says
+    exactly what the figures are (years and units as the source gives them).
+  - Each fact in one place, across the whole card: b, rl.x and every part of xp never share a run of 6 words. rl.x tells
+    the story at expert depth; xp.how explains the mechanism; xp.past the history; xp.unk the doubt. Write each for
+    what only it says.
+  - A picture teaches. A quad's four big words are all different, none repeats another box's label, and each box
+    says something true of the idea. When the idea is told with figures, draw real figures from a source (bars,
+    hbars, line, split or stat), never b's own numbers again.
+  - Quiz answers: vary where the right option sits; in a day no one place holds more than 60% (the app also shuffles).
+  - Links: link a story to an idea only when the story is a real example of that idea, and say how in words the
+    idea uses ("Judging a team by its typical result" does not make a squash final an example of the median).
+    Prefer no link to a forced one; a news card still needs at least one true link, to a story or an idea.
+  - Read the card at Expert before you finish: if Expert does not add something a curious reader would want, it is
+    not done.
 - Signal over spin (Shubham, 19 Dec, his second list; DATA-SPEC 3.14 to 3.18, QUALITY-RULES 4m). Each is checked
   whenever a card carries it; tv is needed on at least 2 news or world stories from 21 Dec, the rest only where they
   truly apply. Never invent a figure, a date or a quote to fill one in: leave the field out instead.
@@ -482,6 +500,10 @@ on every Wait, what? fact xp {how, src}. Research these while you pick the card 
 5j. Signal over spin (DATA-SPEC 3.14 to 3.18): tv on at least 2 news or world stories (needed from 21 Dec; write it
 today too); pq only where a document exists, copied exactly; out on a follow-up whose result is known; zo and gs only
 where a source gives the figures. Never invent one to fill a field.
+5k. No garbage (DATA-SPEC 3.20), from 20 Dec: before you check, read every table, every quad and every quiz again: a
+table compares in columns ("cols") instead of repeating rows, no row label twice, no three rows that open alike; b,
+rl.x and xp never repeat each other; a quad with figures in the idea is a sourced chart instead; quiz answers sit in
+varied places; every link names how the story shows the idea.
 5d. Wait, what? (DATA-SPEC 3.9), from 20 Dec: wow [{t, why, s: ["Source", "https://..."], k}] with 1 or 2 facts: t 60 to 220 characters, why 40 to 240, each from its own page read today, k only when it belongs to a card of the day, and no figure a card already gives.
 6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.
@@ -514,7 +536,9 @@ STEP 5. CHECK IT UNTIL IT PASSES
    for itself; an inflated self-score only hides what the next run should fix.
 7. Seeing the pictures: you do not need Chrome or any browser. The publishing workflow (STEP 6.3) opens every card
    of the day in Chrome at phone, tablet landscape and laptop size and refuses the day if any text is cut off or a
-   label falls outside its picture, so the publishing run is the preview: read its result in STEP 7. If you have
+   label falls outside its picture, and it opens every story at Standard and at Expert (scripts/expert_check.mjs) and
+   refuses the day if a part of xp is not on screen, Expert adds too little or the page repeats itself, so the
+   publishing run is the preview: read its result in STEP 7. If you have
    Chrome and Node, you may look first: npm i --no-save playwright-core pngjs, then
    node scripts/render_check.mjs --day TODAY --size 390x844 --size 1024x768 --size 1440x900 --out /tmp/shots (it reads
    the day from data/: for a new day, make a throwaway copy of the repository, run

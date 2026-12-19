@@ -45,6 +45,8 @@ jobs:
           a=(); for d in $DAY; do a+=(--day "$d"); done
           for z in $SIZE; do a+=(--size "$z"); done
           node scripts/render_check.mjs "${a[@]}" --out render-check
+      - name: Expert shows its whole layer on every story
+        run: node scripts/expert_check.mjs --out render-check/expert
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v4
