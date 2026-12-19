@@ -7061,7 +7061,7 @@ const lSkip=(p,m)=>{if(!p||p.ch=='open'||p.ch=='close'||m=='all')return false;if
 {const _o=onTime;onTime=function(){_o.apply(this,arguments);const a=LX.a,m=LMODE();if(!a||a.paused||m=='all'||!LX.j)return;const P=LX.j.parts,i=partAt(a.currentTime);if(!lSkip(P[i],m))return;
  let j=i+1;while(j<P.length&&lSkip(P[j],m))j++;if(j>=P.length){a.currentTime=Math.max(0,(a.duration||LX.j.dur)-.2);return}if(P[j].t0>a.currentTime)a.currentTime=P[j].t0+.01}}
 {const _s=sheetHTML;sheetHTML=function(){const m=LMODE(),b=(k,l)=>`<button type="button" data-lmode="${k}" aria-pressed="${m==k}" class="${m==k?'on':''}">${l}</button>`;
- return _s().replace('<div class="lchs"',`<div class="lmode" role="group" aria-label="What to play">${b('all','Everything')}${b('unread','Only unread')}${b('nonews','Skip news')}</div><div class="lchs"`)}}
+ return _s().replace('<nav class="lchs"',`<div class="lmode" role="group" aria-label="What to play">${b('all','Everything')}${b('unread','Only unread')}${b('nonews','Skip news')}</div><nav class="lchs"`)}}
 dev.addEventListener('click',e=>{const b=e.target.closest('[data-lmode]');if(!b)return;e.stopPropagation();e.preventDefault();ls.set('dr_lmode',b.dataset.lmode);buzz(4);
  b.parentNode.querySelectorAll('[data-lmode]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
  toast(b.dataset.lmode=='all'?'Playing everything':b.dataset.lmode=='unread'?'Skipping what you’ve read':'Skipping the news')},true);
