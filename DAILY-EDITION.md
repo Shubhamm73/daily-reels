@@ -330,6 +330,9 @@ Spoken briefing (DATA-SPEC 12)
   other lessons most clearly tied to today's news (if fewer than two are, the first lessons in the day's order that
   are not veda). The Shastras and Vedas lesson is read in the verse chapter, never here. The checker enforces
   this from 18 Dec.
+- A spoken figure must match the card's figure as the checker reads it, scale word included: the checker turns
+  "66.3 trillion" into 66.3T, so it does not match a chart value of 66.3 whose unit sits only in the caption. Speak
+  it without the scale word, or say it in words ("about half as much again") instead.
 Quality gate (from 19 Dec, QUALITY-RULES 12; the checker and the publishing workflows enforce it)
 - Every news and world card cites pages from at least 2 different sites (s and dt.s); one site is a source on at
   most 3 news and world cards; at least one source of each story is from the last 4 days; never a page that a news
