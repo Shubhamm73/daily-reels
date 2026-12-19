@@ -2063,7 +2063,7 @@ TIMELESS_FROM = '2026-12-19'
 TIMELESS_COUNT = (7, 10)
 TIMELESS_TOPICS = ('hist', 'how', 'big', 'story', 'nature', 'words')
 TL_MIN_TOPICS = 4
-TL_FIELDS = {'key', 'tp', 'sh', 't', 'hook', 'b', 'take', 'see', 's', 'go', 'ask', 'v', 'rl'}
+TL_FIELDS = {'key', 'tp', 'sh', 't', 'hook', 'b', 'take', 'see', 's', 'go', 'ask', 'v', 'rl', 'xp'}  # xp: the expert layer, required from XP_ALL_FROM
 TL_LIMITS = {'sh': (3, 16), 't': (12, 89), 'hook': (40, 109), 'b': (160, 379), 'take': (20, 150), 'ask.q': (15, 150), 'ask.a': (15, 200)}
 LIBRARY = os.path.join(ROOT, 'lib', 'timeless.json')
 KEY_RX = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -2082,6 +2082,8 @@ def timeless_card_problems(c):
     lost = sorted(set(c) - TL_FIELDS)
     if lost:
         out.append(f'fields a timeless card does not have: {", ".join(lost)} (DATA-SPEC 3.2)')
+    if 'xp' in c:
+        out += xp_problems(c)
     k = c.get('key')
     if not isinstance(k, str) or not KEY_RX.match(k) or not 3 <= len(k) <= 60:
         out.append(f'key {k!r}: lower-case words joined by hyphens, 3 to 60 characters')
