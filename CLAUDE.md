@@ -69,6 +69,8 @@ Where things live
   src/css/30a-sides-series.css; check_day.py check_sides and check_arcs (SIDES_FROM, ARC_FROM).
 - Every look, every day (DATA-SPEC 3.10, from 20 Dec): check_day.py check_looks (LOOKS_FROM) refuses a day that leaves
   out a field one of For you's looks is drawn from (arc, mine, the Wisdom qt, timeless v and ask).
+- Memes (DATA-SPEC 3.11, from 20 Dec): a day's `memes`, shown from the original post and never repeated; check_day.py
+  check_memes (MEMES_FROM) and --memes lists every meme shown so far.
 - The map of what was read (You, Map), Your week in ideas (the Sunday card) and Share as a picture:
   src/js/24yb-map-week-share.js (DATA-SPEC 3.4). feel_check.mjs taps Both sides, a series, the picture and the map.
 - Back closes the ⋯ sheet and the idea peek before the story under them, and Text size (Standard, Larger, Largest,
@@ -95,7 +97,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, MEMES_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never

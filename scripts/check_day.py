@@ -7,6 +7,7 @@ Usage:
   python3 scripts/check_day.py --all                         # every day in data/
   python3 scripts/check_day.py --ideas                       # every lesson idea and work already taught
   python3 scripts/check_day.py --keys                        # every card key a go (Wander on) may point at
+  python3 scripts/check_day.py --memes                       # every meme already shown (none may repeat)
   python3 scripts/check_day.py --as-of 2026-12-19 --incoming /tmp/new-day.json
         # also apply every rule that starts on or before that date (a rule "from 19 Dec" checked on a 17 Dec day)
   python3 scripts/check_day.py --all-rules --incoming /tmp/new-day.json   # apply every dated rule, whatever the date
@@ -207,7 +208,7 @@ def check_day_fields(D):
         n = len(d.get(kind) or [])
         if not lo <= n <= hi:
             D.bad('day', f'{kind} has {n} cards; allowed {lo}-{hi}')
-    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', 'self', 'timeless', 'wow', *KINDS}
+    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', 'self', 'timeless', 'wow', 'memes', *KINDS}
     if extra:
         D.bad('day', f'unknown top-level fields: {", ".join(sorted(extra))}')
 
@@ -1880,6 +1881,9 @@ def check_live(D, fetch=None):
     for u in wow_urls(d):
         if u not in urls:
             urls.append(u)
+    for u in meme_urls(d):
+        if u not in urls:
+            urls.append(u)
     with ThreadPoolExecutor(12) as ex:
         res = dict(zip(urls, ex.map(fetch, urls)))
     n_ok = sum(1 for s, _ in res.values() if s == 'ok')
@@ -1902,6 +1906,9 @@ def check_live(D, fetch=None):
     for i, u in wow_urls(d, True):
         if res[u][0] == 'gone':
             D.bad(f'wow[{i}]', f'source {u} does not open (page not found); give a page that exists, read today')
+    for i, u in meme_urls(d, True):
+        if res[u][0] == 'gone':
+            D.bad(f'memes[{i}]', f'{u} does not open (not found); pick a meme whose post and media are still up')
     print(f'--live: {len(urls)} source pages; {n_ok} opened, {n_unknown} could not be read from here (blocked or slow, not '
           f'held against the day)')
 
@@ -1950,6 +1957,7 @@ def check(path, raw=None):
     check_mine(D)
     check_wow(D)
     check_looks(D)
+    check_memes(D)
     return D
 
 
@@ -2568,6 +2576,150 @@ def check_looks(D):
         D.bad('day', f'fewer than {LOOKS_ASK} timeless cards have ask; at least {LOOKS_ASK} open with a question and Show me (DATA-SPEC 3.10)')
 
 
+# ---------- Memes (`memes`, DATA-SPEC 3.11): the day's best trending and viral memes, never repeated ----------
+# Shubham, 19 Dec: "Best, trending and viral memes around the world in either pics, gif or clip format. And of course
+# non-repetitive." A meme belongs to whoever made it, so the day never copies the file: `m` is the media address on
+# the original host (shown from there, credited to `by`, linked to the post in `s`), never a file in this repository.
+# From MEMES_FROM every day has MEMES_N of them; a day before it may have them, checked the same way.
+MEMES_FROM = '2026-12-20'
+MEMES_N = (3, 6)
+MEME_KINDS = ('pic', 'gif', 'clip')
+MEME_FIELDS = {'key', 't', 'k', 'm', 'w', 'h', 'by', 's', 'why', 'alt'}
+MEME_LEN = {'t': (12, 90), 'by': (2, 60), 'why': (40, 200), 'alt': (20, 160)}
+# where a meme's media may be shown from: the original host's own file address (no copies, no repost farms)
+MEME_MEDIA = {
+    'pic': re.compile(r'^https://(i\.redd\.it|i\.imgur\.com|media[0-9]?\.giphy\.com|i\.giphy\.com|upload\.wikimedia\.org)/\S+\.(jpe?g|png|webp)$', re.I),
+    'gif': re.compile(r'^https://(i\.redd\.it|i\.imgur\.com|media[0-9]?\.giphy\.com|i\.giphy\.com)/\S+\.(gif|webp|mp4)$', re.I),
+    'clip': re.compile(r'^https://(v\.redd\.it/\S+\.mp4|i\.imgur\.com/\S+\.mp4|media[0-9]?\.giphy\.com/\S+\.mp4|www\.youtube\.com/embed/[A-Za-z0-9_-]{11})(\?\S*)?$', re.I),
+}
+# where the post that `s` links to may live: the meme's original page, where its maker and date show
+MEME_POST = re.compile(r'^https://(www\.|old\.)?(reddit\.com/r/[A-Za-z0-9_]+/comments/|giphy\.com/gifs/|imgur\.com/(gallery/|a/)?|'
+                       r'(www\.)?youtube\.com/(watch\?v=|shorts/)|youtu\.be/|knowyourmeme\.com/memes/|tenor\.com/view/)\S+$', re.I)
+
+
+def meme_site(u):
+    m = re.match(r'^https://(?:www\.|old\.)?([a-z0-9.-]+)', str(u or ''), re.I)
+    return (m.group(1).lower().replace('youtu.be', 'youtube.com') if m else '')
+
+
+def meme_problems(x):
+    """the rules every meme meets (DATA-SPEC 3.11); a list of problems"""
+    if not isinstance(x, dict):
+        return ['each meme is {"key", "t", "k", "m", "w", "h", "by", "s", "why", "alt"}']
+    out = []
+    extra = sorted(set(x) - MEME_FIELDS)
+    if extra:
+        out.append(f'fields a meme does not have: {", ".join(extra)}')
+    k = x.get('key')
+    if not isinstance(k, str) or not KEY_RX.match(k) or not 3 <= len(k) <= 60:
+        out.append(f'key {k!r}: lower-case words joined by hyphens, 3 to 60 characters')
+    for f, (lo, hi) in MEME_LEN.items():
+        v = x.get(f)
+        if not isinstance(v, str) or not lo <= len(v.strip()) <= hi:
+            out.append(f'{f} is {lo} to {hi} characters')
+        elif '\n' in v:
+            out.append(f'{f} is one line')
+    kind = x.get('k')
+    if kind not in MEME_KINDS:
+        out.append(f'k is one of {", ".join(MEME_KINDS)} (a picture, a GIF or a short clip)')
+    m = x.get('m')
+    if kind in MEME_KINDS and not (isinstance(m, str) and MEME_MEDIA[kind].match(m)):
+        out.append(f'm {m!r} is not a {kind} address on the original host the app may show it from (DATA-SPEC 3.11): '
+                   'never a copy in this repository, a repost site or a shortened link')
+    for f in ('w', 'h'):
+        v = x.get(f)
+        if not isinstance(v, int) or isinstance(v, bool) or not 120 <= v <= 4000:
+            out.append(f'{f} is the media\'s width or height in pixels, a whole number from 120 to 4000 (so the card keeps its place while it loads)')
+    if isinstance(x.get('w'), int) and isinstance(x.get('h'), int) and x['w'] and not 0.4 <= x['h'] / x['w'] <= 2.2:
+        out.append('the media is too tall or too wide to fit a phone screen (height over width must be 0.4 to 2.2)')
+    src = x.get('s')
+    if not (isinstance(src, list) and len(src) == 2 and all(isinstance(v, str) and v.strip() for v in src)):
+        out.append('s is ["Site or account name", "https://the original post"]')
+    elif not MEME_POST.match(src[1]):
+        out.append(f's links {src[1]!r}; link the original post on Reddit, Giphy, Imgur, YouTube, Know Your Meme or Tenor, where its maker shows')
+    elif CACHE_HOST.match(src[1]):
+        out.append('s is a cache or archive copy; link the post itself')
+    for f in ('t', 'why', 'alt'):
+        v = str(x.get(f) or '')
+        if PLACEHOLDER.search(v):
+            out.append(f'{f} has a placeholder')
+    return out
+
+
+def check_memes(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    M = d.get('memes')
+    if M is None:
+        if ds >= MEMES_FROM:
+            D.bad('memes', f'a day from {MEMES_FROM} has {MEMES_N[0]} to {MEMES_N[1]} memes in `memes` (DATA-SPEC 3.11)')
+        return
+    if not isinstance(M, list) or not MEMES_N[0] <= len(M) <= MEMES_N[1]:
+        D.bad('memes', f'memes is a list of {MEMES_N[0]} to {MEMES_N[1]} memes (DATA-SPEC 3.11)')
+        return
+    # never repeated: no key, post, media or caption that any earlier day used (every day file, not a window)
+    seen_k, seen_u, seen_fp = {}, {}, {}
+    for f in sorted(glob.glob(os.path.join(DATA, 'day-*.json'))):
+        pd = os.path.basename(f)[4:14]
+        if pd >= ds:
+            continue
+        try:
+            for y in json.load(open(f, encoding='utf-8')).get('memes') or []:
+                if isinstance(y, dict):
+                    seen_k.setdefault(y.get('key'), pd)
+                    for u in (y.get('m'), (y.get('s') or [None, None])[1]):
+                        if u:
+                            seen_u.setdefault(str(u).split('?')[0].rstrip('/').lower(), pd)
+                    seen_fp.setdefault(tuple(fingerprint(str(y.get('t', '')))), pd)
+        except Exception:
+            pass
+    other_k = {e.get('k') for e in history_entries(before=ds)} | {c.get('key') for _, _, c in all_cards(d)}
+    sites, today = [], set()
+    for i, x in enumerate(M):
+        at = f'memes[{i}] {x.get("key", "?") if isinstance(x, dict) else "?"}'
+        ps = meme_problems(x)
+        for p in ps:
+            D.bad(at, p)
+        if not isinstance(x, dict):
+            continue
+        k = x.get('key')
+        if k in seen_k:
+            D.bad(at, f'key {k!r} was a meme on {seen_k[k]}; a meme never repeats')
+        elif k in other_k:
+            D.bad(at, f'key {k!r} is already a card key; each meme has its own')
+        for u in (x.get('m'), (x.get('s') or [None, None])[1] if isinstance(x.get('s'), list) else None):
+            if not u:
+                continue
+            n = str(u).split('?')[0].rstrip('/').lower()
+            if n in seen_u:
+                D.bad(at, f'{u} was already shown on {seen_u[n]}; a meme never repeats')
+            if n in today:
+                D.bad(at, f'{u} is used twice today')
+            today.add(n)
+        fp = tuple(fingerprint(str(x.get('t', ''))))
+        if fp and fp in seen_fp:
+            D.bad(at, f'the same caption ran on {seen_fp[fp]}; a meme never repeats')
+        if isinstance(x.get('s'), list) and len(x['s']) == 2:
+            sites.append(meme_site(x['s'][1]))
+    if ds >= MEMES_FROM and len(set(sites)) < 2 and len(M) >= MEMES_N[0]:
+        D.bad('memes', 'every meme comes from one site; take them from at least 2 (the best of the day around the world, not one feed)')
+    kinds = {x.get('k') for x in M if isinstance(x, dict)}
+    if ds >= MEMES_FROM and len(kinds) < 2:
+        D.bad('memes', 'every meme is the same kind; mix pictures, GIFs and clips (at least 2 kinds)')
+
+
+def meme_urls(d, numbered=False):
+    out = []
+    for i, x in enumerate(d.get('memes') or [] if isinstance(d.get('memes'), list) else []):
+        if not isinstance(x, dict):
+            continue
+        s = x.get('s')
+        for u in ([s[1]] if isinstance(s, list) and len(s) == 2 and isinstance(s[1], str) else []) + [x.get('m')]:
+            if isinstance(u, str) and u.startswith('https://') and 'youtube.com/embed/' not in u:
+                out.append((i, u) if numbered else u)
+    return out
+
+
 def list_keys():
     """every key a card's go may point at: python3 scripts/check_day.py --keys"""
     for e in sorted(history_entries(), key=lambda e: (str(e.get('d')), str(e.get('k')))):
@@ -2590,7 +2742,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'MEMES_FROM')
 
 
 def apply_rules_as_of(day):
@@ -2656,6 +2808,12 @@ def main(argv):
         return 0
     if argv[0] == '--keys':
         list_keys()
+        return 0
+    if argv[0] == '--memes':
+        for f in sorted(glob.glob(os.path.join(DATA, 'day-*.json'))):
+            for y in json.load(open(f, encoding='utf-8')).get('memes') or []:
+                if isinstance(y, dict):
+                    print(f'{os.path.basename(f)[4:14]}  {str(y.get("key")):40} {(y.get("s") or ["", ""])[1]}  {y.get("m")}  {y.get("t")}')
         return 0
     if argv[0] == '--incoming':
         D = check(argv[1])

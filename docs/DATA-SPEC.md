@@ -365,6 +365,42 @@ refuses a day that does not:
 The looks the app makes on its own from fields every card already has (The thread from `links`, Back again from
 likes, Remember this? from `go`, a lesson's question from `q`, a verse's tappable words from `sk`) need nothing more.
 
+### 3.11 Memes: `memes` (from 20 Dec, checked; optional before)
+
+Shubham, 19 Dec: "Best, trending and viral memes around the world in either pics, gif or clip format. And of course
+non-repetitive." Each day carries 3 to 6 of the day's best memes, a list beside the cards like `wow`. For you mixes
+them between posts as a Memes card (the picture, the GIF or the clip playing silently, with the caption, the maker
+and a link to the post), and the Memes chip lists every one on the device, newest first.
+
+```json
+"memes": [{"key": "cat-judges-monday", "t": "A cat reviews everyone's Monday, one slow blink at a time",
+  "k": "gif", "m": "https://media.giphy.com/media/ID/giphy.gif", "w": 480, "h": 360,
+  "by": "u/example on r/aww", "s": ["Reddit r/aww", "https://www.reddit.com/r/aww/comments/abc123/slug/"],
+  "why": "Shared widely this week as the face people make at their first Monday alarm after a long weekend.",
+  "alt": "A grey cat on a sofa blinks slowly at the camera, unimpressed."}]
+```
+
+| Part | Rule |
+|---|---|
+| `key` | lower-case words joined by hyphens, 3 to 60 characters, never used by an earlier meme or a card |
+| `t` | 12 to 90 characters: the caption in our own words, what the joke is, never the meme's text copied whole |
+| `k` | `pic` (a still picture), `gif` (a looping GIF, or its mp4) or `clip` (a short video, under a minute) |
+| `m` | the media's own address on the original host: `i.redd.it`, `i.imgur.com`, `media.giphy.com` / `i.giphy.com` (and `upload.wikimedia.org` for pictures); a clip may also be `v.redd.it/…mp4` or `https://www.youtube.com/embed/ID`. Never a copy in this repository, a repost site, a shortened link or a cache |
+| `w`, `h` | the media's width and height in pixels (whole numbers, 120 to 4000; height over width 0.4 to 2.2), so the card keeps its place while it loads and fits a phone |
+| `by` | 2 to 60 characters: who made or first posted it, as the post shows (an account or a channel) |
+| `s` | ["Site or account", "https://the original post"]: a Reddit post (`reddit.com/r/…/comments/…`), a Giphy, Imgur, YouTube, Know Your Meme or Tenor page, where the maker and date show |
+| `why` | 40 to 200 characters: why it is everywhere today, or the reference it plays on, so a reader who missed it gets the joke |
+| `alt` | 20 to 160 characters: what is in the picture or clip, for a reader who cannot see it |
+
+- Never repeated: no key, post, media address or caption that any earlier day used (every day file, checked).
+- At least 2 different sites a day and at least 2 kinds (pictures, GIFs, clips), from 20 Dec.
+- Safe for everyone, always: nothing hateful or demeaning, sexual, gory or cruel; no joke at a real private
+  person's expense (a meme starring an ordinary person is fine only when they made it public themselves and the
+  joke is not at their cost); no party politics or election jokes, no jokes about a disaster, a death or an illness
+  in the news. Popular among adults but work-safe. When in doubt, leave it out (QUALITY-RULES 4j).
+- The meme belongs to its maker: the app shows it from `m`, credits `by` and links `s`; nothing is copied into the
+  repository. check_day.py check_memes (MEMES_FROM); --live opens the post and the media.
+
 ## 4. Fields by kind
 
 **News and markets**: `when`, `hook` <110, `b` <380, `why` <260, `facts` (≤3 pairs, label ≤14, value ≤12),
