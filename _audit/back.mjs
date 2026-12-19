@@ -39,7 +39,7 @@ for (const [name, W, H, touch, ios] of SETS) {
   /* the back step: Android's back gesture and the browser's Back are both history back; on iOS installed it is the edge swipe */
   const back = async () => {
     if (ios && !(await E(() => !!document.querySelector('.dp.open')))) { const ok = await E(() => { const t0 = new Touch({identifier: 1, target: document.body, clientX: 6, clientY: 400}), t1 = new Touch({identifier: 1, target: document.body, clientX: 160, clientY: 410});
-      document.dispatchEvent(new TouchEvent('touchstart', {touches: [t0], changedTouches: [t0], bubbles: true})); document.dispatchEvent(new TouchEvent('touchend', {touches: [], changedTouches: [t1], bubbles: true})); return true; }).catch(() => false);
+      document.body.dispatchEvent(new TouchEvent('touchstart', {touches: [t0], changedTouches: [t0], bubbles: true})); document.body.dispatchEvent(new TouchEvent('touchend', {touches: [], changedTouches: [t1], bubbles: true})); return true; }).catch(() => false);
       if (!ok) await page.goBack().catch(() => {}); }
     else if (ios) await page.goBack().catch(() => {});
     else await page.goBack({waitUntil: 'commit'}).catch(() => {});
