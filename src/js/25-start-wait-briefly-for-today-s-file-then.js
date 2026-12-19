@@ -3,7 +3,7 @@
 function newer(d){return d&&(d.updated||d.date)>(state.data.updated||state.data.date)}
 function adopt(d){if(state.data.date!==d.date)state.days[state.data.date]=state.data;state.data=d}
 function takePending(){if(!pending)return;adopt(pending);pending=null;newp.hidden=true;newp.classList.remove('top');setF('all');render();rail()}
-function first(){lay();render();rail();lay();const m=location.hash.match(/^#p=(.+)$/);if(m){const p=byId(decodeURIComponent(m[1]));if(p){history.replaceState(null,'',location.pathname+location.search);open(p)}}else if(!ctxRestore())restorePlace();
+function first(){lay();render();rail();lay();setTimeout(layLater,400);setTimeout(layLater,1500);const m=location.hash.match(/^#p=(.+)$/);if(m){const p=byId(decodeURIComponent(m[1]));if(p){history.replaceState(null,'',location.pathname+location.search);open(p)}}else if(!ctxRestore())restorePlace();
  if(document.fullscreenEnabled)$('.fs').hidden=false;document.fonts&&document.fonts.ready.then(lay)}
 /* back on the app after a while: if the day changed or a newer file is out, catch up */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;hdrStats();

@@ -301,6 +301,10 @@ and theme stay per device. It syncs 3 seconds after opening, 20 seconds after a 
 coming back to the app and when back online; You shows the last sync, Sync now, Sign out and Delete synced copy.
 The project address and publishable key are in src/js/24yf-accounts.js (ACC_CFG; public by design, protected by
 the row rules). Setting it up again: docs/ACCOUNTS.md. src/js/00b-account-return.js, src/js/24yf-accounts.js.
+Coming back from Google, the page keeps phone scale: the layout is chosen by the page's own width
+(documentElement.clientWidth, never a zoomed-out window) and checked again on return, show, focus and twice after
+start; the viewport is set again on the sign-in return; a long name or address wraps; and the page clips anything
+wider than the screen instead of letting the browser zoom out (src/js/19-the-app.js, 00b-account-return.js).
 
 ### 3.9 Wait, what? facts: `wow` (from 20 Dec, checked)
 

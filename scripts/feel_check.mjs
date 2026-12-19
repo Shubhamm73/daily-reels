@@ -292,7 +292,7 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
       route.fulfill({response: r, json: j}); });
     const calls = []; let row = null;
     await ctx.route(u => String(u).startsWith(SB), route => { const r = route.request(), u = new URL(r.url()); calls.push(`${r.method()} ${u.pathname}`);
-      if (u.pathname === '/auth/v1/user') return route.fulfill({json: {id: '00000000-0000-4000-8000-000000000001', email: 'reader@example.com', user_metadata: {full_name: 'Test Reader'}}});
+      if (u.pathname === '/auth/v1/user') return route.fulfill({json: {id: '00000000-0000-4000-8000-000000000001', email: 'a.very.long.reader.address.for.testing.wrap@example-mail-provider.com', user_metadata: {full_name: 'Test Reader'}}});
       if (u.pathname === '/auth/v1/logout') return route.fulfill({status: 204, body: ''});
       if (u.pathname === '/auth/v1/authorize') return route.fulfill({status: 200, contentType: 'text/html', body: '<p>sign-in stand-in</p>'});
       if (u.pathname === '/rest/v1/sutras_state') { const m = r.method();
@@ -358,12 +358,17 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
       await ctx.close(); continue; }
     await page.waitForTimeout(2500);
     if (/access_token|refresh_token/.test(page.url())) problems.push(`${name}: the sign-in token stayed in the address`);
+    /* back from sign-in the page keeps its own size: the phone layout on a phone, nothing wider than the screen (his report, 19 Dec) */
+    const fit = await E(() => ({v: document.documentElement.dataset.v, w: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - document.documentElement.clientWidth, vw: document.documentElement.clientWidth}));
+    if (fit.vw < 700 && fit.v !== 'ph') problems.push(`${name}: after Google sign-in the page switched to the ${fit.v} layout on a ${fit.vw}px screen`);
+    if (fit.w > 1) problems.push(`${name}: after Google sign-in the page is ${fit.w}px wider than the screen`);
     const acct = await E(() => JSON.parse(localStorage.getItem('dr_acct') || 'null'));
     if (!acct || !acct.id) problems.push(`${name}: coming back from Google did not sign in`);
     if (!calls.some(c => c === 'POST /rest/v1/sutras_state') || !row) problems.push(`${name}: the first sync saved nothing (${calls.join(', ')})`);
     else if (!((row.v || {}).dr_mix && ((row.v.dr_mix.life) || []).includes('money'))) problems.push(`${name}: the synced copy lacks Your mix`);
     await go('you'); await wait(900); await E(() => { const b = document.querySelector('[data-yt="set"]'); b && b.click(); }); await wait(700);
     const box = await E(() => { const b = document.querySelector('.acb.on'); if (!b) return null; b.scrollIntoView({block: 'center'}); return b.textContent; });
+    { const ov = await E(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - document.documentElement.clientWidth); if (ov > 1) problems.push(`${name}: the signed-in box with a long e-mail makes the page ${ov}px wider than the screen`); }
     if (!box || !/Test Reader/.test(box)) problems.push(`${name}: the You page does not show the signed-in box`);
     else { await wait(300); await S('signed-in');
       const n = calls.length; await E(() => document.querySelector('.acb [data-ac="now"]').click()); await wait(1500);
