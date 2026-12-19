@@ -1,0 +1,48 @@
+android ok: Explore opens
+android ok: Back from Explore returns to For you
+android ok: Back from You returns to For you
+android note: shelf opened shows "Lessons"
+android ok: Back from a shelf returns to Explore
+android ok: then Back returns to For you
+android ok: Back from a story opened in Explore closes the story
+android ok: then Back returns to For you
+android ok: a story opens on For you
+android ok: Back closes the story and stays in the app
+android note: briefing player opened
+android ok: Back closes the briefing player and stays in the app
+android ok: tapping For you returns
+android ok: then one Back leaves the app (no extra steps, no loop)
+ios-standalone ok: Explore opens
+ios-standalone ok: Back from Explore returns to For you
+ios-standalone ok: Back from You returns to For you
+ios-standalone note: shelf opened shows "Lessons"
+ios-standalone ok: Back from a shelf returns to Explore
+ios-standalone ok: then Back returns to For you
+ios-standalone ok: Back from a story opened in Explore closes the story
+ios-standalone ok: then Back returns to For you
+ios-standalone ok: a story opens on For you
+ios-standalone ok: Back closes the story and stays in the app
+ios-standalone note: briefing player opened
+ios-standalone ok: Back closes the briefing player and stays in the app
+ios-standalone ok: tapping For you returns
+ios-standalone ok: on For you with nothing open the edge swipe does nothing (iOS leaves an installed app from the home bar)
+ios-standalone: pageerror: e.target.closest is not a function
+ios-standalone: pageerror: e.target.closest is not a function
+ios-standalone: pageerror: e.target.closest is not a function
+ios-standalone: pageerror: e.target.closest is not a function
+ios-standalone: pageerror: e.target.closest is not a function
+ios-standalone: pageerror: e.target.closest is not a function
+laptop ok: Explore opens
+laptop ok: Back from Explore returns to For you
+laptop ok: Back from You returns to For you
+laptop note: shelf opened shows "Lessons"
+laptop ok: Back from a shelf returns to Explore
+laptop ok: then Back returns to For you
+laptop ok: Back from a story opened in Explore closes the story
+laptop ok: then Back returns to For you
+laptop ok: a story opens on For you
+laptop ok: Back closes the story and stays in the app
+laptop note: briefing player opened
+laptop ok: Back closes the briefing player and stays in the app
+laptop ok: tapping For you returns
+laptop ok: then one Back leaves the app (no extra steps, no loop)
